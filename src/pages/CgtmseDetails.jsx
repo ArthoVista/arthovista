@@ -418,7 +418,7 @@ export default function CgtmseDetails() {
                 security or third-party guarantees through the CGTMSE scheme.
               </p>
 
-              <div className="mt-6 grid max-w-xl gap-3 sm:grid-cols-2">
+              {/* <div className="mt-6 grid max-w-xl gap-3 sm:grid-cols-2">
                 <div className="flex items-center gap-3 rounded-xl border border-teal-100 bg-white/85 px-4 py-3 shadow-sm">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
                     <ShieldCheck size={19} aria-hidden="true" />
@@ -438,7 +438,7 @@ export default function CgtmseDetails() {
                     </span>
                   </span>
                 </div>
-              </div>
+              </div> */}
 
               <a
                 href="#enquiry"
@@ -871,7 +871,7 @@ export default function CgtmseDetails() {
           href="#enquiry"
           className="enquire-now-cta fixed bottom-6 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-orange-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 motion-reduce:transition-none"
         >
-          Enquire Now
+          Know more
         </a>
       )}
     </div>
