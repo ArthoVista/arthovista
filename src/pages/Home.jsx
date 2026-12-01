@@ -8,7 +8,7 @@ import {
   Shield, Award, Users, BookOpen, Clock, X, Sparkles, CheckCircle2, FileText, Layers,
   Mail, Send, Check, Bell
 } from "lucide-react";
-import { blogPosts } from "../data/blogData";
+import { homeBlogSummaries } from "../data/homeBlogSummaries";
 import MarketingConversation from "../components/MarketingConversation";
 
 /* ---------- DATA ---------- */
@@ -501,7 +501,7 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            {blogPosts.slice(0, 3).map((post) => (
+            {homeBlogSummaries.map((post) => (
               <Link
                 key={post.id}
                 to={`/blog/${post.slug}`}

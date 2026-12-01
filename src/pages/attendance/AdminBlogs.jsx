@@ -7,7 +7,7 @@ import {
   FileText, ExternalLink, X, Save, RefreshCw, Send, Copy, Check,
   Wand2, Zap, ArrowRight, HelpCircle
 } from 'lucide-react';
-import { categories as defaultCategories } from '../../data/blogData';
+import { categories as defaultCategories } from '../../data/blogSummaries';
 
 // Pre-built trending daily blog templates for 1-click generation
 const blogPresets = [

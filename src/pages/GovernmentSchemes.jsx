@@ -6,7 +6,6 @@ import {
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import { useConsultation } from "../context/ConsultationContext";
-import { blogPosts } from "../data/blogData";
 
 const API_URL = "/api/contact";
 

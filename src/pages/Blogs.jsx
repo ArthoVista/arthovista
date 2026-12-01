@@ -6,7 +6,7 @@ import {
   Sparkles, Filter, ShieldCheck, Tag, CheckCircle2, TrendingUp
 } from "lucide-react";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
-import { blogPosts, categories } from "../data/blogData";
+import { blogSummaries as blogPosts, categories } from "../data/blogSummaries";
 import { useConsultation } from "../context/ConsultationContext";
 
 export default function Blogs() {

@@ -1,6 +1,5 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import * as faceapi from '@vladmandic/face-api';
 import confetti from 'canvas-confetti';
 import { api } from '../../context/AuthContext';
 import {
@@ -14,7 +13,7 @@ import {
   RotateCcw
 } from 'lucide-react';
 
-import { loadEssentialFaceModels, areFaceModelsLoaded } from '../../utils/faceModelLoader';
+import { getFaceApi, loadEssentialFaceModels, areFaceModelsLoaded } from '../../utils/faceModelLoader';
 import { generate256dEmbedding } from '../../utils/faceEmbedding256';
 import { AntiSpoofDetector } from '../../utils/antiSpoofing';
 
@@ -173,6 +172,7 @@ const FaceEnrollment = () => {
       try {
         if (!videoRef.current || videoRef.current.paused || videoRef.current.ended) return;
 
+        const faceapi = await getFaceApi();
         let detection = await faceapi
           .detectSingleFace(videoRef.current, new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.90 }))
           .withFaceLandmarks()

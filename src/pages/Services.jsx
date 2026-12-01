@@ -7,7 +7,8 @@ import {
   ClipboardCheck, Scale, ArrowRight, PhoneCall, CheckCircle,
   X, Loader2, Sparkles, Clock, FileText, BookOpen, Layers, CheckCircle2, ChevronDown, MapPin, TrendingUp, Landmark
 } from "lucide-react";
-import { blogPosts } from "../data/blogData";
+import { blogSummaries as blogPosts } from "../data/blogSummaries";
+import Map from "../components/stateWiseData/map";
 
 const API_URL = "/api/contact";
 
@@ -445,6 +446,9 @@ export default function Services() {
           ))}
         </div>
       </section>
+
+      {/* map wala section */}
+      <Map />
 
       {/* ====== FAQ SECTION ====== */}
       <section className="py-16 px-6 border-t border-slate-200">
