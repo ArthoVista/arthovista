@@ -231,6 +231,7 @@ export default function CgtmseDetails() {
   });
   const [status, setStatus] = useState("idle");
   const [feedback, setFeedback] = useState("");
+  const [openFaq, setOpenFaq] = useState(0);
   const fundingCardRef = useRef(null);
   const fundingCardFrameRef = useRef(null);
 
@@ -610,7 +611,7 @@ export default function CgtmseDetails() {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
                   <h3 className="font-display text-lg font-bold text-slate-900">
-                    CGTMSE enquiry
+                    CGTMSE Enquiry
                   </h3>
                   <p className="text-xs text-slate-500">
                     <span className="font-bold text-rose-600">*</span> Required
@@ -775,31 +776,61 @@ export default function CgtmseDetails() {
         </div>
       </section>
 
-      <section className="border-t border-slate-200 bg-white/70 px-6 py-16 sm:py-20">
-        <div className="mx-auto max-w-4xl">
-          <div className="mb-8 text-center">
-            <span className="eyebrow">Quick Answers</span>
-            <h2 className="section-title mt-2">CGTMSE FAQs</h2>
+      <section className="py-16 px-6 border-t border-slate-200 bg-white/60">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-10">
+            <div className="eyebrow">Scheme Guidance</div>
+            <h2 className="section-title">
+              Common <span className="highlight">Scheme Questions</span>
+            </h2>
+            <p className="text-slate-600 mt-2 font-medium text-sm">
+              Answers about collateral requirements, eligibility, and how CGTMSE support works.
+            </p>
           </div>
           <div className="space-y-3">
-            {faqs.map(({ question, answer }) => (
-              <details
+            {faqs.map(({ question, answer }, index) => {
+              const isOpen = openFaq === index;
+              const answerId = `cgtmse-faq-answer-${index}`;
+
+              return (
+              <div
                 key={question}
-                className="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+                className={`bg-white rounded-xl overflow-hidden transition-all duration-300 border border-slate-200 shadow-xs ${
+                  isOpen ? "ring-2 ring-teal-500" : ""
+                }`}
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-sm font-bold text-slate-900 [&::-webkit-details-marker]:hidden">
-                  {question}
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={answerId}
+                  className="w-full text-left p-5 flex items-center justify-between gap-3 cursor-pointer"
+                  onClick={() => setOpenFaq(isOpen ? -1 : index)}
+                >
+                  <span className="font-bold text-slate-900 text-sm sm:text-base">
+                    {question}
+                  </span>
                   <ChevronDown
                     size={18}
-                    className="shrink-0 text-teal-700 transition group-open:rotate-180"
+                    className={`shrink-0 text-teal-600 transition-transform duration-300 ${
+                      isOpen ? "rotate-180" : ""
+                    }`}
                     aria-hidden="true"
                   />
-                </summary>
-                <p className="mt-3 pr-7 text-sm leading-relaxed text-slate-600">
-                  {answer}
-                </p>
-              </details>
-            ))}
+                </button>
+                <div
+                  id={answerId}
+                  aria-hidden={!isOpen}
+                  className={`overflow-hidden transition-all duration-300 ${
+                    isOpen ? "max-h-60 pb-5 px-5" : "max-h-0"
+                  }`}
+                >
+                  <p className="text-slate-600 text-xs sm:text-sm font-medium leading-relaxed">
+                    {answer}
+                  </p>
+                </div>
+              </div>
+              );
+            })}
           </div>
           <div className="mt-8 text-center">
             <Link
