@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AlertCircle,
   ArrowLeft,
@@ -7,8 +7,10 @@ import {
   Building2,
   CheckCircle2,
   ChevronDown,
+  FileText,
   Landmark,
   LoaderCircle,
+  MessageCircle,
   ShieldCheck,
 } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -37,10 +39,28 @@ const benefits = [
   },
 ];
 
-const steps = [
-  "Submit your enquiry.",
-  "Discuss eligibility and funding requirements.",
-  "Connect with a participating lending institution.",
+const journeySteps = [
+  {
+    number: "01",
+    icon: FileText,
+    title: "Submit Your Enquiry",
+    description:
+      "Submit basic business and funding requirements through our enquiry form.",
+  },
+  {
+    number: "02",
+    icon: MessageCircle,
+    title: "Discuss Your Requirements",
+    description:
+      "Our team discusses your business profile, eligibility and funding needs.",
+  },
+  {
+    number: "03",
+    icon: Landmark,
+    title: "Connect with a Lending Institution",
+    description:
+      "Explore the next steps with a participating lending institution.",
+  },
 ];
 
 const faqs = [
@@ -74,6 +94,126 @@ function isValidIndianMobile(value) {
   return /^(?:\+?91)?[6-9]\d{9}$/.test(compactNumber);
 }
 
+function HowItWorksTimeline() {
+  const timelineRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(
+    () =>
+      typeof window === "undefined" ||
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+  );
+
+  useEffect(() => {
+    if (isVisible) return;
+
+    const timeline = timelineRef.current;
+    if (!timeline) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(timeline);
+    return () => observer.disconnect();
+  }, [isVisible]);
+
+  return (
+    <section
+      ref={timelineRef}
+      aria-labelledby="cgtmse-journey-title"
+      className="relative isolate overflow-hidden border-y border-teal-700 bg-gradient-to-br from-teal-800 via-teal-700 to-teal-800 px-6 py-16 sm:py-20"
+    >
+      <div
+        className="pointer-events-none absolute -right-32 -top-36 h-96 w-96 rounded-full bg-teal-300/10 blur-3xl"
+        aria-hidden="true"
+      />
+      <div className="relative mx-auto max-w-6xl">
+        <div className="mb-12 text-center sm:mb-14">
+          <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-teal-100 sm:text-sm">
+            <span className="h-0.5 w-6 rounded-full bg-teal-200" aria-hidden="true" />
+            How It Works
+          </span>
+          <h2
+            id="cgtmse-journey-title"
+            className="mt-2 font-display text-[clamp(28px,4vw,44px)] font-black leading-[1.15] tracking-[-0.5px] text-white"
+          >
+            Your Journey to Business Funding
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-teal-50/90 sm:text-base">
+            Three simple steps to explore collateral-free credit support.
+          </p>
+        </div>
+
+        <div className="relative">
+          <span
+            className="pointer-events-none absolute bottom-8 left-8 top-8 z-0 w-px bg-teal-100/25 lg:bottom-auto lg:left-[16.666%] lg:right-[16.666%] lg:top-10 lg:h-0.5 lg:w-auto"
+            aria-hidden="true"
+          >
+            <span
+              className={`block h-full w-full origin-top bg-gradient-to-b from-teal-200 via-emerald-200 to-teal-200 transition-transform duration-1000 ease-out motion-reduce:scale-y-100 motion-reduce:scale-x-100 lg:origin-left ${
+                isVisible
+                  ? "scale-y-100 lg:scale-x-100"
+                  : "scale-y-0 lg:scale-y-100 lg:scale-x-0"
+              }`}
+            />
+          </span>
+
+          <ol className="relative grid gap-6 lg:grid-cols-3 lg:gap-0">
+            {journeySteps.map(({ number, icon: Icon, title, description }, index) => (
+              <li
+                key={number}
+                className={`group relative z-10 grid grid-cols-[64px_minmax(0,1fr)] items-center gap-4 transition-all duration-700 ease-out motion-reduce:translate-x-0 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none lg:flex lg:flex-col lg:items-center lg:gap-0 ${
+                  isVisible
+                    ? "translate-x-0 translate-y-0 opacity-100"
+                    : "translate-x-4 opacity-0 lg:translate-x-0 lg:translate-y-5"
+                }`}
+                style={{ transitionDelay: `${index * 150}ms` }}
+              >
+                <span
+                  className={`relative flex h-16 w-16 flex-col items-center justify-center rounded-full border border-white/70 bg-gradient-to-br from-white to-teal-100 text-teal-800 transition-all duration-500 group-hover:scale-105 motion-reduce:transition-none lg:h-20 lg:w-20 ${
+                    isVisible
+                      ? "shadow-[0_0_0_8px_rgba(45,212,191,0.12),0_0_28px_rgba(45,212,191,0.24)]"
+                      : "shadow-lg shadow-teal-950/20"
+                  }`}
+                  style={{ transitionDelay: `${index * 150}ms` }}
+                  aria-hidden="true"
+                >
+                  <Icon
+                    size={22}
+                    strokeWidth={2}
+                    className="mb-0.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:rotate-[-5deg] group-hover:scale-110 motion-reduce:transition-none"
+                  />
+                  <span className="text-[10px] font-black leading-none tracking-[0.12em]">
+                    {number}
+                  </span>
+                </span>
+
+                <article className="rounded-2xl border border-white/60 bg-white/[0.97] p-5 shadow-[0_18px_40px_-24px_rgba(2,44,34,0.7)] transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_24px_48px_-20px_rgba(2,44,34,0.75)] motion-reduce:transition-none sm:p-6 lg:mt-8 lg:w-[calc(100%-2rem)] lg:flex-1">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-teal-700">
+                    Step {number}
+                  </p>
+                  <h3 className="mt-2 font-display text-base font-bold leading-snug text-slate-900 sm:text-lg">
+                    {title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    {description}
+                  </p>
+                </article>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function CgtmseDetails() {
   useDocumentMetadata(
     "CGTMSE Scheme | ArthoVista",
@@ -91,6 +231,69 @@ export default function CgtmseDetails() {
   });
   const [status, setStatus] = useState("idle");
   const [feedback, setFeedback] = useState("");
+  const fundingCardRef = useRef(null);
+  const fundingCardFrameRef = useRef(null);
+
+  const prefersReducedMotion = () =>
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+  const scheduleCardStyles = (styles) => {
+    if (fundingCardFrameRef.current !== null) {
+      window.cancelAnimationFrame(fundingCardFrameRef.current);
+    }
+
+    fundingCardFrameRef.current = window.requestAnimationFrame(() => {
+      const card = fundingCardRef.current;
+      if (card) {
+        Object.entries(styles).forEach(([property, value]) => {
+          card.style.setProperty(property, value);
+        });
+      }
+      fundingCardFrameRef.current = null;
+    });
+  };
+
+  const handleFundingCardPointerEnter = (event) => {
+    if (event.pointerType !== "mouse" || prefersReducedMotion()) return;
+    fundingCardRef.current?.style.setProperty("--card-elevation", "14px");
+  };
+
+  const handleFundingCardPointerMove = (event) => {
+    if (event.pointerType !== "mouse" || prefersReducedMotion()) return;
+
+    const card = fundingCardRef.current;
+    if (!card) return;
+
+    const bounds = card.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+
+    const x = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
+    const y = Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height));
+
+    scheduleCardStyles({
+      "--card-rotate-x": `${(0.5 - y) * 7}deg`,
+      "--card-rotate-y": `${(x - 0.5) * 7}deg`,
+      "--card-elevation": "14px",
+    });
+  };
+
+  const handleFundingCardPointerLeave = () => {
+    scheduleCardStyles({
+      "--card-rotate-x": "0deg",
+      "--card-rotate-y": "0deg",
+      "--card-elevation": "0px",
+    });
+  };
+
+  useEffect(
+    () => () => {
+      if (fundingCardFrameRef.current !== null) {
+        window.cancelAnimationFrame(fundingCardFrameRef.current);
+      }
+    },
+    []
+  );
 
   const updateField = (field) => (event) => {
     setFormData((current) => ({ ...current, [field]: event.target.value }));
@@ -156,7 +359,13 @@ export default function CgtmseDetails() {
 
   return (
     <div>
-      <section className="relative isolate overflow-hidden border-b border-slate-200 bg-gradient-to-br from-teal-50 via-white to-blue-50 px-6 py-12 sm:py-16 lg:py-20">
+      <section
+        className="relative isolate overflow-hidden border-b border-slate-200 bg-teal-50 bg-cover bg-center bg-no-repeat px-6 py-12 sm:py-16 lg:py-20"
+        style={{
+          backgroundImage:
+            "linear-gradient(110deg, rgba(255,255,255,0.86) 0%, rgba(255,255,255,0.68) 48%, rgba(240,253,250,0.45) 100%), url('/cgtmse_bg.png')",
+        }}
+      >
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <div className="absolute -right-28 -top-28 h-96 w-96 rounded-full bg-teal-300/25 blur-3xl" />
           <div className="absolute -bottom-40 left-1/4 h-80 w-80 rounded-full bg-blue-200/30 blur-3xl" />
@@ -228,14 +437,34 @@ export default function CgtmseDetails() {
               </p>
             </div>
 
-            <div className="relative mx-auto w-full max-w-xl lg:ml-auto">
+            <div
+              ref={fundingCardRef}
+              onPointerEnter={handleFundingCardPointerEnter}
+              onPointerMove={handleFundingCardPointerMove}
+              onPointerLeave={handleFundingCardPointerLeave}
+              className="group relative mx-auto w-full max-w-xl [perspective:1200px] lg:ml-auto"
+            >
               <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-teal-400/20 via-blue-300/10 to-amber-300/20 blur-xl" aria-hidden="true" />
-              <div className="relative isolate overflow-hidden rounded-[1.75rem] border border-white/15 bg-gradient-to-br from-[#0d172e] via-[#10334a] to-[#0f766e] p-6 text-white shadow-2xl shadow-teal-950/25 sm:p-9">
+              <div
+                className="relative isolate overflow-hidden rounded-[1.75rem] border border-white/15 bg-gradient-to-br from-[#0d172e] via-[#10334a] to-[#0f766e] p-6 text-white shadow-[0_24px_50px_-16px_rgba(2,6,23,0.6),0_10px_24px_-12px_rgba(13,148,136,0.4)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:border-teal-100/40 group-hover:shadow-[0_42px_85px_-18px_rgba(2,6,23,0.78),0_22px_45px_-16px_rgba(13,148,136,0.58)] motion-reduce:transition-none sm:p-9"
+                style={{
+                  transform:
+                    "rotateX(var(--card-rotate-x, 0deg)) rotateY(var(--card-rotate-y, 0deg)) translateZ(var(--card-elevation, 0px))",
+                  transformStyle: "preserve-3d",
+                }}
+              >
                 <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border border-white/10" aria-hidden="true" />
                 <div className="pointer-events-none absolute -right-2 -top-10 h-48 w-48 rounded-full border border-white/10" aria-hidden="true" />
                 <div className="pointer-events-none absolute -bottom-24 -left-20 h-56 w-56 rounded-full bg-teal-300/10 blur-2xl" aria-hidden="true" />
+                <div
+                  className="pointer-events-none absolute inset-0 z-[2] rounded-[inherit] border border-white/0 transition-colors duration-300 group-hover:border-teal-100/35 motion-reduce:transition-none"
+                  aria-hidden="true"
+                />
 
-                <div className="relative">
+                <div
+                  className="relative z-10"
+                  style={{ transform: "translateZ(24px)", transformStyle: "preserve-3d" }}
+                >
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-200/20 bg-emerald-300/15 text-emerald-200 shadow-lg shadow-emerald-950/15">
@@ -253,7 +482,13 @@ export default function CgtmseDetails() {
                   <p className="mt-7 text-xs font-semibold uppercase tracking-[0.2em] text-teal-100/80 sm:mt-9">
                     Credit facilities up to
                   </p>
-                  <p className="mt-2 font-display text-[clamp(3.75rem,11vw,6.75rem)] font-black leading-[0.9] tracking-[-0.06em] text-white drop-shadow-lg">
+                  <p
+                    className="mt-2 font-display text-[clamp(3.75rem,11vw,6.75rem)] font-black leading-[0.9] tracking-[-0.06em] text-white drop-shadow-lg"
+                    style={{
+                      transform: "translateZ(18px)",
+                      textShadow: "0 0 26px rgba(153,246,228,0.12)",
+                    }}
+                  >
                     ₹10
                     <span className="mt-1 block text-[0.48em] tracking-[0.16em] text-teal-200">
                       CRORE
@@ -325,29 +560,7 @@ export default function CgtmseDetails() {
         </div>
       </section>
 
-      <section className="border-y border-slate-200 bg-white/70 px-6 py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-10 text-center">
-            <span className="eyebrow">How It Works</span>
-            <h2 className="section-title mt-2">Three clear next steps</h2>
-          </div>
-          <ol className="grid gap-4 md:grid-cols-3">
-            {steps.map((step, index) => (
-              <li
-                key={step}
-                className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
-              >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-700 font-display text-sm font-bold text-white">
-                  {index + 1}
-                </span>
-                <p className="pt-1.5 text-sm font-semibold leading-relaxed text-slate-800">
-                  {step}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <HowItWorksTimeline />
 
       <section id="enquiry" className="scroll-mt-24 px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
