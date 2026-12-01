@@ -378,9 +378,13 @@ export default function GovernmentSchemes() {
                     >
                       Apply Now
                     </button>
-                    {s.code === "CGTMSE" ? (
+                    {s.code === "CGTMSE" || s.code === "PMEGP" ? (
                       <Link
-                        to="/government-schemes/cgtmse"
+                        to={
+                          s.code === "CGTMSE"
+                            ? "/government-schemes/cgtmse"
+                            : "/government-schemes/pmegp"
+                        }
                         className="flex-1 text-center border border-slate-200 text-slate-700 hover:text-slate-900 text-xs font-bold py-2.5 rounded-lg hover:bg-slate-50 transition-all flex items-center justify-center gap-1 cursor-pointer shadow-2xs"
                       >
                         <span>Full Details</span> <ArrowRight size={12} />
