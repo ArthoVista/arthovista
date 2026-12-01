@@ -232,6 +232,7 @@ export default function CgtmseDetails() {
   const [status, setStatus] = useState("idle");
   const [feedback, setFeedback] = useState("");
   const [openFaq, setOpenFaq] = useState(0);
+  const [isEnquiryVisible, setIsEnquiryVisible] = useState(false);
   const fundingCardRef = useRef(null);
   const fundingCardFrameRef = useRef(null);
 
@@ -296,6 +297,17 @@ export default function CgtmseDetails() {
     []
   );
 
+  useEffect(() => {
+    const enquirySection = document.getElementById("enquiry");
+    if (!enquirySection || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsEnquiryVisible(entry.isIntersecting);
+    });
+    observer.observe(enquirySection);
+    return () => observer.disconnect();
+  }, []);
+
   const updateField = (field) => (event) => {
     setFormData((current) => ({ ...current, [field]: event.target.value }));
   };
@@ -307,6 +319,13 @@ export default function CgtmseDetails() {
     if (!isValidIndianMobile(formData.phone)) {
       setStatus("error");
       setFeedback("Enter a valid 10-digit Indian mobile number, optionally with +91.");
+      return;
+    }
+
+    const name = formData.name.trim();
+    if (!name) {
+      setStatus("error");
+      setFeedback("Enter your full name.");
       return;
     }
 
@@ -323,7 +342,7 @@ export default function CgtmseDetails() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: formData.name.trim() || "Not provided",
+          name,
           phone: formData.phone.trim(),
           email: formData.email.trim(),
           service: "CGTMSE",
@@ -361,7 +380,7 @@ export default function CgtmseDetails() {
   return (
     <div>
       <section
-        className="relative isolate overflow-hidden border-b border-slate-200 bg-teal-50 bg-cover bg-center bg-no-repeat px-6 py-12 sm:py-16 lg:py-20"
+        className="relative isolate overflow-hidden border-b border-slate-200 bg-teal-50 bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
         style={{
           backgroundImage:
             "linear-gradient(110deg, rgba(255,255,255,0.86) 0%, rgba(255,255,255,0.68) 48%, rgba(240,253,250,0.45) 100%), url('/cgtmse_bg.png')",
@@ -614,8 +633,8 @@ export default function CgtmseDetails() {
                     CGTMSE Enquiry
                   </h3>
                   <p className="text-xs text-slate-500">
-                    <span className="font-bold text-rose-600">*</span> Required
-                    · Other fields optional
+                    <span className="font-bold text-rose-600">*</span> Mobile
+                    Number and Full Name required · Other fields optional
                   </p>
                 </div>
 
@@ -660,12 +679,15 @@ export default function CgtmseDetails() {
 
                   <div>
                     <label htmlFor="cgtmse-name" className="mb-1.5 block text-sm font-bold text-slate-800">
-                      Full Name <span className="font-normal text-slate-500">(Optional)</span>
+                      Full Name <span className="text-rose-600">*</span>
                     </label>
                     <input
                       id="cgtmse-name"
                       type="text"
                       autoComplete="name"
+                      required
+                      pattern=".*\\S.*"
+                      title="Enter your full name."
                       value={formData.name}
                       onChange={updateField("name")}
                       placeholder="Your name"
@@ -843,6 +865,15 @@ export default function CgtmseDetails() {
           </div>
         </div>
       </section>
+
+      {!isEnquiryVisible && (
+        <a
+          href="#enquiry"
+          className="enquire-now-cta fixed bottom-6 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-orange-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 motion-reduce:transition-none"
+        >
+          Enquire Now
+        </a>
+      )}
     </div>
   );
 }

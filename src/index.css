@@ -4,6 +4,33 @@
 @tailwind components;
 @tailwind utilities;
 
+.enquire-now-cta {
+  animation: enquireNowGlow 2.8s ease-in-out infinite;
+}
+
+.enquire-now-cta:hover,
+.enquire-now-cta:focus-visible {
+  animation-play-state: paused;
+}
+
+@keyframes enquireNowGlow {
+  0%,
+  100% {
+    opacity: 0.92;
+    box-shadow: 0 6px 16px rgba(234, 88, 12, 0.24), 0 0 10px rgba(249, 115, 22, 0.2);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 7px 20px rgba(234, 88, 12, 0.32), 0 0 18px rgba(249, 115, 22, 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enquire-now-cta {
+    animation: none;
+  }
+}
+
 .font-hindi {
   font-family: 'Mukta', system-ui, sans-serif;
 }

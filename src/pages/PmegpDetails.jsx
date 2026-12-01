@@ -124,6 +124,9 @@ function isValidIndianMobile(value) {
 }
 
 function getFieldError(field, value) {
+  if (field === "name" && !value.trim()) {
+    return "Enter your full name.";
+  }
   if (field === "phone" && !isValidIndianMobile(value)) {
     return "Enter a valid 10-digit Indian mobile number.";
   }
@@ -370,6 +373,7 @@ export default function PmegpDetails() {
   const heroTilt = useCardTilt();
   const submitLockRef = useRef(false);
   const [openFaq, setOpenFaq] = useState(-1);
+  const [isEnquiryVisible, setIsEnquiryVisible] = useState(false);
   const [formData, setFormData] = useState({
     phone: "",
     name: "",
@@ -380,9 +384,20 @@ export default function PmegpDetails() {
     projectCost: "",
     businessIdea: "",
   });
-  const [errors, setErrors] = useState({ phone: "", email: "" });
+  const [errors, setErrors] = useState({ name: "", phone: "", email: "" });
   const [status, setStatus] = useState("idle");
   const [feedback, setFeedback] = useState("");
+
+  useEffect(() => {
+    const enquirySection = document.getElementById("enquiry");
+    if (!enquirySection || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsEnquiryVisible(entry.isIntersecting);
+    });
+    observer.observe(enquirySection);
+    return () => observer.disconnect();
+  }, []);
 
   const updateField = (field) => (event) => {
     const value = event.target.value;
@@ -408,6 +423,7 @@ export default function PmegpDetails() {
     if (submitLockRef.current) return;
 
     const nextErrors = {
+      name: getFieldError("name", formData.name),
       phone: getFieldError("phone", formData.phone),
       email: getFieldError("email", formData.email),
     };
@@ -435,7 +451,7 @@ export default function PmegpDetails() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: formData.name.trim() || "Not provided",
+          name: formData.name.trim(),
           phone: formData.phone.trim(),
           email: formData.email.trim(),
           service: "PMEGP Scheme Enquiry",
@@ -461,7 +477,7 @@ export default function PmegpDetails() {
         projectCost: "",
         businessIdea: "",
       });
-      setErrors({ phone: "", email: "" });
+      setErrors({ name: "", phone: "", email: "" });
     } catch (error) {
       setStatus("error");
       setFeedback(
@@ -479,7 +495,7 @@ export default function PmegpDetails() {
       <script type="application/ld+json">{JSON.stringify(pageSchema)}</script>
 
       <section
-        className="relative isolate overflow-hidden border-b border-slate-200 bg-teal-50 px-6 py-12 sm:py-16 lg:py-20"
+        className="relative isolate overflow-hidden border-b border-slate-200 bg-teal-50 px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
         style={{
           backgroundImage:
             "linear-gradient(135deg, rgba(240, 253, 250, 0.62), rgba(255, 255, 255, 0.58), rgba(239, 246, 255, 0.62)), url('/pmegp_bg.png')",
@@ -688,8 +704,8 @@ export default function PmegpDetails() {
                     PMEGP Enquiry
                   </h3>
                   <p className="text-xs text-slate-500">
-                    <span className="font-bold text-rose-600">*</span> Required
-                    · Other fields optional
+                    <span className="font-bold text-rose-600">*</span> Mobile
+                    Number and Full Name required · Other fields optional
                   </p>
                 </div>
 
@@ -734,17 +750,26 @@ export default function PmegpDetails() {
 
                   <div>
                     <label htmlFor="pmegp-name" className="mb-1.5 block text-sm font-bold text-slate-800">
-                      Full Name <span className="font-normal text-slate-500">(Optional)</span>
+                      Full Name <span className="text-rose-600">*</span>
                     </label>
                     <input
                       id="pmegp-name"
                       type="text"
                       autoComplete="name"
+                      required
                       value={formData.name}
                       onChange={updateField("name")}
+                      onBlur={() => validateField("name")}
                       placeholder="Your name"
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? "pmegp-name-error" : undefined}
                       className={inputClassName}
                     />
+                    {errors.name && (
+                      <p id="pmegp-name-error" className="mt-1 text-xs text-rose-700" role="alert">
+                        {errors.name}
+                      </p>
+                    )}
                   </div>
 
                   <div>
@@ -934,6 +959,15 @@ export default function PmegpDetails() {
           </div>
         </div>
       </section>
+
+      {!isEnquiryVisible && (
+        <a
+          href="#enquiry"
+          className="enquire-now-cta fixed bottom-6 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-orange-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 motion-reduce:transition-none"
+        >
+          Enquire Now
+        </a>
+      )}
     </div>
   );
 }
