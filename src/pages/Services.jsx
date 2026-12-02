@@ -316,28 +316,48 @@ export default function Services() {
     <div>
 
       {/* ====== HERO ====== */}
-      <section className="relative py-16 px-6 border-b border-slate-200">
-        <div className="relative z-10 max-w-6xl mx-auto text-center">
-          <div className="eyebrow">Our Expertise</div>
-          <h1
-            className="font-display font-black text-slate-900 mt-2"
-            style={{ fontSize: "clamp(32px, 5vw, 56px)" }}
-          >
-            Our <span className="highlight">Services</span>
-          </h1>
-          <p className="text-slate-600 mt-4 max-w-2xl mx-auto text-base font-normal leading-relaxed">
-            Comprehensive end-to-end business support for every stage of your entrepreneurial journey with ArthoVista.
-          </p>
-          <div className="flex flex-wrap gap-3 justify-center mt-8">
-            <button
-              onClick={() => openConsultationModal("General Consultation Leads")}
-              className="btn-primary-3d cursor-pointer"
-            >
-              Free Consultation <ArrowRight size={15} />
-            </button>
-            <a href="tel:+919899902568" className="btn-outline-3d">
-              <PhoneCall size={15} /> +91 98999 02568
-            </a>
+      <section className="relative py-12 lg:py-16 px-6 border-b border-slate-200 overflow-hidden">
+        <div className="relative z-10 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8 items-center">
+
+            {/* LEFT: Hero Content */}
+            <div className="text-center lg:text-left">
+              <div className="eyebrow">Our Expertise</div>
+
+              <h1
+                className="font-display font-black text-slate-900 mt-2"
+                style={{ fontSize: "clamp(32px, 5vw, 56px)" }}
+              >
+                Our <span className="highlight">Services</span>
+              </h1>
+
+              <p className="text-slate-600 mt-4 max-w-xl mx-auto lg:mx-0 text-base font-normal leading-relaxed">
+                Comprehensive end-to-end business support for every stage of your
+                entrepreneurial journey with ArthoVista.
+              </p>
+
+              <div className="flex flex-wrap gap-3 justify-center lg:justify-start mt-8">
+                <button
+                  onClick={() =>
+                    openConsultationModal("General Consultation Leads")
+                  }
+                  className="btn-primary-3d cursor-pointer"
+                >
+                  Free Consultation <ArrowRight size={15} />
+                </button>
+
+                <a href="tel:+919899902568" className="btn-outline-3d">
+                  <PhoneCall size={15} /> +91 98999 02568
+                </a>
+              </div>
+            </div>
+            {/* RIGHT: Interactive India Map */}
+            <div className="w-full flex items-center justify-center">
+              <div className="w-full max-w-[550px]">
+                <Map />
+              </div>
+            </div>
+
           </div>
         </div>
       </section>

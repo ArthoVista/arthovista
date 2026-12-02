@@ -29,7 +29,7 @@ const navLinks = [
   },
   { to: "/about", label: "About Us", icon: Info },
   { to: "/contact", label: "Contact", icon: Phone },
-  { to: "/employee", label: "Employee", icon: LogIn },
+  // { to: "/employee", label: "Employee", icon: LogIn },
 ];
 
 export default function Navbar() {
@@ -43,8 +43,7 @@ export default function Navbar() {
   const { openConsultationModal } = useConsultation();
 
   const isResourceActive =
-    pathname.startsWith("/blog") ||
-    pathname === "/newsletter" ||
+    pathname.startsWith("/blog") || pathname === "/newsletter" ||
     pathname === "/resources" ||
     pathname === "/blogs";
 
@@ -101,51 +100,42 @@ export default function Navbar() {
                 return (
                   <div
                     key={item.label}
-                    ref={dropdownRef}
-                    onMouseEnter={handleMouseEnter}
-                    onMouseLeave={handleMouseLeave}
-                    className="relative"
+                    className="relative group"
                   >
-                    <button
-                      type="button"
-                      onClick={() => setDropdownOpen(!dropdownOpen)}
+                    <button type="button"
                       className={`inline-flex items-center gap-0.5 xl:gap-1 px-2 xl:px-2.5 py-1.5 rounded-full text-xs xl:text-[13px] font-semibold transition-all whitespace-nowrap cursor-pointer ${isResourceActive
                         ? "bg-white text-blue-900 font-bold shadow-xs"
                         : "text-white/90 hover:text-white hover:bg-white/15"
-                        }`}
-                    >
+                        }`}>
                       <span>{item.label}</span>
-                      <ChevronDown
-                        size={12}
-                        className={`transition-transform duration-200 ${dropdownOpen ? "rotate-180" : ""
-                          }`}
-                      />
+                      {/* <ChevronDown */}
+                      {/* size={12}
+                        className="transition-transform duration-200 group-hover:rotate-180"
+                      /> */}
                     </button>
 
-                    {/* Dropdown Floating Menu */}
-                    {dropdownOpen && (
-                      <div className="absolute top-full left-0 mt-2 min-w-[160px] bg-white rounded-2xl shadow-xl border border-slate-200/90 p-1.5 z-50 animate-fade-in flex flex-col gap-1">
+                    {/* Resources Hover Menu */}
+                    <div className="absolute top-full left-0 pt-2 min-w-[160px] hidden group-hover:flex flex-col z-50 animate-fade-in">
+                      <div className="bg-white rounded-2xl shadow-xl border border-slate-200/90 p-1.5 flex flex-col gap-1">
                         {item.items.map((subItem) => {
                           const isSubActive =
-                            (subItem.to === "/blogs" && (pathname.startsWith("/blog") || pathname === "/blogs")) ||
+                            (subItem.to === "/blogs" &&
+                              (pathname.startsWith("/blog") ||
+                                pathname === "/blogs")) ||
                             pathname === subItem.to;
 
                           return (
                             <Link
                               key={subItem.to}
                               to={subItem.to}
-                              onClick={() => setDropdownOpen(false)}
                               className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${isSubActive
-                                ? "bg-teal-50 text-teal-700 font-bold"
-                                : "text-slate-700 hover:text-slate-900 hover:bg-slate-50"
-                                }`}
-                            >
+                                ? "bg-teal-50 text-teal-700 font-bold" : "text-slate-700 hover:text-slate-900 hover:bg-slate-50"}`}>
                               {subItem.label}
                             </Link>
                           );
                         })}
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               }

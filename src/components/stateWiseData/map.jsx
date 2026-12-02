@@ -1,35 +1,32 @@
 import { useEffect, useRef, useState } from "react";
 import indiaMap from "../../assets/india.svg?raw";
 import "./map.css";
+import { STATE_CONTENT, STATE_IMPACT } from "./mapData";
 
-// Add state-specific descriptions/loan schemes here keyed by SVG path id (e.g. "IN-MH")
-const STATE_CONTENT = {};
-
-const DEFAULT_PARAGRAPH = "State-wise MSME loan schemes, subsidies, and financial advisory details will appear here.";
+const getCompanyImpact = (stateId) => {
+    return STATE_IMPACT[stateId] || {
+        funding: "₹0",
+        businesses: "0"
+    };
+};
 
 function getStateFromTarget(target) {
     const path = target?.closest?.("path[id^='IN-']");
     if (!path) return null;
 
     const id = path.id;
-    const name = path.getAttribute("title") || id;
-    const custom = STATE_CONTENT[id];
+    const state = STATE_CONTENT[id];
 
-    return {
-        id,
-        name: custom?.name || name,
-        paragraph:
-            custom?.paragraph ||
-            `Loan schemes and state-level MSME support details for ${name} will appear here.`,
-    };
+    // Do not display made-up or generic scheme data for unmapped areas.
+    if (!state) return null;
+
+    return { id, ...state };
 }
 
 function Map() {
     const [mapSvg, setMapSvg] = useState("");
     const [hoveredState, setHoveredState] = useState(null);
-    const [selectedState, setSelectedState] = useState(null);
-    const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
-    const containerRef = useRef(null);
+    const mapRef = useRef(null);
 
     useEffect(() => {
         const parser = new DOMParser();
@@ -41,98 +38,112 @@ function Map() {
             svg.removeAttribute("height");
             svg.setAttribute("viewBox", "0 0 611.86 695.70");
             svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+            svg.setAttribute("role", "img");
+            svg.setAttribute("aria-label", "Interactive map of India");
+
             setMapSvg(svg.outerHTML);
         }
     }, []);
 
-    const activeState = hoveredState || selectedState;
+    const handleMapMove = (event) => {
+        if (!event.target.closest?.(".india-map-svg")) return;
 
-    // Sync active highlight class on SVG paths for pinned state
-    useEffect(() => {
-        const root = containerRef.current;
-        if (!root) return;
-
-        root.querySelectorAll("path.is-active").forEach((el) => el.classList.remove("is-active"));
-        if (selectedState?.id) {
-            const activePath = root.querySelector(`path#${CSS.escape(selectedState.id)}`);
-            activePath?.classList.add("is-active");
-        }
-    }, [selectedState, mapSvg]);
-
-    const updateTooltipPosition = (event) => {
-        const rect = containerRef.current?.getBoundingClientRect();
-        if (!rect) return;
-        setTooltipPos({
-            x: event.clientX - rect.left,
-            y: event.clientY - rect.top,
-        });
-    };
-
-    const handleMouseMove = (event) => {
         const state = getStateFromTarget(event.target);
-        if (!state) {
-            if (hoveredState) setHoveredState(null);
-            return;
-        }
-
-        updateTooltipPosition(event);
-        if (hoveredState?.id !== state.id) {
-            setHoveredState(state);
-        }
+        setHoveredState(state);
     };
 
-    const handleMouseLeave = () => {
+    const handleMapLeave = () => {
         setHoveredState(null);
     };
 
-    const handleStateClick = (event) => {
+    const handleTouch = (event) => {
         const state = getStateFromTarget(event.target);
-        if (!state) return;
-        setSelectedState((prev) => (prev?.id === state.id ? null : state));
+        if (state) setHoveredState(state);
     };
 
+    const impact = getCompanyImpact(hoveredState?.id);
     return (
         <section className="state-loan-section">
-            <div className="state-loan-header">
-                <span className="state-loan-eyebrow">Pan-India Coverage</span>
-                <h2 className="state-loan-title">  State-Wise <span>MSME Support</span> </h2>
-                <p className="state-loan-subtitle">Hover over any state or union territory to preview its name and regional scheme details.</p>
-            </div>
+            <div
+                ref={mapRef}
+                className="india-map-container"
+                onMouseMove={handleMapMove}
+                onMouseLeave={handleMapLeave}
+                onTouchStart={handleTouch}
+            >
+                <div
+                    className="india-map-svg"
+                    dangerouslySetInnerHTML={{ __html: mapSvg }}
+                />
 
-            <div className="state-loan-map">
-                <div ref={containerRef} className="india-map-container" onMouseMove={handleMouseMove}
-                    onMouseLeave={handleMouseLeave} onClick={handleStateClick}>
-                    <div className="india-map-svg" dangerouslySetInnerHTML={{ __html: mapSvg }} />
+                {hoveredState && (
+                    <div className="state-hover-card">
+                        <div className="hover-card-header">
+                            <div>
+                                <span className="hover-card-eyebrow">
+                                    STATE GOVERNMENT SUPPORT
+                                </span>
+                                <h3>{hoveredState.name}</h3>
+                            </div>
+                            <span className="hover-card-code">
+                                {hoveredState.id}
+                            </span>
+                        </div>
 
-                    {hoveredState && (
-                        <div className="india-map-tooltip"
-                            style={{
-                                left: `${tooltipPos.x}px`,
-                                top: `${tooltipPos.y}px`,
-                            }}
-                        >
-                            {hoveredState.name}
+                        <div className="hover-section-title">
+                            <span className="title-dot orange-dot" />
+                            STATE-WISE SCHEMES
+                            <span className="scheme-count">
+                                {hoveredState.schemes.length} SCHEMES
+                            </span>
                         </div>
-                    )}
-                </div>
 
-                <div className="state-loan-info" aria-live="polite">
-                    {activeState ? (
-                        <div className="state-loan-card">
-                            <div className="state-loan-badge">{activeState.id}</div>
-                            <h3>{activeState.name}</h3>
-                            <p>{activeState.paragraph}</p>
+                        <div className="hover-schemes">
+                            {hoveredState.schemes.map((scheme, index) => (
+                                <div className="hover-scheme" key={scheme.name}>
+                                    <span className="scheme-index">
+                                        {String(index + 1).padStart(2, "0")}
+                                    </span>
+                                    <div className="scheme-content">
+                                        <div className="scheme-name-row">
+                                            <strong>{scheme.name}</strong>
+                                            <span className="scheme-type">
+                                                {scheme.type}
+                                            </span>
+                                        </div>
+                                        <p>{scheme.benefit}</p>
+                                    </div>
+                                </div>
+                            ))}
                         </div>
-                    ) : (
-                        <div className="state-loan-placeholder">
-                            <h3>Select or Hover a State</h3>
-                            <p>{DEFAULT_PARAGRAPH}</p>
+
+                        {hoveredState.status && (
+                            <div className="scheme-status">
+                                {hoveredState.status}
+                            </div>
+                        )}
+
+                        <div className="hover-impact">
+                            <div className="hover-section-title">
+                                <span className="title-dot green-dot" />
+                                ARTHOVISTA CONTRIBUTION
+                            </div>
+
+                            <div className="hover-impact-grid">
+                                <div className="hover-impact-item">
+                                    <span>Funding facilitated</span>
+                                    <strong>{impact.funding}</strong>
+                                </div>
+                                <div className="hover-impact-item">
+                                    <span>Businesses assisted</span>
+                                    <strong>{impact.businesses}</strong>
+                                </div>
+                            </div>
                         </div>
-                    )}
-                </div>
+                    </div>
+                )}
             </div>
         </section>
     );
 }
-
 export default Map;
