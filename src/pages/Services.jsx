@@ -468,7 +468,7 @@ export default function Services() {
       </section>
 
       {/* map wala section */}
-      <Map />
+      {/* <Map /> */}
 
       {/* ====== FAQ SECTION ====== */}
       <section className="py-16 px-6 border-t border-slate-200">

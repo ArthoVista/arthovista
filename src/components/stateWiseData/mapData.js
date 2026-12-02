@@ -1,4 +1,4 @@
-const STATE_IMPACT = {
+export const STATE_IMPACT = {
     "IN-AP": { funding: "₹42L", businesses: "18+" },
     "IN-AR": { funding: "₹18L", businesses: "8+" },
     "IN-AS": { funding: "₹56L", businesses: "24+" },
@@ -28,7 +28,7 @@ const STATE_IMPACT = {
     "IN-UT": { funding: "₹48L", businesses: "20+" },
     "IN-WB": { funding: "₹1.05Cr", businesses: "45+" }
 };
-const STATE_CONTENT = {
+export const STATE_CONTENT = {
     "IN-AP": {
         name: "Andhra Pradesh",
         schemes: [
