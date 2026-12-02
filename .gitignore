@@ -37,3 +37,4 @@ server/uploads/*
 # Local CGTMSE page test
 src/pages/CgtmseDetails.test.jsx
 src/pages/MudraDetails.test.jsx
+src/pages/StandUpDetails.test.jsx
