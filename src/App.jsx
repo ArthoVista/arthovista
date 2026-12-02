@@ -17,6 +17,7 @@ const Services = lazy(() => import("./pages/Services"));
 const GovernmentSchemes = lazy(() => import("./pages/GovernmentSchemes"));
 const CgtmseDetails = lazy(() => import("./pages/CgtmseDetails"));
 const PmegpDetails = lazy(() => import("./pages/PmegpDetails"));
+const MudraDetails = lazy(() => import("./pages/MudraDetails"));
 const Loans = lazy(() => import("./pages/Loans"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
@@ -160,6 +161,7 @@ function MainLayoutWrapper() {
               <Route path="/government-schemes" element={<GovernmentSchemes />} />
               <Route path="/government-schemes/cgtmse" element={<CgtmseDetails />} />
               <Route path="/government-schemes/pmegp" element={<PmegpDetails />} />
+              <Route path="/government-schemes/mudra" element={<MudraDetails />} />
               <Route path="/loans" element={<Loans />} />
               <Route path="/blogs" element={<Blogs />} />
               <Route path="/blog/:slug" element={<BlogPost />} />

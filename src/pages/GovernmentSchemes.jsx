@@ -378,12 +378,14 @@ export default function GovernmentSchemes() {
                     >
                       Apply Now
                     </button>
-                    {s.code === "CGTMSE" || s.code === "PMEGP" ? (
+                    {s.code === "CGTMSE" || s.code === "PMEGP" || s.code === "MUDRA LOAN" ? (
                       <Link
                         to={
                           s.code === "CGTMSE"
                             ? "/government-schemes/cgtmse"
-                            : "/government-schemes/pmegp"
+                            : s.code === "PMEGP"
+                              ? "/government-schemes/pmegp"
+                              : "/government-schemes/mudra"
                         }
                         className="flex-1 text-center border border-slate-200 text-slate-700 hover:text-slate-900 text-xs font-bold py-2.5 rounded-lg hover:bg-slate-50 transition-all flex items-center justify-center gap-1 cursor-pointer shadow-2xs"
                       >
