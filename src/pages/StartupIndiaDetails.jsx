@@ -404,7 +404,7 @@ export default function StartupIndiaDetails() {
         className="relative isolate overflow-hidden border-b border-white/10 bg-[#111C3A] bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 text-white sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
         style={{
           backgroundImage:
-            "linear-gradient(120deg, rgba(17,28,58,0.94), rgba(57,53,141,0.82), rgba(98,84,217,0.65)), url('/startup_bg.png')",
+            "linear-gradient(120deg, rgba(17,28,58,0.94), rgba(57,53,141,0.82), rgba(98,84,217,0.65)), url('/startup_bg.webp')",
           backgroundPosition: "center",
           backgroundSize: "cover",
         }}

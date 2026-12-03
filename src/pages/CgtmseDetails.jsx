@@ -383,7 +383,7 @@ export default function CgtmseDetails() {
         className="relative isolate overflow-hidden border-b border-slate-200 bg-teal-50 bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
         style={{
           backgroundImage:
-            "linear-gradient(110deg, rgba(255,255,255,0.86) 0%, rgba(255,255,255,0.68) 48%, rgba(240,253,250,0.45) 100%), url('/cgtmse_bg.png')",
+            "linear-gradient(110deg, rgba(255,255,255,0.86) 0%, rgba(255,255,255,0.68) 48%, rgba(240,253,250,0.45) 100%), url('/cgtmse_bg.webp')",
         }}
       >
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">

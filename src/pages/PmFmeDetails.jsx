@@ -395,7 +395,7 @@ export default function PmFmeDetails() {
         className="relative isolate overflow-hidden border-b border-[#174B35]/20 bg-[#174B35] bg-cover bg-center px-6 pb-14 pt-6 text-white sm:pb-16 sm:pt-8 lg:pb-20 lg:pt-10"
         style={{
           backgroundImage:
-            "linear-gradient(120deg, rgba(23,75,53,0.96) 0%, rgba(40,115,77,0.91) 60%, rgba(229,138,50,0.82) 100%), url('/pm-fme_bg.png')",
+            "linear-gradient(120deg, rgba(23,75,53,0.96) 0%, rgba(40,115,77,0.91) 60%, rgba(229,138,50,0.82) 100%), url('/pm-fme_bg.webp')",
           backgroundPosition: "center",
           backgroundSize: "cover",
         }}

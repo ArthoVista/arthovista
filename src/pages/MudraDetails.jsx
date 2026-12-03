@@ -440,7 +440,7 @@ export default function MudraDetails() {
         className="relative isolate overflow-hidden border-b border-orange-100 bg-orange-50/70 bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
         style={{
           backgroundImage:
-            "linear-gradient(110deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.76) 48%, rgba(255,247,237,0.58) 100%), url('/mudra_bg.png')",
+            "linear-gradient(110deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.76) 48%, rgba(255,247,237,0.58) 100%), url('/mudra_bg.webp')",
         }}
       >
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -960,7 +960,7 @@ export default function MudraDetails() {
       {!isEnquiryVisible && (
         <a
           href="#enquiry"
-          className="fixed bottom-6 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-teal-600 px-5 py-3 text-sm font-bold text-white shadow-[0_6px_18px_rgba(13,148,136,0.28)] transition hover:bg-teal-700 hover:shadow-[0_8px_24px_rgba(13,148,136,0.38)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 motion-reduce:transition-none"
+          className="fixed bottom-6 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-orange-600 px-5 py-3 text-sm font-bold text-white shadow-[0_6px_18px_rgba(13,148,136,0.28)] transition hover:bg-orange-700 hover:shadow-[0_8px_24px_rgba(13,148,136,0.38)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 motion-reduce:transition-none"
         >
           Know more
         </a>

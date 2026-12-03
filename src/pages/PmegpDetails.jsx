@@ -498,7 +498,7 @@ export default function PmegpDetails() {
         className="relative isolate overflow-hidden border-b border-slate-200 bg-teal-50 px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
         style={{
           backgroundImage:
-            "linear-gradient(135deg, rgba(240, 253, 250, 0.62), rgba(255, 255, 255, 0.58), rgba(239, 246, 255, 0.62)), url('/pmegp_bg.png')",
+            "linear-gradient(135deg, rgba(240, 253, 250, 0.62), rgba(255, 255, 255, 0.58), rgba(239, 246, 255, 0.62)), url('/pmegp_bg.webp')",
           backgroundPosition: "center",
           backgroundSize: "cover",
         }}
@@ -963,7 +963,7 @@ export default function PmegpDetails() {
       {!isEnquiryVisible && (
         <a
           href="#enquiry"
-          className="enquire-now-cta fixed bottom-6 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-orange-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 motion-reduce:transition-none"
+          className="fixed bottom-6 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-teal-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-teal-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 motion-reduce:transition-none"
         >
           Know more
         </a>
