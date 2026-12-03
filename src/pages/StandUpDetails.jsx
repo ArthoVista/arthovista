@@ -546,7 +546,7 @@ export default function StandUpDetails() {
         className="relative isolate overflow-hidden border-b border-slate-200 bg-teal-50 bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
         style={{
           backgroundImage:
-            "linear-gradient(135deg, rgba(240,253,250,0.62), rgba(255,255,255,0.58), rgba(239,246,255,0.62)), url('/standup_bg.png')",
+            "linear-gradient(135deg, rgba(240, 253, 250, 0.6), rgba(255, 255, 255, 0.47), rgba(239,246,255,0.62)), url('/standup2_bg.png')",
           backgroundPosition: "center",
           backgroundSize: "cover",
         }}
@@ -571,18 +571,18 @@ export default function StandUpDetails() {
                 Government Business Loan Scheme
               </span>
               <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.5rem,5vw,4rem)] font-black leading-[1.06] tracking-tight text-slate-950">
-                <span className="text-[var(--primary)]">Stand-Up India</span>{" "}
+                <span className="text-blue-700">Stand-Up India</span>{" "}
                 Scheme
               </h1>
-              <p className="mt-5 max-w-xl text-sm leading-7 text-slate-600 sm:text-base sm:leading-8">
+              <p className="mt-5 max-w-xl text-sm leading-7 text-black sm:text-base sm:leading-8">
                 Empowering SC/ST and{" "}
-                <strong className="font-bold text-teal-700">women entrepreneurs</strong>{" "}
+                <strong className="bg-white/70 font-bold text-blue-700">women entrepreneurs</strong>{" "}
                 with financial assistance to establish new greenfield businesses.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <a
                   href="#enquiry"
-                  className="btn-3d inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-700 to-teal-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-teal-800/20 transition hover:from-teal-800 hover:to-teal-700"
+                  className="btn-3d inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-700 to-indigo-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-900/25 transition hover:from-blue-800 hover:to-indigo-700"
                 >
                   Check Your Eligibility
                   <ArrowRight size={17} aria-hidden="true" />
@@ -594,7 +594,7 @@ export default function StandUpDetails() {
                   Explore Scheme Details
                 </a>
               </div>
-              <p className="mt-3 max-w-lg text-xs leading-relaxed text-black-500">
+              <p className="mt-3 max-w-lg text-xs leading-relaxed text-black">
                 The scheme has been continued through 31 March 2031. Loan
                 terms remain subject to eligibility and bank appraisal.
               </p>
@@ -613,7 +613,7 @@ export default function StandUpDetails() {
                     "rotateX(var(--card-rotate-x, 0deg)) rotateY(var(--card-rotate-y, 0deg)) translateZ(var(--card-elevation, 0px))",
                   transformStyle: "preserve-3d",
                 }}
-                className="relative isolate overflow-hidden rounded-3xl border border-teal-900/10 bg-gradient-to-br from-teal-900 via-teal-800 to-emerald-800 p-6 text-white shadow-[0_24px_50px_-16px_rgba(2,6,23,0.6),0_10px_24px_-12px_rgba(13,148,136,0.4)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:border-teal-100/40 group-hover:shadow-[0_42px_85px_-18px_rgba(2,6,23,0.78),0_22px_45px_-16px_rgba(13,148,136,0.58)] motion-reduce:transition-none sm:p-8"
+                className="relative isolate overflow-hidden rounded-3xl border border-blue-900/20 bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-900 p-6 text-white shadow-[0_24px_50px_-16px_rgba(2,6,23,0.6),0_10px_24px_-12px_rgba(37,99,235,0.4)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:border-blue-100/40 group-hover:shadow-[0_42px_85px_-18px_rgba(2,6,23,0.78),0_22px_45px_-16px_rgba(37,99,235,0.58)] motion-reduce:transition-none sm:p-8"
               >
                 <div
                   className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full border border-white/10"
@@ -637,7 +637,7 @@ export default function StandUpDetails() {
                     <span className="block text-5xl font-black sm:text-6xl">₹1 Crore</span>
                   </p>
                   <p className="mt-3 max-w-md text-sm leading-relaxed text-white/75">
-                    Bank finance for eligible <span className="font-semibold text-orange-300">SC/ST and women entrepreneurs </span>
+                    Bank finance for eligible <span className="font-semibold text-blue-100">SC/ST and women entrepreneurs </span>
                     starting a greenfield enterprise.
                   </p>
                   <div className="mt-6 grid gap-3 border-t border-white/15 pt-5 sm:grid-cols-2">
@@ -652,7 +652,7 @@ export default function StandUpDetails() {
                   </div>
                   <a
                     href="#enquiry"
-                    className="btn-3d mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-teal-700 to-teal-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-teal-800/20 transition hover:from-teal-800 hover:to-teal-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="btn-3d mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-700 to-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-900/25 transition hover:from-blue-800 hover:to-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     Know More
                     <ArrowRight size={16} aria-hidden="true" />
