@@ -1,0 +1,90 @@
+const siteUrl = "https://www.arthovista.com";
+
+export const publicSeoPages = {
+  schemes: {
+    path: "/government-schemes",
+    title: "Government Business Loans & MSME Schemes | ArthoVista",
+    description:
+      "Explore government business loan schemes and MSME funding options, including PMEGP, CGTMSE, Mudra and more, with guidance from ArthoVista.",
+    canonical: `${siteUrl}/government-schemes`,
+    image: `${siteUrl}/logo.png`,
+    heroImage: null,
+  },
+  cgtmse: {
+    path: "/government-schemes/cgtmse",
+    title: "CGTMSE Loan Scheme for Collateral-Free Credit | ArthoVista",
+    description:
+      "Learn how the CGTMSE loan scheme supports eligible MSMEs with collateral-free credit through participating lenders. Enquire with ArthoVista for guidance.",
+    canonical: `${siteUrl}/government-schemes/cgtmse`,
+    image: `${siteUrl}/cgtmse_bg.webp`,
+    heroImage: "/cgtmse_bg.webp",
+  },
+  pmegp: {
+    path: "/government-schemes/pmegp",
+    title: "PMEGP Scheme & Subsidy for New Businesses | ArthoVista",
+    description:
+      "Explore the PMEGP scheme and subsidy for eligible new businesses. Get guidance on eligibility, project requirements and your business loan enquiry.",
+    canonical: `${siteUrl}/government-schemes/pmegp`,
+    image: `${siteUrl}/pmegp_bg.webp`,
+    heroImage: "/pmegp_bg.webp",
+  },
+  mudra: {
+    path: "/government-schemes/mudra",
+    title: "Mudra Loan Scheme (PMMY) for Small Businesses | ArthoVista",
+    description:
+      "Explore the Mudra loan scheme (PMMY) for eligible small businesses. Understand loan categories and connect with ArthoVista for application guidance.",
+    canonical: `${siteUrl}/government-schemes/mudra`,
+    image: `${siteUrl}/mudra_bg.webp`,
+    heroImage: "/mudra_bg.webp",
+  },
+  standUp: {
+    path: "/government-schemes/stand-up",
+    title: "Stand-Up India Scheme for Women Entrepreneurs | ArthoVista",
+    description:
+      "Understand Stand-Up India business loan support for eligible women and SC/ST entrepreneurs. Explore requirements and enquiry assistance with ArthoVista.",
+    canonical: `${siteUrl}/government-schemes/stand-up`,
+    image: `${siteUrl}/standup2_bg.webp`,
+    heroImage: "/standup2_bg.webp",
+  },
+  startupIndia: {
+    path: "/government-schemes/startup-india",
+    title: "Startup India Seed Fund (SISFS) Scheme | ArthoVista",
+    description:
+      "Understand Startup India and SISFS funding options, eligibility and incubator-led selection. Get practical guidance from ArthoVista for your startup.",
+    canonical: `${siteUrl}/government-schemes/startup-india`,
+    image: `${siteUrl}/startup_bg.webp`,
+    heroImage: "/startup_bg.webp",
+  },
+  pmFme: {
+    path: "/government-schemes/pm-fme",
+    title: "PMFME Scheme & Food Processing Subsidy | ArthoVista",
+    description:
+      "Learn about PMFME food processing subsidy support for eligible micro businesses. Discuss scheme requirements and your enquiry with ArthoVista.",
+    canonical: `${siteUrl}/government-schemes/pm-fme`,
+    image: `${siteUrl}/pm-fme_bg.webp`,
+    heroImage: "/pm-fme_bg.webp",
+  },
+};
+
+export function createPageStructuredData(pageSchema, faqs = []) {
+  const graph = [pageSchema];
+
+  if (faqs.length > 0) {
+    graph.push({
+      "@type": "FAQPage",
+      mainEntity: faqs.map(({ question, answer, q, a }) => ({
+        "@type": "Question",
+        name: question || q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: answer || a,
+        },
+      })),
+    });
+  }
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": graph,
+  };
+}

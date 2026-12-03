@@ -15,8 +15,38 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
+import { createPageStructuredData, publicSeoPages } from "../data/publicSeoPages";
 
 const API_URL = "/api/contact";
+const SEO_PAGE = publicSeoPages.cgtmse;
+const pageSchema = {
+  "@type": "WebPage",
+  name: SEO_PAGE.title,
+  description: SEO_PAGE.description,
+  url: SEO_PAGE.canonical,
+  isPartOf: {
+    "@type": "WebSite",
+    name: "ArthoVista",
+    url: "https://www.arthovista.com/",
+  },
+  breadcrumb: {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Government Schemes",
+        item: publicSeoPages.schemes.canonical,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "CGTMSE Scheme",
+        item: SEO_PAGE.canonical,
+      },
+    ],
+  },
+};
 
 const benefits = [
   {
@@ -96,15 +126,17 @@ function isValidIndianMobile(value) {
 
 function HowItWorksTimeline() {
   const timelineRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(
-    () =>
-      typeof window === "undefined" ||
-      typeof IntersectionObserver === "undefined" ||
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
-  );
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     if (isVisible) return;
+    if (
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    ) {
+      const revealFrame = window.requestAnimationFrame(() => setIsVisible(true));
+      return () => window.cancelAnimationFrame(revealFrame);
+    }
 
     const timeline = timelineRef.current;
     if (!timeline) return;
@@ -216,8 +248,14 @@ function HowItWorksTimeline() {
 
 export default function CgtmseDetails() {
   useDocumentMetadata(
-    "CGTMSE Scheme | ArthoVista",
-    "Understand CGTMSE credit guarantee support for eligible micro and small enterprises and send an enquiry to ArthoVista."
+    SEO_PAGE.title,
+    SEO_PAGE.description,
+    {
+      canonical: SEO_PAGE.canonical,
+      image: SEO_PAGE.image,
+      imageAlt: "CGTMSE scheme",
+      heroImage: SEO_PAGE.heroImage,
+    }
   );
 
   const [formData, setFormData] = useState({
@@ -379,6 +417,9 @@ export default function CgtmseDetails() {
 
   return (
     <div>
+      <script type="application/ld+json">
+        {JSON.stringify(createPageStructuredData(pageSchema, faqs))}
+      </script>
       <section
         className="relative isolate overflow-hidden border-b border-slate-200 bg-teal-50 bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
         style={{

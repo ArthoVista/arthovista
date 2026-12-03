@@ -1,7 +1,6 @@
-import * as faceapi from '@vladmandic/face-api';
-
 let isLoaded = false;
 let loadPromise = null;
+let faceApiPromise = null;
 
 const LOCAL_MODEL_URL = '/models';
 const CDN_MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/';
@@ -20,6 +19,7 @@ export const loadEssentialFaceModels = () => {
   }
 
   loadPromise = (async () => {
+    const faceapi = await loadFaceApi();
     try {
       // Parallel fetch from local public/models
       await Promise.all([
@@ -48,9 +48,22 @@ export const loadEssentialFaceModels = () => {
         throw cdnErr;
       }
     }
-  })();
+  })().catch((error) => {
+    loadPromise = null;
+    throw error;
+  });
 
   return loadPromise;
+};
+
+const loadFaceApi = () => {
+  if (!faceApiPromise) {
+    faceApiPromise = import('@vladmandic/face-api').catch((error) => {
+      faceApiPromise = null;
+      throw error;
+    });
+  }
+  return faceApiPromise;
 };
 
 export const areFaceModelsLoaded = () => isLoaded;

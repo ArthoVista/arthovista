@@ -17,12 +17,13 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
+import { createPageStructuredData, publicSeoPages } from "../data/publicSeoPages";
 
 const API_URL = "/api/contact";
-const PAGE_TITLE = "MUDRA Loan Scheme 2026 – Business Loans up to ₹20 Lakh | Arthovista";
-const PAGE_DESCRIPTION =
-  "Explore the Pradhan Mantri MUDRA Yojana (PMMY), understand its benefits and eligibility, and connect with Arthovista for assistance with your business loan enquiry.";
-const CANONICAL_URL = "https://www.arthovista.com/government-schemes/mudra";
+const SEO_PAGE = publicSeoPages.mudra;
+const PAGE_TITLE = SEO_PAGE.title;
+const PAGE_DESCRIPTION = SEO_PAGE.description;
+const CANONICAL_URL = SEO_PAGE.canonical;
 
 const benefits = [
   {
@@ -301,7 +302,9 @@ function HowItWorksTimeline() {
 export default function MudraDetails() {
   useDocumentMetadata(PAGE_TITLE, PAGE_DESCRIPTION, {
     canonical: CANONICAL_URL,
-    image: "https://www.arthovista.com/logo.png",
+    image: SEO_PAGE.image,
+    imageAlt: "Mudra loan scheme",
+    heroImage: SEO_PAGE.heroImage,
     robots: "index, follow, max-image-preview:large",
   });
 
@@ -434,7 +437,9 @@ export default function MudraDetails() {
 
   return (
     <div>
-      <script type="application/ld+json">{JSON.stringify(pageSchema)}</script>
+      <script type="application/ld+json">
+        {JSON.stringify(createPageStructuredData(pageSchema, faqs))}
+      </script>
 
       <section
         className="relative isolate overflow-hidden border-b border-orange-100 bg-orange-50/70 bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
@@ -847,7 +852,7 @@ export default function MudraDetails() {
                       className="mt-1 h-4 w-4 shrink-0 accent-orange-600"
                     />
                     <span>
-                      I consent to Arthovista contacting me about this MUDRA enquiry.
+                      I consent to ArthoVista contacting me about this MUDRA enquiry.
                       <span className="ml-1 text-rose-600">*</span>
                     </span>
                   </label>
@@ -939,14 +944,6 @@ export default function MudraDetails() {
             })}
           </div>
           <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 text-center">
-            <a
-              href="https://www.mudra.org.in/"
-              target="_blank"
-              rel="noreferrer"
-              className="text-sm font-semibold text-slate-600 underline decoration-slate-300 underline-offset-4 transition hover:text-orange-700"
-            >
-              Official MUDRA information
-            </a>
             <Link
               to="/loans"
               className="text-sm font-bold text-orange-700 transition hover:text-orange-900"

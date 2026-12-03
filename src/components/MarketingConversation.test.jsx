@@ -40,8 +40,8 @@ describe('MarketingConversation Unit Tests', () => {
 
     expect(boyImg).toBeDefined();
     expect(girlImg).toBeDefined();
-    expect(boyImg.getAttribute('src')).toBe('/marketing-boy.png');
-    expect(girlImg.getAttribute('src')).toBe('/marketing-girl.png');
+    expect(boyImg.getAttribute('src')).toBe('/marketing-boy.webp');
+    expect(girlImg.getAttribute('src')).toBe('/marketing-girl.webp');
   });
 
   it('generates text incrementally via typewriter animation and triggers girl answer on answer time', () => {

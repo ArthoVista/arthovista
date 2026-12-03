@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   ChevronDown,
   ClipboardCheck,
-  ExternalLink,
   Factory,
   FileText,
   LoaderCircle,
@@ -15,14 +14,13 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
+import { createPageStructuredData, publicSeoPages } from "../data/publicSeoPages";
 
 const API_URL = "/api/contact";
-const MINISTRY_URL = "https://www.mofpi.gov.in/schemes/pmfme";
-const PMFME_PORTAL_URL = "https://pmfme.mofpi.gov.in/";
-const PAGE_TITLE = "PM-FME Scheme | Food Processing Business Consultation | ArthoVista";
-const PAGE_DESCRIPTION =
-  "Learn about PM-FME support for eligible micro food-processing enterprises and request a personal consultation with ArthoVista.";
-const CANONICAL_URL = "https://www.arthovista.com/government-schemes/pm-fme";
+const SEO_PAGE = publicSeoPages.pmFme;
+const PAGE_TITLE = SEO_PAGE.title;
+const PAGE_DESCRIPTION = SEO_PAGE.description;
+const CANONICAL_URL = SEO_PAGE.canonical;
 
 const foodCategories = [
   "Bakery and confectionery",
@@ -255,7 +253,9 @@ const pageSchema = {
 export default function PmFmeDetails() {
   useDocumentMetadata(PAGE_TITLE, PAGE_DESCRIPTION, {
     canonical: CANONICAL_URL,
-    image: "https://www.arthovista.com/logo.png",
+    image: SEO_PAGE.image,
+    imageAlt: "PMFME food processing scheme",
+    heroImage: SEO_PAGE.heroImage,
     robots: "index, follow, max-image-preview:large",
   });
 
@@ -389,7 +389,9 @@ export default function PmFmeDetails() {
 
   return (
     <div className="text-[#263A30]">
-      <script type="application/ld+json">{JSON.stringify(pageSchema)}</script>
+      <script type="application/ld+json">
+        {JSON.stringify(createPageStructuredData(pageSchema, faqs))}
+      </script>
 
       <section
         className="relative isolate overflow-hidden border-b border-[#174B35]/20 bg-[#174B35] bg-cover bg-center px-6 pb-14 pt-6 text-white sm:pb-16 sm:pt-8 lg:pb-20 lg:pt-10"

@@ -18,13 +18,13 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
+import { createPageStructuredData, publicSeoPages } from "../data/publicSeoPages";
 
 const API_URL = "/api/contact";
-const PAGE_TITLE =
-  "Stand-Up India Scheme 2026 – Business Loans Up to ₹1 Crore | Arthovista";
-const PAGE_DESCRIPTION =
-  "Explore the Stand-Up India Scheme for SC/ST and women entrepreneurs. Learn about eligibility, business loan amounts, benefits and application assistance.";
-const CANONICAL_URL = "https://www.arthovista.com/government-schemes/stand-up";
+const SEO_PAGE = publicSeoPages.standUp;
+const PAGE_TITLE = SEO_PAGE.title;
+const PAGE_DESCRIPTION = SEO_PAGE.description;
+const CANONICAL_URL = SEO_PAGE.canonical;
 
 const overview = [
   { icon: Banknote, title: "Loan amount", value: "₹10 Lakh – ₹1 Crore" },
@@ -278,15 +278,17 @@ function useCardTilt() {
 
 function StandUpTimeline() {
   const timelineRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(
-    () =>
-      typeof window === "undefined" ||
-      typeof IntersectionObserver === "undefined" ||
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
-  );
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    if (isVisible || typeof IntersectionObserver === "undefined") return;
+    if (isVisible) return;
+    if (
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    ) {
+      const revealFrame = window.requestAnimationFrame(() => setIsVisible(true));
+      return () => window.cancelAnimationFrame(revealFrame);
+    }
     const timeline = timelineRef.current;
     if (!timeline) return;
 
@@ -395,7 +397,9 @@ function StandUpTimeline() {
 export default function StandUpDetails() {
   useDocumentMetadata(PAGE_TITLE, PAGE_DESCRIPTION, {
     canonical: CANONICAL_URL,
-    image: "https://www.arthovista.com/logo.png",
+    image: SEO_PAGE.image,
+    imageAlt: "Stand-Up India scheme",
+    heroImage: SEO_PAGE.heroImage,
     robots: "index, follow, max-image-preview:large",
   });
 
@@ -539,7 +543,9 @@ export default function StandUpDetails() {
 
   return (
     <div>
-      <script type="application/ld+json">{JSON.stringify(pageSchema)}</script>
+      <script type="application/ld+json">
+        {JSON.stringify(createPageStructuredData(pageSchema, faqs))}
+      </script>
 
       <section
         ref={heroSectionRef}
@@ -703,16 +709,7 @@ export default function StandUpDetails() {
           </div>
           <p className="mt-5 text-xs leading-relaxed text-slate-500">
             The Union Cabinet has approved continuation of the scheme through
-            31 March 2031. See the{" "}
-            <a
-              href="https://www.financialservices.gov.in/stand-india-scheme-supi"
-              target="_blank"
-              rel="noreferrer"
-              className="font-semibold text-primary-700 underline underline-offset-2 hover:text-primary-900"
-            >
-              Department of Financial Services scheme details
-            </a>
-            .
+            31 March 2031.
           </p>
         </div>
       </section>
@@ -1055,22 +1052,6 @@ export default function StandUpDetails() {
             })}
           </div>
           <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 text-center">
-            <a
-              href="https://www.financialservices.gov.in/stand-india-scheme-supi"
-              target="_blank"
-              rel="noreferrer"
-              className="text-sm font-semibold text-slate-600 underline decoration-slate-300 underline-offset-4 transition hover:text-primary-700"
-            >
-              Official Department of Financial Services details
-            </a>
-            <a
-              href="https://pib.gov.in/PressReleasePage.aspx?PRID=2334978&lang=1&reg=3"
-              target="_blank"
-              rel="noreferrer"
-              className="text-sm font-semibold text-slate-600 underline decoration-slate-300 underline-offset-4 transition hover:text-primary-700"
-            >
-              Scheme continuation announcement
-            </a>
             <Link
               to="/government-schemes"
               className="text-sm font-bold text-primary-700 transition hover:text-primary-900"

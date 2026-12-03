@@ -14,12 +14,13 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
+import { createPageStructuredData, publicSeoPages } from "../data/publicSeoPages";
 
 const API_URL = "/api/contact";
-const PAGE_TITLE = "PMEGP Scheme 2026 – Eligibility, Benefits & Enquiry | Arthovista";
-const PAGE_DESCRIPTION =
-  "Explore the PMEGP government scheme, understand its key benefits and eligibility, and connect with Arthovista for assistance with your business loan enquiry.";
-const CANONICAL_URL = "https://www.arthovista.com/government-schemes/pmegp";
+const SEO_PAGE = publicSeoPages.pmegp;
+const PAGE_TITLE = SEO_PAGE.title;
+const PAGE_DESCRIPTION = SEO_PAGE.description;
+const CANONICAL_URL = SEO_PAGE.canonical;
 
 const benefits = [
   {
@@ -279,15 +280,17 @@ function ProcessStepCard({ step, index, isVisible }) {
 
 function PmegpTimeline() {
   const timelineRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(
-    () =>
-      typeof window === "undefined" ||
-      typeof IntersectionObserver === "undefined" ||
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
-  );
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     if (isVisible) return;
+    if (
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    ) {
+      const revealFrame = window.requestAnimationFrame(() => setIsVisible(true));
+      return () => window.cancelAnimationFrame(revealFrame);
+    }
 
     const timeline = timelineRef.current;
     if (!timeline) return;
@@ -366,7 +369,9 @@ function PmegpTimeline() {
 export default function PmegpDetails() {
   useDocumentMetadata(PAGE_TITLE, PAGE_DESCRIPTION, {
     canonical: CANONICAL_URL,
-    image: "https://www.arthovista.com/logo.png",
+    image: SEO_PAGE.image,
+    imageAlt: "PMEGP scheme",
+    heroImage: SEO_PAGE.heroImage,
     robots: "index, follow, max-image-preview:large",
   });
 
@@ -492,7 +497,9 @@ export default function PmegpDetails() {
 
   return (
     <div>
-      <script type="application/ld+json">{JSON.stringify(pageSchema)}</script>
+      <script type="application/ld+json">
+        {JSON.stringify(createPageStructuredData(pageSchema, pmegpFaqs))}
+      </script>
 
       <section
         className="relative isolate overflow-hidden border-b border-slate-200 bg-teal-50 px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"

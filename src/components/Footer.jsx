@@ -3,6 +3,8 @@ import { Mail, Clock, MapPin, Phone, MessageCircle, ArrowRight, Shield } from "l
 import { useConsultation } from "../context/ConsultationContext";
 import Logo from "./Logo";
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 const SocialIcon = ({ path }) => (
   <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
     <path d={path} />
@@ -34,15 +36,6 @@ const services = [
   { label: "Business Finance", to: "/services#finance" },
   { label: "Digital Services", to: "/services#digital" },
   { label: "GST Compliance", to: "/services#compliance" },
-];
-
-const schemes = [
-  "PMEGP Scheme",
-  "CGTMSE Guarantee",
-  "Mudra Loan",
-  "Stand-Up India",
-  "Startup India",
-  "PM-FME Scheme",
 ];
 
 export default function Footer() {
@@ -91,10 +84,10 @@ export default function Footer() {
       <div className="border-b border-blue-900/40" style={{ background: "rgba(10, 27, 58, 0.65)" }}>
         <div className="max-w-6xl mx-auto px-6 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           {[
-            { v: "500+", l: "Businesses Served" },
-            { v: "₹50Cr+", l: "Funding Facilitated" },
-            { v: "98%", l: "Success Rate" },
-            { v: "6+", l: "Years of Legacy" },
+            { v: "MSME", l: "Business Advisory" },
+            { v: "Scheme", l: "Funding Guidance" },
+            { v: "Loan", l: "Enquiry Assistance" },
+            { v: "Startup", l: "Business Support" },
           ].map((s) => (
             <div key={s.l}>
               <div className="font-display font-black text-orange-400 text-2xl">{s.v}</div>
@@ -217,7 +210,7 @@ export default function Footer() {
 
       {/* ====== BOTTOM BAR ====== */}
       <div className="border-t border-blue-900/40 py-5 px-6 text-center text-xs text-slate-400">
-        © {new Date().getFullYear()} ArthoVista. All rights reserved. &nbsp;·&nbsp;
+        © {CURRENT_YEAR} ArthoVista. All rights reserved. &nbsp;·&nbsp;
         <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
         &nbsp;·&nbsp;
         <Link to="/terms-of-service" className="hover:text-white transition-colors">Terms of Service</Link>

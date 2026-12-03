@@ -29,6 +29,7 @@ const BlogPost = lazy(() => import("./pages/BlogPost"));
 const Newsletter = lazy(() => import("./pages/Newsletter"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsOfService = lazy(() => import("./pages/TermsOfService"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 // Attendance System Components & Pages
 import ProtectedRoute from "./components/attendance/ProtectedRoute";
@@ -81,7 +82,7 @@ const AttendanceDashboardLayout = () => {
   );
 };
 
-function MainLayoutWrapper() {
+function MainLayoutWrapper({ prerenderPage = null }) {
   const location = useLocation();
   const isAttendanceRoute =
     location.pathname === '/login' ||
@@ -158,7 +159,7 @@ function MainLayoutWrapper() {
         <Navbar />
         <main className="flex-1 w-full max-w-[100vw] overflow-x-clip">
           <Suspense fallback={<PageLoader />}>
-            <Routes>
+            {prerenderPage || <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/services" element={<Services />} />
               <Route path="/government-schemes" element={<GovernmentSchemes />} />
@@ -179,7 +180,8 @@ function MainLayoutWrapper() {
               <Route path="/contact" element={<Contact />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/terms-of-service" element={<TermsOfService />} />
-            </Routes>
+              <Route path="*" element={<NotFound />} />
+            </Routes>}
           </Suspense>
         </main>
         <Footer />
@@ -190,15 +192,21 @@ function MainLayoutWrapper() {
   );
 }
 
-export default function App() {
+export function AppContent({ prerenderPage = null }) {
   return (
     <AuthProvider>
       <ConsultationProvider>
-        <BrowserRouter>
-          <ScrollToTop />
-          <MainLayoutWrapper />
-        </BrowserRouter>
+        <ScrollToTop />
+        <MainLayoutWrapper prerenderPage={prerenderPage} />
       </ConsultationProvider>
     </AuthProvider>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
   );
 }

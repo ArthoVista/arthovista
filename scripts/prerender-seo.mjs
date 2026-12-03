@@ -1,0 +1,178 @@
+import { createElement, StrictMode } from "react";
+import { renderToString } from "react-dom/server";
+import { StaticRouter } from "react-router";
+import { createServer } from "vite";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const dist = resolve(root, "dist");
+const vite = await createServer({
+  configFile: resolve(root, "vite.config.js"),
+  server: { middlewareMode: true },
+  appType: "custom",
+});
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
+
+function upsertHeadTag(html, matcher, replacement) {
+  let inserted = false;
+  const updated = html.replace(/<(?:meta|link)\b[^>]*>/gi, (tag) => {
+    if (!matcher.test(tag)) return tag;
+    if (inserted) return "";
+    inserted = true;
+    return replacement;
+  });
+
+  return inserted
+    ? updated
+    : updated.replace("</head>", `  ${replacement}\n</head>`);
+}
+
+function setMeta(html, attribute, key, content) {
+  const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const matcher = new RegExp(
+    `<meta\\b(?=[^>]*\\b${attribute}\\s*=\\s*["']${escapedKey}["'])[^>]*>`,
+    "i"
+  );
+  return upsertHeadTag(
+    html,
+    matcher,
+    `<meta ${attribute}="${escapeHtml(key)}" content="${escapeHtml(content)}">`
+  );
+}
+
+function setCanonical(html, canonical) {
+  const matcher = /<link\b(?=[^>]*\brel\s*=\s*["']canonical["'])[^>]*>/i;
+  return canonical
+    ? upsertHeadTag(
+        html,
+        matcher,
+        `<link rel="canonical" href="${escapeHtml(canonical)}">`
+      )
+    : html.replace(matcher, "");
+}
+
+function updateHead(template, page, { notFound = false } = {}) {
+  const title = notFound ? "Page Not Found | ArthoVista" : page.title;
+  const description = notFound
+    ? "The page you requested could not be found."
+    : page.description;
+  const canonical = notFound ? "" : page.canonical;
+  const image = notFound ? "" : page.image;
+  let html = template.replace(
+    /<title\b[^>]*>[\s\S]*?<\/title>/i,
+    `<title>${escapeHtml(title)}</title>`
+  );
+
+  html = setMeta(html, "name", "description", description);
+  html = setMeta(
+    html,
+    "name",
+    "robots",
+    notFound
+      ? "noindex, nofollow"
+      : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  );
+  html = setMeta(html, "property", "og:title", title);
+  html = setMeta(html, "property", "og:description", description);
+  html = setMeta(html, "property", "og:url", canonical);
+  html = setMeta(html, "property", "og:type", "website");
+  html = setMeta(html, "property", "og:site_name", "ArthoVista");
+  html = setMeta(html, "property", "og:image", image);
+  html = setMeta(html, "property", "og:image:alt", title);
+  html = setMeta(html, "name", "twitter:card", "summary_large_image");
+  html = setMeta(html, "name", "twitter:title", title);
+  html = setMeta(html, "name", "twitter:description", description);
+  html = setMeta(html, "name", "twitter:image", image);
+  html = setCanonical(html, canonical);
+
+  html = html.replace(
+    /<link\b(?=[^>]*\brel\s*=\s*["']preload["'])(?=[^>]*\bas\s*=\s*["']image["'])[^>]*>/gi,
+    ""
+  );
+  if (!notFound && page.heroImage) {
+    html = html.replace(
+      "</head>",
+      `  <link rel="preload" as="image" href="${escapeHtml(page.heroImage)}" fetchpriority="high">\n</head>`
+    );
+  }
+
+  return html;
+}
+
+async function renderRoute(AppContent, Page, path) {
+  for (let attempt = 0; attempt < 12; attempt += 1) {
+    const markup = renderToString(
+      createElement(
+        StrictMode,
+        null,
+        createElement(
+          StaticRouter,
+          { location: path },
+          createElement(AppContent, {
+            prerenderPage: createElement(Page),
+          })
+        )
+      )
+    );
+
+    if (!markup.includes("<!--$!-->")) return markup;
+    await new Promise((resolvePromise) => setTimeout(resolvePromise, 0));
+  }
+
+  throw new Error(`React route did not finish loading for ${path}.`);
+}
+
+try {
+  const [{ AppContent }, { publicSeoPages }] = await Promise.all([
+    vite.ssrLoadModule("/src/App.jsx"),
+    vite.ssrLoadModule("/src/data/publicSeoPages.js"),
+  ]);
+  const template = await readFile(resolve(dist, "index.html"), "utf8");
+  const routePages = [
+    ["schemes", "/src/pages/GovernmentSchemes.jsx"],
+    ["cgtmse", "/src/pages/CgtmseDetails.jsx"],
+    ["pmegp", "/src/pages/PmegpDetails.jsx"],
+    ["mudra", "/src/pages/MudraDetails.jsx"],
+    ["standUp", "/src/pages/StandUpDetails.jsx"],
+    ["startupIndia", "/src/pages/StartupIndiaDetails.jsx"],
+    ["pmFme", "/src/pages/PmFmeDetails.jsx"],
+  ];
+
+  for (const [pageKey, modulePath] of routePages) {
+    const page = publicSeoPages[pageKey];
+    const { default: Page } = await vite.ssrLoadModule(modulePath);
+    const markup = await renderRoute(AppContent, Page, page.path);
+    const html = updateHead(template, page).replace(
+      '<div id="root"></div>',
+      `<div id="root">${markup}</div>`
+    );
+    const outputPath = resolve(dist, `.${page.path}`, "index.html");
+    await mkdir(dirname(outputPath), { recursive: true });
+    await writeFile(outputPath, html);
+    console.log(`Prerendered ${page.path}`);
+  }
+
+  const { default: NotFound } = await vite.ssrLoadModule("/src/pages/NotFound.jsx");
+  const notFoundMarkup = await renderRoute(
+    AppContent,
+    NotFound,
+    "/__not-found__"
+  );
+  const notFoundHtml = updateHead(template, {}, { notFound: true }).replace(
+    '<div id="root"></div>',
+    `<div id="root">${notFoundMarkup}</div>`
+  );
+  await writeFile(resolve(dist, "404.html"), notFoundHtml);
+  console.log("Generated 404.html");
+} finally {
+  await vite.close();
+}

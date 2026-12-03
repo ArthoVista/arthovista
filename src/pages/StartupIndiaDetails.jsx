@@ -9,7 +9,6 @@ import {
   ChevronDown,
   CircleDollarSign,
   ClipboardCheck,
-  ExternalLink,
   FileText,
   HandCoins,
   Landmark,
@@ -22,21 +21,13 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
+import { createPageStructuredData, publicSeoPages } from "../data/publicSeoPages";
 
 const API_URL = "/api/contact";
-const SISFS_PORTAL_URL = "https://seedfund.startupindia.gov.in/";
-const STARTUP_INDIA_URL =
-  "https://www.startupindia.gov.in/content/sih/en/startup-scheme.html";
-const DPIIT_RECOGNITION_URL =
-  "https://www.startupindia.gov.in/content/sih/en/recognition-page.html";
-const TAX_BENEFITS_URL =
-  "https://www.startupindia.gov.in/content/sih/en/form80iac.html";
-const PAGE_TITLE =
-  "Startup India Seed Fund Scheme (SISFS) | Funding & Eligibility | ArthoVista";
-const PAGE_DESCRIPTION =
-  "Understand SISFS funding, eligibility and application support. Scheme funding is subject to incubator selection and official guidelines.";
-const CANONICAL_URL =
-  "https://www.arthovista.com/government-schemes/startup-india";
+const SEO_PAGE = publicSeoPages.startupIndia;
+const PAGE_TITLE = SEO_PAGE.title;
+const PAGE_DESCRIPTION = SEO_PAGE.description;
+const CANONICAL_URL = SEO_PAGE.canonical;
 
 const processSteps = [
   {
@@ -272,7 +263,9 @@ const pageSchema = {
 export default function StartupIndiaDetails() {
   useDocumentMetadata(PAGE_TITLE, PAGE_DESCRIPTION, {
     canonical: CANONICAL_URL,
-    image: "https://www.arthovista.com/logo.png",
+    image: SEO_PAGE.image,
+    imageAlt: "Startup India Seed Fund Scheme",
+    heroImage: SEO_PAGE.heroImage,
     robots: "index, follow, max-image-preview:large",
   });
 
@@ -398,7 +391,9 @@ export default function StartupIndiaDetails() {
 
   return (
     <div className="text-[#172033]">
-      <script type="application/ld+json">{JSON.stringify(pageSchema)}</script>
+      <script type="application/ld+json">
+        {JSON.stringify(createPageStructuredData(pageSchema, faqs))}
+      </script>
 
       <section
         className="relative isolate overflow-hidden border-b border-white/10 bg-[#111C3A] bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 text-white sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
@@ -546,15 +541,6 @@ export default function StartupIndiaDetails() {
                         for 3 consecutive years out of 10, subject to separate
                         approval.
                       </p>
-                      <a
-                        href={TAX_BENEFITS_URL}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-white transition hover:text-[#C9C4FF]"
-                      >
-                        Official tax guidance
-                        <ExternalLink size={14} aria-hidden="true" />
-                      </a>
                     </div>
                   </div>
 
@@ -624,15 +610,6 @@ export default function StartupIndiaDetails() {
                 decision. A tax deduction under Section 80-IAC is also a
                 separate application.
               </p>
-              <a
-                href={DPIIT_RECOGNITION_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#6254D9] hover:text-[#111C3A]"
-              >
-                Review DPIIT recognition
-                <ExternalLink size={15} aria-hidden="true" />
-              </a>
             </aside>
           </div>
         </div>

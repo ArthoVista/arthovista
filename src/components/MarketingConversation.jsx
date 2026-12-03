@@ -304,21 +304,15 @@ export default function MarketingConversation({ className = "" }) {
           )}
 
           {/* Clean, High-Resolution Cutout */}
-          <picture>
-            <source srcSet="/marketing-boy.webp" type="image/webp" />
-            <img
-              src="/marketing-boy.png"
-              alt="Aman - MSME Funding Consultant"
-              className="w-full ml-0 h-auto object-contain block drop-shadow-md select-none pointer-events-none"
-              loading="eager"
-              draggable={false}
-              onError={(e) => {
-                if (!e.currentTarget.src.endsWith("/marketing-boy.png")) {
-                  e.currentTarget.src = "/marketing-boy.png";
-                }
-              }}
-            />
-          </picture>
+          <img
+            src="/marketing-boy.webp"
+            alt="Aman - MSME Funding Consultant"
+            width="1106"
+            height="1422"
+            className="w-full ml-0 h-auto object-contain block drop-shadow-md select-none pointer-events-none"
+            loading="lazy"
+            draggable={false}
+          />
         </div>
 
         {/* ── PRIYA (Girl Character) ── */}
@@ -332,21 +326,15 @@ export default function MarketingConversation({ className = "" }) {
           )}
 
           {/* Clean, High-Resolution Cutout */}
-          <picture>
-            <source srcSet="/marketing-girl.webp" type="image/webp" />
-            <img
-              src="/marketing-girl.png"
-              alt="Priya - Growth & Subsidy Specialist"
-              className="w-full ml-12 h-auto object-contain block drop-shadow-md select-none pointer-events-none"
-              loading="eager"
-              draggable={false}
-              onError={(e) => {
-                if (!e.currentTarget.src.endsWith("/marketing-girl.png")) {
-                  e.currentTarget.src = "/marketing-girl.png";
-                }
-              }}
-            />
-          </picture>
+          <img
+            src="/marketing-girl.webp"
+            alt="Priya - Growth & Subsidy Specialist"
+            width="1106"
+            height="1422"
+            className="w-full ml-12 h-auto object-contain block drop-shadow-md select-none pointer-events-none"
+            loading="lazy"
+            draggable={false}
+          />
         </div>
       </div>
     </div>
