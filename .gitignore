@@ -38,3 +38,4 @@ server/uploads/*
 src/pages/CgtmseDetails.test.jsx
 src/pages/MudraDetails.test.jsx
 src/pages/StandUpDetails.test.jsx
+src/pages/StartupIndiaDetails.test.jsx

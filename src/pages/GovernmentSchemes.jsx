@@ -166,19 +166,18 @@ const schemes = [
     name: "Startup India Seed Fund Scheme",
     amount: "₹50 Lakh",
     tag: "DPIIT Recognised",
-    timeline: "45-60 days",
+    timeline: "Applications closed 31 May 2026",
     type: "Startups",
     color: "from-sky-600 to-blue-800",
-    overview: "Flagship initiative providing DPIIT recognition, Startup India Seed Fund Scheme (SISFS) grants up to ₹20L / debt up to ₹50L, 80-IAC 3-year tax exemptions, and fast-tracked patent examination.",
+    overview: "Startup India supports DPIIT recognition and access to initiatives such as SISFS. SISFS funding is awarded through incubators; tax deductions require a separate application and approval.",
     subsidyDetails: [
       "Grants up to ₹20 Lakh for proof of concept, prototype development, and product trials",
       "Convertible debentures / debt-linked funding up to ₹50 Lakh for market entry and scaling",
-      "100% income tax exemption under Section 80-IAC for 3 consecutive years out of 10",
-      "Exemption from angel tax under Section 56(2)(viib)"
+      "Eligible startups may apply separately for Section 80-IAC deduction, subject to statutory eligibility and approval"
     ],
     eligibility: [
-      "Incorporated as a Private Limited Company or LLP within the past 10 years",
-      "Turnover not exceeding ₹100 Crore in any financial year since incorporation",
+      "DPIIT recognition has separate eligibility criteria; SISFS applicants had to be incorporated within 2 years at application",
+      "SISFS applications for the published cohort closed on 31 May 2026; check the official portal for future notices",
       "Working towards innovation, development or commercialization of new products/services",
       "Must have an innovative business model with high potential of employment generation or wealth creation"
     ],
@@ -188,7 +187,7 @@ const schemes = [
       "DPIIT Startup Recognition Certificate & Form 1/2 filing",
       "Prototype demo link, patent filing numbers, or website URL"
     ],
-    features: ["DPIIT recognition support", "Seed funding & grants", "3-year tax holiday", "Simplified compliance"],
+    features: ["DPIIT recognition support", "Seed funding & grants", "Conditional 80-IAC deduction", "Simplified compliance"],
     guideSlug: "venture-capital-fund-india",
   },
   {
@@ -381,7 +380,8 @@ export default function GovernmentSchemes() {
                     {s.code === "CGTMSE" ||
                     s.code === "PMEGP" ||
                     s.code === "MUDRA LOAN" ||
-                    s.code === "STAND-UP INDIA" ? (
+                    s.code === "STAND-UP INDIA" ||
+                    s.code === "STARTUP INDIA" ? (
                       <Link
                         to={
                           s.code === "CGTMSE"
@@ -390,7 +390,9 @@ export default function GovernmentSchemes() {
                               ? "/government-schemes/pmegp"
                               : s.code === "MUDRA LOAN"
                                 ? "/government-schemes/mudra"
-                                : "/government-schemes/stand-up"
+                                : s.code === "STAND-UP INDIA"
+                                  ? "/government-schemes/stand-up"
+                                  : "/government-schemes/startup-india"
                         }
                         className="flex-1 text-center border border-slate-200 text-slate-700 hover:text-slate-900 text-xs font-bold py-2.5 rounded-lg hover:bg-slate-50 transition-all flex items-center justify-center gap-1 cursor-pointer shadow-2xs"
                       >
