@@ -195,10 +195,10 @@ const schemes = [
     name: "PM Formalisation of Micro Food Processing Enterprises",
     amount: "₹10 Lakh",
     tag: "Capital Subsidy",
-    timeline: "45-60 days",
+    timeline: "Varies by case",
     type: "Food Processing",
-    color: "from-slate-600 to-slate-800",
-    overview: "Pradhan Mantri Formalisation of Micro Food Processing Enterprises scheme providing 35% capital subsidy (up to ₹10 Lakh) for upgradation and formalization of micro food processing units.",
+    color: "from-[#174B35] to-[#28734D]",
+    overview: "PM-FME provides credit-linked capital subsidy of 35% of eligible project costs, capped at ₹10 lakh per eligible individual unit, subject to scheme conditions.",
     subsidyDetails: [
       "Credit-linked capital subsidy @ 35% of eligible project cost, max ₹10.00 Lakh per unit",
       "Beneficiary contribution: Minimum 10% of the project cost, with the balance being bank loan",
@@ -217,7 +217,7 @@ const schemes = [
       "Quotation of food processing machinery and equipment with GST breakdown",
       "Aadhaar, PAN, Bank passbook & electricity bill of production facility"
     ],
-    features: ["35% capital cash subsidy", "Food sector specialization", "Technology & equipment upgrade", "Market branding linkage"],
+    features: ["35% credit-linked subsidy", "Food-sector guidance", "SHG & group assistance", "Common infrastructure"],
     guideSlug: "pmfme-scheme-2026",
   },
 ];
@@ -346,7 +346,11 @@ export default function GovernmentSchemes() {
                   <h3 className="font-display font-black text-white text-2xl mt-4 drop-shadow-xs">{s.code}</h3>
                   <p className="text-white text-xs mt-1 line-clamp-1 font-semibold">{s.name}</p>
                   <div className="text-white font-black text-3xl mt-2 drop-shadow-xs">{s.amount}</div>
-                  <div className="text-white/80 text-xs mt-0.5">Maximum Support / Grant</div>
+                  <div className="text-white/80 text-xs mt-0.5">
+                    {s.code === "PM-FME"
+                      ? "Maximum subsidy per eligible individual unit"
+                      : "Maximum Support / Grant"}
+                  </div>
                 </div>
 
                 {/* Card Body */}
@@ -372,16 +376,21 @@ export default function GovernmentSchemes() {
 
                   <div className="flex gap-2">
                     <button
-                      onClick={() => openConsultationModal(`${s.code} Scheme Leads`)}
+                      onClick={() =>
+                        openConsultationModal(
+                          s.code === "PM-FME" ? "PM-FME" : `${s.code} Scheme Leads`
+                        )
+                      }
                       className="btn-3d flex-1 text-center bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold py-2.5 rounded-lg transition-all cursor-pointer shadow-md shadow-teal-500/20"
                     >
-                      Apply Now
+                      {s.code === "PM-FME" ? "Enquire Now" : "Apply Now"}
                     </button>
                     {s.code === "CGTMSE" ||
                     s.code === "PMEGP" ||
                     s.code === "MUDRA LOAN" ||
                     s.code === "STAND-UP INDIA" ||
-                    s.code === "STARTUP INDIA" ? (
+                    s.code === "STARTUP INDIA" ||
+                    s.code === "PM-FME" ? (
                       <Link
                         to={
                           s.code === "CGTMSE"
@@ -392,7 +401,9 @@ export default function GovernmentSchemes() {
                                 ? "/government-schemes/mudra"
                                 : s.code === "STAND-UP INDIA"
                                   ? "/government-schemes/stand-up"
-                                  : "/government-schemes/startup-india"
+                                  : s.code === "STARTUP INDIA"
+                                    ? "/government-schemes/startup-india"
+                                    : "/government-schemes/pm-fme"
                         }
                         className="flex-1 text-center border border-slate-200 text-slate-700 hover:text-slate-900 text-xs font-bold py-2.5 rounded-lg hover:bg-slate-50 transition-all flex items-center justify-center gap-1 cursor-pointer shadow-2xs"
                       >

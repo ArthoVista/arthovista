@@ -975,34 +975,6 @@ export default function StartupIndiaDetails() {
         </div>
       </section>
 
-      <section id="resources" className="scroll-mt-24 bg-white px-6 py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl rounded-3xl border border-[#E6E8F0] bg-gradient-to-br from-white to-[#F3F1FF] p-6 shadow-sm sm:p-10">
-          <SectionHeading
-            eyebrow="Official resources"
-            title="Explore Official Startup India Resources"
-            description="Use government portals for current eligibility criteria, notices and application status. The latest SISFS application deadline shown on the official portal was 31 May 2026."
-          />
-          <div className="flex flex-col justify-center gap-3 sm:flex-row">
-            {[
-              ["Visit Startup India", STARTUP_INDIA_URL],
-              ["View Official Scheme Guidelines", `${SISFS_PORTAL_URL}about`],
-              ["Open SISFS Application Portal", SISFS_PORTAL_URL],
-            ].map(([label, href]) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#6254D9]/20 bg-white px-5 py-3 text-sm font-bold text-[#6254D9] shadow-sm transition hover:-translate-y-0.5 hover:border-[#6254D9]/50 hover:bg-[#F3F1FF]"
-              >
-                {label}
-                <ExternalLink size={15} aria-hidden="true" />
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {!isEnquiryVisible && (
         <a
           href="#enquiry"
