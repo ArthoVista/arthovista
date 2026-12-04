@@ -402,10 +402,7 @@ export default function PmFmeDetails() {
           backgroundSize: "cover",
         }}
       >
-        <div
-          className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#ea580c]/20 blur-3xl"
-          aria-hidden="true"
-        />
+        
         <div className="relative mx-auto max-w-6xl">
           <Link
             to="/government-schemes"
@@ -425,7 +422,7 @@ export default function PmFmeDetails() {
               </span>
               <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.4rem,5vw,4.25rem)] font-black leading-[1.06] tracking-tight text-white">
                 Grow Your{" "}
-                <span className="bg-gradient-to-r from-[#ea580c] to-[#ffedd5] bg-clip-text text-transparent">
+                <span className="text-orange-500">
                   Food Processing Business
                 </span>{" "}
                 with PM-FME
@@ -479,7 +476,7 @@ export default function PmFmeDetails() {
                     "rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateZ(var(--lift, 0px))",
                   transformStyle: "preserve-3d",
                 }}
-                className="relative isolate overflow-hidden rounded-3xl border border-white/20 bg-gradient-to-br from-navy via-navy-mid to-green-900 p-6 text-white shadow-[0_30px_70px_-24px_rgba(6,11,24,0.85),0_12px_30px_-16px_rgba(234,88,12,0.5)] transition-transform duration-200 ease-out motion-reduce:transition-none sm:p-8"
+                className="relative isolate overflow-hidden rounded-3xl border border-white/20 bg-[linear-gradient(135deg,_rgb(9,_30,_66)_0%,_rgb(14,_45,_99)_45%,_rgb(7,_23,_51)_100%)] p-6 text-white shadow-[0_30px_70px_-24px_rgba(6,11,24,0.85),0_12px_30px_-16px_rgba(234,88,12,0.5)] transition-transform duration-200 ease-out motion-reduce:transition-none sm:p-8"
               >
                 <div
                   className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full border border-white/15"

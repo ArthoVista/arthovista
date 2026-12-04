@@ -384,7 +384,7 @@ export default function CgssDetails() {
         <div className="relative mx-auto max-w-6xl">
           <Link
             to="/government-schemes"
-            className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-white/75 transition hover:text-white"
+            className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-white transition hover:text-white"
           >
             <ArrowLeft size={16} aria-hidden="true" />
             All government schemes
@@ -439,7 +439,7 @@ export default function CgssDetails() {
                     "rotateX(var(--card-rotate-x, 0deg)) rotateY(var(--card-rotate-y, 0deg)) translateZ(var(--card-elevation, 0px))",
                   transformStyle: "preserve-3d",
                 }}
-                className="relative isolate overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-navy via-navy-mid to-green-900 p-6 text-white shadow-[0_30px_70px_-24px_rgba(6,11,24,0.85),0_12px_30px_-16px_rgba(34,197,94,0.35)] transition-transform duration-200 ease-out motion-reduce:transition-none sm:p-8"
+                className="relative isolate overflow-hidden rounded-3xl border border-white/15 bg-[linear-gradient(135deg,_rgb(9,_30,_66)_0%,_rgb(14,_45,_99)_45%,_rgb(7,_23,_51)_100%)] p-6 text-white shadow-[0_30px_70px_-24px_rgba(6,11,24,0.85),0_12px_30px_-16px_rgba(34,197,94,0.35)] transition-transform duration-200 ease-out motion-reduce:transition-none sm:p-8"
               >
                 <div
                   className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full border border-white/10"

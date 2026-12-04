@@ -511,7 +511,7 @@ export default function MudraDetails() {
                     "rotateX(var(--card-rotate-x, 0deg)) rotateY(var(--card-rotate-y, 0deg)) translateZ(var(--card-elevation, 0px))",
                   transformStyle: "preserve-3d",
                 }}
-                className="relative isolate overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-br from-navy via-navy-mid to-navy p-6 text-white shadow-[0_24px_50px_-16px_rgba(2,6,23,0.6),0_10px_24px_-12px_rgba(234,88,12,0.4)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:border-green-100/40 group-hover:shadow-[0_42px_85px_-18px_rgba(2,6,23,0.78),0_22px_45px_-16px_rgba(234,88,12,0.58)] motion-reduce:transition-none sm:p-9"
+                className="relative isolate overflow-hidden rounded-3xl border border-slate-800 bg-[linear-gradient(135deg,_rgb(9,_30,_66)_0%,_rgb(14,_45,_99)_45%,_rgb(7,_23,_51)_100%)] p-6 text-white shadow-[0_24px_50px_-16px_rgba(2,6,23,0.6),0_10px_24px_-12px_rgba(234,88,12,0.4)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:border-green-100/40 group-hover:shadow-[0_42px_85px_-18px_rgba(2,6,23,0.78),0_22px_45px_-16px_rgba(234,88,12,0.58)] motion-reduce:transition-none sm:p-9"
               >
                 <div
                   className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full border border-white/10"
@@ -538,7 +538,7 @@ export default function MudraDetails() {
                 </p>
                 <p className="mt-2 font-display text-[clamp(3.75rem,11vw,6.75rem)] font-black leading-[0.9] tracking-[-0.06em] text-white">
                   ₹20
-                  <span className="ml-3 text-[0.46em] tracking-[0.04em] text-green-200">
+                  <span className="ml-3 text-[0.46em] tracking-[0.04em] text-green-500">
                     LAKH
                   </span>
                 </p>

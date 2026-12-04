@@ -487,7 +487,7 @@ export default function CgtmseDetails() {
             >
               <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-green-400/20 via-green-300/10 to-amber-300/20 blur-xl" aria-hidden="true" />
               <div
-                className="relative isolate overflow-hidden rounded-[1.75rem] border border-white/15 bg-gradient-to-br from-navy-mid via-navy to-navy p-6 text-white shadow-[0_24px_50px_-16px_rgba(2,6,23,0.6),0_10px_24px_-12px_rgba(34,197,94,0.4)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:border-green-100/40 group-hover:shadow-[0_42px_85px_-18px_rgba(2,6,23,0.78),0_22px_45px_-16px_rgba(34,197,94,0.58)] motion-reduce:transition-none sm:p-9"
+                className="relative isolate overflow-hidden rounded-[1.75rem] border border-white/15 bg-[linear-gradient(135deg,_rgb(9,_30,_66)_0%,_rgb(14,_45,_99)_45%,_rgb(7,_23,_51)_100%)] p-6 text-white shadow-[0_24px_50px_-16px_rgba(2,6,23,0.6),0_10px_24px_-12px_rgba(34,197,94,0.4)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:border-green-100/40 group-hover:shadow-[0_42px_85px_-18px_rgba(2,6,23,0.78),0_22px_45px_-16px_rgba(34,197,94,0.58)] motion-reduce:transition-none sm:p-9"
                 style={{
                   transform:
                     "rotateX(var(--card-rotate-x, 0deg)) rotateY(var(--card-rotate-y, 0deg)) translateZ(var(--card-elevation, 0px))",
@@ -531,7 +531,7 @@ export default function CgtmseDetails() {
                     }}
                   >
                     ₹10
-                    <span className="mt-1 block text-[0.48em] tracking-[0.16em] text-green-200">
+                    <span className="mt-1 block text-[0.48em] tracking-[0.16em] text-green-500">
                       CRORE
                     </span>
                   </p>

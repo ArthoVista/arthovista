@@ -478,7 +478,7 @@ export default function StartupIndiaDetails() {
                     "rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateZ(var(--lift, 0px))",
                   transformStyle: "preserve-3d",
                 }}
-                className="relative isolate overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-navy via-navy-mid to-green-900 p-5 text-white shadow-[0_30px_70px_-24px_rgba(6,11,24,0.85),0_12px_30px_-16px_rgba(34,197,94,0.55)] transition-transform duration-150 ease-out motion-reduce:transition-none sm:p-6"
+                className="relative isolate overflow-hidden rounded-3xl border border-white/15 bg-[linear-gradient(135deg,_rgb(9,_30,_66)_0%,_rgb(14,_45,_99)_45%,_rgb(7,_23,_51)_100%)] p-5 text-white shadow-[0_30px_70px_-24px_rgba(6,11,24,0.85),0_12px_30px_-16px_rgba(34,197,94,0.55)] transition-transform duration-150 ease-out motion-reduce:transition-none sm:p-6"
               >
                 <div
                   className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full border border-white/10"
@@ -502,7 +502,7 @@ export default function StartupIndiaDetails() {
 
                   <div className="mt-4 grid gap-3 sm:grid-cols-[1.05fr_0.95fr]">
                     <div className="rounded-2xl border border-white/15 bg-white/[0.08] p-3 shadow-lg shadow-black/10 backdrop-blur-md sm:p-4">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#060b18] to-[#22c55e] text-white shadow-lg shadow-[#060b18]/35">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#060b18]/15 text-[#bbf7d0] shadow-lg shadow-[#060b18]/35">
                         <CircleDollarSign size={18} aria-hidden="true" />
                       </span>
                       <p className="mt-3 text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#f1f5f9]">

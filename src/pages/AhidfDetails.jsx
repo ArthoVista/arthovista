@@ -445,7 +445,7 @@ export default function AhidfDetails() {
                     "rotateX(var(--card-rotate-x, 0deg)) rotateY(var(--card-rotate-y, 0deg)) translateZ(var(--card-elevation, 0px))",
                   transformStyle: "preserve-3d",
                 }}
-                className="relative isolate overflow-hidden rounded-[2rem] border border-white/15 bg-gradient-to-br from-navy via-navy-mid to-green-900 p-7 text-white shadow-[0_28px_70px_-24px_rgba(6,11,24,0.65)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:border-[#fdba74]/40 group-hover:shadow-[0_42px_85px_-18px_rgba(2,6,23,0.55),0_22px_45px_-16px_rgba(34,197,94,0.48)] motion-reduce:transition-none sm:p-9"
+                className="relative isolate overflow-hidden rounded-[2rem] border border-white/15 bg-[linear-gradient(135deg,_rgb(9,_30,_66)_0%,_rgb(14,_45,_99)_45%,_rgb(7,_23,_51)_100%)] p-7 text-white shadow-[0_28px_70px_-24px_rgba(6,11,24,0.65)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:border-[#fdba74]/40 group-hover:shadow-[0_42px_85px_-18px_rgba(2,6,23,0.55),0_22px_45px_-16px_rgba(34,197,94,0.48)] motion-reduce:transition-none sm:p-9"
               >
                 <div
                   className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full border border-white/10"
