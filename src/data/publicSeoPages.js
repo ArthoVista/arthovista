@@ -73,6 +73,24 @@ export const publicSeoPages = {
     image: `${siteUrl}/logo.png`,
     heroImage: null,
   },
+  naiff: {
+    path: "/government-schemes/naiff",
+    title: "NAIFF Scheme: 3% Interest Subvention up to ₹2 Crore | ArthoVista",
+    description:
+      "Explore the National Agriculture Infrastructure Financing Facility (NAIFF) for eligible post-harvest and community farming projects. Learn about 3% interest subvention up to ₹2 crore and project eligibility.",
+    canonical: `${siteUrl}/government-schemes/naiff`,
+    image: `${siteUrl}/logo.png`,
+    heroImage: null,
+  },
+  cgss: {
+    path: "/government-schemes/cgss",
+    title: "CGSS Scheme: Collateral-Free Startup Credit up to ₹20 Crore | ArthoVista",
+    description:
+      "Explore the Credit Guarantee Scheme for Startups (CGSS), designed to support collateral-free debt funding for eligible DPIIT-recognised startups with guarantee cover up to ₹20 crore per borrower.",
+    canonical: `${siteUrl}/government-schemes/cgss`,
+    image: `${siteUrl}/startup_bg.webp`,
+    heroImage: "/startup_bg.webp",
+  },
 };
 
 export function createPageStructuredData(pageSchema, faqs = []) {

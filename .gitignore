@@ -40,3 +40,5 @@ src/pages/MudraDetails.test.jsx
 src/pages/StandUpDetails.test.jsx
 src/pages/StartupIndiaDetails.test.jsx
 src/pages/AhidfDetails.test.jsx
+src/pages/NaiffDetails.test.jsx
+src/pages/CgssDetails.test.jsx

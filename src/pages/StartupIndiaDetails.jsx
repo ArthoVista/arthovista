@@ -404,10 +404,7 @@ export default function StartupIndiaDetails() {
           backgroundSize: "cover",
         }}
       >
-        <div
-          className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#22c55e]/20 blur-3xl"
-          aria-hidden="true"
-        />
+        
         <div className="relative mx-auto max-w-6xl">
           <Link
             to="/government-schemes"

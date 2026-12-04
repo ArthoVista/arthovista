@@ -42,6 +42,14 @@
       "destination": "/government-schemes/ahidf/index.html"
     },
     {
+      "source": "/government-schemes/naiff",
+      "destination": "/government-schemes/naiff/index.html"
+    },
+    {
+      "source": "/government-schemes/cgss",
+      "destination": "/government-schemes/cgss/index.html"
+    },
+    {
       "source": "/services",
       "destination": "/index.html"
     },

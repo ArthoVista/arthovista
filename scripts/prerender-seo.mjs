@@ -146,6 +146,8 @@ try {
     ["startupIndia", "/src/pages/StartupIndiaDetails.jsx"],
     ["pmFme", "/src/pages/PmFmeDetails.jsx"],
     ["ahidf", "/src/pages/AhidfDetails.jsx"],
+    ["naiff", "/src/pages/NaiffDetails.jsx"],
+    ["cgss", "/src/pages/CgssDetails.jsx"],
   ];
 
   for (const [pageKey, modulePath] of routePages) {

@@ -379,16 +379,12 @@ export default function AhidfDetails() {
       <section className="relative isolate overflow-hidden border-b border-[#e2e8f0] bg-gradient-to-br from-[#f1f5f9] via-[#f8fafc] to-[#f8fafc] px-6 py-10 sm:py-16 lg:py-20"
           style={{
           backgroundImage:
-            "linear-gradient(120deg, rgba(10, 10, 10, 0.65), rgba(35, 35, 38, 0.45), rgba(55, 55, 58, 0.25)), url('/ahidf_bg.webp')",
+            "linear-gradient(120deg, rgba(10, 10, 10, 0.65), rgba(35, 35, 38, 0.45), rgba(25, 25, 28, 0.25)), url('/ahidf_bg.webp')",
           backgroundPosition: "center",
           backgroundSize: "cover",
           }}>
         <div
           className="pointer-events-none absolute -right-36 -top-40 h-[30rem] w-[30rem] rounded-full border border-[#ea580c]/20"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -right-20 -top-24 h-96 w-96 rounded-full bg-[#ea580c]/15 blur-3xl"
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-6xl">
