@@ -38,6 +38,10 @@
       "destination": "/government-schemes/pm-fme/index.html"
     },
     {
+      "source": "/government-schemes/ahidf",
+      "destination": "/government-schemes/ahidf/index.html"
+    },
+    {
       "source": "/services",
       "destination": "/index.html"
     },

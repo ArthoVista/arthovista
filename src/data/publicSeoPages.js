@@ -64,6 +64,15 @@ export const publicSeoPages = {
     image: `${siteUrl}/pm-fme_bg.webp`,
     heroImage: "/pm-fme_bg.webp",
   },
+  ahidf: {
+    path: "/government-schemes/ahidf",
+    title: "AHIDF Scheme: Up to 90% Project Finance | ArthoVista",
+    description:
+      "Explore AHIDF financing for eligible animal husbandry infrastructure projects. Learn about loans up to 90% of project cost, 3% interest subvention and eligibility.",
+    canonical: `${siteUrl}/government-schemes/ahidf`,
+    image: `${siteUrl}/logo.png`,
+    heroImage: null,
+  },
 };
 
 export function createPageStructuredData(pageSchema, faqs = []) {

@@ -9,6 +9,7 @@ This document records the SEO and related delivery work completed for ArthoVista
 - `/government-schemes/stand-up`
 - `/government-schemes/startup-india`
 - `/government-schemes/pm-fme`
+- `/government-schemes/ahidf`
 
 ## Page Metadata
 
@@ -23,6 +24,7 @@ Route-specific metadata is centralized in [`src/data/publicSeoPages.js`](./src/d
 | `/government-schemes/stand-up` | Stand-Up India Scheme for Women Entrepreneurs \| ArthoVista |
 | `/government-schemes/startup-india` | Startup India Seed Fund (SISFS) Scheme \| ArthoVista |
 | `/government-schemes/pm-fme` | PMFME Scheme & Food Processing Subsidy \| ArthoVista |
+| `/government-schemes/ahidf` | AHIDF Scheme: Up to 90% Project Finance \| ArthoVista |
 
 The shared [`useDocumentMetadata`](./src/hooks/useDocumentMetadata.js) hook updates metadata during client-side navigation and removes duplicate tags. It manages:
 
@@ -43,7 +45,7 @@ The regular browser app keeps its route components lazy-loaded. A prerender-only
 
 The prerender build generates:
 
-- An HTML file for the scheme listing and each of the six scheme detail routes
+- An HTML file for the scheme listing and each of the seven scheme detail routes
 - A `dist/404.html` page with `noindex, nofollow` and no canonical URL
 
 [`vercel.json`](./vercel.json) has explicit rewrites for the prerendered scheme HTML and caching headers. [`server.mjs`](./server.mjs) serves static files as streams, supports gzip/Brotli for compressible responses, applies cache policies, returns 404 for missing assets, and uses the generated 404 page for unknown paths.

@@ -145,6 +145,7 @@ try {
     ["standUp", "/src/pages/StandUpDetails.jsx"],
     ["startupIndia", "/src/pages/StartupIndiaDetails.jsx"],
     ["pmFme", "/src/pages/PmFmeDetails.jsx"],
+    ["ahidf", "/src/pages/AhidfDetails.jsx"],
   ];
 
   for (const [pageKey, modulePath] of routePages) {
