@@ -146,7 +146,7 @@ const faqs = [
 ];
 
 const inputClassName =
-  "w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-600/15";
+  "w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15";
 
 const pageSchema = {
   "@context": "https://schema.org",
@@ -309,16 +309,16 @@ function StandUpTimeline() {
     <section
       ref={timelineRef}
       aria-labelledby="stand-up-journey-title"
-      className="relative isolate overflow-hidden border-y border-primary-800 bg-gradient-to-br from-primary-900 via-primary-800 to-primary-900 px-6 py-16 sm:py-20"
+      className="relative isolate overflow-hidden border-y border-navy-mid bg-[linear-gradient(135deg,_rgb(9,_30,_66)_0%,_rgb(14,_45,_99)_45%,_rgb(7,_23,_51)_100%)] px-6 py-16 sm:py-20"
     >
       <div
-        className="pointer-events-none absolute -right-32 -top-36 h-96 w-96 rounded-full bg-primary-300/10 blur-3xl"
+        className="pointer-events-none absolute -right-32 -top-36 h-96 w-96 rounded-full bg-green-200/10 blur-3xl"
         aria-hidden="true"
       />
       <div className="relative mx-auto max-w-7xl">
         <div className="mb-12 text-center sm:mb-14">
-          <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-primary-100 sm:text-sm">
-            <span className="h-0.5 w-6 rounded-full bg-primary-200" aria-hidden="true" />
+          <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-green-100 sm:text-sm">
+            <span className="h-0.5 w-6 rounded-full bg-green-100" aria-hidden="true" />
             How It Works
           </span>
           <h2
@@ -327,18 +327,18 @@ function StandUpTimeline() {
           >
             Your Journey to Business Funding
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-primary-50/90 sm:text-base">
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-green-50/90 sm:text-base">
             Understand the steps from enquiry to a bank’s lending decision.
           </p>
         </div>
 
         <div className="relative">
           <span
-            className="pointer-events-none absolute bottom-8 left-8 top-8 z-0 w-px bg-primary-100/25 lg:bottom-auto lg:left-[10%] lg:right-[10%] lg:top-10 lg:h-0.5 lg:w-auto"
+            className="pointer-events-none absolute bottom-8 left-8 top-8 z-0 w-px bg-green-50/25 lg:bottom-auto lg:left-[10%] lg:right-[10%] lg:top-10 lg:h-0.5 lg:w-auto"
             aria-hidden="true"
           >
             <span
-              className={`block h-full w-full origin-top bg-gradient-to-b from-primary-200 via-indigo-200 to-primary-200 transition-transform duration-1000 ease-out motion-reduce:scale-y-100 motion-reduce:scale-x-100 lg:origin-left ${
+              className={`block h-full w-full origin-top bg-gradient-to-b from-green-200 via-green-200 to-green-200 transition-transform duration-1000 ease-out motion-reduce:scale-y-100 motion-reduce:scale-x-100 lg:origin-left ${
                 isVisible
                   ? "scale-y-100 lg:scale-x-100"
                   : "scale-y-0 lg:scale-y-100 lg:scale-x-0"
@@ -357,10 +357,10 @@ function StandUpTimeline() {
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
                 <span
-                  className={`relative z-10 flex h-16 w-16 flex-col items-center justify-center rounded-full border border-white/70 bg-gradient-to-br from-white to-primary-100 text-primary-800 transition-all duration-500 group-hover:scale-105 motion-reduce:transition-none lg:h-20 lg:w-20 ${
+                  className={`relative z-10 flex h-16 w-16 flex-col items-center justify-center rounded-full border border-white/70 bg-gradient-to-br from-white to-green-100 text-navy-mid transition-all duration-500 group-hover:scale-105 motion-reduce:transition-none lg:h-20 lg:w-20 ${
                     isVisible
-                      ? "shadow-[0_0_0_8px_rgba(79,115,255,0.12),0_0_28px_rgba(79,115,255,0.24)]"
-                      : "shadow-lg shadow-primary-950/20"
+                      ? "shadow-[0_0_0_8px_rgba(34,197,94,0.12),0_0_28px_rgba(34,197,94,0.24)]"
+                      : "shadow-lg shadow-navy/20"
                   }`}
                   style={{ transitionDelay: `${index * 100}ms` }}
                   aria-hidden="true"
@@ -375,7 +375,7 @@ function StandUpTimeline() {
                   </span>
                 </span>
                 <article className="rounded-2xl border border-white/60 bg-white/[0.97] p-5 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.7)] transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_24px_48px_-20px_rgba(15,23,42,0.75)] motion-reduce:transition-none sm:p-6 lg:mt-8 lg:w-[calc(100%-1rem)] lg:flex-1">
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-primary-700">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-navy">
                     Step 0{index + 1}
                   </p>
                   <h3 className="mt-2 font-display text-base font-bold leading-snug text-slate-900 sm:text-lg">
@@ -549,22 +549,22 @@ export default function StandUpDetails() {
 
       <section
         ref={heroSectionRef}
-        className="relative isolate overflow-hidden border-b border-slate-200 bg-teal-50 bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
+        className="relative isolate overflow-hidden border-b border-slate-200 bg-slate-50 bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
         style={{
           backgroundImage:
-            "linear-gradient(135deg, rgba(240, 253, 250, 0.6), rgba(255, 255, 255, 0.47), rgba(239,246,255,0.62)), url('/standup2_bg.webp')",
+            "linear-gradient(120deg, rgba(10, 10, 10, 0.65), rgba(35, 35, 38, 0.45), rgba(55, 55, 58, 0.25)), url('/standup_bg.webp')",
           backgroundPosition: "center",
           backgroundSize: "cover",
         }}
       >
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="absolute -right-28 -top-28 h-96 w-96 rounded-full bg-teal-300/20 blur-3xl" />
-          <div className="absolute -bottom-40 left-1/4 h-80 w-80 rounded-full bg-blue-200/20 blur-3xl" />
+          <div className="absolute -right-28 -top-28 h-96 w-96 rounded-full bg-green-200/20 blur-3xl" />
+          <div className="absolute -bottom-40 left-1/4 h-80 w-80 rounded-full bg-green-100/20 blur-3xl" />
         </div>
         <div className="relative mx-auto max-w-6xl">
           <Link
             to="/government-schemes"
-            className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-slate-600 transition hover:text-teal-700"
+            className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-white transition hover:text-navy"
           >
             <ArrowLeft size={16} aria-hidden="true" />
             All government schemes
@@ -572,35 +572,35 @@ export default function StandUpDetails() {
 
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white/80 px-3.5 py-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-teal-800 shadow-sm sm:text-xs">
+              <span className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-white/80 px-3.5 py-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-navy-mid shadow-sm sm:text-xs">
                 <BadgeCheck size={15} aria-hidden="true" />
                 Government Business Loan Scheme
               </span>
-              <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.5rem,5vw,4rem)] font-black leading-[1.06] tracking-tight text-slate-950">
-                <span className="text-blue-700">Stand-Up India</span>{" "}
+              <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.5rem,5vw,4rem)] font-black leading-[1.06] tracking-tight text-orange-500">
+                <span className="text-white/70">Stand-Up India</span>{" "}
                 Scheme
               </h1>
-              <p className="mt-5 max-w-xl text-sm leading-7 text-black sm:text-base sm:leading-8">
+              <p className="mt-5 max-w-xl text-sm leading-7 text-white sm:text-base sm:leading-8">
                 Empowering SC/ST and{" "}
-                <strong className="bg-white/70 font-bold text-blue-700">women entrepreneurs</strong>{" "}
+                <strong className="bg-white/70 font-bold text-navy">women entrepreneurs</strong>{" "}
                 with financial assistance to establish new greenfield businesses.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <a
                   href="#enquiry"
-                  className="btn-3d inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-700 to-indigo-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-900/25 transition hover:from-blue-800 hover:to-indigo-700"
+                  className="btn-3d inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-green-600 to-green-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-navy/25 transition hover:from-green-700 hover:to-green-600"
                 >
                   Check Your Eligibility
                   <ArrowRight size={17} aria-hidden="true" />
                 </a>
                 <a
                   href="#overview"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/80 px-6 py-3.5 text-sm font-bold text-slate-700 shadow-sm transition hover:border-teal-300 hover:bg-white hover:text-teal-800"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/80 px-6 py-3.5 text-sm font-bold text-slate-700 shadow-sm transition hover:border-green-300 hover:bg-white hover:text-navy-mid"
                 >
                   Explore Scheme Details
                 </a>
               </div>
-              <p className="mt-3 max-w-lg text-xs leading-relaxed text-black">
+              <p className="mt-3 max-w-lg text-xs leading-relaxed text-white">
                 The scheme has been continued through 31 March 2031. Loan
                 terms remain subject to eligibility and bank appraisal.
               </p>
@@ -619,46 +619,46 @@ export default function StandUpDetails() {
                     "rotateX(var(--card-rotate-x, 0deg)) rotateY(var(--card-rotate-y, 0deg)) translateZ(var(--card-elevation, 0px))",
                   transformStyle: "preserve-3d",
                 }}
-                className="relative isolate overflow-hidden rounded-3xl border border-blue-900/20 bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-900 p-6 text-white shadow-[0_24px_50px_-16px_rgba(2,6,23,0.6),0_10px_24px_-12px_rgba(37,99,235,0.4)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:border-blue-100/40 group-hover:shadow-[0_42px_85px_-18px_rgba(2,6,23,0.78),0_22px_45px_-16px_rgba(37,99,235,0.58)] motion-reduce:transition-none sm:p-8"
+                className="relative isolate overflow-hidden rounded-3xl border border-navy/20 bg-gradient-to-br from-navy via-navy-mid to-navy p-6 text-white shadow-[0_24px_50px_-16px_rgba(2,6,23,0.6),0_10px_24px_-12px_rgba(34,197,94,0.4)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:border-green-100/40 group-hover:shadow-[0_42px_85px_-18px_rgba(2,6,23,0.78),0_22px_45px_-16px_rgba(34,197,94,0.58)] motion-reduce:transition-none sm:p-8"
               >
                 <div
                   className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full border border-white/10"
                   aria-hidden="true"
                 />
                 <div
-                  className="pointer-events-none absolute inset-0 z-[2] rounded-[inherit] border border-white/0 transition-colors duration-300 group-hover:border-teal-100/35 motion-reduce:transition-none"
+                  className="pointer-events-none absolute inset-0 z-[2] rounded-[inherit] border border-white/0 transition-colors duration-300 group-hover:border-green-100/35 motion-reduce:transition-none"
                   aria-hidden="true"
                 />
                 <div
                   className="relative z-10"
                   style={{ transform: "translateZ(24px)", transformStyle: "preserve-3d" }}
                 >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-teal-100">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-green-100">
                     <Building2 size={25} aria-hidden="true" />
                   </span>
-                  <p className="mt-7 text-xs font-bold uppercase tracking-[0.18em] text-teal-100">
+                  <p className="mt-7 text-xs font-bold uppercase tracking-[0.18em] text-green-100">
                     Business Loans Up To
                   </p>
                   <p className="mt-2 max-w-md font-display text-2xl font-bold leading-tight sm:text-3xl">
                     <span className="block text-5xl font-black sm:text-6xl">₹1 Crore</span>
                   </p>
                   <p className="mt-3 max-w-md text-sm leading-relaxed text-white/75">
-                    Bank finance for eligible <span className="font-semibold text-blue-100">SC/ST and women entrepreneurs </span>
+                    Bank finance for eligible <span className="font-semibold text-green-100">SC/ST and women entrepreneurs </span>
                     starting a greenfield enterprise.
                   </p>
                   <div className="mt-6 grid gap-3 border-t border-white/15 pt-5 sm:grid-cols-2">
                     <div className="flex items-center gap-2 text-sm font-semibold text-white/90">
-                      <CheckCircle2 size={17} className="shrink-0 text-teal-200" aria-hidden="true" />
+                      <CheckCircle2 size={17} className="shrink-0 text-green-200" aria-hidden="true" />
                       Loans from ₹10 lakh to ₹1 crore.
                     </div>
                     <div className="flex items-center gap-2 text-sm font-semibold text-white/90">
-                      <CheckCircle2 size={17} className="shrink-0 text-teal-200" aria-hidden="true" />
+                      <CheckCircle2 size={17} className="shrink-0 text-green-200" aria-hidden="true" />
                       For eligible greenfield projects.
                     </div>
                   </div>
                   <a
                     href="#enquiry"
-                    className="btn-3d mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-700 to-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-900/25 transition hover:from-blue-800 hover:to-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="btn-3d mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-green-600 to-green-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-navy/25 transition hover:from-green-700 hover:to-green-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     Know More
                     <ArrowRight size={16} aria-hidden="true" />
@@ -677,7 +677,7 @@ export default function StandUpDetails() {
       <section id="overview" className="scroll-mt-24 px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="mb-9 max-w-3xl">
-            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-primary-700">
+            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-navy">
               Scheme Overview
             </span>
             <h2 className="mt-2 font-display text-3xl font-black text-slate-900 sm:text-4xl">
@@ -693,9 +693,9 @@ export default function StandUpDetails() {
             {overview.map(({ icon: Icon, title, value }) => (
               <article
                 key={title}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-primary-200 hover:shadow-lg"
+                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-green-200 hover:shadow-lg"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-50 text-primary-700">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-50 text-navy">
                   <Icon size={21} aria-hidden="true" />
                 </span>
                 <h3 className="mt-4 text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -717,7 +717,7 @@ export default function StandUpDetails() {
       <section className="border-y border-slate-200 bg-white/60 px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-primary-700">
+            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-navy">
               Eligibility
             </span>
             <h2 className="mt-2 font-display text-3xl font-black text-slate-900 sm:text-4xl">
@@ -731,7 +731,7 @@ export default function StandUpDetails() {
                 >
                   <CheckCircle2
                     size={19}
-                    className="mt-0.5 shrink-0 text-primary-600"
+                    className="mt-0.5 shrink-0 text-navy-mid"
                     aria-hidden="true"
                   />
                   <span className="text-sm leading-relaxed text-slate-700">{item}</span>
@@ -741,7 +741,7 @@ export default function StandUpDetails() {
           </div>
 
           <div>
-            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-primary-700">
+            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-navy">
               Loan Structure
             </span>
             <h2 className="mt-2 font-display text-3xl font-black text-slate-900 sm:text-4xl">
@@ -751,9 +751,9 @@ export default function StandUpDetails() {
               {financialSupport.map(({ icon: Icon, title, description }) => (
                 <article
                   key={title}
-                  className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-primary-200 hover:shadow-md"
+                  className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-green-200 hover:shadow-md"
                 >
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-50 text-primary-700">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-50 text-navy">
                     <Icon size={18} aria-hidden="true" />
                   </span>
                   <h3 className="mt-3 font-display text-sm font-bold text-slate-900">
@@ -778,7 +778,7 @@ export default function StandUpDetails() {
       <section id="enquiry" className="scroll-mt-24 px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:pt-3">
-            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-primary-700">
+            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-navy">
               Stand-Up India Enquiry
             </span>
             <h2 className="mt-2 font-display text-3xl font-black leading-tight text-slate-900 sm:text-4xl">
@@ -788,7 +788,7 @@ export default function StandUpDetails() {
               Share your details and our team will contact you to understand
               your business funding needs.
             </p>
-            <div className="mt-6 rounded-2xl border border-primary-100 bg-primary-50/70 p-5">
+            <div className="mt-6 rounded-2xl border border-green-100 bg-slate-50/70 p-5">
               <p className="text-sm leading-relaxed text-slate-700">
                 Your information will be used to respond to this enquiry. A
                 participating bank assesses applications and makes the final
@@ -797,7 +797,7 @@ export default function StandUpDetails() {
             </div>
             <Link
               to="/government-schemes"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary-700 transition hover:text-primary-900"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-navy transition hover:text-navy"
             >
               <ArrowLeft size={15} aria-hidden="true" />
               Explore other government schemes
@@ -826,7 +826,7 @@ export default function StandUpDetails() {
                     setStatus("idle");
                     setFeedback("");
                   }}
-                  className="mt-5 text-sm font-bold text-primary-700 underline underline-offset-4"
+                  className="mt-5 text-sm font-bold text-navy underline underline-offset-4"
                 >
                   Submit another enquiry
                 </button>
@@ -974,7 +974,7 @@ export default function StandUpDetails() {
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary-700/20 transition hover:bg-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-green-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-green-700/20 transition hover:bg-green-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {status === "loading" ? (
                     <>
@@ -1000,7 +1000,7 @@ export default function StandUpDetails() {
       <section className="border-t border-slate-200 bg-white/60 px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <div className="mb-10 text-center">
-            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-primary-700">
+            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-navy">
               Scheme Guidance
             </span>
             <h2 className="mt-2 font-display text-3xl font-black text-slate-900 sm:text-4xl">
@@ -1015,7 +1015,7 @@ export default function StandUpDetails() {
                 <div
                   key={question}
                   className={`overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs transition-all duration-300 ${
-                    isOpen ? "ring-2 ring-primary-500" : ""
+                    isOpen ? "ring-2 ring-green-500" : ""
                   }`}
                 >
                   <button
@@ -1030,7 +1030,7 @@ export default function StandUpDetails() {
                     </span>
                     <ChevronDown
                       size={18}
-                      className={`shrink-0 text-primary-600 transition-transform duration-300 ${
+                      className={`shrink-0 text-navy-mid transition-transform duration-300 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                       aria-hidden="true"
@@ -1054,7 +1054,7 @@ export default function StandUpDetails() {
           <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 text-center">
             <Link
               to="/government-schemes"
-              className="text-sm font-bold text-primary-700 transition hover:text-primary-900"
+              className="text-sm font-bold text-navy transition hover:text-navy"
             >
               Explore other schemes
             </Link>
@@ -1065,7 +1065,7 @@ export default function StandUpDetails() {
       {!isOverviewVisible && !isEnquiryVisible && !isHeroSectionVisible && (
         <a
           href="#enquiry"
-          className="fixed bottom-6 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-blue-700 px-5 py-3 text-sm font-bold text-white shadow-[0_6px_18px_rgba(13,148,136,0.28)] transition hover:bg-blue-800 hover:shadow-[0_8px_24px_rgba(13,148,136,0.38)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 motion-reduce:transition-none"
+          className="fixed bottom-6 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-green-700 px-5 py-3 text-sm font-bold text-white shadow-[0_6px_18px_rgba(34,197,94,0.28)] transition hover:bg-navy-mid hover:shadow-[0_8px_24px_rgba(34,197,94,0.38)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 motion-reduce:transition-none"
         >
           Know more
         </a>

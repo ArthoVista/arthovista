@@ -23,7 +23,7 @@ import { createPageStructuredData, publicSeoPages } from "../data/publicSeoPages
 const API_URL = "/api/contact";
 const SEO_PAGE = publicSeoPages.ahidf;
 const inputClassName =
-  "w-full rounded-xl border border-[#d7ded8] bg-white px-4 py-3 text-sm text-[#263a30] placeholder:text-[#8a948d] shadow-sm transition focus:border-[#28734d] focus:outline-none focus:ring-2 focus:ring-[#28734d]/15";
+  "w-full rounded-xl border border-[#cbd5e1] bg-white px-4 py-3 text-sm text-[#1e293b] placeholder:text-[#64748b] shadow-sm transition focus:border-[#060b18] focus:outline-none focus:ring-2 focus:ring-[#060b18]/15";
 
 function isValidIndianMobile(value) {
   const compactNumber = value.trim().replace(/[\s()-]/g, "");
@@ -366,7 +366,7 @@ export default function AhidfDetails() {
   };
 
   return (
-    <div className="bg-[#fbfaf6] text-[#21372f]">
+    <div className="bg-[#f8fafc] text-[#1e293b]">
       <script type="application/ld+json">
         {JSON.stringify(
           createPageStructuredData(
@@ -376,33 +376,25 @@ export default function AhidfDetails() {
         )}
       </script>
 
-      <section className="relative isolate overflow-hidden border-b border-[#e7e1d5] bg-gradient-to-br from-[#f7f4eb] via-[#fbfaf6] to-[#edf3ec] px-6 py-10 sm:py-16 lg:py-20"
+      <section className="relative isolate overflow-hidden border-b border-[#e2e8f0] bg-gradient-to-br from-[#f1f5f9] via-[#f8fafc] to-[#f8fafc] px-6 py-10 sm:py-16 lg:py-20"
           style={{
-          backgroundImage: `
-          linear-gradient(
-          110deg,
-          rgba(12, 35, 27, 0.7) 0%,
-          rgba(24, 65, 43, 0.72) 45%,
-          rgba(229, 136, 50, 0.27) 100%
-          ),
-          url('/ahidf_bg.webp')
-          `,
-          backgroundSize: "cover",
+          backgroundImage:
+            "linear-gradient(120deg, rgba(10, 10, 10, 0.65), rgba(35, 35, 38, 0.45), rgba(55, 55, 58, 0.25)), url('/ahidf_bg.webp')",
           backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
+          backgroundSize: "cover",
           }}>
         <div
-          className="pointer-events-none absolute -right-36 -top-40 h-[30rem] w-[30rem] rounded-full border border-[#c6a76a]/20"
+          className="pointer-events-none absolute -right-36 -top-40 h-[30rem] w-[30rem] rounded-full border border-[#ea580c]/20"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -right-20 -top-24 h-96 w-96 rounded-full bg-[#d8c49b]/15 blur-3xl"
+          className="pointer-events-none absolute -right-20 -top-24 h-96 w-96 rounded-full bg-[#ea580c]/15 blur-3xl"
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-6xl">
           <Link
             to="/government-schemes"
-            className="mb-9 inline-flex items-center gap-2 text-sm font-semibold text-[#61736a] transition hover:text-[#173f34]"
+            className="mb-9 inline-flex items-center gap-2 text-sm font-semibold text-white transition hover:text-[#060b18]"
           >
             <ArrowLeft size={16} aria-hidden="true" />
             All government schemes
@@ -410,15 +402,15 @@ export default function AhidfDetails() {
 
           <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#d6c69f] bg-white/80 px-3.5 py-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#785c2f] shadow-sm sm:text-xs">
+              <span className="inline-flex items-center gap-2 rounded-full border border-green-500 bg-white/80 px-3.5 py-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-green-500 shadow-sm sm:text-xs">
                 <Leaf size={15} aria-hidden="true" />
                 Animal Husbandry Infrastructure Development Fund
               </span>
               <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.4rem,6vw,4.6rem)] font-black leading-[1.04] tracking-tight text-white">
                 Build the Future of{" "}
-                <span className="text-[#a47b3f]">Animal Husbandry</span>
+                <span className="text-orange-500">Animal Husbandry</span>
               </h1>
-              <p className="mt-5 max-w-2xl text-sm leading-7 text-white sm:text-base sm:leading-8">
+              <p className="mt-5 max-w-2xl text-sm leading-7 text-white/85 sm:text-base sm:leading-8">
                 Explore AHIDF financing for eligible dairy, meat, animal feed
                 and allied infrastructure projects. Understand how project
                 finance and interest subvention may apply to your proposal.
@@ -426,14 +418,14 @@ export default function AhidfDetails() {
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <a
                   href="#enquiry"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#173f34] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#173f34]/20 transition hover:bg-[#225544] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a47b3f]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-green-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#060b18]/20 transition hover:bg-green-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ea580c]"
                 >
                   Check Your Project Eligibility
                   <ArrowRight size={17} aria-hidden="true" />
                 </a>
                 <a
                   href="#support"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#d4d7cc] bg-white/80 px-6 py-3.5 text-sm font-bold text-[#344b40] shadow-sm transition hover:border-[#b8a06c] hover:bg-white"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#cbd5e1] bg-white/80 px-6 py-3.5 text-sm font-bold text-[#334155] shadow-sm transition hover:border-[#ea580c] hover:bg-white"
                 >
                   Explore AHIDF support
                 </a>
@@ -457,7 +449,7 @@ export default function AhidfDetails() {
                     "rotateX(var(--card-rotate-x, 0deg)) rotateY(var(--card-rotate-y, 0deg)) translateZ(var(--card-elevation, 0px))",
                   transformStyle: "preserve-3d",
                 }}
-                className="relative isolate overflow-hidden rounded-[2rem] border border-[#315c4d] bg-gradient-to-br from-[#173f34] via-[#204e40] to-[#17372f] p-7 text-white shadow-[0_28px_70px_-24px_rgba(27,62,50,0.65)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:border-[#e2c98f]/40 group-hover:shadow-[0_42px_85px_-18px_rgba(2,6,23,0.55),0_22px_45px_-16px_rgba(13,88,62,0.48)] motion-reduce:transition-none sm:p-9"
+                className="relative isolate overflow-hidden rounded-[2rem] border border-white/15 bg-gradient-to-br from-navy via-navy-mid to-green-900 p-7 text-white shadow-[0_28px_70px_-24px_rgba(6,11,24,0.65)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:border-[#fdba74]/40 group-hover:shadow-[0_42px_85px_-18px_rgba(2,6,23,0.55),0_22px_45px_-16px_rgba(34,197,94,0.48)] motion-reduce:transition-none sm:p-9"
               >
                 <div
                   className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full border border-white/10"
@@ -467,10 +459,10 @@ export default function AhidfDetails() {
                   className="relative"
                   style={{ transform: "translateZ(24px)", transformStyle: "preserve-3d" }}
                 >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#d6bd82]/35 bg-[#d6bd82]/10 text-[#e2c98f]">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#ea580c]/35 bg-[#ea580c]/10 text-[#fdba74]">
                     <CircleDollarSign size={25} aria-hidden="true" />
                   </span>
-                  <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.2em] text-[#e0c989]">
+                  <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.2em] text-[#fdba74]">
                     AHIDF Project Finance
                   </p>
                   <p className="mt-2 font-display text-2xl font-bold leading-tight">
@@ -488,7 +480,7 @@ export default function AhidfDetails() {
                     <div className="flex items-start gap-2 text-sm font-semibold text-white/90">
                       <CheckCircle2
                         size={17}
-                        className="mt-0.5 shrink-0 text-[#e0c989]"
+                        className="mt-0.5 shrink-0 text-[#fdba74]"
                         aria-hidden="true"
                       />
                       3% interest subvention for eligible loans
@@ -496,7 +488,7 @@ export default function AhidfDetails() {
                     <div className="flex items-start gap-2 text-sm font-semibold text-white/90">
                       <CheckCircle2
                         size={17}
-                        className="mt-0.5 shrink-0 text-[#e0c989]"
+                        className="mt-0.5 shrink-0 text-[#fdba74]"
                         aria-hidden="true"
                       />
                       Support across notified infrastructure areas
@@ -517,13 +509,13 @@ export default function AhidfDetails() {
       <section id="support" className="scroll-mt-24 px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="mb-10 max-w-2xl">
-            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#a47b3f]">
+            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#c2410c]">
               Understand the support
             </span>
-            <h2 className="mt-3 font-display text-3xl font-black leading-tight text-[#203a30] sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-black leading-tight text-[#1e293b] sm:text-4xl">
               AHIDF financing, at a glance
             </h2>
-            <p className="mt-4 text-sm leading-7 text-[#66736a] sm:text-base">
+            <p className="mt-4 text-sm leading-7 text-[#64748b] sm:text-base">
               The scheme is designed to encourage investment in animal
               husbandry infrastructure. Assistance depends on the applicant,
               project and current scheme conditions.
@@ -533,15 +525,15 @@ export default function AhidfDetails() {
             {benefits.map(({ icon: Icon, title, description }) => (
               <article
                 key={title}
-                className="rounded-2xl border border-[#e7e3d9] bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-[#c5b17f] hover:shadow-lg"
+                className="rounded-2xl border border-[#e2e8f0] bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-[#ea580c] hover:shadow-lg"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f3efe3] text-[#846536]">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f8fafc] text-[#060b18]">
                   <Icon size={21} aria-hidden="true" />
                 </span>
-                <h3 className="mt-4 font-display text-base font-bold text-[#233b31]">
+                <h3 className="mt-4 font-display text-base font-bold text-[#1e293b]">
                   {title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#68756c]">
+                <p className="mt-2 text-sm leading-relaxed text-[#64748b]">
                   {description}
                 </p>
               </article>
@@ -550,16 +542,16 @@ export default function AhidfDetails() {
         </div>
       </section>
 
-      <section className="border-y border-[#e9e4d8] bg-[#f3f1e9] px-6 py-16 sm:py-20">
+      <section className="border-y border-[#e2e8f0] bg-[#f8fafc] px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="mb-10 max-w-2xl">
-            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#a47b3f]">
+            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#c2410c]">
               Eligible project areas
             </span>
-            <h2 className="mt-3 font-display text-3xl font-black leading-tight text-[#203a30] sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-black leading-tight text-[#1e293b] sm:text-4xl">
               What can AHIDF support?
             </h2>
-            <p className="mt-4 text-sm leading-7 text-[#66736a] sm:text-base">
+            <p className="mt-4 text-sm leading-7 text-[#64748b] sm:text-base">
               Project categories include infrastructure for processing,
               production, animal health and resource recovery, subject to
               scheme eligibility.
@@ -569,9 +561,9 @@ export default function AhidfDetails() {
             {projectAreas.map(({ icon: Icon, label }) => (
               <li
                 key={label}
-                className="flex items-center gap-3 rounded-xl border border-[#e4dfd2] bg-white px-4 py-4 text-sm font-semibold text-[#34493d] shadow-sm"
+                className="flex items-center gap-3 rounded-xl border border-[#e2e8f0] bg-white px-4 py-4 text-sm font-semibold text-[#334155] shadow-sm"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#edf2e8] text-[#38614a]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#f8fafc] text-[#060b18]">
                   <Icon size={18} aria-hidden="true" />
                 </span>
                 {label}
@@ -581,16 +573,16 @@ export default function AhidfDetails() {
         </div>
       </section>
 
-      <section className="px-6 py-16 sm:py-20">
+      <section className="px-6 py-16 sm:py-20 bg-[linear-gradient(135deg,_rgb(9,_30,_66)_0%,_rgb(14,_45,_99)_45%,_rgb(7,_23,_51)_100%)]">
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto mb-11 max-w-2xl text-center">
-            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#a47b3f]">
+            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#c2410c]">
               Your next steps
             </span>
-            <h2 className="mt-3 font-display text-3xl font-black leading-tight text-[#203a30] sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-black leading-tight text-white sm:text-4xl">
               From project idea to scheme enquiry
             </h2>
-            <p className="mt-4 text-sm leading-7 text-[#66736a] sm:text-base">
+            <p className="mt-4 text-sm leading-7 text-[#64748b] sm:text-base">
               Get practical guidance to understand the requirements before
               applying through the relevant lending channel.
             </p>
@@ -599,15 +591,15 @@ export default function AhidfDetails() {
             {steps.map(({ number, title, description }) => (
               <article
                 key={number}
-                className="relative rounded-2xl border border-[#e7e3d9] bg-white p-6 shadow-sm"
+                className="relative rounded-2xl border border-[#e2e8f0] bg-white p-6 shadow-sm"
               >
-                <span className="font-display text-sm font-black tracking-[0.16em] text-[#b08a4d]">
+                <span className="font-display text-sm font-black tracking-[0.16em] text-[#c2410c]">
                   STEP {number}
                 </span>
-                <h3 className="mt-4 font-display text-xl font-bold text-[#233b31]">
+                <h3 className="mt-4 font-display text-xl font-bold text-[#1e293b]">
                   {title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#68756c]">
+                <p className="mt-2 text-sm leading-relaxed text-[#64748b]">
                   {description}
                 </p>
               </article>
@@ -616,16 +608,16 @@ export default function AhidfDetails() {
         </div>
       </section>
 
-      <section className="border-t border-[#e7e3d9] bg-white/70 px-6 py-16">
+      <section className="border-t border-[#e2e8f0] bg-white/70 px-6 py-16">
         <div className="mx-auto max-w-4xl">
           <div className="mb-10 text-center">
-            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#a47b3f]">
+            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#c2410c]">
               AHIDF scheme guidance
             </span>
-            <h2 className="mt-3 font-display text-3xl font-black text-[#203a30] sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-black text-[#1e293b] sm:text-4xl">
               Frequently asked questions
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#66736a]">
+            <p className="mt-3 text-sm leading-relaxed text-[#64748b]">
               Common questions about AHIDF project finance, eligibility and
               interest support.
             </p>
@@ -639,8 +631,8 @@ export default function AhidfDetails() {
               return (
                 <div
                   key={question}
-                  className={`overflow-hidden rounded-xl border border-[#e7e3d9] bg-white shadow-sm transition ${
-                    isOpen ? "ring-2 ring-[#b89a5c]/60" : ""
+                  className={`overflow-hidden rounded-xl border border-[#e2e8f0] bg-white shadow-sm transition ${
+                    isOpen ? "ring-2 ring-[#ea580c]/60" : ""
                   }`}
                 >
                   <button
@@ -650,12 +642,12 @@ export default function AhidfDetails() {
                     aria-controls={answerId}
                     onClick={() => setOpenFaq(isOpen ? -1 : index)}
                   >
-                    <span className="text-sm font-bold text-[#253c32] sm:text-base">
+                    <span className="text-sm font-bold text-[#1e293b] sm:text-base">
                       {question}
                     </span>
                     <ChevronDown
                       size={18}
-                      className={`shrink-0 text-[#98743d] transition-transform duration-300 ${
+                      className={`shrink-0 text-[#c2410c] transition-transform duration-300 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                       aria-hidden="true"
@@ -668,7 +660,7 @@ export default function AhidfDetails() {
                       isOpen ? "max-h-60 px-5 pb-5" : "max-h-0"
                     }`}
                   >
-                    <p className="text-sm leading-relaxed text-[#68756c]">
+                    <p className="text-sm leading-relaxed text-[#64748b]">
                       {answer}
                     </p>
                   </div>
@@ -681,43 +673,43 @@ export default function AhidfDetails() {
 
       <section
         id="enquiry"
-        className="scroll-mt-24 border-t border-[#e7e3d9] bg-[#f7f5ee] px-6 py-16 sm:py-20"
+        className="scroll-mt-24 border-t border-[#e2e8f0] bg-[#f1f5f9] px-6 py-16 sm:py-20"
       >
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:pt-3">
-            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#a47b3f]">
+            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#c2410c]">
               AHIDF enquiry
             </span>
-            <h2 className="mt-3 font-display text-3xl font-black leading-tight text-[#203a30] sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-black leading-tight text-[#1e293b] sm:text-4xl">
               Interested in AHIDF?
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#66736a] sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-[#64748b] sm:text-base">
               Share a few details about your project. Our team can help you
               understand scheme fit, information requirements and next steps.
             </p>
             <Link
               to="/government-schemes"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#38614a] transition hover:text-[#173f34]"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#060b18] transition hover:text-[#060b18]"
             >
               <ArrowLeft size={15} aria-hidden="true" />
               Explore other government schemes
             </Link>
           </div>
 
-          <div className="rounded-3xl border border-[#e3dfd4] bg-white p-5 shadow-xl shadow-[#293e31]/5 sm:p-8">
+          <div className="rounded-3xl border border-[#e2e8f0] bg-white p-5 shadow-xl shadow-[#0f172a]/5 sm:p-8">
             {status === "success" ? (
               <div
                 className="flex min-h-72 flex-col items-center justify-center text-center"
                 role="status"
                 aria-live="polite"
               >
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#edf4eb] text-[#38614a]">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#f8fafc] text-[#060b18]">
                   <CheckCircle2 size={30} aria-hidden="true" />
                 </span>
-                <h3 className="mt-5 font-display text-xl font-bold text-[#203a30]">
+                <h3 className="mt-5 font-display text-xl font-bold text-[#1e293b]">
                   Enquiry received
                 </h3>
-                <p className="mt-2 max-w-md text-sm leading-relaxed text-[#66736a]">
+                <p className="mt-2 max-w-md text-sm leading-relaxed text-[#64748b]">
                   {feedback}
                 </p>
                 <button
@@ -726,18 +718,18 @@ export default function AhidfDetails() {
                     setStatus("idle");
                     setFeedback("");
                   }}
-                  className="mt-5 text-sm font-bold text-[#38614a] underline underline-offset-4"
+                  className="mt-5 text-sm font-bold text-[#060b18] underline underline-offset-4"
                 >
                   Submit another enquiry
                 </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#edf0eb] pb-4">
-                  <h3 className="font-display text-lg font-bold text-[#203a30]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2e8f0] pb-4">
+                  <h3 className="font-display text-lg font-bold text-[#1e293b]">
                     AHIDF Project Enquiry
                   </h3>
-                  <p className="text-xs text-[#68756c]">
+                  <p className="text-xs text-[#64748b]">
                     <span className="font-bold text-rose-600">*</span> Name and
                     mobile required · Other fields optional
                   </p>
@@ -761,7 +753,7 @@ export default function AhidfDetails() {
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="ahidf-phone"
-                      className="mb-1.5 block text-sm font-bold text-[#34483c]"
+                      className="mb-1.5 block text-sm font-bold text-[#334155]"
                     >
                       Mobile Number <span className="text-rose-600">*</span>
                     </label>
@@ -781,7 +773,7 @@ export default function AhidfDetails() {
                     />
                     <p
                       id="ahidf-phone-help"
-                      className="mt-1.5 text-xs text-[#78847c]"
+                      className="mt-1.5 text-xs text-[#64748b]"
                     >
                       Enter a 10-digit Indian mobile number; +91 is optional.
                     </p>
@@ -799,7 +791,7 @@ export default function AhidfDetails() {
                   <div>
                     <label
                       htmlFor="ahidf-name"
-                      className="mb-1.5 block text-sm font-bold text-[#34483c]"
+                      className="mb-1.5 block text-sm font-bold text-[#334155]"
                     >
                       Full Name <span className="text-rose-600">*</span>
                     </label>
@@ -832,10 +824,10 @@ export default function AhidfDetails() {
                   <div>
                     <label
                       htmlFor="ahidf-email"
-                      className="mb-1.5 block text-sm font-bold text-[#34483c]"
+                      className="mb-1.5 block text-sm font-bold text-[#334155]"
                     >
                       Email Address{" "}
-                      <span className="font-normal text-[#78847c]">
+                      <span className="font-normal text-[#64748b]">
                         (Optional)
                       </span>
                     </label>
@@ -867,10 +859,10 @@ export default function AhidfDetails() {
                   <div>
                     <label
                       htmlFor="ahidf-business"
-                      className="mb-1.5 block text-sm font-bold text-[#34483c]"
+                      className="mb-1.5 block text-sm font-bold text-[#334155]"
                     >
                       Business / Enterprise Name{" "}
-                      <span className="font-normal text-[#78847c]">
+                      <span className="font-normal text-[#64748b]">
                         (Optional)
                       </span>
                     </label>
@@ -888,10 +880,10 @@ export default function AhidfDetails() {
                   <div>
                     <label
                       htmlFor="ahidf-project-cost"
-                      className="mb-1.5 block text-sm font-bold text-[#34483c]"
+                      className="mb-1.5 block text-sm font-bold text-[#334155]"
                     >
                       Estimated Project Cost{" "}
-                      <span className="font-normal text-[#78847c]">
+                      <span className="font-normal text-[#64748b]">
                         (Optional)
                       </span>
                     </label>
@@ -909,9 +901,9 @@ export default function AhidfDetails() {
                   <div>
                     <label
                       htmlFor="ahidf-state"
-                      className="mb-1.5 block text-sm font-bold text-[#34483c]"
+                      className="mb-1.5 block text-sm font-bold text-[#334155]"
                     >
-                      State <span className="font-normal text-[#78847c]">(Optional)</span>
+                      State <span className="font-normal text-[#64748b]">(Optional)</span>
                     </label>
                     <input
                       id="ahidf-state"
@@ -927,9 +919,9 @@ export default function AhidfDetails() {
                   <div>
                     <label
                       htmlFor="ahidf-city"
-                      className="mb-1.5 block text-sm font-bold text-[#34483c]"
+                      className="mb-1.5 block text-sm font-bold text-[#334155]"
                     >
-                      City <span className="font-normal text-[#78847c]">(Optional)</span>
+                      City <span className="font-normal text-[#64748b]">(Optional)</span>
                     </label>
                     <input
                       id="ahidf-city"
@@ -945,10 +937,10 @@ export default function AhidfDetails() {
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="ahidf-project-description"
-                      className="mb-1.5 block text-sm font-bold text-[#34483c]"
+                      className="mb-1.5 block text-sm font-bold text-[#334155]"
                     >
                       Tell Us About Your Project{" "}
-                      <span className="font-normal text-[#78847c]">
+                      <span className="font-normal text-[#64748b]">
                         (Optional)
                       </span>
                     </label>
@@ -966,7 +958,7 @@ export default function AhidfDetails() {
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#24543f] px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-[#24543f]/15 transition hover:bg-[#173f34] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-green-600 px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-[#060b18]/15 transition hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {status === "loading" ? (
                     <>
@@ -984,7 +976,7 @@ export default function AhidfDetails() {
                     </>
                   )}
                 </button>
-                <p className="text-center text-xs leading-relaxed text-[#78847c]">
+                <p className="text-center text-xs leading-relaxed text-[#64748b]">
                   We’ll use your details to respond to this enquiry.
                 </p>
               </form>
@@ -996,7 +988,7 @@ export default function AhidfDetails() {
       {!isEnquiryVisible && (
         <a
           href="#enquiry"
-          className="fixed bottom-6 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#24543f] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#173f34]/25 transition hover:bg-[#173f34] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a47b3f] motion-reduce:transition-none"
+          className="fixed bottom-6 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-green-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#060b18]/25 transition hover:bg-green-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ea580c] motion-reduce:transition-none"
         >
           Know more
         </a>

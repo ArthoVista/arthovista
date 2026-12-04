@@ -107,7 +107,7 @@ const sectorOptions = [
 ];
 
 const inputClassName =
-  "w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-[#172033] placeholder:text-slate-400 shadow-sm transition focus:border-[#6254D9] focus:outline-none focus:ring-2 focus:ring-[#6254D9]/20";
+  "w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-[#172033] placeholder:text-slate-400 shadow-sm transition focus:border-[#060b18] focus:outline-none focus:ring-2 focus:ring-[#060b18]/20";
 
 function isValidIndianMobile(value) {
   const compactNumber = value.trim().replace(/[\s()-]/g, "");
@@ -205,14 +205,14 @@ function SectionHeading({ eyebrow, title, description, light = false }) {
     <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-14">
       <span
         className={`text-xs font-extrabold uppercase tracking-[0.18em] ${
-          light ? "text-[#B9B2FF]" : "text-[#6254D9]"
+          light ? "text-[#bbf7d0]" : "text-[#060b18]"
         }`}
       >
         {eyebrow}
       </span>
       <h2
         className={`mt-3 font-display text-3xl font-black leading-tight sm:text-4xl ${
-          light ? "text-white" : "text-[#111C3A]"
+          light ? "text-white" : "text-[#0d172e]"
         }`}
       >
         {title}
@@ -396,16 +396,16 @@ export default function StartupIndiaDetails() {
       </script>
 
       <section
-        className="relative isolate overflow-hidden border-b border-white/10 bg-[#111C3A] bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 text-white sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
+        className="relative isolate overflow-hidden border-b border-white/10 bg-[#0d172e] bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 text-white sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
         style={{
           backgroundImage:
-            "linear-gradient(120deg, rgba(17,28,58,0.94), rgba(57,53,141,0.82), rgba(98,84,217,0.65)), url('/startup_bg.webp')",
+            "linear-gradient(120deg, rgba(10, 10, 10, 0.63), rgba(35, 35, 38, 0.45), rgba(55, 55, 58, 0.25)), url('/startup_bg.webp')",
           backgroundPosition: "center",
           backgroundSize: "cover",
         }}
       >
         <div
-          className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#8B7CF6]/20 blur-3xl"
+          className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#22c55e]/20 blur-3xl"
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-6xl">
@@ -421,11 +421,11 @@ export default function StartupIndiaDetails() {
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-white shadow-sm backdrop-blur-md sm:text-xs">
                 <BadgeCheck size={15} aria-hidden="true" />
-                Startup India <span className="text-[#B9B2FF]">|</span> DPIIT recognised
+                Startup India <span className="text-[#bbf7d0]">|</span> DPIIT recognised
               </span>
               <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.4rem,4.2vw,3.75rem)] font-black leading-[1.06] tracking-tight text-white">
                 Turn Your Innovative Idea Into a{" "}
-                <span className="bg-gradient-to-r from-[#B9B2FF] to-white bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#bbf7d0] to-white bg-clip-text text-orange-500">
                   Funded Startup
                 </span>
               </h1>
@@ -438,7 +438,7 @@ export default function StartupIndiaDetails() {
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <a
                   href="#enquiry"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#6254D9] to-[#8B7CF6] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#6254D9]/30 transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-green-600 to-green-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#060b18]/30 transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   Check Your Eligibility
                   <ArrowRight size={17} aria-hidden="true" />
@@ -455,7 +455,7 @@ export default function StartupIndiaDetails() {
                   <span key={item} className="inline-flex items-center gap-1.5">
                     <CheckCircle2
                       size={12}
-                      className="shrink-0 text-[#8B7CF6]"
+                      className="shrink-0 text-[#22c55e]"
                       aria-hidden="true"
                     />
                     {item}
@@ -481,21 +481,21 @@ export default function StartupIndiaDetails() {
                     "rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateZ(var(--lift, 0px))",
                   transformStyle: "preserve-3d",
                 }}
-                className="relative isolate overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-[#111C3A] via-[#22245E] to-[#6254D9] p-5 text-white shadow-[0_30px_70px_-24px_rgba(4,8,28,0.85),0_12px_30px_-16px_rgba(98,84,217,0.55)] transition-transform duration-150 ease-out motion-reduce:transition-none sm:p-6"
+                className="relative isolate overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-navy via-navy-mid to-green-900 p-5 text-white shadow-[0_30px_70px_-24px_rgba(6,11,24,0.85),0_12px_30px_-16px_rgba(34,197,94,0.55)] transition-transform duration-150 ease-out motion-reduce:transition-none sm:p-6"
               >
                 <div
                   className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full border border-white/10"
                   aria-hidden="true"
                 />
                 <div
-                  className="pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full bg-[#8B7CF6]/20 blur-3xl"
+                  className="pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full bg-[#22c55e]/20 blur-3xl"
                   aria-hidden="true"
                 />
                 <div
                   className="relative z-10"
                   style={{ transform: "translateZ(24px)", transformStyle: "preserve-3d" }}
                 >
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#C9C4FF]">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#f1f5f9]">
                     <Sparkles size={13} aria-hidden="true" />
                     Startup India benefits
                   </span>
@@ -505,10 +505,10 @@ export default function StartupIndiaDetails() {
 
                   <div className="mt-4 grid gap-3 sm:grid-cols-[1.05fr_0.95fr]">
                     <div className="rounded-2xl border border-white/15 bg-white/[0.08] p-3 shadow-lg shadow-black/10 backdrop-blur-md sm:p-4">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#6254D9] to-[#8B7CF6] text-white shadow-lg shadow-[#6254D9]/35">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#060b18] to-[#22c55e] text-white shadow-lg shadow-[#060b18]/35">
                         <CircleDollarSign size={18} aria-hidden="true" />
                       </span>
-                      <p className="mt-3 text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#C9C4FF]">
+                      <p className="mt-3 text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#f1f5f9]">
                         Up to funding
                       </p>
                       <p className="mt-1 font-display text-3xl font-black tracking-tight sm:text-4xl">
@@ -527,10 +527,10 @@ export default function StartupIndiaDetails() {
                     </div>
 
                     <div className="rounded-2xl border border-white/20 bg-white/[0.13] p-3 shadow-lg shadow-black/10 backdrop-blur-xl sm:p-4">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#12B886]/15 text-[#73E4BE]">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#060b18]/15 text-[#bbf7d0]">
                         <ReceiptText size={18} aria-hidden="true" />
                       </span>
-                      <p className="mt-3 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#C9C4FF]">
+                      <p className="mt-3 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#f1f5f9]">
                         Section 80-IAC
                       </p>
                       <p className="mt-1 font-display text-xl font-black leading-tight sm:text-2xl">
@@ -584,23 +584,23 @@ export default function StartupIndiaDetails() {
               ].map(({ icon: Icon, title, text }) => (
                 <article
                   key={title}
-                  className="flex gap-4 rounded-2xl border border-[#E6E8F0] bg-[#F8FAFC] p-5"
+                  className="flex gap-4 rounded-2xl border border-[#e2e8f0] bg-[#F8FAFC] p-5"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F3F1FF] text-[#6254D9]">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f8fafc] text-[#060b18]">
                     <Icon size={21} aria-hidden="true" />
                   </span>
                   <div>
-                    <h3 className="font-bold text-[#111C3A]">{title}</h3>
+                    <h3 className="font-bold text-[#0d172e]">{title}</h3>
                     <p className="mt-1.5 text-sm leading-6 text-[#64748B]">{text}</p>
                   </div>
                 </article>
               ))}
             </div>
-            <aside className="rounded-3xl border border-[#E6E8F0] bg-gradient-to-br from-white to-[#F3F1FF] p-6 shadow-sm sm:p-8">
-              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#6254D9]">
+            <aside className="rounded-3xl border border-[#e2e8f0] bg-gradient-to-br from-white to-[#f8fafc] p-6 shadow-sm sm:p-8">
+              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#060b18]">
                 Recognition is not funding approval
               </p>
-              <h3 className="mt-3 font-display text-2xl font-black text-[#111C3A]">
+              <h3 className="mt-3 font-display text-2xl font-black text-[#0d172e]">
                 DPIIT recognition and SISFS are separate steps.
               </h3>
               <p className="mt-3 text-sm leading-6 text-[#64748B]">
@@ -617,10 +617,10 @@ export default function StartupIndiaDetails() {
 
       <section
         id="process"
-        className="scroll-mt-24 relative isolate overflow-hidden bg-gradient-to-br from-[#111C3A] via-[#27255E] to-[#40369B] px-6 py-16 sm:py-20"
+        className="scroll-mt-24 relative isolate overflow-hidden bg-[linear-gradient(135deg,_rgb(9,_30,_66)_0%,_rgb(14,_45,_99)_45%,_rgb(7,_23,_51)_100%)] px-6 py-16 sm:py-20"
       >
         <div
-          className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[#8B7CF6]/15 blur-3xl"
+          className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[#22c55e]/15 blur-3xl"
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-6xl">
@@ -637,10 +637,10 @@ export default function StartupIndiaDetails() {
                 className="relative rounded-2xl border border-white/15 bg-white/[0.08] p-5 text-white shadow-lg shadow-black/10 backdrop-blur-sm"
               >
                 <div className="flex items-center justify-between">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#6254D9] to-[#8B7CF6] text-white">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#060b18] to-[#22c55e] text-white">
                     <Icon size={22} aria-hidden="true" />
                   </span>
-                  <span className="text-sm font-black tracking-[0.15em] text-[#B9B2FF]">
+                  <span className="text-sm font-black tracking-[0.15em] text-[#bbf7d0]">
                     STEP 0{index + 1}
                   </span>
                 </div>
@@ -675,8 +675,8 @@ export default function StartupIndiaDetails() {
                   key={question}
                   className={`overflow-hidden rounded-2xl border bg-white shadow-sm transition ${
                     isOpen
-                      ? "border-[#8B7CF6]/50 ring-2 ring-[#8B7CF6]/15"
-                      : "border-[#E6E8F0]"
+                      ? "border-[#22c55e]/50 ring-2 ring-[#22c55e]/15"
+                      : "border-[#e2e8f0]"
                   }`}
                 >
                   <button
@@ -686,12 +686,12 @@ export default function StartupIndiaDetails() {
                     aria-controls={answerId}
                     onClick={() => setOpenFaq(isOpen ? -1 : index)}
                   >
-                    <span className="text-sm font-bold text-[#111C3A] sm:text-base">
+                    <span className="text-sm font-bold text-[#0d172e] sm:text-base">
                       {question}
                     </span>
                     <ChevronDown
                       size={19}
-                      className={`shrink-0 text-[#6254D9] transition-transform ${
+                      className={`shrink-0 text-[#060b18] transition-transform ${
                         isOpen ? "rotate-180" : ""
                       }`}
                       aria-hidden="true"
@@ -699,7 +699,7 @@ export default function StartupIndiaDetails() {
                   </button>
                   {isOpen && (
                     <div id={answerId} className="px-5 pb-5">
-                      <p className="border-t border-[#E6E8F0] pt-4 text-sm leading-6 text-[#64748B]">
+                      <p className="border-t border-[#e2e8f0] pt-4 text-sm leading-6 text-[#64748B]">
                         {answer}
                       </p>
                     </div>
@@ -714,10 +714,10 @@ export default function StartupIndiaDetails() {
       <section id="enquiry" className="scroll-mt-24 bg-[#F8FAFC] px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:pt-3">
-            <span className="text-xs font-extrabold uppercase tracking-[0.17em] text-[#6254D9]">
+            <span className="text-xs font-extrabold uppercase tracking-[0.17em] text-[#060b18]">
               Startup advisory enquiry
             </span>
-            <h2 className="mt-3 font-display text-3xl font-black leading-tight text-[#111C3A] sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-black leading-tight text-[#0d172e] sm:text-4xl">
               Let&apos;s Take Your Startup to the Next Level
             </h2>
             <p className="mt-4 text-sm leading-7 text-[#64748B]">
@@ -732,7 +732,7 @@ export default function StartupIndiaDetails() {
                 [Check, "Application guidance"],
               ].map(([Icon, text]) => (
                 <div key={text} className="flex items-center gap-3 text-sm font-semibold text-[#334155]">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#12B886]/10 text-[#12B886]">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#060b18]/10 text-[#060b18]">
                     <Icon size={15} aria-hidden="true" />
                   </span>
                   {text}
@@ -749,13 +749,13 @@ export default function StartupIndiaDetails() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-[#E6E8F0] bg-white p-5 shadow-[0_25px_70px_-45px_rgba(17,28,58,0.4)] sm:p-8">
+          <div className="rounded-3xl border border-[#e2e8f0] bg-white p-5 shadow-[0_25px_70px_-45px_rgba(17,28,58,0.4)] sm:p-8">
             {status === "success" ? (
               <div className="py-10 text-center" role="status">
-                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#12B886]/10 text-[#12B886]">
+                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#060b18]/10 text-[#060b18]">
                   <CheckCircle2 size={30} aria-hidden="true" />
                 </span>
-                <h3 className="mt-5 font-display text-2xl font-black text-[#111C3A]">
+                <h3 className="mt-5 font-display text-2xl font-black text-[#0d172e]">
                   Enquiry received
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-[#64748B]">{feedback}</p>
@@ -765,7 +765,7 @@ export default function StartupIndiaDetails() {
                     setStatus("idle");
                     setFeedback("");
                   }}
-                  className="mt-5 text-sm font-bold text-[#6254D9] underline underline-offset-4"
+                  className="mt-5 text-sm font-bold text-[#060b18] underline underline-offset-4"
                 >
                   Submit another enquiry
                 </button>
@@ -773,7 +773,7 @@ export default function StartupIndiaDetails() {
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
-                  <h3 className="font-display text-lg font-bold text-[#111C3A]">
+                  <h3 className="font-display text-lg font-bold text-[#0d172e]">
                     Request a Startup Assessment
                   </h3>
                   <p className="text-xs text-[#64748B]">
@@ -902,7 +902,7 @@ export default function StartupIndiaDetails() {
                       type="checkbox"
                       checked={formData.consent}
                       onChange={updateField("consent")}
-                      className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-[#6254D9]"
+                      className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-[#060b18]"
                       aria-invalid={Boolean(errors.consent)}
                     />
                     <span>
@@ -910,7 +910,7 @@ export default function StartupIndiaDetails() {
                       to my enquiry. Please review our{" "}
                       <Link
                         to="/privacy-policy"
-                        className="font-bold text-[#6254D9] underline underline-offset-2"
+                        className="font-bold text-[#060b18] underline underline-offset-2"
                       >
                         Privacy Policy
                       </Link>
@@ -928,7 +928,7 @@ export default function StartupIndiaDetails() {
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#6254D9] to-[#8B7CF6] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#6254D9]/20 transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6254D9] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-green-600 to-green-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#060b18]/20 transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#060b18] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {status === "loading" ? (
                     <>
@@ -955,7 +955,7 @@ export default function StartupIndiaDetails() {
       {!isEnquiryVisible && (
         <a
           href="#enquiry"
-          className="fixed bottom-6 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-purple-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-purple-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600 motion-reduce:transition-none"
+          className="fixed bottom-6 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-green-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-green-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 motion-reduce:transition-none"
         >
           Know more
         </a>

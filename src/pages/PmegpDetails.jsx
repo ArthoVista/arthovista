@@ -87,7 +87,7 @@ const pmegpFaqs = [
 ];
 
 const inputClassName =
-  "w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/15";
+  "w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15";
 
 const pageSchema = {
   "@context": "https://schema.org",
@@ -238,10 +238,10 @@ function ProcessStepCard({ step, index, isVisible }) {
       style={{ transitionDelay: `${index * 150}ms` }}
     >
       <span
-        className={`relative z-10 flex h-16 w-16 flex-col items-center justify-center rounded-full border border-white/70 bg-gradient-to-br from-white to-teal-100 text-teal-800 transition-all duration-500 group-hover:scale-105 motion-reduce:transition-none lg:h-20 lg:w-20 ${
+        className={`relative z-10 flex h-16 w-16 flex-col items-center justify-center rounded-full border border-white/70 bg-gradient-to-br from-white to-green-100 text-navy-mid transition-all duration-500 group-hover:scale-105 motion-reduce:transition-none lg:h-20 lg:w-20 ${
           isVisible
-            ? "shadow-[0_0_0_8px_rgba(45,212,191,0.12),0_0_28px_rgba(45,212,191,0.24)]"
-            : "shadow-lg shadow-teal-950/20"
+            ? "shadow-[0_0_0_8px_rgba(34,197,94,0.12),0_0_28px_rgba(34,197,94,0.24)]"
+            : "shadow-lg shadow-navy/20"
         }`}
         style={{ transitionDelay: `${index * 150}ms` }}
         aria-hidden="true"
@@ -262,9 +262,9 @@ function ProcessStepCard({ step, index, isVisible }) {
             "rotateX(var(--card-rotate-x, 0deg)) rotateY(var(--card-rotate-y, 0deg)) translateZ(var(--card-elevation, 0px))",
           transformStyle: "preserve-3d",
         }}
-        className="rounded-2xl border border-white/60 bg-white/[0.97] p-5 shadow-[0_18px_40px_-24px_rgba(2,44,34,0.7)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:border-teal-200 group-hover:shadow-[0_24px_48px_-20px_rgba(2,44,34,0.75)] motion-reduce:transition-none sm:p-6 lg:mt-8 lg:w-[calc(100%-2rem)] lg:flex-1"
+        className="rounded-2xl border border-white/60 bg-white/[0.97] p-5 shadow-[0_18px_40px_-24px_rgba(2,44,34,0.7)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:border-green-200 group-hover:shadow-[0_24px_48px_-20px_rgba(2,44,34,0.75)] motion-reduce:transition-none sm:p-6 lg:mt-8 lg:w-[calc(100%-2rem)] lg:flex-1"
       >
-        <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-teal-700">
+        <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-navy">
           Step 0{index + 1}
         </p>
         <h3 className="mt-2 font-display text-base font-bold leading-snug text-slate-900 sm:text-lg">
@@ -313,16 +313,16 @@ function PmegpTimeline() {
     <section
       ref={timelineRef}
       aria-labelledby="pmegp-journey-title"
-      className="relative isolate overflow-hidden border-y border-teal-700 bg-gradient-to-br from-teal-800 via-teal-700 to-teal-800 px-6 py-16 sm:py-20"
+      className="relative isolate overflow-hidden border-y border-navy-mid bg-[linear-gradient(135deg,_rgb(9,_30,_66)_0%,_rgb(14,_45,_99)_45%,_rgb(7,_23,_51)_100%)] px-6 py-16 sm:py-20"
     >
       <div
-        className="pointer-events-none absolute -right-32 -top-36 h-96 w-96 rounded-full bg-teal-300/10 blur-3xl"
+        className="pointer-events-none absolute -right-32 -top-36 h-96 w-96 rounded-full bg-green-200/10 blur-3xl"
         aria-hidden="true"
       />
       <div className="relative mx-auto max-w-6xl">
         <div className="mb-12 text-center sm:mb-14">
-          <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-teal-100 sm:text-sm">
-            <span className="h-0.5 w-6 rounded-full bg-teal-200" aria-hidden="true" />
+          <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-green-100 sm:text-sm">
+            <span className="h-0.5 w-6 rounded-full bg-green-100" aria-hidden="true" />
             How It Works
           </span>
           <h2
@@ -331,18 +331,18 @@ function PmegpTimeline() {
           >
             Your Journey to Business Funding
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-teal-50/90 sm:text-base">
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-green-50/90 sm:text-base">
             Three simple steps to explore PMEGP support.
           </p>
         </div>
 
         <div className="relative">
           <span
-            className="pointer-events-none absolute bottom-8 left-8 top-8 z-0 w-px bg-teal-100/25 lg:bottom-auto lg:left-[16.666%] lg:right-[16.666%] lg:top-10 lg:h-0.5 lg:w-auto"
+            className="pointer-events-none absolute bottom-8 left-8 top-8 z-0 w-px bg-green-50/25 lg:bottom-auto lg:left-[16.666%] lg:right-[16.666%] lg:top-10 lg:h-0.5 lg:w-auto"
             aria-hidden="true"
           >
             <span
-              className={`block h-full w-full origin-top bg-gradient-to-b from-teal-200 via-emerald-200 to-teal-200 transition-transform duration-1000 ease-out motion-reduce:scale-y-100 motion-reduce:scale-x-100 lg:origin-left ${
+              className={`block h-full w-full origin-top bg-gradient-to-b from-green-200 via-emerald-200 to-green-200 transition-transform duration-1000 ease-out motion-reduce:scale-y-100 motion-reduce:scale-x-100 lg:origin-left ${
                 isVisible
                   ? "scale-y-100 lg:scale-x-100"
                   : "scale-y-0 lg:scale-y-100 lg:scale-x-0"
@@ -502,22 +502,22 @@ export default function PmegpDetails() {
       </script>
 
       <section
-        className="relative isolate overflow-hidden border-b border-slate-200 bg-teal-50 px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
+        className="relative isolate overflow-hidden border-b border-slate-200 bg-slate-50 px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
         style={{
           backgroundImage:
-            "linear-gradient(135deg, rgba(240, 253, 250, 0.62), rgba(255, 255, 255, 0.58), rgba(239, 246, 255, 0.62)), url('/pmegp_bg.webp')",
+            "linear-gradient(120deg, rgba(44, 42, 42, 0.68), rgba(35, 35, 38, 0.68), rgba(55, 55, 58, 0.25)), url('/pmegp_bg.webp')",
           backgroundPosition: "center",
           backgroundSize: "cover",
         }}
       >
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="absolute -right-28 -top-28 h-96 w-96 rounded-full bg-teal-300/20 blur-3xl" />
-          <div className="absolute -bottom-40 left-1/4 h-80 w-80 rounded-full bg-blue-200/20 blur-3xl" />
+          <div className="absolute -right-28 -top-28 h-96 w-96 rounded-full bg-green-200/20 blur-3xl" />
+          <div className="absolute -bottom-40 left-1/4 h-80 w-80 rounded-full bg-green-100/20 blur-3xl" />
         </div>
         <div className="relative mx-auto max-w-6xl">
           <Link
             to="/government-schemes"
-            className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-slate-600 transition hover:text-teal-700"
+            className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-white transition hover:text-navy"
           >
             <ArrowLeft size={16} aria-hidden="true" />
             All government schemes
@@ -525,15 +525,15 @@ export default function PmegpDetails() {
 
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white/80 px-3.5 py-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-teal-800 shadow-sm sm:text-xs">
+              <span className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-white/80 px-3.5 py-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-navy-mid shadow-sm sm:text-xs">
                 <BadgeCheck size={15} aria-hidden="true" />
                 Government Business Loan Scheme
               </span>
-              <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.4rem,6vw,4.5rem)] font-black leading-[1.06] tracking-tight text-slate-950">
+              <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.4rem,6vw,4.5rem)] font-black leading-[1.06] tracking-tight text-white">
                 Start Your Business with{" "}
-                <span className="text-[var(--primary)]">PMEGP Support</span>
+                <span className="text-orange-600">PMEGP Support</span>
               </h1>
-              <p className="mt-5 max-w-xl text-sm leading-7 text-slate-600 sm:text-base sm:leading-8">
+              <p className="mt-5 max-w-xl text-sm leading-7 text-white/80 sm:text-base sm:leading-8">
                 PMEGP supports eligible entrepreneurs in establishing new
                 micro-enterprises through bank-linked financial assistance and
                 government subsidy, subject to applicable guidelines and lender
@@ -542,19 +542,19 @@ export default function PmegpDetails() {
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <a
                   href="#enquiry"
-                  className="btn-3d inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-700 to-teal-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-teal-800/20 transition hover:from-teal-800 hover:to-teal-700"
+                  className="btn-3d inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-green-600 to-green-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-navy/20 transition hover:from-green-700 hover:to-green-600"
                 >
                   Check Your Eligibility
                   <ArrowRight size={17} aria-hidden="true" />
                 </a>
                 <a
                   href="#benefits"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/80 px-6 py-3.5 text-sm font-bold text-slate-700 shadow-sm transition hover:border-teal-300 hover:bg-white hover:text-teal-800"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/80 px-6 py-3.5 text-sm font-bold text-slate-700 shadow-sm transition hover:border-green-300 hover:bg-white hover:text-navy-mid"
                 >
                   Explore Scheme Benefits
                 </a>
               </div>
-              <p className="mt-3 text-xs leading-relaxed text-slate-500">
+              <p className="mt-3 text-xs leading-relaxed text-white">
                 Share your details and our team will help you understand the
                 applicable next steps.
               </p>
@@ -573,7 +573,7 @@ export default function PmegpDetails() {
                     "rotateX(var(--card-rotate-x, 0deg)) rotateY(var(--card-rotate-y, 0deg)) translateZ(var(--card-elevation, 0px))",
                   transformStyle: "preserve-3d",
                 }}
-                className="relative isolate overflow-hidden rounded-3xl border border-teal-900/10 bg-gradient-to-br from-teal-900 via-teal-800 to-emerald-800 p-6 text-white shadow-[0_24px_50px_-16px_rgba(2,6,23,0.6),0_10px_24px_-12px_rgba(13,148,136,0.4)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:border-teal-100/40 group-hover:shadow-[0_42px_85px_-18px_rgba(2,6,23,0.78),0_22px_45px_-16px_rgba(13,148,136,0.58)] motion-reduce:transition-none sm:p-8"
+                className="relative isolate overflow-hidden rounded-3xl border border-navy/10 bg-gradient-to-br from-navy via-navy-mid to-green-800 p-6 text-white shadow-[0_24px_50px_-16px_rgba(2,6,23,0.6),0_10px_24px_-12px_rgba(34,197,94,0.4)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:border-green-100/40 group-hover:shadow-[0_42px_85px_-18px_rgba(2,6,23,0.78),0_22px_45px_-16px_rgba(34,197,94,0.58)] motion-reduce:transition-none sm:p-8"
               >
                 <div
                   className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full border border-white/10"
@@ -583,10 +583,10 @@ export default function PmegpDetails() {
                   className="relative"
                   style={{ transform: "translateZ(24px)", transformStyle: "preserve-3d" }}
                 >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-teal-100">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-green-100">
                     <Building2 size={25} aria-hidden="true" />
                   </span>
-                  <p className="mt-7 text-xs font-bold uppercase tracking-[0.18em] text-teal-100">
+                  <p className="mt-7 text-xs font-bold uppercase tracking-[0.18em] text-green-100">
                     Government Subsidy
                   </p>
                   <p className="mt-2 max-w-md font-display text-2xl font-bold leading-tight sm:text-3xl">
@@ -600,11 +600,11 @@ export default function PmegpDetails() {
                   </p>
                   <div className="mt-6 grid gap-3 border-t border-white/15 pt-5 sm:grid-cols-2">
                     <div className="flex items-center gap-2 text-sm font-semibold text-white/90">
-                      <CheckCircle2 size={17} className="shrink-0 text-teal-200" aria-hidden="true" />
+                      <CheckCircle2 size={17} className="shrink-0 text-green-200" aria-hidden="true" />
                       Financial assistance for eligible new businesses.
                     </div>
                     <div className="flex items-center gap-2 text-sm font-semibold text-white/90">
-                      <CheckCircle2 size={17} className="shrink-0 text-teal-200" aria-hidden="true" />
+                      <CheckCircle2 size={17} className="shrink-0 text-green-200" aria-hidden="true" />
                       Subsidy support subject to applicable government guidelines.
                     </div>
                   </div>
@@ -635,7 +635,7 @@ export default function PmegpDetails() {
                 key={title}
                 className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-50 text-navy">
                   <Icon size={21} aria-hidden="true" />
                 </span>
                 <h3 className="mt-4 font-display text-base font-bold text-slate-900">
@@ -661,7 +661,7 @@ export default function PmegpDetails() {
               Share your details and our team will help you understand the scheme
               and its application process.
             </p>
-            <div className="mt-6 rounded-2xl border border-teal-100 bg-teal-50/70 p-5">
+            <div className="mt-6 rounded-2xl border border-green-100 bg-slate-50/70 p-5">
               <p className="text-sm font-semibold leading-relaxed text-slate-800">
                 Scheme eligibility and assistance are subject to applicable
                 guidelines and lender assessment. Enquiry does not guarantee
@@ -670,7 +670,7 @@ export default function PmegpDetails() {
             </div>
             <Link
               to="/government-schemes"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-teal-700 transition hover:text-teal-900"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-navy transition hover:text-navy"
             >
               <ArrowLeft size={15} aria-hidden="true" />
               Explore other government schemes
@@ -699,7 +699,7 @@ export default function PmegpDetails() {
                     setStatus("idle");
                     setFeedback("");
                   }}
-                  className="mt-5 text-sm font-bold text-teal-700 underline underline-offset-4"
+                  className="mt-5 text-sm font-bold text-navy underline underline-offset-4"
                 >
                   Submit another enquiry
                 </button>
@@ -884,7 +884,7 @@ export default function PmegpDetails() {
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="btn-3d flex w-full items-center justify-center gap-2 rounded-xl bg-teal-700 px-6 py-3.5 text-sm font-bold text-white hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="btn-3d flex w-full items-center justify-center gap-2 rounded-xl bg-green-700 px-6 py-3.5 text-sm font-bold text-white hover:bg-navy-mid disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {status === "loading" ? (
                     <>
@@ -928,7 +928,7 @@ export default function PmegpDetails() {
                 <div
                   key={faq.q}
                   className={`overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs transition-all duration-300 ${
-                    isOpen ? "ring-2 ring-teal-500" : ""
+                    isOpen ? "ring-2 ring-green-500" : ""
                   }`}
                 >
                   <button
@@ -943,7 +943,7 @@ export default function PmegpDetails() {
                     </span>
                     <ChevronDown
                       size={18}
-                      className={`shrink-0 text-teal-600 transition-transform duration-300 ${
+                      className={`shrink-0 text-navy-mid transition-transform duration-300 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                       aria-hidden="true"
@@ -970,7 +970,7 @@ export default function PmegpDetails() {
       {!isEnquiryVisible && (
         <a
           href="#enquiry"
-          className="fixed bottom-6 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-teal-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-teal-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 motion-reduce:transition-none"
+          className="fixed bottom-6 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-green-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-green-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 motion-reduce:transition-none"
         >
           Know more
         </a>

@@ -100,7 +100,7 @@ const faqs = [
 ];
 
 const inputClassName =
-  "w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-600/15";
+  "w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15";
 
 const pageSchema = {
   "@context": "https://schema.org",
@@ -234,16 +234,16 @@ function HowItWorksTimeline() {
   return (
     <section
       aria-labelledby="mudra-journey-title"
-      className="relative isolate overflow-hidden border-y border-orange-800 bg-gradient-to-br from-orange-800 via-orange-700 to-orange-800 px-6 py-16 sm:py-20"
+      className="relative isolate overflow-hidden border-y border-navy-mid bg-[linear-gradient(135deg,_rgb(9,_30,_66)_0%,_rgb(14,_45,_99)_45%,_rgb(7,_23,_51)_100%)] px-6 py-16 sm:py-20"
     >
       <div
-        className="pointer-events-none absolute -right-32 -top-36 h-96 w-96 rounded-full bg-orange-300/10 blur-3xl"
+        className="pointer-events-none absolute -right-32 -top-36 h-96 w-96 rounded-full bg-green-200/10 blur-3xl"
         aria-hidden="true"
       />
       <div className="relative mx-auto max-w-6xl">
         <div className="mb-12 text-center sm:mb-14">
-          <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-orange-100 sm:text-sm">
-            <span className="h-0.5 w-6 rounded-full bg-orange-200" aria-hidden="true" />
+          <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-green-100 sm:text-sm">
+            <span className="h-0.5 w-6 rounded-full bg-green-100" aria-hidden="true" />
             How It Works
           </span>
           <h2
@@ -252,17 +252,17 @@ function HowItWorksTimeline() {
           >
             Your Journey to Business Funding
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-orange-50/90 sm:text-base">
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-green-50/90 sm:text-base">
             Three simple steps to understand your MUDRA enquiry.
           </p>
         </div>
 
         <div className="relative">
           <span
-            className="pointer-events-none absolute bottom-8 left-8 top-8 z-0 w-px bg-orange-100/25 lg:bottom-auto lg:left-[16.666%] lg:right-[16.666%] lg:top-10 lg:h-0.5 lg:w-auto"
+            className="pointer-events-none absolute bottom-8 left-8 top-8 z-0 w-px bg-green-50/25 lg:bottom-auto lg:left-[16.666%] lg:right-[16.666%] lg:top-10 lg:h-0.5 lg:w-auto"
             aria-hidden="true"
           >
-            <span className="block h-full w-full bg-gradient-to-b from-orange-200 via-amber-200 to-orange-200 lg:h-0.5" />
+            <span className="block h-full w-full bg-gradient-to-b from-green-200 via-orange-200 to-green-200 lg:h-0.5" />
           </span>
           <ol className="relative grid gap-6 lg:grid-cols-3 lg:gap-0">
             {journeySteps.map(({ number, icon: Icon, title, description }) => (
@@ -271,7 +271,7 @@ function HowItWorksTimeline() {
                 className="group relative z-10 grid grid-cols-[64px_minmax(0,1fr)] items-center gap-4 lg:flex lg:flex-col lg:items-center lg:gap-0"
               >
                 <span
-                  className="relative flex h-16 w-16 flex-col items-center justify-center rounded-full border border-white/70 bg-gradient-to-br from-white to-orange-100 text-orange-800 shadow-[0_0_0_8px_rgba(253,186,116,0.12),0_0_28px_rgba(253,186,116,0.24)] transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none lg:h-20 lg:w-20"
+                  className="relative flex h-16 w-16 flex-col items-center justify-center rounded-full border border-white/70 bg-gradient-to-br from-white to-green-100 text-navy-mid shadow-[0_0_0_8px_rgba(253,186,116,0.12),0_0_28px_rgba(253,186,116,0.24)] transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none lg:h-20 lg:w-20"
                   aria-hidden="true"
                 >
                   <Icon size={22} strokeWidth={2} className="mb-0.5" />
@@ -280,7 +280,7 @@ function HowItWorksTimeline() {
                   </span>
                 </span>
                 <article className="rounded-2xl border border-white/60 bg-white/[0.97] p-5 shadow-[0_18px_40px_-24px_rgba(67,20,7,0.7)] transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_24px_48px_-20px_rgba(67,20,7,0.75)] motion-reduce:transition-none sm:p-6 lg:mt-8 lg:w-[calc(100%-2rem)] lg:flex-1">
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-orange-700">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-navy">
                     Step {number}
                   </p>
                   <h3 className="mt-2 font-display text-base font-bold leading-snug text-slate-900 sm:text-lg">
@@ -442,20 +442,22 @@ export default function MudraDetails() {
       </script>
 
       <section
-        className="relative isolate overflow-hidden border-b border-orange-100 bg-orange-50/70 bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
+        className="relative isolate overflow-hidden border-b border-green-100 bg-slate-50/70 bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
         style={{
           backgroundImage:
-            "linear-gradient(110deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.76) 48%, rgba(255,247,237,0.58) 100%), url('/mudra_bg.webp')",
+            "linear-gradient(120deg, rgba(10, 10, 10, 0.65), rgba(35, 35, 38, 0.45), rgba(55, 55, 58, 0.25)), url('/mudra_bg.webp')",
+          backgroundPosition: "center",
+          backgroundSize: "cover",
         }}
       >
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="absolute -right-28 -top-28 h-96 w-96 rounded-full bg-orange-300/20 blur-3xl" />
-          <div className="absolute -bottom-40 left-1/4 h-80 w-80 rounded-full bg-amber-200/20 blur-3xl" />
+          <div className="absolute -right-28 -top-28 h-96 w-96 rounded-full bg-green-200/20 blur-3xl" />
+          <div className="absolute -bottom-40 left-1/4 h-80 w-80 rounded-full bg-orange-200/20 blur-3xl" />
         </div>
         <div className="relative mx-auto max-w-6xl">
           <Link
             to="/government-schemes"
-            className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-slate-600 transition hover:text-orange-700"
+            className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-white transition hover:text-navy"
           >
             <ArrowLeft size={16} aria-hidden="true" />
             All government schemes
@@ -463,34 +465,34 @@ export default function MudraDetails() {
 
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/80 px-3.5 py-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-orange-800 shadow-sm sm:text-xs">
+              <span className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-white/80 px-3.5 py-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-navy-mid shadow-sm sm:text-xs">
                 <BadgeCheck size={15} aria-hidden="true" />
                 Government Business Loan Scheme
               </span>
-              <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.5rem,6.5vw,4.75rem)] font-black leading-[1.06] tracking-tight text-slate-950">
+              <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.5rem,6.5vw,4.75rem)] font-black leading-[1.06] tracking-tight text-white">
                 Fuel Your Business Growth with{" "}
-                <span className="text-orange-600">MUDRA Loans</span>
+                <span className="text-orange-500">MUDRA Loans</span>
               </h1>
-              <p className="mt-5 max-w-xl text-sm leading-7 text-slate-600 sm:text-base sm:leading-8">
+              <p className="mt-5 max-w-xl text-sm leading-7 text-white sm:text-base sm:leading-8">
                 Access collateral-free business loans through Pradhan Mantri
                 MUDRA Yojana (PMMY) to start, expand or grow your micro-enterprise.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <a
                   href="#enquiry"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-orange-600 px-7 py-4 text-sm font-bold text-white shadow-lg shadow-orange-700/20 transition hover:bg-orange-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 sm:w-auto sm:text-base"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-green-600 px-7 py-4 text-sm font-bold text-white shadow-lg shadow-green-700/20 transition hover:bg-green-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 sm:w-auto sm:text-base"
                 >
                   Check Your Eligibility
                   <ArrowRight size={17} aria-hidden="true" />
                 </a>
                 <a
                   href="#benefits"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/85 px-7 py-4 text-sm font-bold text-slate-800 transition hover:border-orange-300 hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 sm:w-auto sm:text-base"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/85 px-7 py-4 text-sm font-bold text-slate-800 transition hover:border-green-300 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 sm:w-auto sm:text-base"
                 >
                   Explore Benefits
                 </a>
               </div>
-              <p className="mt-4 max-w-lg text-xs leading-relaxed text-slate-500">
+              <p className="mt-4 max-w-lg text-xs leading-relaxed text-white">
                 Eligibility and final loan terms are assessed by the lending
                 institution. An enquiry does not guarantee loan approval.
               </p>
@@ -509,14 +511,14 @@ export default function MudraDetails() {
                     "rotateX(var(--card-rotate-x, 0deg)) rotateY(var(--card-rotate-y, 0deg)) translateZ(var(--card-elevation, 0px))",
                   transformStyle: "preserve-3d",
                 }}
-                className="relative isolate overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-br from-slate-950 via-slate-900 to-orange-950 p-6 text-white shadow-[0_24px_50px_-16px_rgba(2,6,23,0.6),0_10px_24px_-12px_rgba(234,88,12,0.4)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:border-orange-100/40 group-hover:shadow-[0_42px_85px_-18px_rgba(2,6,23,0.78),0_22px_45px_-16px_rgba(234,88,12,0.58)] motion-reduce:transition-none sm:p-9"
+                className="relative isolate overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-br from-navy via-navy-mid to-navy p-6 text-white shadow-[0_24px_50px_-16px_rgba(2,6,23,0.6),0_10px_24px_-12px_rgba(234,88,12,0.4)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:border-green-100/40 group-hover:shadow-[0_42px_85px_-18px_rgba(2,6,23,0.78),0_22px_45px_-16px_rgba(234,88,12,0.58)] motion-reduce:transition-none sm:p-9"
               >
                 <div
                   className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full border border-white/10"
                   aria-hidden="true"
                 />
                 <div
-                  className="pointer-events-none absolute inset-0 z-[2] rounded-[inherit] border border-white/0 transition-colors duration-300 group-hover:border-orange-100/35 motion-reduce:transition-none"
+                  className="pointer-events-none absolute inset-0 z-[2] rounded-[inherit] border border-white/0 transition-colors duration-300 group-hover:border-green-100/35 motion-reduce:transition-none"
                   aria-hidden="true"
                 />
                 <div
@@ -524,19 +526,19 @@ export default function MudraDetails() {
                   style={{ transform: "translateZ(24px)", transformStyle: "preserve-3d" }}
                 >
                 <div className="flex items-center gap-3">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-orange-200/20 bg-orange-300/15 text-orange-200">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-green-200/20 bg-green-200/15 text-green-200">
                     <Banknote size={26} aria-hidden="true" />
                   </span>
-                  <span className="text-xs font-bold uppercase tracking-[0.14em] text-orange-100 sm:text-sm">
+                  <span className="text-xs font-bold uppercase tracking-[0.14em] text-green-100 sm:text-sm">
                     MUDRA Loan Support
                   </span>
                 </div>
-                <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-orange-100/80">
+                <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-green-100/80">
                   Eligible borrowers may access up to
                 </p>
                 <p className="mt-2 font-display text-[clamp(3.75rem,11vw,6.75rem)] font-black leading-[0.9] tracking-[-0.06em] text-white">
                   ₹20
-                  <span className="ml-3 text-[0.46em] tracking-[0.04em] text-orange-200">
+                  <span className="ml-3 text-[0.46em] tracking-[0.04em] text-green-200">
                     LAKH
                   </span>
                 </p>
@@ -550,7 +552,7 @@ export default function MudraDetails() {
                 <div className="mt-6 flex items-start gap-3 border-t border-white/15 pt-5">
                   <ShieldCheck
                     size={17}
-                    className="mt-0.5 shrink-0 text-orange-200"
+                    className="mt-0.5 shrink-0 text-green-200"
                     aria-hidden="true"
                   />
                   <p className="text-[11px] leading-relaxed text-white/70">
@@ -572,7 +574,7 @@ export default function MudraDetails() {
       <section id="benefits" className="scroll-mt-24 px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="mb-9 max-w-2xl">
-            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-orange-700">
+            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-navy">
               Key Benefits
             </span>
             <h2 className="mt-2 font-display text-3xl font-black text-slate-900 sm:text-4xl">
@@ -588,7 +590,7 @@ export default function MudraDetails() {
                 key={title}
                 className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-orange-700">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-50 text-navy">
                   <Icon size={21} aria-hidden="true" />
                 </span>
                 <h3 className="mt-4 font-display text-base font-bold text-slate-900">
@@ -608,7 +610,7 @@ export default function MudraDetails() {
       <section id="enquiry" className="scroll-mt-24 px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:pt-3">
-            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-orange-700">
+            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-navy">
               MUDRA Enquiry
             </span>
             <h2 className="mt-2 font-display text-3xl font-black leading-tight text-slate-900 sm:text-4xl">
@@ -618,15 +620,10 @@ export default function MudraDetails() {
               Share your contact details and our team will help you understand
               the MUDRA scheme and available financing options.
             </p>
-            <div className="mt-6 rounded-2xl border border-orange-100 bg-orange-50/70 p-5">
-              <p className="text-sm font-semibold leading-relaxed text-slate-800">
-                We can help explain the enquiry process. Only a lending
-                institution can assess your application and make a lending decision.
-              </p>
-            </div>
+            
             <Link
               to="/government-schemes"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-orange-700 transition hover:text-orange-900"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-navy transition hover:text-navy"
             >
               <ArrowLeft size={15} aria-hidden="true" />
               Explore other government schemes
@@ -655,7 +652,7 @@ export default function MudraDetails() {
                     setStatus("idle");
                     setFeedback("");
                   }}
-                  className="mt-5 text-sm font-bold text-orange-700 underline underline-offset-4"
+                  className="mt-5 text-sm font-bold text-navy underline underline-offset-4"
                 >
                   Submit another enquiry
                 </button>
@@ -849,7 +846,7 @@ export default function MudraDetails() {
                       onChange={updateField("consent")}
                       aria-invalid={Boolean(errors.consent)}
                       aria-describedby="mudra-consent-error"
-                      className="mt-1 h-4 w-4 shrink-0 accent-orange-600"
+                      className="mt-1 h-4 w-4 shrink-0 accent-green-600"
                     />
                     <span>
                       I consent to ArthoVista contacting me about this MUDRA enquiry.
@@ -866,7 +863,7 @@ export default function MudraDetails() {
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-orange-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-700/15 transition hover:bg-orange-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-green-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-green-700/15 transition hover:bg-green-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {status === "loading" ? (
                     <>
@@ -892,7 +889,7 @@ export default function MudraDetails() {
       <section className="border-t border-slate-200 bg-white/60 px-6 py-16">
         <div className="mx-auto max-w-4xl">
           <div className="mb-10 text-center">
-            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-orange-700">
+            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-navy">
               Scheme Guidance
             </span>
             <h2 className="mt-2 font-display text-3xl font-black text-slate-900 sm:text-4xl">
@@ -907,7 +904,7 @@ export default function MudraDetails() {
                 <div
                   key={question}
                   className={`overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs transition-all duration-300 ${
-                    isOpen ? "ring-2 ring-orange-500" : ""
+                    isOpen ? "ring-2 ring-green-500" : ""
                   }`}
                 >
                   <button
@@ -922,7 +919,7 @@ export default function MudraDetails() {
                     </span>
                     <ChevronDown
                       size={18}
-                      className={`shrink-0 text-orange-600 transition-transform duration-300 ${
+                      className={`shrink-0 text-navy-mid transition-transform duration-300 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                       aria-hidden="true"
@@ -946,7 +943,7 @@ export default function MudraDetails() {
           <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 text-center">
             <Link
               to="/loans"
-              className="text-sm font-bold text-orange-700 transition hover:text-orange-900"
+              className="text-sm font-bold text-navy transition hover:text-navy"
             >
               Explore business loans
             </Link>
@@ -957,7 +954,7 @@ export default function MudraDetails() {
       {!isEnquiryVisible && (
         <a
           href="#enquiry"
-          className="fixed bottom-6 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-orange-600 px-5 py-3 text-sm font-bold text-white shadow-[0_6px_18px_rgba(13,148,136,0.28)] transition hover:bg-orange-700 hover:shadow-[0_8px_24px_rgba(13,148,136,0.38)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 motion-reduce:transition-none"
+          className="fixed bottom-6 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-green-600 px-5 py-3 text-sm font-bold text-white shadow-[0_6px_18px_rgba(34,197,94,0.28)] transition hover:bg-green-700 hover:shadow-[0_8px_24px_rgba(34,197,94,0.38)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 motion-reduce:transition-none"
         >
           Know more
         </a>
