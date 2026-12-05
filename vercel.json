@@ -42,6 +42,14 @@
       "destination": "/government-schemes/ahidf/index.html"
     },
     {
+      "source": "/government-schemes/birac",
+      "destination": "/government-schemes/birac/index.html"
+    },
+    {
+      "source": "/government-schemes/rkvy-raftaar",
+      "destination": "/government-schemes/rkvy-raftaar/index.html"
+    },
+    {
       "source": "/government-schemes/naiff",
       "destination": "/government-schemes/naiff/index.html"
     },

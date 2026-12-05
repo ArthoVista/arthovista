@@ -42,3 +42,5 @@ src/pages/StartupIndiaDetails.test.jsx
 src/pages/AhidfDetails.test.jsx
 src/pages/NaiffDetails.test.jsx
 src/pages/CgssDetails.test.jsx
+src/pages/BiracDetails.test.jsx
+src/pages/RkvyRaftaarDetails.test.jsx

@@ -10,6 +10,8 @@ This document records the SEO and related delivery work completed for ArthoVista
 - `/government-schemes/startup-india`
 - `/government-schemes/pm-fme`
 - `/government-schemes/ahidf`
+- `/government-schemes/birac`
+- `/government-schemes/rkvy-raftaar`
 
 ## Page Metadata
 
@@ -25,6 +27,8 @@ Route-specific metadata is centralized in [`src/data/publicSeoPages.js`](./src/d
 | `/government-schemes/startup-india` | Startup India Seed Fund (SISFS) Scheme \| ArthoVista |
 | `/government-schemes/pm-fme` | PMFME Scheme & Food Processing Subsidy \| ArthoVista |
 | `/government-schemes/ahidf` | AHIDF Scheme: Up to 90% Project Finance \| ArthoVista |
+| `/government-schemes/birac` | BIRAC BIG Grant: Up to ₹50 Lakh for Biotech Innovation \| ArthoVista |
+| `/government-schemes/rkvy-raftaar` | RKVY-RAFTAAR Grant: Up to ₹25 Lakh for Agri-Startups \| ArthoVista |
 
 The shared [`useDocumentMetadata`](./src/hooks/useDocumentMetadata.js) hook updates metadata during client-side navigation and removes duplicate tags. It manages:
 
@@ -45,7 +49,7 @@ The regular browser app keeps its route components lazy-loaded. A prerender-only
 
 The prerender build generates:
 
-- An HTML file for the scheme listing and each of the seven scheme detail routes
+- An HTML file for the scheme listing and each of the eleven scheme detail routes
 - A `dist/404.html` page with `noindex, nofollow` and no canonical URL
 
 [`vercel.json`](./vercel.json) has explicit rewrites for the prerendered scheme HTML and caching headers. [`server.mjs`](./server.mjs) serves static files as streams, supports gzip/Brotli for compressible responses, applies cache policies, returns 404 for missing assets, and uses the generated 404 page for unknown paths.
@@ -63,7 +67,7 @@ FAQ structured data is generated through [`createPageStructuredData`](./src/data
 
 ## Crawlability and Indexing
 
-[`public/sitemap.xml`](./public/sitemap.xml) includes the public homepage, key site pages, the scheme listing, and all six scheme detail routes. The scheme routes have `lastmod` values of `2026-12-03`, along with change-frequency and priority hints.
+[`public/sitemap.xml`](./public/sitemap.xml) includes the public homepage, key site pages, the scheme listing, and all eleven scheme detail routes. The scheme routes have `lastmod` values, along with change-frequency and priority hints.
 
 [`public/robots.txt`](./public/robots.txt):
 
@@ -78,6 +82,7 @@ The not-found page is explicitly marked `noindex, nofollow` and omits its canoni
 - Scheme pages use distinct titles, descriptions, headings, FAQs, and page content rather than sharing a generic metadata set.
 - Visible scheme facts and application guidance were revised to avoid guaranteed approval, funding, or processing-time claims. Where scheme availability is time-sensitive, the page is presented as guidance rather than implying an open application window.
 - Scheme-listing actions use enquiry wording and link to the corresponding internal detail routes.
+- The RKVY-RAFTAAR detail route is intentionally not shown as a card in the government-schemes listing.
 - Visible government-portal links were removed from the Mudra, Stand-Up India, and Startup India pages; internal navigation was retained.
 - Listing form labels were associated with their inputs, and unsupported numeric counters were replaced with neutral labels.
 - Image alt text and explicit dimensions were added where applicable; existing WebP assets are used for marketing character images, with lazy loading for non-critical images.
@@ -94,7 +99,7 @@ The not-found page is explicitly marked `noindex, nofollow` and omits its canoni
 
 Completed checks include:
 
-- `npm run build`, which generated prerendered HTML for all seven scheme routes and `dist/404.html`.
+- `npm run build`, which generated prerendered HTML for all eleven scheme detail routes and `dist/404.html`.
 - Targeted lint and the relevant metadata and Startup India tests.
 - Checks for route titles, canonicals, descriptions, rendered H1s, hero-image preloads, JSON-LD output, and 404 noindex metadata.
 - Sitemap XML, Vercel configuration, and Node syntax checks.

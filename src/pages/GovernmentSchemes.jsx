@@ -22,6 +22,7 @@ const pageSchema = {
       { name: "Stand-Up India Scheme", url: publicSeoPages.standUp.canonical },
       { name: "Startup India Seed Fund Scheme", url: publicSeoPages.startupIndia.canonical },
       { name: "PMFME Scheme", url: publicSeoPages.pmFme.canonical },
+      { name: "BIRAC BIG Scheme", url: publicSeoPages.birac.canonical },
     ].map(({ name, url }, index) => ({
       "@type": "ListItem",
       position: index + 1,
@@ -133,6 +134,18 @@ const schemes = [
     color: "from-[#174B35] to-[#28734D]",
     features: ["35% credit-linked subsidy", "Food-sector guidance", "SHG and group support", "Common infrastructure"],
     detailPath: "/government-schemes/pm-fme",
+  },
+  {
+    code: "BIRAC BIG",
+    name: "Biotechnology Ignition Grant",
+    amount: "Up to ₹50 Lakh",
+    amountLabel: "Grant-in-aid for eligible biotech projects",
+    tag: "Biotech Innovation",
+    timeline: "Up to 18 months",
+    type: "Early-stage Biotech",
+    color: "from-emerald-700 to-teal-900",
+    features: ["Grant-in-aid support", "Proof-of-concept focus", "Milestone-based release", "Call-based applications"],
+    detailPath: "/government-schemes/birac",
   },
 ];
 

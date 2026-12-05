@@ -22,6 +22,8 @@ const StandUpDetails = lazy(() => import("./pages/StandUpDetails"));
 const StartupIndiaDetails = lazy(() => import("./pages/StartupIndiaDetails"));
 const PmFmeDetails = lazy(() => import("./pages/PmFmeDetails"));
 const AhidfDetails = lazy(() => import("./pages/AhidfDetails"));
+const BiracDetails = lazy(() => import("./pages/BiracDetails"));
+const RkvyRaftaarDetails = lazy(() => import("./pages/RkvyRaftaarDetails"));
 const NaiffDetails = lazy(() => import("./pages/NaiffDetails"));
 const CgssDetails = lazy(() => import("./pages/CgssDetails"));
 const Loans = lazy(() => import("./pages/Loans"));
@@ -173,6 +175,8 @@ function MainLayoutWrapper({ prerenderPage = null }) {
               <Route path="/government-schemes/startup-india" element={<StartupIndiaDetails />} />
               <Route path="/government-schemes/pm-fme" element={<PmFmeDetails />} />
               <Route path="/government-schemes/ahidf" element={<AhidfDetails />} />
+              <Route path="/government-schemes/birac" element={<BiracDetails />} />
+              <Route path="/government-schemes/rkvy-raftaar" element={<RkvyRaftaarDetails />} />
               <Route path="/government-schemes/naiff" element={<NaiffDetails />} />
               <Route path="/government-schemes/cgss" element={<CgssDetails />} />
               <Route path="/loans" element={<Loans />} />

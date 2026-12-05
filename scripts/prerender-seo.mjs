@@ -146,6 +146,8 @@ try {
     ["startupIndia", "/src/pages/StartupIndiaDetails.jsx"],
     ["pmFme", "/src/pages/PmFmeDetails.jsx"],
     ["ahidf", "/src/pages/AhidfDetails.jsx"],
+    ["birac", "/src/pages/BiracDetails.jsx"],
+    ["rkvyRaftaar", "/src/pages/RkvyRaftaarDetails.jsx"],
     ["naiff", "/src/pages/NaiffDetails.jsx"],
     ["cgss", "/src/pages/CgssDetails.jsx"],
   ];

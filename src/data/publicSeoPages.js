@@ -73,6 +73,24 @@ export const publicSeoPages = {
     image: `${siteUrl}/logo.png`,
     heroImage: null,
   },
+  birac: {
+    path: "/government-schemes/birac",
+    title: "BIRAC BIG Grant: Up to ₹50 Lakh for Biotech Innovation | ArthoVista",
+    description:
+      "Explore BIRAC's Biotechnology Ignition Grant (BIG), offering eligible early-stage biotech projects grant-in-aid up to ₹50 lakh for up to 18 months, subject to current calls and assessment.",
+    canonical: `${siteUrl}/government-schemes/birac`,
+    image: `${siteUrl}/birac_bg.webp`,
+    heroImage: "/birac_bg.webp",
+  },
+  rkvyRaftaar: {
+    path: "/government-schemes/rkvy-raftaar",
+    title: "RKVY-RAFTAAR Grant: Up to ₹25 Lakh for Agri-Startups | ArthoVista",
+    description:
+      "Explore RKVY-RAFTAAR agri-startup support, including grant-in-aid up to ₹25 lakh for selected seed-stage startups and separate idea-stage assistance, subject to programme rules and committee selection.",
+    canonical: `${siteUrl}/government-schemes/rkvy-raftaar`,
+    image: `${siteUrl}/logo.png`,
+    heroImage: null,
+  },
   naiff: {
     path: "/government-schemes/naiff",
     title: "NAIFF Scheme: 3% Interest Subvention up to ₹2 Crore | ArthoVista",
