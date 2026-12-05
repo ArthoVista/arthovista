@@ -619,9 +619,9 @@ input[type="button"],
 /* ===================== SECTION HEADINGS ===================== */
 .section-title {
   font-family: 'Poppins', sans-serif;
-  font-size: clamp(28px, 4vw, 44px);
+  font-size: clamp(29px, calc(4vw + 1px), 45px);
   font-weight: 900;
-  color: #0f172a !important;
+  color: #142D4E;
   line-height: 1.15;
   letter-spacing: -0.5px;
 }
@@ -629,21 +629,26 @@ input[type="button"],
 .section-title .highlight,
 .highlight,
 .text-brand-gradient {
-  background: linear-gradient(90deg, #22c55e 0%, #3b82f6 50%, #22c55e 100%) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  background-clip: text !important;
-  color: transparent !important;
+  /* background: linear-gradient(
+    90deg,
+    #F65408 0%,
+    #FF8A24 50%,
+    #C94308 100%
+  ); */
+  background: #f97316;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
   position: relative;
   display: inline-block;
 }
-
 /* ===================== BUTTONS ===================== */
 .btn-primary-3d {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: linear-gradient(135deg, #22c55e 0%, #3b82f6 50%, #22c55e 100%);
+  background: rgb(34, 197, 94);
   color: white;
   font-family: 'Poppins', sans-serif;
   font-weight: 700;
@@ -1048,7 +1053,7 @@ input[type="button"],
   animation-play-state: paused;
 }
 
-/* ===================== SCROLLBAR ===================== */
+/*  SCROLLBAR  */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -1312,4 +1317,17 @@ input[type="button"],
 
 .dark input::placeholder {
   color: #94a3b8 !important;
+}
+/* //marquee effect */
+@theme {
+  --animate-bank-marquee: bank-marquee 30s linear infinite;
+
+  @keyframes bank-marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
