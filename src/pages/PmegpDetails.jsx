@@ -321,8 +321,8 @@ function PmegpTimeline() {
       />
       <div className="relative mx-auto max-w-6xl">
         <div className="mb-12 text-center sm:mb-14">
-          <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-green-100 sm:text-sm">
-            <span className="h-0.5 w-6 rounded-full bg-green-100" aria-hidden="true" />
+          <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-green-500 sm:text-sm">
+            <span className="h-0.5 w-6 rounded-full bg-green-500" aria-hidden="true" />
             How It Works
           </span>
           <h2
@@ -531,7 +531,7 @@ export default function PmegpDetails() {
               </span>
               <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.4rem,6vw,4.5rem)] font-black leading-[1.06] tracking-tight text-white">
                 Start Your Business with{" "}
-                <span className="text-orange-600">PMEGP Support</span>
+                <span className="text-orange-500">PMEGP Support</span>
               </h1>
               <p className="mt-5 max-w-xl text-sm leading-7 text-white/80 sm:text-base sm:leading-8">
                 PMEGP supports eligible entrepreneurs in establishing new
@@ -591,7 +591,7 @@ export default function PmegpDetails() {
                   </p>
                   <p className="mt-2 max-w-md font-display text-2xl font-bold leading-tight sm:text-3xl">
                     UP TO{" "}
-                    <span className="text-5xl font-black sm:text-6xl">35%</span>
+                    <span className="text-5xl text-orange-500 font-black sm:text-6xl">35%</span>
                   </p>
                   <p className="mt-3 max-w-md text-sm leading-relaxed text-white/75">
                     Get government margin money subsidy support of up to 35% to
@@ -624,7 +624,7 @@ export default function PmegpDetails() {
         <div className="mx-auto max-w-6xl">
           <div className="mb-9 max-w-2xl">
             <span className="eyebrow">Key Benefits</span>
-            <h2 className="section-title mt-2">Understand PMEGP support</h2>
+            <h2 className="section-title mt-2">Understand <span className="text-orange-500">PMEGP support</span></h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
               A concise overview of the programme and its bank-linked process.
             </p>
@@ -656,25 +656,12 @@ export default function PmegpDetails() {
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:pt-3">
             <span className="eyebrow">PMEGP Enquiry</span>
-            <h2 className="section-title mt-2">Interested in PMEGP?</h2>
+            <h2 className="section-title mt-2">Interested in <span className="text-orange-500">PMEGP ?</span></h2>
             <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
               Share your details and our team will help you understand the scheme
               and its application process.
             </p>
-            <div className="mt-6 rounded-2xl border border-green-100 bg-slate-50/70 p-5">
-              <p className="text-sm font-semibold leading-relaxed text-slate-800">
-                Scheme eligibility and assistance are subject to applicable
-                guidelines and lender assessment. Enquiry does not guarantee
-                subsidy or loan approval.
-              </p>
-            </div>
-            <Link
-              to="/government-schemes"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-navy transition hover:text-navy"
-            >
-              <ArrowLeft size={15} aria-hidden="true" />
-              Explore other government schemes
-            </Link>
+           
           </div>
 
           <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-900/5 sm:p-8">
@@ -910,9 +897,9 @@ export default function PmegpDetails() {
       <section className="border-t border-slate-200 bg-white/60 px-6 py-16">
         <div className="mx-auto max-w-4xl">
           <div className="mb-10 text-center">
-            <div className="eyebrow">Scheme Guidance</div>
+            <div className="eyebrow">PMEGP Guidance</div>
             <h2 className="section-title">
-              Common <span className="highlight">PMEGP Questions</span>
+              Frequently asked questions
             </h2>
             <p className="mt-2 text-sm font-medium text-slate-600">
               Clear answers to common questions about PMEGP support and the application process.

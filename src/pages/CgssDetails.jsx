@@ -262,6 +262,7 @@ export default function CgssDetails() {
   const [status, setStatus] = useState("idle");
   const [feedback, setFeedback] = useState("");
   const [openFaq, setOpenFaq] = useState(0);
+  const [isEnquiryVisible, setIsEnquiryVisible] = useState(false);
   const submitLockRef = useRef(false);
   const heroTilt = useCardTilt();
 
@@ -271,6 +272,36 @@ export default function CgssDetails() {
     imageAlt: "Credit Guarantee Scheme for Startups",
     heroImage: SEO_PAGE.heroImage,
   });
+
+  useEffect(() => {
+    const enquirySection = document.getElementById("enquiry");
+    if (!enquirySection) return;
+
+    const updateEnquiryVisibility = () => {
+      const bounds = enquirySection.getBoundingClientRect();
+      setIsEnquiryVisible(
+        bounds.top < window.innerHeight && bounds.bottom > 0
+      );
+    };
+
+    updateEnquiryVisibility();
+    if (typeof IntersectionObserver === "undefined") {
+      window.addEventListener("scroll", updateEnquiryVisibility, {
+        passive: true,
+      });
+      window.addEventListener("resize", updateEnquiryVisibility);
+      return () => {
+        window.removeEventListener("scroll", updateEnquiryVisibility);
+        window.removeEventListener("resize", updateEnquiryVisibility);
+      };
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsEnquiryVisible(entry.isIntersecting);
+    });
+    observer.observe(enquirySection);
+    return () => observer.disconnect();
+  }, []);
 
   const updateField = (field) => (event) => {
     const value = event.target.value;
@@ -492,7 +523,7 @@ export default function CgssDetails() {
         <div className="mx-auto max-w-6xl">
           <div className="mb-9 max-w-2xl">
             <span className="eyebrow">Key Benefits</span>
-            <h2 className="section-title mt-2">Understand CGSS support</h2>
+            <h2 className="section-title mt-2">Understand <span className="text-orange-500">CGSS support</span></h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
               CGSS is designed to help eligible startups access debt by
               providing guarantee cover to participating lenders.
@@ -528,7 +559,7 @@ export default function CgssDetails() {
         <div className="mx-auto max-w-6xl">
           <div className="mb-9 max-w-2xl">
             <span className="eyebrow">Eligibility</span>
-            <h2 className="section-title mt-2">Who may be eligible for CGSS?</h2>
+            <h2 className="section-title mt-2">Who may be eligible for <br/><span className="text-orange-500">CGSS ?</span></h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
               The startup and proposed debt facility must meet current scheme
               requirements, and the Member Institution certifies eligibility.
@@ -562,7 +593,7 @@ export default function CgssDetails() {
         />
         <div className="relative mx-auto max-w-6xl">
           <div className="mx-auto mb-11 max-w-2xl text-center">
-            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-green-200">
+            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-green-500">
               How to Get Started
             </span>
             <h2 className="mt-3 font-display text-3xl font-black leading-tight text-white sm:text-4xl">
@@ -656,19 +687,12 @@ export default function CgssDetails() {
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:pt-3">
             <span className="eyebrow">CGSS Enquiry</span>
-            <h2 className="section-title mt-2">Exploring startup debt funding?</h2>
+            <h2 className="section-title mt-2">Exploring <span className="text-orange-500">CGSS</span> options</h2>
             <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
               Share your requirements and our team can help you understand
               scheme fit, information requirements and next steps.
             </p>
             
-            <Link
-              to="/government-schemes"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-navy transition hover:text-navy-mid"
-            >
-              <ArrowLeft size={15} aria-hidden="true" />
-              Explore other government schemes
-            </Link>
           </div>
 
           <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-900/5 sm:p-8">
@@ -885,6 +909,15 @@ export default function CgssDetails() {
           </div>
         </div>
       </section>
+
+      {!isEnquiryVisible && (
+        <a
+          href="#enquiry"
+          className="fixed bottom-6 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-green-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-950/25 transition hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 motion-reduce:transition-none"
+        >
+          Know more
+        </a>
+      )}
     </div>
   );
 }

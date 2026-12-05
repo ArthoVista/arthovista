@@ -242,8 +242,8 @@ function HowItWorksTimeline() {
       />
       <div className="relative mx-auto max-w-6xl">
         <div className="mb-12 text-center sm:mb-14">
-          <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-green-100 sm:text-sm">
-            <span className="h-0.5 w-6 rounded-full bg-green-100" aria-hidden="true" />
+          <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-green-500 sm:text-sm">
+            <span className="h-0.5 w-6 rounded-full bg-green-500" aria-hidden="true" />
             How It Works
           </span>
           <h2
@@ -574,11 +574,11 @@ export default function MudraDetails() {
       <section id="benefits" className="scroll-mt-24 px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="mb-9 max-w-2xl">
-            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-navy">
+            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-green-500">
               Key Benefits
             </span>
             <h2 className="mt-2 font-display text-3xl font-black text-slate-900 sm:text-4xl">
-              Understand MUDRA support
+              Understand <span className="text-orange-500">MUDRA support</span>
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
               A quick overview of how PMMY may support eligible businesses.
@@ -614,20 +614,14 @@ export default function MudraDetails() {
               MUDRA Enquiry
             </span>
             <h2 className="mt-2 font-display text-3xl font-black leading-tight text-slate-900 sm:text-4xl">
-              Looking for Business Funding Through MUDRA?
+              Looking for Business Funding Through <span className="text-orange-500">MUDRA ?</span>
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
               Share your contact details and our team will help you understand
               the MUDRA scheme and available financing options.
             </p>
             
-            <Link
-              to="/government-schemes"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-navy transition hover:text-navy"
-            >
-              <ArrowLeft size={15} aria-hidden="true" />
-              Explore other government schemes
-            </Link>
+            
           </div>
 
           <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-900/5 sm:p-8">
@@ -889,7 +883,7 @@ export default function MudraDetails() {
       <section className="border-t border-slate-200 bg-white/60 px-6 py-16">
         <div className="mx-auto max-w-4xl">
           <div className="mb-10 text-center">
-            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-navy">
+            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-green-500">
               Scheme Guidance
             </span>
             <h2 className="mt-2 font-display text-3xl font-black text-slate-900 sm:text-4xl">

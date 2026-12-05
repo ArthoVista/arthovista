@@ -167,8 +167,8 @@ function HowItWorksTimeline() {
       />
       <div className="relative mx-auto max-w-6xl">
         <div className="mb-12 text-center sm:mb-14">
-          <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-green-100 sm:text-sm">
-            <span className="h-0.5 w-6 rounded-full bg-green-100" aria-hidden="true" />
+          <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-green-500 sm:text-sm">
+            <span className="h-0.5 w-6 rounded-full bg-green-500" aria-hidden="true" />
             How It Works
           </span>
           <h2
@@ -571,7 +571,7 @@ export default function CgtmseDetails() {
         <div className="mx-auto max-w-6xl">
           <div className="mb-10 max-w-2xl">
             <span className="eyebrow">Key Benefits</span>
-            <h2 className="section-title mt-2">Understand the support</h2>
+            <h2 className="section-title mt-2">Understand the <span className="text-orange-500">support</span> </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
               A straightforward overview of how credit guarantee support can
               work for eligible businesses.
@@ -607,17 +607,11 @@ export default function CgtmseDetails() {
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:pt-3">
             <span className="eyebrow">Enquiry</span>
-            <h2 className="section-title mt-2">Let’s discuss your requirements</h2>
+            <h2 className="section-title mt-2">Let’s discuss your <span className="text-orange-500">requirements</span></h2>
             <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
               Share your mobile number and our team can help you understand
               possible next steps. Other details are optional.
             </p>
-            <div className="mt-6 rounded-2xl border border-green-100 bg-slate-50/70 p-5">
-              <p className="text-sm font-semibold leading-relaxed text-slate-800">
-                Enquiries are subject to review. A lending institution makes
-                the final credit decision; approval or funding is not assured.
-              </p>
-            </div>
           </div>
 
           <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-900/5 sm:p-8">
@@ -824,7 +818,7 @@ export default function CgtmseDetails() {
           <div className="text-center mb-10">
             <div className="eyebrow">Scheme Guidance</div>
             <h2 className="section-title">
-              Common <span className="highlight">Scheme Questions</span>
+              Frequently asked questions
             </h2>
             <p className="text-slate-600 mt-2 font-medium text-sm">
               Answers about collateral requirements, eligibility, and how CGTMSE support works.

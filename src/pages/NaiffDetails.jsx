@@ -501,7 +501,7 @@ export default function NaiffDetails() {
         <div className="mx-auto max-w-6xl">
           <div className="mb-9 max-w-2xl">
             <span className="eyebrow">Key Benefits</span>
-            <h2 className="section-title mt-2">Understand NAIFF support</h2>
+            <h2 className="section-title mt-2">Understand <span className="text-orange-500">NAIFF support</span></h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
               A medium- to long-term financing facility for eligible
               agriculture infrastructure projects.
@@ -535,7 +535,7 @@ export default function NaiffDetails() {
         <div className="mx-auto max-w-6xl">
           <div className="mb-9 max-w-2xl">
             <span className="eyebrow">Eligible Project Areas</span>
-            <h2 className="section-title mt-2">What can NAIFF support?</h2>
+            <h2 className="section-title mt-2">What can <span className="text-orange-500">NAIFF support ?</span></h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
               The scheme covers eligible post-harvest management
               infrastructure and community farming assets. Project and
@@ -562,18 +562,7 @@ export default function NaiffDetails() {
               </article>
             ))}
           </div>
-          <p className="mt-5 text-xs leading-relaxed text-slate-500">
-            This is a summary, not an exhaustive eligibility list. Refer to the{" "}
-            <a
-              href="https://agriinfra.dac.gov.in/Home/EligibleProjects"
-              target="_blank"
-              rel="noreferrer"
-              className="font-semibold text-navy underline underline-offset-2"
-            >
-              official eligible-project guidelines
-            </a>{" "}
-            for current details.
-          </p>
+          
         </div>
       </section>
 
@@ -584,7 +573,7 @@ export default function NaiffDetails() {
         />
         <div className="relative mx-auto max-w-6xl">
           <div className="mx-auto mb-11 max-w-2xl text-center">
-            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-green-200">
+            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-green-500">
               How to Get Started
             </span>
             <h2 className="mt-3 font-display text-3xl font-black leading-tight text-white sm:text-4xl">
@@ -619,8 +608,8 @@ export default function NaiffDetails() {
       <section className="px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <div className="mb-8 text-center">
-            <span className="eyebrow">Frequently Asked Questions</span>
-            <h2 className="section-title mt-2">NAIFF scheme FAQs</h2>
+            <span className="eyebrow">NAIFF scheme FAQs</span>
+            <h2 className="section-title mt-2">Frequently asked questions</h2>
           </div>
           <div className="space-y-3">
             {faqs.map(({ question, answer }, index) => {
@@ -676,7 +665,7 @@ export default function NaiffDetails() {
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:pt-3">
             <span className="eyebrow">NAIFF Enquiry</span>
-            <h2 className="section-title mt-2">Planning an agri-infrastructure project?</h2>
+            <h2 className="section-title mt-2">Planning an <span className="text-orange-500">agri-infrastructure</span> project?</h2>
             <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
               Share a few details about your project. Our team can help you
               understand scheme fit, information requirements and next steps.

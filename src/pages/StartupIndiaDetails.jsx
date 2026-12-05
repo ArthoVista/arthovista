@@ -556,8 +556,8 @@ export default function StartupIndiaDetails() {
       <section id="overview" className="scroll-mt-24 bg-white px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <SectionHeading
-            eyebrow="Scheme overview"
-            title="Understanding the Startup India Seed Fund Scheme"
+            eyebrow={<><span className="text-green-500">Scheme overview</span></>}
+            title={<>Understanding the <span className="text-orange-500">Startup India Seed Fund Scheme</span></>}
             description="SISFS was designed to bridge early-stage funding gaps, helping startups validate an idea and build a route to market."
           />
           <div className="grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:items-start">
@@ -594,9 +594,6 @@ export default function StartupIndiaDetails() {
               ))}
             </div>
             <aside className="rounded-3xl border border-[#e2e8f0] bg-gradient-to-br from-white to-[#f8fafc] p-6 shadow-sm sm:p-8">
-              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#060b18]">
-                Recognition is not funding approval
-              </p>
               <h3 className="mt-3 font-display text-2xl font-black text-[#0d172e]">
                 DPIIT recognition and SISFS are separate steps.
               </h3>
@@ -622,7 +619,7 @@ export default function StartupIndiaDetails() {
         />
         <div className="relative mx-auto max-w-6xl">
           <SectionHeading
-            eyebrow="How it works"
+            eyebrow={<><span className="text-green-500">How it works</span></>}
             title="Your Startup Funding Journey"
             description="A clear advisory workflow, from understanding your readiness to preparing a complete submission."
             light
@@ -659,8 +656,8 @@ export default function StartupIndiaDetails() {
       <section className="bg-white px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <SectionHeading
-            eyebrow="Frequently asked questions"
-            title="Startup India Seed Fund FAQs"
+            eyebrow={<><span className="text-green-500">START-UP INDIA guidance</span></>}
+            title="Frequently asked questions"
             description="Clear answers about scheme funding and advisory support."
           />
           <div className="space-y-3">
@@ -711,11 +708,11 @@ export default function StartupIndiaDetails() {
       <section id="enquiry" className="scroll-mt-24 bg-[#F8FAFC] px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:pt-3">
-            <span className="text-xs font-extrabold uppercase tracking-[0.17em] text-[#060b18]">
+            <span className="text-xs font-extrabold uppercase tracking-[0.17em] text-green-500">
               Startup advisory enquiry
             </span>
             <h2 className="mt-3 font-display text-3xl font-black leading-tight text-[#0d172e] sm:text-4xl">
-              Let&apos;s Take Your Startup to the Next Level
+              Let&apos;s Take Your Startup to the <span className="text-orange-500">Next Level</span>
             </h2>
             <p className="mt-4 text-sm leading-7 text-[#64748B]">
               Share your project details with our advisory team to explore

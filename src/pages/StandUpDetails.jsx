@@ -317,8 +317,8 @@ function StandUpTimeline() {
       />
       <div className="relative mx-auto max-w-7xl">
         <div className="mb-12 text-center sm:mb-14">
-          <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-green-100 sm:text-sm">
-            <span className="h-0.5 w-6 rounded-full bg-green-100" aria-hidden="true" />
+          <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-green-500 sm:text-sm">
+            <span className="h-0.5 w-6 rounded-full bg-green-500" aria-hidden="true" />
             How It Works
           </span>
           <h2
@@ -577,7 +577,7 @@ export default function StandUpDetails() {
                 Government Business Loan Scheme
               </span>
               <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.5rem,5vw,4rem)] font-black leading-[1.06] tracking-tight text-orange-500">
-                <span className="text-white/70">Stand-Up India</span>{" "}
+                <span className="text-white">Stand-Up India</span>{" "}
                 Scheme
               </h1>
               <p className="mt-5 max-w-xl text-sm leading-7 text-white sm:text-base sm:leading-8">
@@ -677,11 +677,11 @@ export default function StandUpDetails() {
       <section id="overview" className="scroll-mt-24 px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="mb-9 max-w-3xl">
-            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-navy">
+            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-green-500">
               Scheme Overview
             </span>
             <h2 className="mt-2 font-display text-3xl font-black text-slate-900 sm:text-4xl">
-              Understanding the Stand-Up India Scheme
+              Understanding the <span className="text-orange-500">Stand-Up India</span> Scheme
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
               Stand-Up India facilitates bank loans between ₹10 lakh and ₹1
@@ -707,7 +707,7 @@ export default function StandUpDetails() {
               </article>
             ))}
           </div>
-          <p className="mt-5 text-xs leading-relaxed text-slate-500">
+          <p className="mt-5 text-xs leading-relaxed text-black">
             The Union Cabinet has approved continuation of the scheme through
             31 March 2031.
           </p>
@@ -717,11 +717,11 @@ export default function StandUpDetails() {
       <section className="border-y border-slate-200 bg-white/60 px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-navy">
+            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-green-500">
               Eligibility
             </span>
             <h2 className="mt-2 font-display text-3xl font-black text-slate-900 sm:text-4xl">
-              Who Can Apply?
+              Who Can <span className="text-orange-500">Apply ?</span> 
             </h2>
             <ul className="mt-6 space-y-3">
               {eligibility.map((item) => (
@@ -741,11 +741,11 @@ export default function StandUpDetails() {
           </div>
 
           <div>
-            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-navy">
+            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-green-500">
               Loan Structure
             </span>
             <h2 className="mt-2 font-display text-3xl font-black text-slate-900 sm:text-4xl">
-              Financial Support & Loan Structure
+              Financial <span className="text-orange-500">Support</span> & Loan <span className="text-orange-500">Structure</span>
             </h2>
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               {financialSupport.map(({ icon: Icon, title, description }) => (
@@ -778,11 +778,11 @@ export default function StandUpDetails() {
       <section id="enquiry" className="scroll-mt-24 px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:pt-3">
-            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-navy">
+            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-green-500">
               Stand-Up India Enquiry
             </span>
             <h2 className="mt-2 font-display text-3xl font-black leading-tight text-slate-900 sm:text-4xl">
-              Let&apos;s Discuss Your Business Funding Requirements
+              Let&apos;s Discuss Your Business Funding <span className="text-orange-500">Requirements</span>
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
               Share your details and our team will contact you to understand
@@ -795,13 +795,6 @@ export default function StandUpDetails() {
                 lending decision.
               </p>
             </div>
-            <Link
-              to="/government-schemes"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-navy transition hover:text-navy"
-            >
-              <ArrowLeft size={15} aria-hidden="true" />
-              Explore other government schemes
-            </Link>
           </div>
 
           <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-900/5 sm:p-8">
@@ -1000,11 +993,11 @@ export default function StandUpDetails() {
       <section className="border-t border-slate-200 bg-white/60 px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <div className="mb-10 text-center">
-            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-navy">
-              Scheme Guidance
+            <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-green-500">
+              STAND-UP INDIA Guidance
             </span>
             <h2 className="mt-2 font-display text-3xl font-black text-slate-900 sm:text-4xl">
-              Stand-Up India FAQs
+              Frequently asked questions
             </h2>
           </div>
           <div className="space-y-3">

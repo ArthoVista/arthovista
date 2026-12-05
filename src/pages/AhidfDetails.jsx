@@ -505,11 +505,11 @@ export default function AhidfDetails() {
       <section id="support" className="scroll-mt-24 px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="mb-10 max-w-2xl">
-            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#c2410c]">
+            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-green-500">
               Understand the support
             </span>
             <h2 className="mt-3 font-display text-3xl font-black leading-tight text-[#1e293b] sm:text-4xl">
-              AHIDF financing, at a glance
+              AHIDF financing, <span className="text-orange-500">at a glance</span>
             </h2>
             <p className="mt-4 text-sm leading-7 text-[#64748b] sm:text-base">
               The scheme is designed to encourage investment in animal
@@ -541,11 +541,11 @@ export default function AhidfDetails() {
       <section className="border-y border-[#e2e8f0] bg-[#f8fafc] px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="mb-10 max-w-2xl">
-            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#c2410c]">
+            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-green-500">
               Eligible project areas
             </span>
             <h2 className="mt-3 font-display text-3xl font-black leading-tight text-[#1e293b] sm:text-4xl">
-              What can AHIDF support?
+              What can <span className="text-orange-500">AHIDF support ?</span>
             </h2>
             <p className="mt-4 text-sm leading-7 text-[#64748b] sm:text-base">
               Project categories include infrastructure for processing,
@@ -572,13 +572,13 @@ export default function AhidfDetails() {
       <section className="px-6 py-16 sm:py-20 bg-[linear-gradient(135deg,_rgb(9,_30,_66)_0%,_rgb(14,_45,_99)_45%,_rgb(7,_23,_51)_100%)]">
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto mb-11 max-w-2xl text-center">
-            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#c2410c]">
+            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-green-500">
               Your next steps
             </span>
             <h2 className="mt-3 font-display text-3xl font-black leading-tight text-white sm:text-4xl">
-              From project idea to scheme enquiry
+              From project idea to scheme <span className="text-orange-500">enquiry</span>
             </h2>
-            <p className="mt-4 text-sm leading-7 text-[#64748b] sm:text-base">
+            <p className="mt-4 text-sm leading-7 text-white/70 sm:text-base">
               Get practical guidance to understand the requirements before
               applying through the relevant lending channel.
             </p>
@@ -589,7 +589,7 @@ export default function AhidfDetails() {
                 key={number}
                 className="relative rounded-2xl border border-[#e2e8f0] bg-white p-6 shadow-sm"
               >
-                <span className="font-display text-sm font-black tracking-[0.16em] text-[#c2410c]">
+                <span className="font-display text-sm font-black tracking-[0.16em] text-orange-500">
                   STEP {number}
                 </span>
                 <h3 className="mt-4 font-display text-xl font-bold text-[#1e293b]">
@@ -607,7 +607,7 @@ export default function AhidfDetails() {
       <section className="border-t border-[#e2e8f0] bg-white/70 px-6 py-16">
         <div className="mx-auto max-w-4xl">
           <div className="mb-10 text-center">
-            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#c2410c]">
+            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-green-500">
               AHIDF scheme guidance
             </span>
             <h2 className="mt-3 font-display text-3xl font-black text-[#1e293b] sm:text-4xl">
@@ -673,23 +673,16 @@ export default function AhidfDetails() {
       >
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:pt-3">
-            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#c2410c]">
+            <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-green-500">
               AHIDF enquiry
             </span>
             <h2 className="mt-3 font-display text-3xl font-black leading-tight text-[#1e293b] sm:text-4xl">
-              Interested in AHIDF?
+              Interested in <span className="text-orange-500">AHIDF ?</span>
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#64748b] sm:text-base">
               Share a few details about your project. Our team can help you
               understand scheme fit, information requirements and next steps.
             </p>
-            <Link
-              to="/government-schemes"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#060b18] transition hover:text-[#060b18]"
-            >
-              <ArrowLeft size={15} aria-hidden="true" />
-              Explore other government schemes
-            </Link>
           </div>
 
           <div className="rounded-3xl border border-[#e2e8f0] bg-white p-5 shadow-xl shadow-[#0f172a]/5 sm:p-8">
