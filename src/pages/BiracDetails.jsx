@@ -446,7 +446,7 @@ export default function BiracDetails() {
         className="relative isolate overflow-hidden bg-[#071b2d] bg-cover bg-center px-6 py-10 text-white sm:py-16 lg:py-20"
         style={{
           backgroundImage:
-            "linear-gradient(110deg, rgba(7, 27, 45, 0.94), rgba(7, 27, 45, 0.82), rgba(7, 27, 45, 0.66)), url('/birac_bg.webp')",
+            "linear-gradient(110deg, rgba(25, 25, 25, 0.94), rgba(25, 27, 28, 0.82), rgba(8, 15, 21, 0.66)), url('/birac_bg.webp')",
         }}
       >
         <div
