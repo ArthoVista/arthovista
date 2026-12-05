@@ -71,6 +71,28 @@ const schemes = [
     tag: "Subsidy rates vary",
     timeline: "Varies by application",
     type: "Manufacturing / Service",
+    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80",
+    overview: "Credit-linked subsidy scheme by MSME Ministry & KVIC to establish new micro-enterprises in manufacturing (up to ₹50 Lakh) and services (up to ₹20 Lakh) with government margin money grant.",
+    subsidyDetails: [
+      "General Category: 15% (Urban) / 25% (Rural) margin money subsidy",
+      "Special Category (SC/ST/OBC/Women/Minorities/Ex-Servicemen): 25% (Urban) / 35% (Rural) subsidy",
+      "Beneficiary Contribution: Only 10% (General) or 5% (Special category) of project cost",
+      "Bank Loan Component: 90% to 95% of total project cost"
+    ],
+    eligibility: [
+      "Any individual above 18 years of age (no upper income ceiling)",
+      "At least VIII standard pass for manufacturing projects >₹10L / services >₹5L",
+      "Only for new unit setups (existing running units not eligible)",
+      "Self Help Groups (SHGs) and institutions registered under Societies Act"
+    ],
+    documents: [
+      "Detailed Project Report (DPR) with 5-year financials & cash flow projections",
+      "Aadhaar Card, PAN Card & Caste / Category Certificate (if applicable)",
+      "Highest Educational Qualification Certificate & EDP training certificate",
+      "Rent / Lease agreement or land ownership document with electricity bill"
+    ],
+    features: ["Government backed grant", "No collateral required", "Subsidy up to 35%", "For new enterprises"],
+    guideSlug: "pmegp-loan-scheme",
     color: "from-blue-600 to-indigo-800",
     features: ["Eligible subsidy support", "Bank-linked financing", "New enterprises", "Rural and urban projects"],
     detailPath: "/government-schemes/pmegp",
@@ -83,6 +105,28 @@ const schemes = [
     tag: "Collateral Free",
     timeline: "Varies by application",
     type: "Manufacturing / Service",
+    image: "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80",
+    overview: "Trust set up by Ministry of MSME and SIDBI to provide third-party guarantee coverage up to ₹5 Crore for collateral-free credit facilities to Micro and Small enterprises.",
+    subsidyDetails: [
+      "Guarantee coverage up to 85% for micro-enterprises up to ₹5 Lakh",
+      "Guarantee coverage up to 85% for women entrepreneurs, SC/ST, and units in NER",
+      "Coverage up to 75% for all other standard MSME credit facilities up to ₹5 Crore",
+      "Annual guarantee fee: Reduced to as low as 0.37% to 1.35% p.a."
+    ],
+    eligibility: [
+      "New and existing Micro and Small Enterprises (Manufacturing & Services)",
+      "Retail trade eligible up to ₹2 Crore limit",
+      "Educational institutions, training institutions, and IT/ITES units",
+      "Must have a valid Udyam MSME Registration"
+    ],
+    documents: [
+      "Udyam Registration Certificate & GST Registration Certificate",
+      "Bankable CMA data / Project Report showing debt service coverage ratio (DSCR)",
+      "Past 2–3 years audited balance sheet & ITR (for existing units)",
+      "Promoter KYC, net worth statement & business bank account statements"
+    ],
+    features: ["Collateral free lending", "Up to ₹5 Crore limit", "Low interest rates", "Direct credit guarantee"],
+    guideSlug: "cgtmse-loan-scheme",
     color: "from-indigo-600 to-purple-800",
     features: ["Collateral-free support", "Credit guarantee", "Lender assessment", "MSME credit"],
     detailPath: "/government-schemes/cgtmse",
@@ -95,6 +139,28 @@ const schemes = [
     tag: "PMMY Financing",
     timeline: "Varies by application",
     type: "Micro Enterprises",
+    image: "https://images.unsplash.com/photo-1669881336715-5a51a78d5434?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    overview: "Pradhan Mantri Mudra Yojana (PMMY) facilitates institutional credit up to ₹20 Lakh (Tarun Plus) to non-corporate, non-farm small/micro enterprises across Shishu, Kishore, and Tarun categories.",
+    subsidyDetails: [
+      "Shishu: Loans up to ₹50,000 (for nascent stage micro-businesses)",
+      "Kishore: Loans above ₹50,000 and up to ₹5,00,000",
+      "Tarun: Loans above ₹5,00,000 and up to ₹10,00,000",
+      "Tarun Plus: Enhanced limit up to ₹20 Lakh for successful past borrowers",
+      "Zero collateral or third-party guarantee required"
+    ],
+    eligibility: [
+      "Small manufacturing units, shopkeepers, artisans, fruit/vegetable vendors, small service providers",
+      "Indian citizen with non-defaulter credit history",
+      "Age: 18 to 65 years"
+    ],
+    documents: [
+      "Proof of Identity (Aadhaar / Voter ID / PAN / Driving License)",
+      "Proof of Residence & Business address proof",
+      "Bank account statement for past 6 months",
+      "Quotation of machinery/items to be purchased & trade license / Udyam"
+    ],
+    features: ["Quick approval in 7-15 days", "Low documentation", "Flexible repayment terms", "No collateral required"],
+    guideSlug: "business-loan-india",
     color: "from-emerald-600 to-teal-800",
     features: ["Shishu, Kishore and Tarun", "Tarun Plus option", "Collateral-free loans", "Lender-set terms"],
     detailPath: "/government-schemes/mudra",
@@ -107,6 +173,28 @@ const schemes = [
     tag: "SC/ST & Women Focused",
     timeline: "Varies by application",
     type: "Greenfield Projects",
+    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80",
+    overview: "Government scheme facilitating bank loans between ₹10 Lakh and ₹1 Crore to at least one SC/ST borrower and at least one woman borrower per bank branch for setting up greenfield enterprises.",
+    subsidyDetails: [
+      "Composite loan (Term loan + Working capital) covering up to 85% of project cost",
+      "Borrower margin money: Minimum 15% (can be converged with eligible state/central subsidies)",
+      "Repayment tenure: Up to 7 years with a moratorium period of up to 18 months",
+      "Guaranteed through Credit Guarantee Scheme for Stand Up India (CGSUI)"
+    ],
+    eligibility: [
+      "SC/ST and/or Woman entrepreneurs above 18 years of age",
+      "Greenfield enterprise in manufacturing, services, agri-allied, or trading sector",
+      "In non-individual enterprises, 51% shareholding & controlling stake must be held by SC/ST/Woman",
+      "Borrower should not be in default to any bank or financial institution"
+    ],
+    documents: [
+      "Promoter KYC, Proof of SC/ST category (if applicable) & Udyam registration",
+      "Comprehensive DPR with technical feasibility and financial viability",
+      "Land/premises lease or ownership documents & pollution NOC (if applicable)",
+      "Proforma invoices for machinery, tools, and preliminary expenses"
+    ],
+    features: ["SC/ST focused funding", "Women entrepreneurs priority", "₹10L to ₹1Cr ticket size", "Greenfield project support"],
+    guideSlug: "stand-up-india-scheme-2026",
     color: "from-amber-600 to-amber-800",
     features: ["SC/ST and women entrepreneurs", "Greenfield enterprises", "Bank-linked loan", "Lender assessment"],
     detailPath: "/government-schemes/stand-up",
@@ -119,6 +207,28 @@ const schemes = [
     tag: "DPIIT Recognised",
     timeline: "Varies by application",
     type: "Startups",
+    image: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=900&q=80",
+    overview: "Flagship initiative providing DPIIT recognition, Startup India Seed Fund Scheme (SISFS) grants up to ₹20L / debt up to ₹50L, 80-IAC 3-year tax exemptions, and fast-tracked patent examination.",
+    subsidyDetails: [
+      "Grants up to ₹20 Lakh for proof of concept, prototype development, and product trials",
+      "Convertible debentures / debt-linked funding up to ₹50 Lakh for market entry and scaling",
+      "100% income tax exemption under Section 80-IAC for 3 consecutive years out of 10",
+      "Exemption from angel tax under Section 56(2)(viib)"
+    ],
+    eligibility: [
+      "Incorporated as a Private Limited Company or LLP within the past 10 years",
+      "Turnover not exceeding ₹100 Crore in any financial year since incorporation",
+      "Working towards innovation, development or commercialization of new products/services",
+      "Must have an innovative business model with high potential of employment generation or wealth creation"
+    ],
+    documents: [
+      "Certificate of Incorporation / Registration & MoA/AoA or LLP Agreement",
+      "Pitch Deck / Brief note explaining innovativeness and scalability of the product",
+      "DPIIT Startup Recognition Certificate & Form 1/2 filing",
+      "Prototype demo link, patent filing numbers, or website URL"
+    ],
+    features: ["DPIIT recognition support", "Seed funding & grants", "3-year tax holiday", "Simplified compliance"],
+    guideSlug: "venture-capital-fund-india",
     color: "from-sky-600 to-blue-800",
     features: ["DPIIT recognition", "Incubator-led funding", "Grant and debt options", "Selection-based support"],
     detailPath: "/government-schemes/startup-india",
@@ -131,6 +241,28 @@ const schemes = [
     tag: "Capital Subsidy",
     timeline: "Varies by application",
     type: "Food Processing",
+    image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80",
+    overview: "Pradhan Mantri Formalisation of Micro Food Processing Enterprises scheme providing 35% capital subsidy (up to ₹10 Lakh) for upgradation and formalization of micro food processing units.",
+    subsidyDetails: [
+      "Credit-linked capital subsidy @ 35% of eligible project cost, max ₹10.00 Lakh per unit",
+      "Beneficiary contribution: Minimum 10% of the project cost, with the balance being bank loan",
+      "Seed capital of ₹40,000 per SHG member for working capital and small tools",
+      "Support for One District One Product (ODOP) and common infrastructure up to ₹3 Crore"
+    ],
+    eligibility: [
+      "Individual micro food processing units (bakery, spices, dairy, pickle, snacks, grains, flour mills)",
+      "Farmer Producer Organizations (FPOs), Self Help Groups (SHGs), and Producer Cooperatives",
+      "Existing units upgrading technology/capacity or new units under ODOP cluster",
+      "Applicant age >18 years with ownership/leasehold premises"
+    ],
+    documents: [
+      "DPR for Food Processing Unit prepared by empanelled District Resource Person (DRP)",
+      "Udyam Registration & FSSAI Food License (Basic / State)",
+      "Quotation of food processing machinery and equipment with GST breakdown",
+      "Aadhaar, PAN, Bank passbook & electricity bill of production facility"
+    ],
+    features: ["35% capital cash subsidy", "Food sector specialization", "Technology & equipment upgrade", "Market branding linkage"],
+    guideSlug: "pmfme-scheme-2026",
     color: "from-[#174B35] to-[#28734D]",
     features: ["35% credit-linked subsidy", "Food-sector guidance", "SHG and group support", "Common infrastructure"],
     detailPath: "/government-schemes/pm-fme",
@@ -147,9 +279,197 @@ const schemes = [
     features: ["Grant-in-aid support", "Proof-of-concept focus", "Milestone-based release", "Call-based applications"],
     detailPath: "/government-schemes/birac",
   },
+  {
+    code: "BIRAC - BIG",
+    name: "Biotechnology Ignition Grant",
+    amount: "₹50 Lakh",
+    tag: "Grant-in-Aid",
+    timeline: "As per call",
+    type: "Biotech Startups",
+    image: "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=80",
+    overview: "BIRAC's Biotechnology Ignition Grant supports innovative biotechnology ideas and early-stage startups in taking research concepts towards proof of concept and commercialisation.",
+    subsidyDetails: [
+      "Grant-in-aid support up to ₹50 lakh",
+      "Funding support for projects with commercial potential",
+      "Designed to support development up to proof of concept",
+      "Project duration under the BIG scheme can be up to 18 months"
+    ],
+    eligibility: [
+      "Innovators and startups working in biotechnology and related areas",
+      "Projects should demonstrate innovation and commercial potential",
+      "Applicants must meet the eligibility conditions of the relevant BIG call",
+      "Incubation and entity requirements may apply depending on applicant type"
+    ],
+    documents: [
+      "Detailed project proposal and technical concept",
+      "Project budget and milestone plan",
+      "Applicant or company registration details, as applicable",
+      "KYC and supporting documents required under the current call"
+    ],
+    features: [
+      "Grant support up to ₹50 lakh",
+      "Biotechnology innovation",
+      "Proof-of-concept funding",
+      "Mentorship and incubation support"
+    ],
+    guideSlug: "birac-big-grant"
+  },
+  {
+    code: "NAIFF",
+    name: "National Agriculture Infrastructure Financing Facility",
+    amount: "₹1 Lakh Cr",
+    tag: "Infrastructure Financing",
+    timeline: "Lender-led",
+    type: "Agriculture Infrastructure",
+    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",
+    overview: "The National Agriculture Infrastructure Financing Facility is described as a single-window financing initiative aimed at supporting farm-gate and aggregation infrastructure, post-harvest management and related agricultural infrastructure.",
+    subsidyDetails: [
+      "Financing facility described with an overall outlay of ₹1 lakh crore",
+      "Focus on farm-gate and aggregation infrastructure",
+      "Supports post-harvest management infrastructure",
+      "Convergence with relevant Central and State Government schemes"
+    ],
+    eligibility: [
+      "Agriculture infrastructure projects",
+      "Eligible farmers, agri-entrepreneurs and organisations, as applicable",
+      "Projects must meet the conditions of the relevant financing route",
+      "Lender and scheme-specific eligibility conditions apply"
+    ],
+    documents: [
+      "Detailed Project Report",
+      "Applicant and entity registration documents",
+      "Land or project-site documentation, where applicable",
+      "Financial projections and lender-required documents"
+    ],
+    features: [
+      "Agriculture infrastructure focus",
+      "Post-harvest management",
+      "Farm-gate infrastructure",
+      "Financing convergence"
+    ],
+    guideSlug: "naiff-agriculture-infrastructure"
+  },
+  {
+    code: "RKVY-RAFTAAR",
+    name: "Innovation and Agri-Entrepreneurship Development Programme",
+    amount: "₹25 Lakh",
+    tag: "Grant + Incubation",
+    timeline: "Call-based",
+    type: "Agri Startups",
+    image: "https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&fit=crop&w=900&q=80",
+    overview: "The RKVY-RAFTAAR programme promotes innovation and entrepreneurship in agriculture and allied sectors through startup incubation, mentoring and grant-in-aid support.",
+    subsidyDetails: [
+      "Pre-seed support up to ₹5 lakh under applicable programmes",
+      "Seed-stage grant-in-aid support up to ₹25 lakh",
+      "Funding is subject to selection and project evaluation",
+      "Incubation and mentoring through recognised Agri-Business Incubators"
+    ],
+    eligibility: [
+      "Startups working in agriculture and allied sectors",
+      "Applicants must meet the applicable startup recognition criteria",
+      "Projects should address relevant agricultural challenges",
+      "Selection is subject to the incubator's evaluation process"
+    ],
+    documents: [
+      "Business plan and project proposal",
+      "Pitch deck and details of the proposed innovation",
+      "Startup registration and founder KYC documents",
+      "Financial projections and project implementation plan"
+    ],
+    features: [
+      "Pre-seed and seed funding",
+      "Agri-startup incubation",
+      "Mentorship support",
+      "Agriculture innovation"
+    ],
+    guideSlug: "rkvy-raftaar-scheme"
+  },
+  {
+    code: "CGSS",
+    name: "Credit Guarantee Scheme for Startups",
+    amount: "₹20 Crore",
+    tag: "Credit Guarantee",
+    timeline: "Lender-led",
+    type: "DPIIT Startups",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
+    overview: "The Credit Guarantee Scheme for Startups supports access to debt funding by providing guarantee cover to eligible lending institutions financing DPIIT-recognised startups. The guarantee is provided to the lending institution, not directly to the startup.",
+    subsidyDetails: [
+      "Maximum guarantee cover up to ₹20 crore per borrower",
+      "Transaction-based cover of 85% for loans up to ₹10 crore",
+      "Transaction-based cover of 75% for loans above ₹10 crore",
+      "Eligible funding may include venture debt and working capital facilities"
+    ],
+    eligibility: [
+      "Startup recognised by DPIIT",
+      "Startup should not be in default or classified as an NPA",
+      "Applicant must meet the lending institution's credit requirements",
+      "Funding must be routed through an eligible Member Institution"
+    ],
+    documents: [
+      "DPIIT Startup Recognition Certificate",
+      "Company incorporation and KYC documents",
+      "Business plan and financial projections",
+      "Financial statements and lender-required documents"
+    ],
+    features: [
+      "Credit guarantee support",
+      "Up to ₹20 crore guarantee cover",
+      "DPIIT startup focused",
+      "Access to institutional debt"
+    ],
+    guideSlug: "credit-guarantee-scheme-startups"
+  },
+  {
+    code: "AHIDF",
+    name: "Animal Husbandry Infrastructure Development Fund",
+    amount: "Up to ₹50 Cr",
+    tag: "3% Interest Subvention",
+    timeline: "Lender-led",
+    type: "Animal Husbandry",
+    image: "https://images.unsplash.com/photo-1527153857715-3908f2bae5e8?q=80&w=788&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    overview: "AHIDF supports eligible investments in animal husbandry infrastructure, including dairy processing, meat processing, animal feed plants and other approved infrastructure projects.",
+    subsidyDetails: [
+      "Eligible projects can receive 3% interest subvention",
+      "Loan support is routed through eligible lending institutions",
+      "Eligible entities may receive loan financing subject to project appraisal",
+      "Interest subvention is subject to scheme conditions and repayment requirements"
+    ],
+    eligibility: [
+      "Eligible individual entrepreneurs and private companies",
+      "Farmer Producer Organisations and Section 8 companies",
+      "Dairy cooperatives and other eligible entities",
+      "Projects must fall within the approved AHIDF categories"
+    ],
+    documents: [
+      "Detailed Project Report",
+      "Entity registration and promoter KYC documents",
+      "Land, building and project-related permissions, as applicable",
+      "Machinery quotations and financial projections"
+    ],
+    features: [
+      "Animal husbandry infrastructure",
+      "3% interest subvention",
+      "Dairy and feed processing",
+      "Project-based loan support"
+    ],
+    guideSlug: "ahidf-scheme"
+  }
 ];
 
 export default function GovernmentSchemes() {
+  useDocumentMetadata(
+    "Government Schemes for MSMEs | ArthoVista",
+    "Get assistance with PMEGP, MSME government schemes, subsidies and funding programs through ArthoVista."
+  );
+  const [showAllSchemes, setShowAllSchemes] = useState(false);
+  const [selectedScheme, setSelectedScheme] = useState(null);
+  const [openFaq, setOpenFaq] = useState(0);
+  const [formData, setFormData] = useState({name: "",
+    phone: "",
+    email: "",
+    projectCost: "",
+    sector: "Manufacturing Unit",
+    state: "",
   useDocumentMetadata(SEO_PAGE.title, SEO_PAGE.description, {
     canonical: SEO_PAGE.canonical,
     image: SEO_PAGE.image,
@@ -169,32 +489,33 @@ export default function GovernmentSchemes() {
         }))))}
       </script>
 
-      {/* ====== HERO ====== */}
-      <section className="relative py-16 px-6 border-b border-slate-200">
-        <div className="relative z-10 max-w-6xl mx-auto text-center">
-          <div className="eyebrow">Government Initiatives</div>
-          <h1
-            className="font-display font-black text-slate-900 mt-2"
-            style={{ fontSize: "clamp(30px, 5vw, 54px)" }}
-          >
-            Government <span className="highlight">Schemes</span>
-          </h1>
-          <p className="text-slate-600 mt-4 max-w-2xl mx-auto font-normal leading-relaxed">
-            Unlock financial assistance, subsidies, and credit guarantee schemes designed to empower MSMEs and innovative startups across India.
-          </p>
-          <div className="flex flex-wrap gap-3 justify-center mt-8">
-            <button
-              onClick={() => openConsultationModal("Government Schemes & Subsidies Leads")}
-              className="btn-3d inline-flex items-center gap-2 bg-gradient-to-r from-green-500 via-blue-500 to-green-500 hover:opacity-95 text-white font-bold text-sm px-6 py-3 rounded-xl cursor-pointer shadow-md shadow-green-500/20"
-            >
-              Check Scheme Eligibility <ArrowRight size={15} />
-            </button>
-            <a href="tel:+919899902568" className="btn-outline-3d">
-              <PhoneCall size={15} /> +91 98999 02568
-            </a>
-          </div>
-        </div>
-      </section>
+      {/*  HERO  */}
+      <section className="relative py-16 px-6 border-b border-slate-200 bg-gradient-to-b from-white via-[#FAFCFB] to-[#F3F8F5]">
+  <div className="relative z-10 max-w-6xl mx-auto text-center">
+    <div className="eyebrow">Government Initiatives</div>
+
+    <h1 className="font-display font-black text-[#142D4E] mt-2 text-[clamp(30px,5vw,54px)] leading-tight">
+      Government <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E96A24] via-[#F28B35] to-[#C94C16]">Schemes</span>
+    </h1>
+
+    <p className="text-slate-600 mt-4 max-w-2xl mx-auto font-normal leading-relaxed">
+      Unlock financial assistance, subsidies, and credit guarantee schemes designed to empower MSMEs and innovative startups across India.
+    </p>
+
+    <div className="flex flex-wrap gap-3 justify-center mt-8">
+      <button
+        onClick={() => openConsultationModal("Government Schemes & Subsidies Leads")}
+        className="btn-3d inline-flex items-center gap-2 bg-gradient-to-r from-[#087A52] via-[#159B68] to-[#087A52] hover:from-[#066644] hover:via-[#0D875A] hover:to-[#066644] text-white font-bold text-sm px-6 py-3 rounded-xl cursor-pointer shadow-lg shadow-emerald-900/15 transition-all duration-300 hover:-translate-y-0.5"
+      >
+        Check Scheme Eligibility <ArrowRight size={15} />
+      </button>
+
+      <a href="tel:+919899902568" className="btn-outline-3d">
+        <PhoneCall size={15} /> +91 98999 02568
+      </a>
+    </div>
+  </div>
+</section>
 
       {/* ====== STATS BAR ====== */}
       <section className="stats-section">
@@ -209,6 +530,45 @@ export default function GovernmentSchemes() {
       </section>
 
       {/* ====== SCHEMES GRID ====== */}
+<section className="py-20 px-6">
+  <div className="max-w-6xl mx-auto">
+    <div className="text-center mb-14">
+      <div className="eyebrow">Key Programmes</div>
+      <h2 className="section-title">
+        Featured <span className="highlight">Government Schemes</span>
+      </h2>
+      <p className="text-slate-600 mt-3 font-medium text-base max-w-xl mx-auto">
+        Our team assists with documentation, DPR preparation, application filing, and end-to-end follow-up with nodal agencies.
+      </p>
+    </div>
+
+    <div className="grid grid-cols-3 gap-x-2 gap-y-3 mb-4">
+      {schemes.slice(0, showAllSchemes ? 11 : 6).map((s) => (
+        <div
+          key={s.code}
+          className="h-[460px] rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-md hover:shadow-lg hover:border-slate-300 transition-all flex flex-col"
+        >
+          {/* Image Header */}
+          <div className="relative h-[224px] shrink-0 overflow-hidden">
+            <img
+              src={s.image}
+              alt={`${s.code} government scheme`}
+              className="absolute inset-0 w-full h-full object-cover"
+              loading="lazy"
+            />
+
+            <div className="absolute inset-0 bg-gradient-to-t from-[#080F1E]/95 via-[#101E36]/65 to-[#101E36]/25" />
+
+            <div className="relative z-10 h-full p-6 flex flex-col">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-display font-black text-white text-xs bg-black/40 backdrop-blur-sm px-3 py-1 rounded-full uppercase tracking-wider">
+                  {s.type}
+                </span>
+
+                <span className="text-white text-xs font-semibold bg-white/20 backdrop-blur-sm px-2.5 py-1 rounded-full">
+                  {s.tag}
+                </span>
+              </div>
       <section className="py-20 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
@@ -250,15 +610,21 @@ export default function GovernmentSchemes() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 mb-5">
-                    {s.features.map((f) => (
-                      <div key={f} className="flex items-center gap-1.5 text-xs font-medium text-slate-700">
-                        <CheckCircle size={12} className="text-teal-600 shrink-0" />
-                        {f}
-                      </div>
-                    ))}
-                  </div>
+              <div className="mt-auto">
+                <h3 className="font-display font-black text-white text-2xl drop-shadow-sm">
+                  {s.code}
+                </h3>
 
+                <p className="text-white/90 text-xs mt-1 line-clamp-1 font-semibold">
+                  {s.name}
+                </p>
+
+                <div className="text-white font-black text-3xl mt-2 drop-shadow-sm">
+                  {s.amount}
+                </div>
+
+                <div className="text-white/75 text-xs mt-0.5">
+                  Maximum Support / Grant
                   <div className="flex gap-2">
                     <button
                       type="button"
@@ -284,10 +650,81 @@ export default function GovernmentSchemes() {
                   </div>
                 </div>
               </div>
-            ))}
+            </div>
+          </div>
+
+          {/* Card Body */}
+          <div className="p-5 bg-white flex-1 flex flex-col">
+            <div className="flex items-center justify-between mb-3 gap-2">
+              <div className="text-xs text-slate-500 font-semibold">
+                Processing Time
+              </div>
+
+              <div className="flex items-center gap-1 text-xs font-bold text-slate-700 bg-slate-100 px-3 py-1.5 rounded-full border border-slate-200 whitespace-nowrap">
+                <Clock size={11} className="text-[#075B29]" />
+                {s.timeline}
+              </div>
+            </div>
+
+            {/* Features */}
+            <div className="grid grid-cols-2 gap-x-4 gap-y-2 mb-3 content-start">
+              {s.features.map((f) => (
+                <div key={f}
+                  className="flex items-start gap-1.5 text-[13px] leading-snug font-medium text-slate-700">
+                  <CheckCircle size={13}
+                    className="text-[#075B29] shrink-0 mt-0.5"
+                  />
+                  <span>{f}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* Fixed-size Buttons */}
+            <div className="flex gap-2 mt-auto">
+              <button
+                onClick={() => openConsultationModal(`${s.code} Scheme Leads`)}
+                className="btn-3d flex-1 h-10 text-center bg-[#F65408] hover:bg-[#C94308] text-white text-xs font-bold rounded-lg transition-all cursor-pointer shadow-sm"
+              >
+                Apply Now
+              </button>
+
+              <button
+                onClick={() => {
+                  setSelectedScheme(s);
+                  setFormStatus("idle");
+                  setFormMsg("");
+                }}
+                className="flex-1 h-10 text-center border border-slate-200 text-slate-700 hover:text-[#101E36] text-xs font-bold rounded-lg hover:bg-slate-50 transition-all flex items-center justify-center gap-1 cursor-pointer"
+              >
+                <span>Full Details</span>
+                <ArrowRight size={12} />
+              </button>
+            </div>
           </div>
         </div>
-      </section>
+      ))}
+    </div>
+
+    {/* View More / Show Less */}
+    {schemes.length > 6 && (
+      <div className="text-center mt-10">
+        <button
+          onClick={() => setShowAllSchemes((prev) => !prev)}
+          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-slate-300 bg-white text-[#101E36] hover:border-[#F65408] hover:text-[#F65408] font-bold text-sm transition-all shadow-sm"
+        >
+          {showAllSchemes ? "Show Less Schemes" : "View More Schemes"}
+          <ArrowRight
+            size={16}
+            className={`transition-transform duration-300 ${
+              showAllSchemes ? "-rotate-90" : "rotate-90"
+            }`}
+          />
+        </button>
+      </div>
+    )}
+  </div>
+</section>
+
 
       {/* ====== FAQ SECTION ====== */}
       <section className="py-16 px-6 border-t border-slate-200 bg-white/60">
@@ -346,7 +783,7 @@ export default function GovernmentSchemes() {
             <Link to="/contact" className="btn-primary-3d">
               Talk to Our Team
             </Link>
-            <a href="tel:+919899902568" className="btn-outline-white-3d">
+            <a href="tel:+919899902568" className="btn-outline-3d bg-white text-black">
               +91 98999 02568
             </a>
           </div>

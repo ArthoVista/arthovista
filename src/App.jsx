@@ -1,15 +1,15 @@
-import { BrowserRouter, Routes, Route, useLocation, Navigate, Outlet } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { useEffect, Suspense, lazy } from "react";
 
 // Context Providers
 import { ConsultationProvider } from "./context/ConsultationContext";
-import { AuthProvider } from "./context/AuthContext";
 
 // Main Site Components
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import CookieConsent from "./components/CookieConsent";
 import ConsultationModal from "./components/ConsultationModal";
+import StarfieldBackground from "./components/StarfieldBackground";
 
 // Main Site Pages
 const Home = lazy(() => import("./pages/Home"));
@@ -36,26 +36,8 @@ const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsOfService = lazy(() => import("./pages/TermsOfService"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
-// Attendance System Components & Pages
-import ProtectedRoute from "./components/attendance/ProtectedRoute";
-import Layout from "./components/attendance/Layout";
-import StarfieldBackground from "./components/StarfieldBackground";
-const Login = lazy(() => import("./pages/attendance/Login"));
-const ForgotPassword = lazy(() => import("./pages/attendance/ForgotPassword"));
-const VerifyOtp = lazy(() => import("./pages/attendance/VerifyOtp"));
-const ResetPassword = lazy(() => import("./pages/attendance/ResetPassword"));
-const AdminDashboard = lazy(() => import("./pages/attendance/AdminDashboard"));
-const EmployeeDashboard = lazy(() => import("./pages/attendance/EmployeeDashboard"));
-const EmployeeManagement = lazy(() => import("./pages/attendance/EmployeeManagement"));
-const FaceEnrollment = lazy(() => import("./pages/attendance/FaceEnrollment"));
-const AttendancePortal = lazy(() => import("./pages/attendance/AttendancePortal"));
-const LeaveRequests = lazy(() => import("./pages/attendance/LeaveRequests"));
-const HolidaysEvents = lazy(() => import("./pages/attendance/HolidaysEvents"));
-const Announcements = lazy(() => import("./pages/attendance/Announcements"));
-const AdminBlogs = lazy(() => import("./pages/attendance/AdminBlogs"));
-const AdminNewsletters = lazy(() => import("./pages/attendance/AdminNewsletters"));
-const Reports = lazy(() => import("./pages/attendance/Reports"));
-const Profile = lazy(() => import("./pages/attendance/Profile"));
+// Lazy-loaded Attendance & Auth Portal (isolates AuthProvider, axios, Layout, face-api)
+const AttendanceRoutes = lazy(() => import("./components/attendance/AttendanceRoutes"));
 
 const PageLoader = () => (
   <div className="flex flex-col items-center justify-center min-h-[50vh] bg-transparent">
@@ -73,6 +55,7 @@ function ScrollToTop() {
   return null;
 }
 
+function MainLayoutWrapper() {
 import { preloadFaceModelsInBackground } from "./utils/faceModelLoader";
 
 const AttendanceDashboardLayout = () => {
@@ -90,18 +73,12 @@ const AttendanceDashboardLayout = () => {
 function MainLayoutWrapper({ prerenderPage = null }) {
   const location = useLocation();
   const isAttendanceRoute =
-    location.pathname === '/login' ||
-    location.pathname === '/forgot-password' ||
-    location.pathname === '/verify-otp' ||
-    location.pathname === '/reset-password' ||
-    location.pathname.startsWith('/admin') ||
-    location.pathname.startsWith('/employee');
-
-  useEffect(() => {
-    if (isAttendanceRoute) {
-      preloadFaceModelsInBackground();
-    }
-  }, [isAttendanceRoute]);
+    location.pathname === "/login" ||
+    location.pathname === "/forgot-password" ||
+    location.pathname === "/verify-otp" ||
+    location.pathname === "/reset-password" ||
+    location.pathname.startsWith("/admin") ||
+    location.pathname.startsWith("/employee");
 
   if (isAttendanceRoute) {
     return (
@@ -109,48 +86,7 @@ function MainLayoutWrapper({ prerenderPage = null }) {
         <StarfieldBackground />
         <div className="relative z-10 flex flex-col min-h-screen">
           <Suspense fallback={<PageLoader />}>
-            <Routes>
-              {/* Public Login Route */}
-              <Route path="/login" element={<Login />} />
-              <Route path="/forgot-password" element={<ForgotPassword />} />
-              <Route path="/verify-otp" element={<VerifyOtp />} />
-              <Route path="/reset-password" element={<ResetPassword />} />
-
-              {/* Admin Protected Routes */}
-              <Route element={
-                <ProtectedRoute allowedRoles={['Admin', 'Manager']}>
-                  <AttendanceDashboardLayout />
-                </ProtectedRoute>
-              }>
-                <Route path="/admin" element={<AdminDashboard />} />
-                <Route path="/admin/employees" element={<EmployeeManagement />} />
-                <Route path="/admin/employees/enroll/:id" element={<FaceEnrollment />} />
-                <Route path="/admin/leaves" element={<LeaveRequests />} />
-                <Route path="/admin/holidays" element={<HolidaysEvents />} />
-                <Route path="/admin/announcements" element={<Announcements />} />
-                <Route path="/admin/blogs" element={<AdminBlogs />} />
-                <Route path="/admin/newsletters" element={<AdminNewsletters />} />
-                <Route path="/admin/reports" element={<Reports />} />
-                <Route path="/admin/profile" element={<Profile />} />
-              </Route>
-
-              {/* Employee Protected Routes */}
-              <Route element={
-                <ProtectedRoute allowedRoles={['Employee', 'Admin', 'Manager']}>
-                  <AttendanceDashboardLayout />
-                </ProtectedRoute>
-              }>
-                <Route path="/employee" element={<EmployeeDashboard />} />
-                <Route path="/employee/attendance" element={<AttendancePortal />} />
-                <Route path="/employee/leaves" element={<LeaveRequests />} />
-                <Route path="/employee/holidays" element={<HolidaysEvents />} />
-                <Route path="/employee/announcements" element={<Announcements />} />
-                <Route path="/employee/profile" element={<Profile />} />
-              </Route>
-
-              {/* Fallback for unmatched attendance paths */}
-              <Route path="*" element={<Navigate to="/login" replace />} />
-            </Routes>
+            <AttendanceRoutes />
           </Suspense>
         </div>
       </div>
@@ -204,6 +140,12 @@ function MainLayoutWrapper({ prerenderPage = null }) {
 
 export function AppContent({ prerenderPage = null }) {
   return (
+    <ConsultationProvider>
+      <BrowserRouter>
+        <ScrollToTop />
+        <MainLayoutWrapper />
+      </BrowserRouter>
+    </ConsultationProvider>
     <AuthProvider>
       <ConsultationProvider>
         <ScrollToTop />

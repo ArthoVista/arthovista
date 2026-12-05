@@ -6,6 +6,20 @@ const LOCAL_MODEL_URL = '/models';
 const CDN_MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/';
 
 /**
+ * Lazily imports @vladmandic/face-api so TensorFlow.js is never bundled
+ * into the public entry chunk or non-biometric routes.
+ */
+export const getFaceApi = () => {
+  if (!faceApiPromise) {
+    faceApiPromise = import('@vladmandic/face-api').catch((err) => {
+      faceApiPromise = null;
+      throw err;
+    });
+  }
+  return faceApiPromise;
+};
+
+/**
  * Loads essential face-api models with singleton caching and parallel fetches.
  * Subsequent calls return instantly without re-fetching from network or disk.
  */
@@ -19,6 +33,7 @@ export const loadEssentialFaceModels = () => {
   }
 
   loadPromise = (async () => {
+    const faceapi = await getFaceApi();
     const faceapi = await loadFaceApi();
     try {
       // Parallel fetch from local public/models

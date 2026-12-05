@@ -56,10 +56,8 @@ export default function About() {
             PMT 2024 · Noida · KVIC Empanelled · 360 Get Field · Pan India · MSME Working
           </p>
           <div className="eyebrow">Our Story</div>
-          <h1
-            className="font-display font-black text-slate-900 mt-2"
-            style={{ fontSize: "clamp(30px, 5vw, 54px)" }}
-          >
+          <h1 className="font-display font-black text-slate-900 mt-2"
+            style={{ fontSize: "clamp(30px, 5vw, 54px)" }}>
             About <span className="highlight">ArthoVista</span>
           </h1>
           <p className="text-slate-600 font-medium mt-3">
@@ -92,93 +90,237 @@ export default function About() {
       </section>
 
       {/* ====== STORY SECTION ====== */}
-      <section className="py-14 md:py-20 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
-            <div>
-              <div className="eyebrow">Our Story</div>
-              <h2 className="section-title mb-6">
-                Democratizing <span className="highlight">Business Growth</span>
-              </h2>
-              <blockquote className="border-l-4 border-teal-600 pl-5 italic text-slate-800 mb-6 bg-white py-3 rounded-r-xl border border-slate-200 font-medium shadow-2xs">
-                "Every entrepreneur deserves the same access to government support — regardless of their education or connections."
-              </blockquote>
-              <p className="text-slate-600 leading-relaxed font-normal text-base">
-                ArthoVista was founded with a simple mission — to democratise access to government funding, and business support for India's millions of micro, small, and medium enterprises. Based in Noida, Uttar Pradesh, we bridge the gap between ambitious entrepreneurs and the complex world of government procedures, banking systems, and compliance requirements.
-              </p>
+      <section className="py-14 md:py-20 px-4 sm:px-6 bg-[#F8FAFC]">
+  <div className="max-w-6xl mx-auto">
 
-              <div className="grid sm:grid-cols-2 gap-4 mt-8">
-                {highlights.map((h) => (
-                  <div key={h.title} className="bg-white rounded-xl p-4 flex gap-3 border border-slate-200 shadow-2xs">
-                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${h.color}`}>
-                      <h.icon size={18} />
-                    </div>
-                    <div>
-                      <p className="font-bold text-slate-900 text-sm">{h.title}</p>
-                      <p className="text-xs font-medium text-slate-600 mt-0.5">{h.desc}</p>
-                    </div>
-                  </div>
-                ))}
+    <div className="grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-5">
+
+      {/* Our Story - Main Bento Panel */}
+      <div className="md:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 lg:p-10 shadow-md shadow-slate-200/50">
+        <div className="eyebrow">Our Story</div>
+
+        <h2 className="section-title mt-2 mb-5">
+          Democratizing <span className="highlight">Business Growth</span>
+        </h2>
+
+        <blockquote className="border-l-4 border-[#16835D] pl-5 italic text-[#101E36] mb-6 bg-[#F8FAFC] py-4 pr-4 rounded-r-xl font-medium text-sm sm:text-base leading-relaxed">
+          "Every entrepreneur deserves the same access to government support — regardless of their education or connections."
+        </blockquote>
+
+        <p className="text-slate-600 leading-relaxed font-normal text-sm sm:text-base">
+          ArthoVista was founded with a simple mission — to democratise access to government funding, and business support for India's millions of micro, small, and medium enterprises. Based in Noida, Uttar Pradesh, we bridge the gap between ambitious entrepreneurs and the complex world of government procedures, banking systems, and compliance requirements.
+        </p>
+
+        {/* Highlights */}
+        <div className="grid sm:grid-cols-2 gap-3 mt-8">
+          {highlights.map((h) => (
+            <div
+              key={h.title}
+              className="bg-[#F8FAFC] rounded-xl p-4 flex gap-3 items-start border border-slate-200 shadow-sm hover:shadow-md hover:border-[#B9D9C8] transition-all duration-300"
+            >
+              <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${h.color}`}>
+                <h.icon size={18} />
               </div>
-            </div>
 
-            {/* Right side - Mission & Vision */}
-            <div className="space-y-5">
-              <div
-                className="rounded-2xl p-7 text-white relative overflow-hidden border border-teal-600/30 shadow-md"
-                style={{ background: "linear-gradient(135deg, #0d9488, #0f766e)" }}
-              >
-                <div className="absolute top-4 right-4 opacity-10">
-                  <Target size={80} />
-                </div>
-                <Target size={28} className="text-teal-100 mb-4" />
-                <h3 className="font-display font-bold text-xl text-white mb-3">Our Mission</h3>
-                <p className="text-white/90 text-sm leading-relaxed font-medium">
-                  An India where no entrepreneur is left behind due to lack of knowledge, resources, or access to government benefit. We envision 1 million businesses empowered by 2030.
+              <div>
+                <p className="font-bold text-[#101E36] text-sm">
+                  {h.title}
                 </p>
-              </div>
-
-              <div
-                className="rounded-2xl p-7 text-white relative overflow-hidden border border-orange-500/40 shadow-md"
-                style={{ background: "linear-gradient(135deg, #ea580c, #c2410c)" }}
-              >
-                <div className="absolute top-4 right-4 opacity-10">
-                  <Eye size={80} />
-                </div>
-                <Eye size={28} className="text-white mb-4" />
-                <h3 className="font-display font-bold text-xl text-white mb-3">Our Vision</h3>
-                <p className="text-white text-sm leading-relaxed font-medium">
-                  To be India's most trusted one-stop business support platform for MSMEs and startups — making growth accessible, affordable, and achievable for every entrepreneur.
+                <p className="text-xs font-medium text-slate-600 mt-1 leading-relaxed">
+                  {h.desc}
                 </p>
               </div>
             </div>
-          </div>
+          ))}
         </div>
-      </section>
+      </div>
 
-      {/* ====== JOURNEY TIMELINE ====== */}
-      <section className="py-16 px-6 border-t border-slate-200 bg-white/60">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-14">
-            <div className="eyebrow">Our Growth Story</div>
-            <h2 className="section-title">Built Over a <span className="highlight">Decade</span></h2>
-          </div>
+      {/* Right Bento Column */}
+      <div className="md:col-span-5 grid grid-cols-1 gap-4 lg:gap-5">
 
-          <div className="grid md:grid-cols-4 gap-6">
-            {journey.map((j) => (
-              <div key={j.year} className="journey-card relative overflow-hidden bg-white p-6 rounded-2xl border border-slate-200/90 shadow-xs hover:border-teal-500 transition-all">
-                <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-teal-600 via-teal-500 to-amber-400" />
-                <div className="w-12 h-12 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center mb-4">
-                  <j.icon size={24} className="text-teal-600" />
+        {/* Mission Card */}
+<div
+  className="relative overflow-hidden rounded-2xl border border-[#16835D]/30 p-6 sm:p-7 shadow-md shadow-slate-300/30 flex flex-col justify-between min-h-[260px]"
+  style={{
+    background: "linear-gradient(135deg, #123B32 0%, #16835D 100%)",
+  }}
+>
+  <div className="absolute -right-5 -top-5 opacity-[0.08]">
+    <Target size={150} />
+  </div>
+
+  <div className="relative z-10">
+    <div className="flex items-center justify-between mb-6">
+      <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center">
+        <Target size={23} className="text-white" />
+      </div>
+      <span className="text-[10px] font-bold tracking-[0.18em] uppercase text-white/65">
+        Our Purpose
+      </span>
+    </div>
+
+    <h3 className="text-2xl font-bold text-white mb-3">
+      Our Mission
+    </h3>
+
+    <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-lg">
+      An India where no entrepreneur is left behind due to lack of knowledge,
+      resources, or access to government benefits.
+    </p>
+  </div>
+
+  <div className="relative z-10 mt-7 pt-4 border-t border-white/20 flex items-center gap-2">
+    <span className="w-2 h-2 rounded-full bg-[#C7E9D5]" />
+    <span className="text-xs font-semibold text-white/90">
+      Making business support more accessible
+    </span>
+  </div>
+</div>
+
+{/* Vision Card */}
+<div
+  className="relative overflow-hidden rounded-2xl border border-[#E9D5C0] p-6 sm:p-7 shadow-md shadow-slate-300/30 flex flex-col justify-between min-h-[260px]"
+  style={{
+    background: "linear-gradient(135deg, #FFFDF9 0%, #FCEBDD 100%)",
+  }}
+>
+  <div className="absolute -right-5 -top-5 text-[#C87932] opacity-[0.09]">
+    <Eye size={150} />
+  </div>
+
+  <div className="relative z-10">
+    <div className="flex items-center justify-between mb-6">
+      <div className="w-11 h-11 rounded-xl bg-[#C87932]/10 flex items-center justify-center">
+        <Eye size={23} className="text-[#C87932]" />
+      </div>
+      <span className="text-[10px] font-bold tracking-[0.18em] uppercase text-[#A66A35]">
+        Our Direction
+      </span>
+    </div>
+
+    <h3 className="text-2xl font-bold text-[#101E36] mb-3">
+      Our Vision
+    </h3>
+
+    <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-lg">
+      To be India's most trusted one-stop business support platform for MSMEs
+      and startups — making growth accessible, affordable, and achievable for
+      every entrepreneur.
+    </p>
+  </div>
+
+  <div className="relative z-10 mt-7 pt-4 border-t border-[#C87932]/20 flex items-center gap-2">
+    <span className="w-2 h-2 rounded-full bg-[#C87932]" />
+    <span className="text-xs font-semibold text-[#80552F]">
+      Building a stronger support ecosystem for businesses
+    </span>
+  </div>
+</div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+      {/*  JOURNEY TIMELINE  */}
+    <section className="py-16 md:py-20 px-4 sm:px-6 border-t border-white/10 bg-[#101E36]">
+  <div className="max-w-6xl mx-auto">
+    <div className="text-center mb-16">
+      {/* Heading */}
+      <div className="eyebrow !text-[#A9D8BE]">Our Growth Story</div>
+      <h2 className="section-title mt-2 !text-white">Built Over a Decade</h2>
+      <p className="text-slate-300 text-sm sm:text-base mt-3 max-w-2xl mx-auto">
+        Every milestone has shaped our journey towards making business growth more accessible for entrepreneurs.
+      </p>
+    </div>
+
+    {/* Desktop Roadmap */}
+    <div className="hidden lg:block relative">
+      {/* Connector */}
+      <div className="absolute top-[25px] left-[12.5%] right-[12.5%] h-[2px] bg-slate-200" />
+      <div className="grid grid-cols-4 gap-5">
+        {journey.map((j, index) => (
+          <div key={j.year} className="relative">
+            {/* Milestone Marker */}
+            <div className="flex justify-center mb-5">
+  <div className="w-11 h-11 rounded-full bg-[#EAF4EF] border border-[#B9D9C8] flex items-center justify-center shadow-sm">
+    <span className="font-display font-black text-lg text-[#16835D]">
+      {index + 1}
+    </span>
+  </div>
+</div>
+            {/* Card */}
+            <div className="h-[260px] flex flex-col bg-[#172B46] rounded-2xl border border-white/10 p-6 shadow-lg shadow-black/10 hover:border-[#16835D]/60 hover:shadow-xl transition-all duration-300">
+              <div className="flex items-center justify-between mb-5">
+                <span className="font-display font-black text-3xl text-[#16835D] tracking-tight">{j.year}</span>
+                <div className="w-11 h-11 rounded-xl bg-[#EAF4EF] border border-[#D4E8DC] flex items-center justify-center">
+                  <j.icon size={21} className="text-[#16835D]" />
                 </div>
-                <span className="font-display font-black text-teal-700 text-3xl tracking-tight">{j.year}</span>
-                <p className="font-bold text-slate-900 mt-2 mb-2 text-base">{j.title}</p>
-                <p className="text-xs font-medium text-slate-600 leading-relaxed">{j.desc}</p>
               </div>
-            ))}
+
+              <h3 className="font-bold text-[white] text-base mb-3">{j.title}</h3>
+              <p className="text-sm text-white/60 leading-relaxed">{j.desc}</p>
+            </div>
           </div>
+        ))}
+      </div>
+    </div>
+
+    {/* Tablet Layout */}
+    <div className="hidden sm:grid lg:hidden grid-cols-2 gap-5">
+      {journey.map((j, index) => (
+        <div
+          key={j.year}
+          className="bg-white rounded-2xl border border-slate-200 p-6 shadow-md shadow-slate-200/50"
+        >
+          <div className="flex items-center justify-between mb-5">
+            <div className="flex items-center gap-3">
+              <span className="w-9 h-9 rounded-full bg-[#EAF4EF] text-[#16835D] flex items-center justify-center text-xs font-black">
+                0{index + 1}
+              </span>
+              <span className="font-display font-black text-2xl text-[#16835D]">
+                {j.year}
+              </span>
+            </div>
+
+            <div className="w-11 h-11 rounded-xl bg-[#EAF4EF] border border-[#D4E8DC] flex items-center justify-center">
+              <j.icon size={21} className="text-[#16835D]" />
+            </div>
+          </div>
+
+          <h3 className="font-bold text-[#101E36] text-base mb-2">
+            {j.title}
+          </h3>
+
+          <p className="text-sm text-slate-600 leading-relaxed">
+            {j.desc}
+          </p>
         </div>
-      </section>
+      ))}
+    </div>
+
+    {/* Mobile Layout */}
+    <div className="sm:hidden grid grid-cols-1 gap-4">
+      {journey.map((j, index) => (
+        <div key={j.year} className="bg-white rounded-2xl border border-slate-200 p-5 shadow-md shadow-slate-200/50">
+          <div className="flex items-center gap-3 mb-5">
+            <span className="w-9 h-9 rounded-full bg-[#EAF4EF] text-[#16835D] flex items-center justify-center text-xs font-black">
+              0{index + 1}
+            </span>
+            <span className="font-display font-black text-2xl text-[#16835D]">{j.year}</span>
+            <div className="ml-auto w-10 h-10 rounded-xl bg-[#EAF4EF] border border-[#D4E8DC] flex items-center justify-center">
+              <j.icon size={20} className="text-[#16835D]" />
+            </div>
+          </div>
+
+          <h3 className="font-bold text-[#101E36] text-base mb-2">{j.title}</h3>
+          <p className="text-sm text-slate-600 leading-relaxed">{j.desc}  </p>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
 
       {/* ====== VALUES ====== */}
       <section className="py-16 px-6">
@@ -235,7 +377,7 @@ export default function About() {
       </section>
 
       {/* ====== CONTACT INFO + CTA ====== */}
-      <section className="py-16 px-6 border-t border-slate-200">
+      {/* <section className="py-16 px-6 border-t border-slate-200">
         <div className="max-w-6xl mx-auto">
           <div
             className="rounded-2xl p-8 md:p-12 text-center text-white relative overflow-hidden border border-teal-600/40 shadow-xl"
@@ -267,7 +409,7 @@ export default function About() {
           </div>
 
           {/* Contact Details */}
-          <div className="flex flex-wrap justify-center gap-8 mt-12 text-sm text-slate-700 font-medium">
+          {/* <div className="flex flex-wrap justify-center gap-8 mt-12 text-sm text-slate-700 font-medium">
             <a href="tel:+919899902568" className="flex items-center gap-2 hover:text-teal-600 transition-colors">
               <Phone size={16} className="text-teal-600" /> +91 98999 02568
             </a>
@@ -281,8 +423,8 @@ export default function About() {
               <Clock size={16} className="text-teal-600" /> Mon-Sat, 9:30 AM - 6:00 PM
             </span>
           </div>
-        </div>
-      </section>
+        </div> */}
+      {/* </section> }  */}
     </div>
   );
 }
