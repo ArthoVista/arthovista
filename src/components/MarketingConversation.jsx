@@ -57,7 +57,7 @@ export default function MarketingConversation({ className = "" }) {
   const [index, setIndex] = useState(0);
   const [speaking, setSpeaking] = useState(true);
           {/* Clean, High-Resolution Cutout */}
-          <img
+         <div> <img
             src="/marketing-boy.webp"
             alt="Aman - MSME Funding Consultant"
             width="1106"
@@ -82,7 +82,7 @@ export default function MarketingConversation({ className = "" }) {
   }, [speaking]);
 
   return (
-    <div className={`flex flex-col w-full ${className}`}>
+    <div><div className={`flex flex-col w-full ${className}`}>
       {/* Negative margin pulls the bubble into the PNG's transparent area */}
       <div className="relative z-20 grid -mb-6 sm:-mb-8 lg:-mb-12">
         {LINES.map((line, i) => (
@@ -93,7 +93,7 @@ export default function MarketingConversation({ className = "" }) {
             show={speaking && i === index}
           />
         ))}
-          {/* Clean, High-Resolution Cutout */}
+          {/* Clean, High-Resolution Cutout
           <img
             src="/marketing-girl.webp"
             alt="Priya - Growth & Subsidy Specialist"
@@ -102,7 +102,7 @@ export default function MarketingConversation({ className = "" }) {
             className="w-full ml-12 h-auto object-contain block drop-shadow-md select-none pointer-events-none"
             loading="lazy"
             draggable={false}
-          />
+          /> */}
         </div>
       </div>
 

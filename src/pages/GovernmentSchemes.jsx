@@ -347,7 +347,8 @@ const schemes = [
       "Farm-gate infrastructure",
       "Financing convergence"
     ],
-    guideSlug: "naiff-agriculture-infrastructure"
+    guideSlug: "naiff-agriculture-infrastructure",
+    detailPath: "/government-schemes/naiff",
   },
   {
     code: "RKVY-RAFTAAR",
@@ -417,7 +418,8 @@ const schemes = [
       "DPIIT startup focused",
       "Access to institutional debt"
     ],
-    guideSlug: "credit-guarantee-scheme-startups"
+    guideSlug: "credit-guarantee-scheme-startups",
+    detailPath: "/government-schemes/cgss",
   },
   {
     code: "AHIDF",
@@ -452,33 +454,25 @@ const schemes = [
       "Dairy and feed processing",
       "Project-based loan support"
     ],
-    guideSlug: "ahidf-scheme"
+    guideSlug: "ahidf-scheme",
+    detailPath: "/government-schemes/ahidf"
   }
 ];
 
 export default function GovernmentSchemes() {
-  useDocumentMetadata(
-    "Government Schemes for MSMEs | ArthoVista",
-    "Get assistance with PMEGP, MSME government schemes, subsidies and funding programs through ArthoVista."
-  );
-  const [showAllSchemes, setShowAllSchemes] = useState(false);
-  const [selectedScheme, setSelectedScheme] = useState(null);
-  const [openFaq, setOpenFaq] = useState(0);
-  const [formData, setFormData] = useState({name: "",
-    phone: "",
-    email: "",
-    projectCost: "",
-    sector: "Manufacturing Unit",
-    state: "",
   useDocumentMetadata(SEO_PAGE.title, SEO_PAGE.description, {
     canonical: SEO_PAGE.canonical,
     image: SEO_PAGE.image,
     imageAlt: "ArthoVista government scheme guidance",
     heroImage: SEO_PAGE.heroImage,
   });
+  const [showAllSchemes, setShowAllSchemes] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
 
   const { openConsultationModal } = useConsultation();
+  const listedSchemes = schemes.filter(
+    ({ code }) => code !== "RKVY-RAFTAAR" && code !== "BIRAC - BIG"
+  );
 
   return (
     <div>
@@ -491,31 +485,31 @@ export default function GovernmentSchemes() {
 
       {/*  HERO  */}
       <section className="relative py-16 px-6 border-b border-slate-200 bg-gradient-to-b from-white via-[#FAFCFB] to-[#F3F8F5]">
-  <div className="relative z-10 max-w-6xl mx-auto text-center">
-    <div className="eyebrow">Government Initiatives</div>
+        <div className="relative z-10 max-w-6xl mx-auto text-center">
+          <div className="eyebrow">Government Initiatives</div>
 
-    <h1 className="font-display font-black text-[#142D4E] mt-2 text-[clamp(30px,5vw,54px)] leading-tight">
-      Government <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E96A24] via-[#F28B35] to-[#C94C16]">Schemes</span>
-    </h1>
+          <h1 className="font-display font-black text-[#142D4E] mt-2 text-[clamp(30px,5vw,54px)] leading-tight">
+            Government <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E96A24] via-[#F28B35] to-[#C94C16]">Schemes</span>
+          </h1>
 
-    <p className="text-slate-600 mt-4 max-w-2xl mx-auto font-normal leading-relaxed">
-      Unlock financial assistance, subsidies, and credit guarantee schemes designed to empower MSMEs and innovative startups across India.
-    </p>
+          <p className="text-slate-600 mt-4 max-w-2xl mx-auto font-normal leading-relaxed">
+            Unlock financial assistance, subsidies, and credit guarantee schemes designed to empower MSMEs and innovative startups across India.
+          </p>
 
-    <div className="flex flex-wrap gap-3 justify-center mt-8">
-      <button
-        onClick={() => openConsultationModal("Government Schemes & Subsidies Leads")}
-        className="btn-3d inline-flex items-center gap-2 bg-gradient-to-r from-[#087A52] via-[#159B68] to-[#087A52] hover:from-[#066644] hover:via-[#0D875A] hover:to-[#066644] text-white font-bold text-sm px-6 py-3 rounded-xl cursor-pointer shadow-lg shadow-emerald-900/15 transition-all duration-300 hover:-translate-y-0.5"
-      >
-        Check Scheme Eligibility <ArrowRight size={15} />
-      </button>
+          <div className="flex flex-wrap gap-3 justify-center mt-8">
+            <button
+              onClick={() => openConsultationModal("Government Schemes & Subsidies Leads")}
+              className="btn-3d inline-flex items-center gap-2 bg-gradient-to-r from-[#087A52] via-[#159B68] to-[#087A52] hover:from-[#066644] hover:via-[#0D875A] hover:to-[#066644] text-white font-bold text-sm px-6 py-3 rounded-xl cursor-pointer shadow-lg shadow-emerald-900/15 transition-all duration-300 hover:-translate-y-0.5"
+            >
+              Check Scheme Eligibility <ArrowRight size={15} />
+            </button>
 
-      <a href="tel:+919899902568" className="btn-outline-3d">
-        <PhoneCall size={15} /> +91 98999 02568
-      </a>
-    </div>
-  </div>
-</section>
+            <a href="tel:+919899902568" className="btn-outline-3d">
+              <PhoneCall size={15} /> +91 98999 02568
+            </a>
+          </div>
+        </div>
+      </section>
 
       {/* ====== STATS BAR ====== */}
       <section className="stats-section">
@@ -530,45 +524,6 @@ export default function GovernmentSchemes() {
       </section>
 
       {/* ====== SCHEMES GRID ====== */}
-<section className="py-20 px-6">
-  <div className="max-w-6xl mx-auto">
-    <div className="text-center mb-14">
-      <div className="eyebrow">Key Programmes</div>
-      <h2 className="section-title">
-        Featured <span className="highlight">Government Schemes</span>
-      </h2>
-      <p className="text-slate-600 mt-3 font-medium text-base max-w-xl mx-auto">
-        Our team assists with documentation, DPR preparation, application filing, and end-to-end follow-up with nodal agencies.
-      </p>
-    </div>
-
-    <div className="grid grid-cols-3 gap-x-2 gap-y-3 mb-4">
-      {schemes.slice(0, showAllSchemes ? 11 : 6).map((s) => (
-        <div
-          key={s.code}
-          className="h-[460px] rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-md hover:shadow-lg hover:border-slate-300 transition-all flex flex-col"
-        >
-          {/* Image Header */}
-          <div className="relative h-[224px] shrink-0 overflow-hidden">
-            <img
-              src={s.image}
-              alt={`${s.code} government scheme`}
-              className="absolute inset-0 w-full h-full object-cover"
-              loading="lazy"
-            />
-
-            <div className="absolute inset-0 bg-gradient-to-t from-[#080F1E]/95 via-[#101E36]/65 to-[#101E36]/25" />
-
-            <div className="relative z-10 h-full p-6 flex flex-col">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-display font-black text-white text-xs bg-black/40 backdrop-blur-sm px-3 py-1 rounded-full uppercase tracking-wider">
-                  {s.type}
-                </span>
-
-                <span className="text-white text-xs font-semibold bg-white/20 backdrop-blur-sm px-2.5 py-1 rounded-full">
-                  {s.tag}
-                </span>
-              </div>
       <section className="py-20 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
@@ -577,219 +532,203 @@ export default function GovernmentSchemes() {
               Featured <span className="highlight">Government Schemes</span>
             </h2>
             <p className="text-slate-600 mt-3 font-medium text-base max-w-xl mx-auto">
-              Our team can discuss your business and provide guidance on relevant scheme requirements and possible next steps.
+              Our team assists with documentation, DPR preparation, application filing, and end-to-end follow-up with nodal agencies.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {schemes.map((s) => (
-              <div key={s.code} className="rounded-2xl overflow-hidden bg-white border border-slate-200/90 shadow-md hover:border-teal-500 hover:shadow-lg transition-all">
-                {/* Card Header */}
-                <div className={`bg-gradient-to-br ${s.color} p-6`}>
-                  <div className="flex items-center justify-between">
-                    <span className="font-display font-black text-white text-xs bg-black/30 backdrop-blur-sm px-3 py-1 rounded-full uppercase tracking-wider">
-                      {s.type}
-                    </span>
-                    <span className="text-teal-100 text-xs font-semibold bg-white/15 px-2.5 py-0.5 rounded-full">{s.tag}</span>
-                  </div>
-                  <h3 className="font-display font-black text-white text-2xl mt-4 drop-shadow-xs">{s.code}</h3>
-                  <p className="text-white text-xs mt-1 line-clamp-1 font-semibold">{s.name}</p>
-                  <div className="text-white font-black text-3xl mt-2 drop-shadow-xs">{s.amount}</div>
-                  <div className="text-white/80 text-xs mt-0.5">{s.amountLabel}</div>
-                </div>
-
-                {/* Card Body */}
-                <div className="p-5 bg-white">
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="text-xs text-slate-500 font-semibold">
-                      Processing time
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {listedSchemes
+              .slice(0, showAllSchemes ? listedSchemes.length : 6)
+              .map((s) => (
+                <article
+                  key={s.code}
+                  className="flex min-h-[460px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md transition-all hover:border-slate-300 hover:shadow-lg"
+                >
+                  <div className="relative h-56 shrink-0 overflow-hidden">
+                    <div
+                      className={`absolute inset-0 bg-gradient-to-br ${
+                        s.color || "from-slate-800 to-slate-950"
+                      }`}
+                      aria-hidden="true"
+                    />
+                    {s.image && (
+                      <img
+                        src={s.image}
+                        alt=""
+                        className="absolute inset-0 h-full w-full object-cover"
+                        loading="lazy"
+                      />
+                    )}
+                    <div
+                      className="absolute inset-0 bg-gradient-to-t from-[#080F1E]/95 via-[#101E36]/55 to-[#101E36]/20"
+                      aria-hidden="true"
+                    />
+                    <div className="relative z-10 flex h-full flex-col p-5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="rounded-full bg-black/40 px-3 py-1 text-xs font-black uppercase tracking-wider text-white backdrop-blur-sm">
+                          {s.type}
+                        </span>
+                        <span className="rounded-full bg-white/20 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                          {s.tag}
+                        </span>
+                      </div>
+                      <div className="mt-auto">
+                        <h3 className="font-display text-2xl font-black text-white drop-shadow-sm">
+                          {s.code}
+                        </h3>
+                        <p className="mt-1 line-clamp-1 text-xs font-semibold text-white/90">
+                          {s.name}
+                        </p>
+                        <p className="mt-2 text-3xl font-black text-white drop-shadow-sm">
+                          {s.amount}
+                        </p>
+                        {s.amountLabel && (
+                          <p className="mt-0.5 text-xs text-white/75">
+                            {s.amountLabel}
+                          </p>
+                        )}
+                      </div>
                     </div>
-                    <div className="flex items-center gap-1 text-xs font-bold text-slate-700 bg-slate-100 px-3 py-1.5 rounded-full border border-slate-200">
-                      <Clock size={11} className="text-teal-600" />
-                      {s.timeline}
-                    </div>
                   </div>
 
-              <div className="mt-auto">
-                <h3 className="font-display font-black text-white text-2xl drop-shadow-sm">
-                  {s.code}
-                </h3>
+                  <div className="flex flex-1 flex-col p-5">
+                    <div className="mb-4 flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-slate-500">
+                        Processing time
+                      </span>
+                      <span className="flex items-center gap-1 rounded-full border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700">
+                        <Clock size={11} className="text-teal-600" aria-hidden="true" />
+                        {s.timeline}
+                      </span>
+                    </div>
 
-                <p className="text-white/90 text-xs mt-1 line-clamp-1 font-semibold">
-                  {s.name}
-                </p>
+                    <ul className="mb-5 grid grid-cols-2 gap-x-4 gap-y-2">
+                      {s.features.slice(0, 4).map((feature) => (
+                        <li
+                          key={feature}
+                          className="flex items-start gap-1.5 text-[13px] leading-snug font-medium text-slate-700"
+                        >
+                          <CheckCircle
+                            size={13}
+                            className="mt-0.5 shrink-0 text-teal-700"
+                            aria-hidden="true"
+                          />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
 
-                <div className="text-white font-black text-3xl mt-2 drop-shadow-sm">
-                  {s.amount}
-                </div>
+                    <div className="mt-auto flex gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openConsultationModal(
+                            s.code === "PM-FME" ? "PM-FME" : `${s.code} Scheme Leads`
+                          )
+                        }
+                        className="btn-3d flex-1 rounded-lg bg-teal-600 py-2.5 text-center text-xs font-bold text-white shadow-md shadow-teal-500/20 transition-all hover:bg-teal-700"
+                      >
+                        Enquire Now
+                      </button>
+                      <Link
+                        to={s.detailPath}
+                        aria-label={`View ${s.code === "MUDRA LOAN" ? "Mudra" : s.code} scheme details`}
+                        className="flex flex-1 items-center justify-center gap-1 rounded-lg border border-slate-200 py-2.5 text-center text-xs font-bold text-slate-700 transition-all hover:bg-slate-50 hover:text-slate-900"
+                      >
+                        Scheme details
+                        <ArrowRight size={12} aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              ))}
+          </div>
 
-                <div className="text-white/75 text-xs mt-0.5">
-                  Maximum Support / Grant
-                  <div className="flex gap-2">
+          {listedSchemes.length > 6 && (
+            <div className="mt-10 text-center">
+              <button
+                type="button"
+                onClick={() => setShowAllSchemes((prev) => !prev)}
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-[#101E36] shadow-sm transition-all hover:border-[#F65408] hover:text-[#F65408]"
+              >
+                {showAllSchemes ? "Show Less Schemes" : "View More Schemes"}
+                <ArrowRight
+                  size={16}
+                  className={`transition-transform duration-300 ${
+                    showAllSchemes ? "-rotate-90" : "rotate-90"
+                  }`}
+                />
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+
+          {/* ====== FAQ SECTION ====== */}
+          <section className="py-16 px-6 border-t border-slate-200 bg-white/60">
+            <div className="max-w-4xl mx-auto">
+              <div className="text-center mb-10">
+                <div className="eyebrow">Scheme Guidance</div>
+                <h2 className="section-title">Common <span className="highlight">Scheme Questions</span></h2>
+                <p className="text-slate-600 mt-2 font-medium text-sm">Answers to common questions about scheme assistance and application guidance.</p>
+              </div>
+
+              <div className="space-y-3">
+                {schemeFaqs.map((f, idx) => (
+                  <div
+                    key={f.q}
+                    className={`bg-white rounded-xl overflow-hidden transition-all duration-300 border border-slate-200 shadow-xs ${openFaq === idx ? "ring-2 ring-teal-500" : ""
+                      }`}
+                  >
                     <button
                       type="button"
-                      onClick={() =>
-                        openConsultationModal(
-                          s.code === "PM-FME" ? "PM-FME" : `${s.code} Scheme Leads`
-                        )
-                      }
-                      className="btn-3d flex-1 text-center bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold py-2.5 rounded-lg transition-all cursor-pointer shadow-md shadow-teal-500/20"
+                      aria-expanded={openFaq === idx}
+                      aria-controls={`scheme-faq-answer-${idx}`}
+                      className="w-full text-left p-5 flex items-center justify-between gap-3 cursor-pointer"
+                      onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
                     >
-                      Enquire Now
+                      <span className="font-bold text-slate-900 text-sm sm:text-base">{f.q}</span>
+                      <ChevronDown
+                        size={18}
+                        className={`shrink-0 text-teal-600 transition-transform duration-300 ${openFaq === idx ? "rotate-180" : ""
+                          }`}
+                      />
                     </button>
-                    <Link
-                      to={s.detailPath}
-                      aria-label={`${s.code === "MUDRA LOAN" ? "Mudra" : s.code} scheme details`}
-                      className="flex-1 text-center border border-slate-200 text-slate-700 hover:text-slate-900 text-xs font-bold py-2.5 rounded-lg hover:bg-slate-50 transition-all flex items-center justify-center gap-1 cursor-pointer shadow-2xs"
+                    <div
+                      id={`scheme-faq-answer-${idx}`}
+                      aria-hidden={openFaq !== idx}
+                      className={`overflow-hidden transition-all duration-300 ${openFaq === idx ? "max-h-60 pb-5 px-5" : "max-h-0"
+                        }`}
                     >
-                      <span>
-                        {s.code === "MUDRA LOAN" ? "Mudra" : s.code} scheme details
-                      </span>
-                      <ArrowRight size={12} aria-hidden="true" />
-                    </Link>
+                      <p className="text-slate-600 text-xs sm:text-sm font-medium leading-relaxed">{f.a}</p>
+                    </div>
                   </div>
-                </div>
+                ))}
               </div>
             </div>
-          </div>
+          </section>
 
-          {/* Card Body */}
-          <div className="p-5 bg-white flex-1 flex flex-col">
-            <div className="flex items-center justify-between mb-3 gap-2">
-              <div className="text-xs text-slate-500 font-semibold">
-                Processing Time
+          {/* ====== CTA ====== */}
+          <section className="relative py-16 px-6 overflow-hidden border-t border-slate-200">
+            <div className="relative z-10 max-w-3xl mx-auto text-center">
+              <h2 className="font-display font-black text-slate-900" style={{ fontSize: "clamp(24px, 4vw, 40px)" }}>
+                Not Sure Which Scheme Fits Your Business?
+              </h2>
+              <p className="text-slate-600 mt-3 font-medium text-base max-w-xl mx-auto">
+                Connect with our team to discuss your business requirements and understand relevant scheme options and next steps.
+              </p>
+              <div className="flex flex-wrap gap-3 justify-center mt-7">
+                <Link to="/contact" className="btn-primary-3d">
+                  Talk to Our Team
+                </Link>
+                <a href="tel:+919899902568" className="btn-outline-3d bg-white text-black">
+                  +91 98999 02568
+                </a>
               </div>
-
-              <div className="flex items-center gap-1 text-xs font-bold text-slate-700 bg-slate-100 px-3 py-1.5 rounded-full border border-slate-200 whitespace-nowrap">
-                <Clock size={11} className="text-[#075B29]" />
-                {s.timeline}
-              </div>
             </div>
+          </section>
 
-            {/* Features */}
-            <div className="grid grid-cols-2 gap-x-4 gap-y-2 mb-3 content-start">
-              {s.features.map((f) => (
-                <div key={f}
-                  className="flex items-start gap-1.5 text-[13px] leading-snug font-medium text-slate-700">
-                  <CheckCircle size={13}
-                    className="text-[#075B29] shrink-0 mt-0.5"
-                  />
-                  <span>{f}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* Fixed-size Buttons */}
-            <div className="flex gap-2 mt-auto">
-              <button
-                onClick={() => openConsultationModal(`${s.code} Scheme Leads`)}
-                className="btn-3d flex-1 h-10 text-center bg-[#F65408] hover:bg-[#C94308] text-white text-xs font-bold rounded-lg transition-all cursor-pointer shadow-sm"
-              >
-                Apply Now
-              </button>
-
-              <button
-                onClick={() => {
-                  setSelectedScheme(s);
-                  setFormStatus("idle");
-                  setFormMsg("");
-                }}
-                className="flex-1 h-10 text-center border border-slate-200 text-slate-700 hover:text-[#101E36] text-xs font-bold rounded-lg hover:bg-slate-50 transition-all flex items-center justify-center gap-1 cursor-pointer"
-              >
-                <span>Full Details</span>
-                <ArrowRight size={12} />
-              </button>
-            </div>
-          </div>
         </div>
-      ))}
-    </div>
-
-    {/* View More / Show Less */}
-    {schemes.length > 6 && (
-      <div className="text-center mt-10">
-        <button
-          onClick={() => setShowAllSchemes((prev) => !prev)}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-slate-300 bg-white text-[#101E36] hover:border-[#F65408] hover:text-[#F65408] font-bold text-sm transition-all shadow-sm"
-        >
-          {showAllSchemes ? "Show Less Schemes" : "View More Schemes"}
-          <ArrowRight
-            size={16}
-            className={`transition-transform duration-300 ${
-              showAllSchemes ? "-rotate-90" : "rotate-90"
-            }`}
-          />
-        </button>
-      </div>
-    )}
-  </div>
-</section>
-
-
-      {/* ====== FAQ SECTION ====== */}
-      <section className="py-16 px-6 border-t border-slate-200 bg-white/60">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-10">
-            <div className="eyebrow">Scheme Guidance</div>
-            <h2 className="section-title">Common <span className="highlight">Scheme Questions</span></h2>
-            <p className="text-slate-600 mt-2 font-medium text-sm">Answers to common questions about scheme assistance and application guidance.</p>
-          </div>
-
-          <div className="space-y-3">
-            {schemeFaqs.map((f, idx) => (
-              <div
-                key={f.q}
-                className={`bg-white rounded-xl overflow-hidden transition-all duration-300 border border-slate-200 shadow-xs ${openFaq === idx ? "ring-2 ring-teal-500" : ""
-                  }`}
-              >
-                <button
-                  type="button"
-                  aria-expanded={openFaq === idx}
-                  aria-controls={`scheme-faq-answer-${idx}`}
-                  className="w-full text-left p-5 flex items-center justify-between gap-3 cursor-pointer"
-                  onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
-                >
-                  <span className="font-bold text-slate-900 text-sm sm:text-base">{f.q}</span>
-                  <ChevronDown
-                    size={18}
-                    className={`shrink-0 text-teal-600 transition-transform duration-300 ${openFaq === idx ? "rotate-180" : ""
-                      }`}
-                  />
-                </button>
-                <div
-                  id={`scheme-faq-answer-${idx}`}
-                  aria-hidden={openFaq !== idx}
-                  className={`overflow-hidden transition-all duration-300 ${openFaq === idx ? "max-h-60 pb-5 px-5" : "max-h-0"
-                    }`}
-                >
-                  <p className="text-slate-600 text-xs sm:text-sm font-medium leading-relaxed">{f.a}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ====== CTA ====== */}
-      <section className="relative py-16 px-6 overflow-hidden border-t border-slate-200">
-        <div className="relative z-10 max-w-3xl mx-auto text-center">
-          <h2 className="font-display font-black text-slate-900" style={{ fontSize: "clamp(24px, 4vw, 40px)" }}>
-            Not Sure Which Scheme Fits Your Business?
-          </h2>
-          <p className="text-slate-600 mt-3 font-medium text-base max-w-xl mx-auto">
-            Connect with our team to discuss your business requirements and understand relevant scheme options and next steps.
-          </p>
-          <div className="flex flex-wrap gap-3 justify-center mt-7">
-            <Link to="/contact" className="btn-primary-3d">
-              Talk to Our Team
-            </Link>
-            <a href="tel:+919899902568" className="btn-outline-3d bg-white text-black">
-              +91 98999 02568
-            </a>
-          </div>
-        </div>
-      </section>
-
-    </div>
-  );
+        );
 }

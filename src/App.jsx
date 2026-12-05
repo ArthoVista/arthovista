@@ -55,21 +55,6 @@ function ScrollToTop() {
   return null;
 }
 
-function MainLayoutWrapper() {
-import { preloadFaceModelsInBackground } from "./utils/faceModelLoader";
-
-const AttendanceDashboardLayout = () => {
-  useEffect(() => {
-    preloadFaceModelsInBackground();
-  }, []);
-
-  return (
-    <Layout>
-      <Outlet />
-    </Layout>
-  );
-};
-
 function MainLayoutWrapper({ prerenderPage = null }) {
   const location = useLocation();
   const isAttendanceRoute =
@@ -141,17 +126,9 @@ function MainLayoutWrapper({ prerenderPage = null }) {
 export function AppContent({ prerenderPage = null }) {
   return (
     <ConsultationProvider>
-      <BrowserRouter>
-        <ScrollToTop />
-        <MainLayoutWrapper />
-      </BrowserRouter>
+      <ScrollToTop />
+      <MainLayoutWrapper prerenderPage={prerenderPage} />
     </ConsultationProvider>
-    <AuthProvider>
-      <ConsultationProvider>
-        <ScrollToTop />
-        <MainLayoutWrapper prerenderPage={prerenderPage} />
-      </ConsultationProvider>
-    </AuthProvider>
   );
 }
 
