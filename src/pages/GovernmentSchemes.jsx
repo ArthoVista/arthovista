@@ -1,42 +1,65 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
-  Landmark, Clock, ArrowRight, CheckCircle, TrendingUp,
-  PhoneCall, X, Loader2, Sparkles, FileText, CheckCircle2, BookOpen, AlertCircle, Layers, ChevronDown
+  Clock, ArrowRight, CheckCircle, PhoneCall, ChevronDown
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
+import { createPageStructuredData, publicSeoPages } from "../data/publicSeoPages";
 import { useConsultation } from "../context/ConsultationContext";
 
-const API_URL = "/api/contact";
+const SEO_PAGE = publicSeoPages.schemes;
+const pageSchema = {
+  "@type": "CollectionPage",
+  name: SEO_PAGE.title,
+  description: SEO_PAGE.description,
+  url: SEO_PAGE.canonical,
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: [
+      { name: "CGTMSE Scheme", url: publicSeoPages.cgtmse.canonical },
+      { name: "PMEGP Scheme", url: publicSeoPages.pmegp.canonical },
+      { name: "Mudra Loan Scheme", url: publicSeoPages.mudra.canonical },
+      { name: "Stand-Up India Scheme", url: publicSeoPages.standUp.canonical },
+      { name: "Startup India Seed Fund Scheme", url: publicSeoPages.startupIndia.canonical },
+      { name: "PMFME Scheme", url: publicSeoPages.pmFme.canonical },
+      { name: "BIRAC BIG Scheme", url: publicSeoPages.birac.canonical },
+    ].map(({ name, url }, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      url,
+    })),
+  },
+};
 
 const schemeFaqs = [
   {
     q: "Who is eligible to receive up to 35% subsidy under the PMEGP scheme?",
-    a: "Any individual above 18 years of age setting up a new manufacturing or service enterprise in rural areas belonging to special categories (Women, SC, ST, OBC, Ex-Servicemen, Minorities, Differently-abled) is eligible for a 35% margin money subsidy. General category applicants in rural areas receive 25%, while urban projects receive 15% (General) to 25% (Special)."
+    a: "PMEGP supports eligible entrepreneurs establishing new micro-enterprises. Subsidy rates vary by applicant category and rural or urban location; current scheme guidelines determine the applicable conditions."
   },
   {
     q: "Is collateral or third-party guarantee required for CGTMSE loans?",
-    a: "No. Under the CGTMSE scheme, banks and NBFCs provide 100% collateral-free credit facilities up to ₹5 Crore, as the Credit Guarantee Fund Trust covers 75% to 85% of the default risk for micro and small enterprises."
+    a: "CGTMSE provides guarantee support to participating lenders for eligible credit facilities to micro and small enterprises. It does not directly provide loans or guarantee a lender's approval."
   },
   {
     q: "What is a Detailed Project Report (DPR) and why is it required for government schemes?",
-    a: "A DPR is a bankable technical-cum-financial report detailing your capital expenditure, working capital requirements, projected cash flows, Debt Service Coverage Ratio (DSCR), and break-even analysis. All lending institutions and KVIC/DIC committees require a certified DPR to approve scheme subsidies."
+    a: "A DPR describes a proposed project, its costs and financial projections. The relevant lender or scheme authority determines which project information and documents are needed for each application."
   },
   {
     q: "Can an existing business apply for subsidies under PMEGP or PM-FME?",
-    a: "PMEGP is strictly for new unit establishments (first-time entrepreneurs). However, PM-FME allows both existing micro food processing units to apply for up to 35% capital subsidy (max ₹10 Lakh) for technology/equipment upgrades as well as new units under ODOP clusters."
+    a: "PMEGP is intended for eligible new micro-enterprises. PM-FME assistance may apply to eligible micro food-processing units, subject to current scheme guidelines and assessment."
   },
   {
     q: "How long does the entire scheme sanction and subsidy disbursal process take?",
-    a: "The typical timeline is 30 to 60 days, which includes DPR preparation, portal submission, District Level Task Force Committee (DLTFC) interview, bank sanction, and subsidy margin money lock-in release."
+    a: "Processing time varies by scheme, lender, project and application. An enquiry does not guarantee approval or a fixed processing timeline."
   },
 ];
 
 const stats = [
-  { value: "₹50L+", label: "Max Funding" },
-  { value: "35%", label: "Max Subsidy" },
-  { value: "6", label: "Active Schemes" },
-  { value: "90%+", label: "Approval Rate" },
+  { value: "MSME", label: "Business advisory" },
+  { value: "Scheme", label: "Funding guidance" },
+  { value: "Loan", label: "Enquiry assistance" },
+  { value: "Startup", label: "Business support" },
 ];
 
 const schemes = [
@@ -44,8 +67,9 @@ const schemes = [
     code: "PMEGP",
     name: "Prime Minister's Employment Generation Programme",
     amount: "₹50 Lakh",
-    tag: "Up to 35% Subsidy",
-    timeline: "45-60 days",
+    amountLabel: "Maximum manufacturing project cost; assistance varies",
+    tag: "Subsidy rates vary",
+    timeline: "Varies by application",
     type: "Manufacturing / Service",
     image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80",
     overview: "Credit-linked subsidy scheme by MSME Ministry & KVIC to establish new micro-enterprises in manufacturing (up to ₹50 Lakh) and services (up to ₹20 Lakh) with government margin money grant.",
@@ -69,13 +93,17 @@ const schemes = [
     ],
     features: ["Government backed grant", "No collateral required", "Subsidy up to 35%", "For new enterprises"],
     guideSlug: "pmegp-loan-scheme",
+    color: "from-blue-600 to-indigo-800",
+    features: ["Eligible subsidy support", "Bank-linked financing", "New enterprises", "Rural and urban projects"],
+    detailPath: "/government-schemes/pmegp",
   },
   {
     code: "CGTMSE",
     name: "Credit Guarantee Fund Trust for Micro and Small Enterprises",
-    amount: "₹5 Crore",
+    amount: "₹10 Crore",
+    amountLabel: "Eligible credit facility limit",
     tag: "Collateral Free",
-    timeline: "30-45 days",
+    timeline: "Varies by application",
     type: "Manufacturing / Service",
     image: "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80",
     overview: "Trust set up by Ministry of MSME and SIDBI to provide third-party guarantee coverage up to ₹5 Crore for collateral-free credit facilities to Micro and Small enterprises.",
@@ -99,13 +127,17 @@ const schemes = [
     ],
     features: ["Collateral free lending", "Up to ₹5 Crore limit", "Low interest rates", "Direct credit guarantee"],
     guideSlug: "cgtmse-loan-scheme",
+    color: "from-indigo-600 to-purple-800",
+    features: ["Collateral-free support", "Credit guarantee", "Lender assessment", "MSME credit"],
+    detailPath: "/government-schemes/cgtmse",
   },
   {
     code: "MUDRA LOAN",
     name: "Micro Units Development and Refinance Agency",
-    amount: "₹10 Lakh",
-    tag: "Low Interest",
-    timeline: "7-15 days",
+    amount: "₹20 Lakh",
+    amountLabel: "Tarun Plus for eligible prior Tarun borrowers",
+    tag: "PMMY Financing",
+    timeline: "Varies by application",
     type: "Micro Enterprises",
     image: "https://images.unsplash.com/photo-1669881336715-5a51a78d5434?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     overview: "Pradhan Mantri Mudra Yojana (PMMY) facilitates institutional credit up to ₹20 Lakh (Tarun Plus) to non-corporate, non-farm small/micro enterprises across Shishu, Kishore, and Tarun categories.",
@@ -129,13 +161,17 @@ const schemes = [
     ],
     features: ["Quick approval in 7-15 days", "Low documentation", "Flexible repayment terms", "No collateral required"],
     guideSlug: "business-loan-india",
+    color: "from-emerald-600 to-teal-800",
+    features: ["Shishu, Kishore and Tarun", "Tarun Plus option", "Collateral-free loans", "Lender-set terms"],
+    detailPath: "/government-schemes/mudra",
   },
   {
     code: "STAND-UP INDIA",
     name: "Stand-Up India Scheme",
-    amount: "₹1 Crore",
+    amount: "₹10 Lakh–₹1 Crore",
+    amountLabel: "Loan amount, subject to lender assessment",
     tag: "SC/ST & Women Focused",
-    timeline: "30-45 days",
+    timeline: "Varies by application",
     type: "Greenfield Projects",
     image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80",
     overview: "Government scheme facilitating bank loans between ₹10 Lakh and ₹1 Crore to at least one SC/ST borrower and at least one woman borrower per bank branch for setting up greenfield enterprises.",
@@ -159,13 +195,17 @@ const schemes = [
     ],
     features: ["SC/ST focused funding", "Women entrepreneurs priority", "₹10L to ₹1Cr ticket size", "Greenfield project support"],
     guideSlug: "stand-up-india-scheme-2026",
+    color: "from-amber-600 to-amber-800",
+    features: ["SC/ST and women entrepreneurs", "Greenfield enterprises", "Bank-linked loan", "Lender assessment"],
+    detailPath: "/government-schemes/stand-up",
   },
   {
     code: "STARTUP INDIA",
     name: "Startup India Seed Fund Scheme",
-    amount: "₹50 Lakh",
+    amount: "₹20L Grant / ₹50L Debt",
+    amountLabel: "Grant and debt support; applications closed 31 May 2026",
     tag: "DPIIT Recognised",
-    timeline: "45-60 days",
+    timeline: "Varies by application",
     type: "Startups",
     image: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=900&q=80",
     overview: "Flagship initiative providing DPIIT recognition, Startup India Seed Fund Scheme (SISFS) grants up to ₹20L / debt up to ₹50L, 80-IAC 3-year tax exemptions, and fast-tracked patent examination.",
@@ -189,13 +229,17 @@ const schemes = [
     ],
     features: ["DPIIT recognition support", "Seed funding & grants", "3-year tax holiday", "Simplified compliance"],
     guideSlug: "venture-capital-fund-india",
+    color: "from-sky-600 to-blue-800",
+    features: ["DPIIT recognition", "Incubator-led funding", "Grant and debt options", "Selection-based support"],
+    detailPath: "/government-schemes/startup-india",
   },
   {
     code: "PM-FME",
     name: "PM Formalisation of Micro Food Processing Enterprises",
     amount: "₹10 Lakh",
+    amountLabel: "Maximum subsidy per eligible individual unit",
     tag: "Capital Subsidy",
-    timeline: "45-60 days",
+    timeline: "Varies by application",
     type: "Food Processing",
     image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80",
     overview: "Pradhan Mantri Formalisation of Micro Food Processing Enterprises scheme providing 35% capital subsidy (up to ₹10 Lakh) for upgradation and formalization of micro food processing units.",
@@ -219,6 +263,21 @@ const schemes = [
     ],
     features: ["35% capital cash subsidy", "Food sector specialization", "Technology & equipment upgrade", "Market branding linkage"],
     guideSlug: "pmfme-scheme-2026",
+    color: "from-[#174B35] to-[#28734D]",
+    features: ["35% credit-linked subsidy", "Food-sector guidance", "SHG and group support", "Common infrastructure"],
+    detailPath: "/government-schemes/pm-fme",
+  },
+  {
+    code: "BIRAC BIG",
+    name: "Biotechnology Ignition Grant",
+    amount: "Up to ₹50 Lakh",
+    amountLabel: "Grant-in-aid for eligible biotech projects",
+    tag: "Biotech Innovation",
+    timeline: "Up to 18 months",
+    type: "Early-stage Biotech",
+    color: "from-emerald-700 to-teal-900",
+    features: ["Grant-in-aid support", "Proof-of-concept focus", "Milestone-based release", "Call-based applications"],
+    detailPath: "/government-schemes/birac",
   },
   {
     code: "BIRAC - BIG",
@@ -411,49 +470,24 @@ export default function GovernmentSchemes() {
     projectCost: "",
     sector: "Manufacturing Unit",
     state: "",
+  useDocumentMetadata(SEO_PAGE.title, SEO_PAGE.description, {
+    canonical: SEO_PAGE.canonical,
+    image: SEO_PAGE.image,
+    imageAlt: "ArthoVista government scheme guidance",
+    heroImage: SEO_PAGE.heroImage,
   });
-  const [formStatus, setFormStatus] = useState("idle"); // idle | loading | success | error
-  const [formMsg, setFormMsg] = useState("");
+  const [openFaq, setOpenFaq] = useState(0);
 
   const { openConsultationModal } = useConsultation();
 
-  const handleSchemeFormSubmit = async (e) => {
-    e.preventDefault();
-    if (!formData.name || !formData.phone) {
-      setFormStatus("error");
-      setFormMsg("Please enter your name and phone number.");
-      return;
-    }
-    setFormStatus("loading");
-    try {
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.name,
-          phone: formData.phone,
-          email: formData.email || "schemes-applicant@arthovista.in",
-          service: selectedScheme ? `${selectedScheme.code} Scheme Leads` : "Government Scheme Leads",
-          message: `Proposed Project Cost: ₹${formData.projectCost || "Not specified"}, Sector: ${formData.sector}, State: ${formData.state || "Not specified"}`,
-          source: "scheme-detail-modal",
-        }),
-      });
-      if (res.ok) {
-        setFormStatus("success");
-        setFormMsg("Your scheme assessment application has been submitted! Our KVIC / Scheme advisor will contact you within 24 hours.");
-        setFormData({ name: "", phone: "", email: "", projectCost: "", sector: "Manufacturing Unit", state: "" });
-      } else {
-        setFormStatus("error");
-        setFormMsg("Submission error. Please call +91 98999 02568 directly.");
-      }
-    } catch (err) {
-      setFormStatus("error");
-      setFormMsg("Network error. Please call +91 98999 02568 directly.");
-    }
-  };
-
   return (
     <div>
+      <script type="application/ld+json">
+        {JSON.stringify(createPageStructuredData(pageSchema, schemeFaqs.map(({ q, a }) => ({
+          question: q,
+          answer: a,
+        }))))}
+      </script>
 
       {/*  HERO  */}
       <section className="relative py-16 px-6 border-b border-slate-200 bg-gradient-to-b from-white via-[#FAFCFB] to-[#F3F8F5]">
@@ -535,6 +569,46 @@ export default function GovernmentSchemes() {
                   {s.tag}
                 </span>
               </div>
+      <section className="py-20 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-14">
+            <div className="eyebrow">Key Programmes</div>
+            <h2 className="section-title">
+              Featured <span className="highlight">Government Schemes</span>
+            </h2>
+            <p className="text-slate-600 mt-3 font-medium text-base max-w-xl mx-auto">
+              Our team can discuss your business and provide guidance on relevant scheme requirements and possible next steps.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {schemes.map((s) => (
+              <div key={s.code} className="rounded-2xl overflow-hidden bg-white border border-slate-200/90 shadow-md hover:border-teal-500 hover:shadow-lg transition-all">
+                {/* Card Header */}
+                <div className={`bg-gradient-to-br ${s.color} p-6`}>
+                  <div className="flex items-center justify-between">
+                    <span className="font-display font-black text-white text-xs bg-black/30 backdrop-blur-sm px-3 py-1 rounded-full uppercase tracking-wider">
+                      {s.type}
+                    </span>
+                    <span className="text-teal-100 text-xs font-semibold bg-white/15 px-2.5 py-0.5 rounded-full">{s.tag}</span>
+                  </div>
+                  <h3 className="font-display font-black text-white text-2xl mt-4 drop-shadow-xs">{s.code}</h3>
+                  <p className="text-white text-xs mt-1 line-clamp-1 font-semibold">{s.name}</p>
+                  <div className="text-white font-black text-3xl mt-2 drop-shadow-xs">{s.amount}</div>
+                  <div className="text-white/80 text-xs mt-0.5">{s.amountLabel}</div>
+                </div>
+
+                {/* Card Body */}
+                <div className="p-5 bg-white">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="text-xs text-slate-500 font-semibold">
+                      Processing time
+                    </div>
+                    <div className="flex items-center gap-1 text-xs font-bold text-slate-700 bg-slate-100 px-3 py-1.5 rounded-full border border-slate-200">
+                      <Clock size={11} className="text-teal-600" />
+                      {s.timeline}
+                    </div>
+                  </div>
 
               <div className="mt-auto">
                 <h3 className="font-display font-black text-white text-2xl drop-shadow-sm">
@@ -551,6 +625,29 @@ export default function GovernmentSchemes() {
 
                 <div className="text-white/75 text-xs mt-0.5">
                   Maximum Support / Grant
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openConsultationModal(
+                          s.code === "PM-FME" ? "PM-FME" : `${s.code} Scheme Leads`
+                        )
+                      }
+                      className="btn-3d flex-1 text-center bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold py-2.5 rounded-lg transition-all cursor-pointer shadow-md shadow-teal-500/20"
+                    >
+                      Enquire Now
+                    </button>
+                    <Link
+                      to={s.detailPath}
+                      aria-label={`${s.code === "MUDRA LOAN" ? "Mudra" : s.code} scheme details`}
+                      className="flex-1 text-center border border-slate-200 text-slate-700 hover:text-slate-900 text-xs font-bold py-2.5 rounded-lg hover:bg-slate-50 transition-all flex items-center justify-center gap-1 cursor-pointer shadow-2xs"
+                    >
+                      <span>
+                        {s.code === "MUDRA LOAN" ? "Mudra" : s.code} scheme details
+                      </span>
+                      <ArrowRight size={12} aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
@@ -635,7 +732,7 @@ export default function GovernmentSchemes() {
           <div className="text-center mb-10">
             <div className="eyebrow">Scheme Guidance</div>
             <h2 className="section-title">Common <span className="highlight">Scheme Questions</span></h2>
-            <p className="text-slate-600 mt-2 font-medium text-sm">Key information regarding subsidy percentages, collateral waivers, and sanction procedures.</p>
+            <p className="text-slate-600 mt-2 font-medium text-sm">Answers to common questions about scheme assistance and application guidance.</p>
           </div>
 
           <div className="space-y-3">
@@ -646,6 +743,9 @@ export default function GovernmentSchemes() {
                   }`}
               >
                 <button
+                  type="button"
+                  aria-expanded={openFaq === idx}
+                  aria-controls={`scheme-faq-answer-${idx}`}
                   className="w-full text-left p-5 flex items-center justify-between gap-3 cursor-pointer"
                   onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
                 >
@@ -657,6 +757,8 @@ export default function GovernmentSchemes() {
                   />
                 </button>
                 <div
+                  id={`scheme-faq-answer-${idx}`}
+                  aria-hidden={openFaq !== idx}
                   className={`overflow-hidden transition-all duration-300 ${openFaq === idx ? "max-h-60 pb-5 px-5" : "max-h-0"
                     }`}
                 >
@@ -675,11 +777,11 @@ export default function GovernmentSchemes() {
             Not Sure Which Scheme Fits Your Business?
           </h2>
           <p className="text-slate-600 mt-3 font-medium text-base max-w-xl mx-auto">
-            Our MSME experts will evaluate your business profile and recommend the scheme with the highest approval chance — for free.
+            Connect with our team to discuss your business requirements and understand relevant scheme options and next steps.
           </p>
           <div className="flex flex-wrap gap-3 justify-center mt-7">
             <Link to="/contact" className="btn-primary-3d">
-              Get Free Scheme Assessment
+              Talk to Our Team
             </Link>
             <a href="tel:+919899902568" className="btn-outline-3d bg-white text-black">
               +91 98999 02568
@@ -688,290 +790,6 @@ export default function GovernmentSchemes() {
         </div>
       </section>
 
-      {/* ====== SCHEME DETAIL & APPLICATION MODAL ====== */}
-      {selectedScheme && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md animate-fade-in"
-          onClick={() => setSelectedScheme(null)}
-        >
-          <div
-            className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-white border border-slate-200 rounded-3xl shadow-2xl custom-scrollbar"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal Header */}
-            <div className={`bg-gradient-to-r ${selectedScheme.color} p-6 sm:p-8 relative`}>
-              <button
-                onClick={() => setSelectedScheme(null)}
-                className="absolute top-5 right-5 p-2 rounded-full bg-black/25 hover:bg-black/50 text-white transition cursor-pointer"
-                title="Close"
-              >
-                <X size={20} />
-              </button>
-
-              <div className="flex flex-wrap items-center gap-2 mb-3">
-                <span className="px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wider">
-                  {selectedScheme.type}
-                </span>
-                <span className="px-3 py-1 rounded-full bg-black/20 text-amber-300 text-xs font-bold">
-                  ⚡ Subsidy: {selectedScheme.tag}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-white shrink-0 shadow-xs">
-                  <Landmark size={28} />
-                </div>
-                <div>
-                  <h3 className="font-display font-black text-2xl sm:text-3xl text-white">
-                    {selectedScheme.code}
-                  </h3>
-                  <p className="text-white font-semibold text-xs sm:text-sm mt-0.5">
-                    {selectedScheme.name}
-                  </p>
-                  <div className="flex flex-wrap items-center gap-3 text-white/90 text-xs font-semibold mt-2">
-                    <span>Max Assistance: {selectedScheme.amount}</span>
-                    <span>•</span>
-                    <span>Timeline: {selectedScheme.timeline}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Modal Content: 2-Column Responsive Layout */}
-            <div className="p-6 sm:p-8 grid md:grid-cols-12 gap-8 bg-white">
-
-              {/* Left Column: Scheme Specifications */}
-              <div className="md:col-span-7 space-y-6">
-                <div>
-                  <h4 className="text-xs font-bold uppercase text-teal-700 tracking-wider mb-2 flex items-center gap-1.5">
-                    <Layers size={14} /> Scheme Overview & Purpose
-                  </h4>
-                  <p className="text-slate-700 text-sm leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200 font-normal">
-                    {selectedScheme.overview}
-                  </p>
-                </div>
-
-                {/* Subsidy & Financial Structure */}
-                <div>
-                  <h4 className="text-xs font-bold uppercase text-teal-700 tracking-wider mb-3 flex items-center gap-1.5">
-                    <Sparkles size={14} /> Subsidy & Financial Structure
-                  </h4>
-                  <div className="space-y-2 bg-slate-50 p-4 rounded-xl border border-slate-200 font-medium">
-                    {selectedScheme.subsidyDetails.map((sub, i) => (
-                      <div key={i} className="flex items-start gap-2 text-xs text-slate-700">
-                        <CheckCircle size={14} className="text-teal-600 shrink-0 mt-0.5" />
-                        <span>{sub}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Eligibility Criteria */}
-                <div>
-                  <h4 className="text-xs font-bold uppercase text-teal-700 tracking-wider mb-3 flex items-center gap-1.5">
-                    <CheckCircle2 size={14} /> Who Can Apply (Eligibility)
-                  </h4>
-                  <div className="space-y-2 bg-slate-50 p-4 rounded-xl border border-slate-200 font-medium">
-                    {selectedScheme.eligibility.map((el, i) => (
-                      <div key={i} className="flex items-start gap-2 text-xs text-slate-700">
-                        <span className="w-1.5 h-1.5 rounded-full bg-teal-600 mt-1.5 shrink-0" />
-                        <span>{el}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Documents Checklist */}
-                <div>
-                  <h4 className="text-xs font-bold uppercase text-amber-700 tracking-wider mb-3 flex items-center gap-1.5">
-                    <FileText size={14} /> Required Project Documents
-                  </h4>
-                  <div className="space-y-2 bg-slate-50 p-4 rounded-xl border border-slate-200 font-medium">
-                    {selectedScheme.documents.map((doc, i) => (
-                      <div key={i} className="flex items-start gap-2 text-xs text-slate-700">
-                        <span className="w-1.5 h-1.5 rounded-full bg-amber-600 mt-1.5 shrink-0" />
-                        <span>{doc}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Distributed In-Depth Knowledge Base Guide */}
-                <div className="pt-2">
-                  <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 shadow-2xs">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <BookOpen size={14} className="text-teal-700" />
-                        <span className="text-xs font-bold text-slate-900">
-                          Official 2026 Scheme Guidelines & DPR Blueprint
-                        </span>
-                      </div>
-                      <span className="text-[10px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded border border-teal-200">
-                        KVIC Empanelled
-                      </span>
-                    </div>
-                    <p className="text-xs text-slate-600 leading-relaxed font-normal">
-                      Our certified financial analysts prepare full bankable Detailed Project Reports (DPR), CMA data, and handle portal filing until margin money subsidy credit.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Column: Scheme Assessment & Application Form */}
-              <div className="md:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 shadow-md flex flex-col justify-between">
-                <div>
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-xs font-bold mb-3">
-                    <Sparkles size={13} /> Official Scheme Application
-                  </div>
-                  <h4 className="font-display font-black text-xl text-slate-900">
-                    Apply for {selectedScheme.code}
-                  </h4>
-                  <p className="text-slate-600 text-xs mt-1 mb-5 font-normal">
-                    Submit your project parameters for our KVIC-empanelled team to draft your DPR and file your subsidy application.
-                  </p>
-
-                  {formStatus === "success" ? (
-                    <div className="p-5 rounded-xl bg-emerald-50 border border-emerald-200 text-center space-y-3">
-                      <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
-                        <CheckCircle size={28} />
-                      </div>
-                      <p className="font-bold text-slate-900 text-sm">Assessment Request Received!</p>
-                      <p className="text-xs text-emerald-800 leading-relaxed font-medium">{formMsg}</p>
-                      <button
-                        onClick={() => {
-                          setFormStatus("idle");
-                          setFormMsg("");
-                        }}
-                        className="mt-2 text-xs text-teal-700 underline font-bold cursor-pointer"
-                      >
-                        Submit another application
-                      </button>
-                    </div>
-                  ) : (
-                    <form onSubmit={handleSchemeFormSubmit} className="space-y-3.5">
-                      {formStatus === "error" && (
-                        <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2 font-medium">
-                          <AlertCircle size={15} className="shrink-0" />
-                          <span>{formMsg}</span>
-                        </div>
-                      )}
-
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 mb-1">
-                          Applicant Full Name *
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={formData.name}
-                          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          placeholder="e.g. Anand Verma"
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:border-teal-600 transition shadow-2xs font-medium"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 mb-1">
-                          Mobile Phone Number *
-                        </label>
-                        <input
-                          type="tel"
-                          required
-                          value={formData.phone}
-                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          placeholder="e.g. 9876543210"
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:border-teal-600 transition shadow-2xs font-medium"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 mb-1">
-                          Email Address
-                        </label>
-                        <input
-                          type="email"
-                          value={formData.email}
-                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          placeholder="e.g. anand@company.in"
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:border-teal-600 transition shadow-2xs font-medium"
-                        />
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-3">
-                        <div>
-                          <label className="block text-xs font-bold text-slate-700 mb-1">
-                            Project Cost (₹)
-                          </label>
-                          <input
-                            type="text"
-                            value={formData.projectCost}
-                            onChange={(e) => setFormData({ ...formData, projectCost: e.target.value })}
-                            placeholder="e.g. 25,00,000"
-                            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:border-teal-600 transition shadow-2xs font-medium"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-xs font-bold text-slate-700 mb-1">
-                            State / Location
-                          </label>
-                          <input
-                            type="text"
-                            value={formData.state}
-                            onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                            placeholder="e.g. Uttar Pradesh"
-                            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 text-xs placeholder:text-slate-400 focus:outline-none focus:border-teal-600 transition shadow-2xs font-medium"
-                          />
-                        </div>
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 mb-1">
-                          Business / Unit Sector
-                        </label>
-                        <select
-                          value={formData.sector}
-                          onChange={(e) => setFormData({ ...formData, sector: e.target.value })}
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 text-xs focus:outline-none focus:border-teal-600 transition cursor-pointer shadow-2xs font-medium"
-                        >
-                          <option value="Manufacturing Unit">Manufacturing & Engineering Unit</option>
-                          <option value="Food Processing / Agro">Food Processing & Agro Enterprise</option>
-                          <option value="Service Sector">Service Industry / Digital Center</option>
-                          <option value="Trading / Retail">Trading & Retail Business</option>
-                          <option value="Tech / Innovation Startup">Tech / DPIIT Startup</option>
-                        </select>
-                      </div>
-
-                      <button
-                        type="submit"
-                        disabled={formStatus === "loading"}
-                        className="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-md transition cursor-pointer flex items-center justify-center gap-2 mt-2 disabled:opacity-50"
-                      >
-                        {formStatus === "loading" ? (
-                          <>
-                            <Loader2 size={15} className="animate-spin" />
-                            <span>Submitting Application...</span>
-                          </>
-                        ) : (
-                          <>
-                            <span>Submit Scheme Assessment</span>
-                            <ArrowRight size={15} />
-                          </>
-                        )}
-                      </button>
-                    </form>
-                  )}
-                </div>
-
-                <div className="pt-4 mt-4 border-t border-slate-200 text-center">
-                  <p className="text-[11px] text-slate-500 font-medium">
-                    🏛️ KVIC & MSME Empanelled Advisory · 98% Approval Success
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

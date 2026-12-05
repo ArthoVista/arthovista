@@ -56,6 +56,17 @@ function SpeechBubble({ who, text, show }) {
 export default function MarketingConversation({ className = "" }) {
   const [index, setIndex] = useState(0);
   const [speaking, setSpeaking] = useState(true);
+          {/* Clean, High-Resolution Cutout */}
+          <img
+            src="/marketing-boy.webp"
+            alt="Aman - MSME Funding Consultant"
+            width="1106"
+            height="1422"
+            className="w-full ml-0 h-auto object-contain block drop-shadow-md select-none pointer-events-none"
+            loading="lazy"
+            draggable={false}
+          />
+        </div>
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -82,6 +93,17 @@ export default function MarketingConversation({ className = "" }) {
             show={speaking && i === index}
           />
         ))}
+          {/* Clean, High-Resolution Cutout */}
+          <img
+            src="/marketing-girl.webp"
+            alt="Priya - Growth & Subsidy Specialist"
+            width="1106"
+            height="1422"
+            className="w-full ml-12 h-auto object-contain block drop-shadow-md select-none pointer-events-none"
+            loading="lazy"
+            draggable={false}
+          />
+        </div>
       </div>
 
       <img

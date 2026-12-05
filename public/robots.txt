@@ -1,4 +1,12 @@
 User-agent: *
 Allow: /
+Disallow: /login
+Disallow: /forgot-password
+Disallow: /verify-otp
+Disallow: /reset-password
+Disallow: /admin
+Disallow: /admin/
+Disallow: /employee
+Disallow: /employee/
 
 Sitemap: https://www.arthovista.com/sitemap.xml

@@ -1,6 +1,8 @@
 import http from "http";
-import { readFileSync, statSync, existsSync } from "fs";
-import { resolve, dirname, join } from "path";
+import { createReadStream, existsSync, readFileSync } from "fs";
+import { stat } from "fs/promises";
+import { createBrotliCompress, createGzip } from "zlib";
+import { resolve, relative, isAbsolute, dirname, extname, join } from "path";
 import { fileURLToPath } from "url";
 import handler from "./api/contact.js";
 import attendanceApp from "./server/server.js";
@@ -42,7 +44,114 @@ const MIME_TYPES = {
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
   ".webp": "image/webp",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
 };
+
+const distPath = resolve(__dirname, "dist");
+const knownAppRoutes = [
+  /^\/$/,
+  /^\/(?:services|government-schemes|loans|blogs|newsletter|resources|about|contact|privacy-policy|terms-of-service|login|forgot-password|verify-otp|reset-password|admin|employee)\/?$/,
+  /^\/government-schemes\/(?:cgtmse|pmegp|mudra|stand-up|startup-india|pm-fme)\/?$/,
+  /^\/resources\/(?:blogs|newsletter)\/?$/,
+  /^\/blog\/[^/]+\/?$/,
+  /^\/admin\/(?:employees|leaves|holidays|announcements|blogs|newsletters|reports|profile)\/?$/,
+  /^\/admin\/employees\/enroll\/[^/]+\/?$/,
+  /^\/employee\/(?:attendance|leaves|holidays|announcements|profile)\/?$/,
+];
+
+function isKnownAppRoute(pathname) {
+  return knownAppRoutes.some((route) => route.test(pathname));
+}
+
+async function findStaticFile(pathname) {
+  let decodedPath;
+  try {
+    decodedPath = decodeURIComponent(pathname);
+  } catch {
+    return { invalid: true };
+  }
+
+  const filePath = resolve(distPath, `.${decodedPath}`);
+  const relativePath = relative(distPath, filePath);
+  if (relativePath.startsWith("..") || isAbsolute(relativePath)) {
+    return null;
+  }
+
+  try {
+    let fileStat = await stat(filePath);
+    if (fileStat.isDirectory()) {
+      const directoryIndex = join(filePath, "index.html");
+      fileStat = await stat(directoryIndex);
+      return fileStat.isFile()
+        ? { filePath: directoryIndex, fileStat }
+        : null;
+    }
+
+    return fileStat.isFile() ? { filePath, fileStat } : null;
+  } catch (error) {
+    if (error.code === "ENOENT" || error.code === "ENOTDIR") return null;
+    throw error;
+  }
+}
+
+function cacheControlFor(filePath, contentType) {
+  if (contentType.startsWith("text/html")) {
+    return "public, max-age=0, must-revalidate";
+  }
+  if (filePath.includes(`${join("dist", "assets")}`) && /-[A-Za-z0-9_-]{8,}\./.test(filePath)) {
+    return "public, max-age=31536000, immutable";
+  }
+  if (extname(filePath).toLowerCase() === ".webp") {
+    return "public, max-age=2592000, stale-while-revalidate=86400";
+  }
+  return "public, max-age=86400";
+}
+
+function sendFile(req, res, filePath, fileStat, statusCode = 200) {
+  const extension = extname(filePath).toLowerCase();
+  const contentType = MIME_TYPES[extension] || "application/octet-stream";
+  const isCompressible =
+    contentType.startsWith("text/") ||
+    /(?:javascript|json|xml|svg)/.test(contentType);
+  const acceptedEncodings = req.headers["accept-encoding"] || "";
+  const useBrotli = isCompressible && /\bbr\b/.test(acceptedEncodings);
+  const useGzip = isCompressible && !useBrotli && /\bgzip\b/.test(acceptedEncodings);
+  const headers = {
+    "Content-Type": contentType,
+    "Cache-Control": cacheControlFor(filePath, contentType),
+  };
+
+  if (isCompressible) headers.Vary = "Accept-Encoding";
+  if (useBrotli) headers["Content-Encoding"] = "br";
+  else if (useGzip) headers["Content-Encoding"] = "gzip";
+  else headers["Content-Length"] = fileStat.size;
+
+  res.writeHead(statusCode, headers);
+  if (req.method === "HEAD") {
+    res.end();
+    return;
+  }
+
+  const source = createReadStream(filePath);
+  source.on("error", (error) => {
+    console.error("Static file read failed:", error);
+    if (!res.headersSent) {
+      res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
+      res.end("Internal Server Error");
+    } else {
+      res.destroy(error);
+    }
+  });
+
+  if (useBrotli) {
+    source.pipe(createBrotliCompress()).pipe(res);
+  } else if (useGzip) {
+    source.pipe(createGzip()).pipe(res);
+  } else {
+    source.pipe(res);
+  }
+}
 
 // Shims for request and response matching Vercel Serverless environment
 function createReq(req, body) {
@@ -123,34 +232,56 @@ const server = http.createServer(async (req, res) => {
     return expressApp(req, res);
   }
 
-  // 3. Static Site routing (serving /dist folder built by Vite)
-  // Strip query parameters
-  const pathname = req.url.split("?")[0];
-
-  let filePath = join(__dirname, "dist", pathname === "/" ? "index.html" : pathname);
-
-  let exists = existsSync(filePath) && statSync(filePath).isFile();
-
-  // If path doesn't exist, fall back to index.html (supports Single Page Application client routing)
-  if (!exists) {
-    filePath = join(__dirname, "dist", "index.html");
-    exists = existsSync(filePath);
+  // 3. Static assets and client-side application routes
+  const pathname = new URL(req.url, "http://localhost").pathname;
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    res.writeHead(405, { Allow: "GET, HEAD", "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Method Not Allowed");
+    return;
   }
 
-  if (exists) {
-    try {
-      const ext = filePath.slice(filePath.lastIndexOf(".")).toLowerCase();
-      const contentType = MIME_TYPES[ext] || "application/octet-stream";
-      const content = readFileSync(filePath);
-      res.writeHead(200, { "Content-Type": contentType });
-      res.end(content);
-    } catch (err) {
-      res.writeHead(500, { "Content-Type": "text/plain" });
-      res.end("Internal Server Error");
+  if (pathname === "/") {
+    const index = await findStaticFile("/index.html");
+    if (index) {
+      sendFile(req, res, index.filePath, index.fileStat);
+      return;
     }
   } else {
-    res.writeHead(404, { "Content-Type": "text/plain" });
+    const asset = await findStaticFile(pathname);
+    if (asset?.invalid) {
+      res.writeHead(400, { "Content-Type": "text/plain; charset=utf-8" });
+      res.end("Invalid URL");
+      return;
+    }
+    if (asset) {
+      sendFile(req, res, asset.filePath, asset.fileStat);
+      return;
+    }
+  }
+
+  if (extname(pathname)) {
+    res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
     res.end("File Not Found");
+    return;
+  }
+
+  if (isKnownAppRoute(pathname)) {
+    const index = await findStaticFile("/index.html");
+    if (index) {
+      sendFile(req, res, index.filePath, index.fileStat);
+      return;
+    }
+  }
+
+  const notFound = await findStaticFile("/404.html");
+  if (notFound) {
+    sendFile(req, res, notFound.filePath, notFound.fileStat, 404);
+  } else {
+    res.writeHead(404, {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+    });
+    res.end("Page Not Found");
   }
 });
 

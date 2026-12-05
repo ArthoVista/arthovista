@@ -8,7 +8,7 @@
     "dev:api": "node local-dev-server.mjs",
     "dev:attendance": "node server/server.js",
     "dev:all": "concurrently \"npm run dev:api\" \"npm run dev:attendance\" \"npm run dev\"",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender-seo.mjs",
     "start": "node server.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
