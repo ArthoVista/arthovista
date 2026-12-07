@@ -7,7 +7,8 @@ import {
   ClipboardCheck, Scale, ArrowRight, PhoneCall, CheckCircle,
   X, Loader2, Sparkles, Clock, FileText, BookOpen, Layers, CheckCircle2, ChevronDown, MapPin, TrendingUp, Landmark
 } from "lucide-react";
-import { blogPosts } from "../data/blogData";
+import { blogSummaries as blogPosts } from "../data/blogSummaries";
+import Map from "../components/stateWiseData/map";
 
 const API_URL = "/api/contact";
 
@@ -238,7 +239,22 @@ const blocks = [
     ],
   },
 ];
-
+const blockImages = {
+  registration:
+    "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85",
+  certifications:
+    "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=85",
+  grants:
+    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85",
+  finance:
+    "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=85",
+  digital:
+    "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85",
+  compliance:
+    "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=85",
+  legal:
+    "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=85",
+};
 const stats = [
   { value: "1000+", label: "Businesses Served" },
   { value: "98%", label: "Success Rate" },
@@ -315,28 +331,48 @@ export default function Services() {
     <div>
 
       {/* ====== HERO ====== */}
-      <section className="relative py-16 px-6 border-b border-slate-200">
-        <div className="relative z-10 max-w-6xl mx-auto text-center">
-          <div className="eyebrow">Our Expertise</div>
-          <h1
-            className="font-display font-black text-slate-900 mt-2"
-            style={{ fontSize: "clamp(32px, 5vw, 56px)" }}
-          >
-            Our <span className="highlight">Services</span>
-          </h1>
-          <p className="text-slate-600 mt-4 max-w-2xl mx-auto text-base font-normal leading-relaxed">
-            Comprehensive end-to-end business support for every stage of your entrepreneurial journey with ArthoVista.
-          </p>
-          <div className="flex flex-wrap gap-3 justify-center mt-8">
-            <button
-              onClick={() => openConsultationModal("General Consultation Leads")}
-              className="btn-primary-3d cursor-pointer"
-            >
-              Free Consultation <ArrowRight size={15} />
-            </button>
-            <a href="tel:+919899902568" className="btn-outline-3d">
-              <PhoneCall size={15} /> +91 98999 02568
-            </a>
+      <section className="relative py-12 lg:py-16 px-6 border-b border-slate-200 overflow-hidden">
+        <div className="relative z-10 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8 items-center">
+
+            {/* LEFT: Hero Content */}
+            <div className="text-center lg:text-left">
+              <div className="eyebrow">Our Expertise</div>
+
+              <h1
+                className="font-display font-black text-slate-900 mt-2"
+                style={{ fontSize: "clamp(32px, 5vw, 56px)" }}
+              >
+                Our <span className="highlight">Services</span>
+              </h1>
+
+              <p className="text-slate-600 mt-4 max-w-xl mx-auto lg:mx-0 text-base font-normal leading-relaxed">
+                Comprehensive end-to-end business support for every stage of your
+                entrepreneurial journey with ArthoVista.
+              </p>
+
+              <div className="flex flex-wrap gap-3 justify-center lg:justify-start mt-8">
+                <button
+                  onClick={() =>
+                    openConsultationModal("General Consultation Leads")
+                  }
+                  className="btn-primary-3d cursor-pointer"
+                >
+                  Free Consultation <ArrowRight size={15} />
+                </button>
+
+                <a href="tel:+919899902568" className="btn-outline-3d">
+                  <PhoneCall size={15} /> +91 98999 02568
+                </a>
+              </div>
+            </div>
+            {/* RIGHT: Interactive India Map */}
+            <div className="w-full flex items-center justify-center">
+              <div className="w-full max-w-[550px]">
+                <Map />
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
@@ -378,73 +414,138 @@ export default function Services() {
       </section>
 
       {/* ====== SERVICE BLOCKS ====== */}
-      <section className="py-12 px-6">
-        <div className="max-w-6xl mx-auto space-y-8">
-          {blocks.map((b) => (
-            <div
-              key={b.id}
-              id={b.id}
-              className={`scroll-mt-28 bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-md transition-all duration-300 ${active === b.id
-                ? "ring-2 ring-teal-500 ring-offset-2 ring-offset-slate-100"
-                : "hover:shadow-lg"
-                }`}
-            >
-              <div className="grid md:grid-cols-[260px_1fr] lg:grid-cols-[300px_1fr]">
-                {/* Left Panel */}
-                <div className={`bg-gradient-to-br ${b.color} p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden`}>
-                  <div>
-                    <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center mb-5 shadow-xs">
-                      <b.icon size={22} className="text-white" />
-                    </div>
-                    <h3 className="font-display font-bold text-white text-2xl drop-shadow-xs">{b.title}</h3>
-                    <p className="text-white text-sm mt-3 leading-relaxed font-medium">{b.desc}</p>
-                  </div>
-                  <div className="flex gap-2 mt-8">
-                    <button
-                      onClick={() => openBlockDetail(b)}
-                      className="bg-white text-slate-900 text-xs font-bold px-4 py-2.5 rounded-lg hover:bg-slate-100 transition cursor-pointer shadow-xs"
-                    >
-                      Full Details
-                    </button>
-                    <button
-                      onClick={() => openModal(`${b.title} Leads`)}
-                      className="border border-white/60 text-white text-xs font-bold px-4 py-2.5 rounded-lg hover:bg-white/20 transition cursor-pointer"
-                    >
-                      Get Started →
-                    </button>
-                  </div>
+     <section className="py-16 px-6">
+  <div className="max-w-6xl mx-auto space-y-10">
+    {blocks.map((b, index) => (
+      <div
+        key={b.id}
+        id={b.id}
+        style={{
+          top: `${140 + index * 12}px`,
+          zIndex: index + 1,
+        }}
+        className={`sticky scroll-mt-36 bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-[0_16px_40px_rgba(15,23,42,0.15)] transition-[box-shadow,border-color] duration-500 ease-out ${
+          active === b.id
+            ? "ring-2 ring-[#F65408] ring-offset-2 ring-offset-slate-100 shadow-[0_24px_60px_rgba(15,23,42,0.22)]"
+            : "hover:shadow-[0_24px_55px_rgba(15,23,42,0.22)]"
+        }`}
+      >
+        <div className="grid md:grid-cols-[260px_1fr] lg:grid-cols-[300px_1fr]">
+
+          {/* Left Image Panel */}
+          <div className="relative min-h-[320px] p-6 sm:p-8 flex flex-col justify-between overflow-hidden bg-[#101E36]">
+
+            <img
+              src={blockImages[b.id]}
+              alt={`${b.title} services`}
+              loading="lazy"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+
+            <div className="absolute inset-0 bg-gradient-to-br from-[#080F1E]/95 via-[#101E36]/80 to-[#101E36]/65" />
+
+            <div className="absolute -right-12 -top-12 w-40 h-40 rounded-full border border-white/10" />
+            <div className="absolute -right-7 -top-7 w-28 h-28 rounded-full border border-white/10" />
+
+            <div className="relative z-10">
+              <div className="flex items-center justify-between mb-6">
+                <div className="w-12 h-12 rounded-xl bg-white/15 border border-white/20 backdrop-blur-md flex items-center justify-center">
+                  <b.icon size={23} className="text-white" />
                 </div>
 
-                {/* Right Panel */}
-                <div className="p-8 bg-white">
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    {b.items.map((item) => (
-                      <div
-                        key={item.t}
-                        className="border border-slate-200 bg-slate-50/70 rounded-xl p-4 hover:border-teal-500 hover:bg-white transition-all group cursor-pointer shadow-2xs"
-                        onClick={() => openItemDetail(b, item)}
-                      >
-                        <div className="flex items-start gap-2.5">
-                          <CheckCircle size={15} className="text-teal-600 mt-0.5 shrink-0" />
-                          <div>
-                            <p className="font-bold text-slate-900 text-sm group-hover:text-teal-600 transition-colors">
-                              {item.t}
-                            </p>
-                            <p className="text-xs font-medium text-slate-600 mt-1.5 leading-relaxed">{item.d}</p>
-                            <span className="inline-block mt-2 text-xs font-bold text-teal-600 group-hover:underline">
-                              View Details & Enquire →
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
+                <span className="text-white/60 font-display font-bold text-sm tracking-widest">
+                  {b.num} / 07
+                </span>
+              </div>
+
+              <h3 className="font-display font-bold text-white text-2xl leading-tight">
+                {b.title}
+              </h3>
+
+              <p className="text-white/85 text-sm mt-3 leading-relaxed font-medium max-w-sm">
+                {b.desc}
+              </p>
+            </div>
+
+            <div className="relative z-10 flex flex-wrap gap-2 mt-8">
+              <button
+                onClick={() => openBlockDetail(b)}
+                className="bg-white text-[#101E36] text-xs font-bold px-4 py-2.5 rounded-lg hover:bg-orange-50 transition-colors duration-300 cursor-pointer shadow-md"
+              >
+                Full Details
+              </button>
+
+              <button
+                onClick={() => openModal(`${b.title} Leads`)}
+                className="bg-[#F65408] text-white text-xs font-bold px-4 py-2.5 rounded-lg hover:bg-[#C94308] transition-colors duration-300 cursor-pointer shadow-md"
+              >
+                Get Started →
+              </button>
+            </div>
+          </div>
+
+          {/* Right Content Panel */}
+          <div className="p-6 sm:p-8 bg-white flex flex-col justify-center">
+
+            <div className="flex items-center justify-between gap-3 mb-5">
+              <div>
+                <span className="text-[11px] uppercase tracking-widest font-bold text-[#C94308]">
+                  Explore Services
+                </span>
+
+                <h4 className="text-lg font-bold text-[#101E36] mt-1">
+                  What We Offer
+                </h4>
+              </div>
+
+              <span className="text-xs font-semibold text-slate-400">
+                {b.items.length} Services
+              </span>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-3">
+              {b.items.map((item) => (
+                <div
+                  key={item.t}
+                  className="border border-slate-200 bg-slate-50/70 rounded-xl p-4 hover:border-[#F65408]/50 hover:bg-white hover:shadow-[0_8px_22px_rgba(15,23,42,0.08)] transition-[background-color,border-color,box-shadow] duration-300 ease-out group cursor-pointer"
+                  onClick={() => openItemDetail(b, item)}
+                >
+                  <div className="flex items-start gap-3">
+                    <div className="w-7 h-7 shrink-0 rounded-lg bg-[#075B29]/10 flex items-center justify-center group-hover:bg-[#F65408]/10 transition-colors duration-300">
+                      <CheckCircle
+                        size={15}
+                        className="text-[#075B29] group-hover:text-[#F65408] transition-colors duration-300"
+                      />
+                    </div>
+
+                    <div className="min-w-0">
+                      <p className="font-bold text-[#101E36] text-sm leading-snug group-hover:text-[#C94308] transition-colors duration-300">
+                        {item.t}
+                      </p>
+
+                      <p className="text-[13px] font-medium text-slate-600 mt-2 leading-relaxed">
+                        {item.d}
+                      </p>
+
+                      <span className="inline-flex items-center gap-1 mt-3 text-xs font-bold text-[#C94308] group-hover:gap-2 transition-all duration-300">
+                        View Details
+                        <ArrowRight size={13} />
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
+              ))}
             </div>
-          ))}
+
+          </div>
         </div>
-      </section>
+      </div>
+    ))}
+  </div>
+</section>
+
+      {/* map wala section */}
+      {/* <Map /> */}
 
       {/* ====== FAQ SECTION ====== */}
       <section className="py-16 px-6 border-t border-slate-200">
@@ -486,56 +587,143 @@ export default function Services() {
       </section>
 
       {/* ====== JOURNEY CTA ====== */}
-      <section className="py-16 px-6 border-t border-slate-200">
-        <div className="max-w-6xl mx-auto">
-          <div className="bg-white rounded-2xl p-8 md:p-12 text-center border border-slate-200 shadow-md">
-            <span className="badge-orange mb-5 inline-block font-bold">Free Consultation · No Obligation</span>
-            <h2 className="section-title text-slate-900 mb-3">
-              Not Sure Which <span className="highlight">Service You Need?</span>
-            </h2>
-            <p className="text-slate-600 max-w-xl mx-auto font-medium text-base">
-              Our experts will map out the exact services, schemes, and subsidies that apply to your business — all in a free 30-minute call.
-            </p>
+      <section className="relative py-20 px-5 sm:px-6 border-t border-slate-200 bg-gradient-to-br from-[#F8FAFC] via-white to-[#F1F7F4] overflow-hidden">
 
-            <div className="grid sm:grid-cols-4 gap-5 mt-10 text-left">
-              {[
-                { icon: MapPin, t: "Service Mapping", d: "We identify exactly what your venture needs." },
-                { icon: ShieldCheck, t: "Gap Analysis", d: "We audit your current registrations and compliance." },
-                { icon: Landmark, t: "Subsidy Discovery", d: "Uncover every government scheme you qualify for." },
-                { icon: TrendingUp, t: "Growth Roadmap", d: "Prioritised action plan with timelines and ROI." },
-              ].map((j) => (
-                <div key={j.t} className="relative bg-slate-50 p-5 rounded-xl border border-slate-200 shadow-2xs">
-                  <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center font-bold mb-3 border border-teal-200">
-                    <j.icon size={18} />
-                  </div>
-                  <p className="font-bold text-slate-900 text-sm">{j.t}</p>
-                  <p className="text-xs font-medium text-slate-600 mt-1 leading-relaxed">{j.d}</p>
-                </div>
-              ))}
+  {/* Subtle background accents */}
+  <div className="absolute -top-20 left-0 w-72 h-72 bg-emerald-100/40 rounded-full blur-3xl pointer-events-none" />
+  <div className="absolute bottom-0 right-0 w-80 h-80 bg-orange-100/40 rounded-full blur-3xl pointer-events-none" />
+
+  <div className="relative z-10 max-w-6xl mx-auto">
+
+    {/* Heading */}
+    <div className="text-center max-w-3xl mx-auto mb-12">
+      <h2 className="font-display text-[29px] sm:text-4xl lg:text-[45px] font-black text-[#142D4E] leading-tight tracking-tight">
+        Not Sure Which{" "}
+        <span className="bg-gradient-to-r from-[#F65408] via-[#FF8A24] to-[#C94308] bg-clip-text text-transparent">
+          Service You Need?
+        </span>
+      </h2>
+
+      <p className="text-slate-600 max-w-2xl mx-auto font-medium text-sm sm:text-base mt-5 leading-relaxed">
+        Every business has different needs. Our experts help you identify the right services, government schemes, and growth opportunities in a free 30-minute consultation.
+      </p>
+    </div>
+
+    {/* Feature cards */}
+    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+      {[
+        {
+          icon: MapPin,
+          number: "01",
+          t: "Service Mapping",
+          d: "We identify exactly what your venture needs and which services can help.",
+          color: "text-emerald-700",
+          iconBg: "bg-emerald-50",
+          border: "group-hover:border-emerald-300",
+        },
+        {
+          icon: ShieldCheck,
+          number: "02",
+          t: "Gap Analysis",
+          d: "We review your existing registrations and compliance requirements.",
+          color: "text-blue-700",
+          iconBg: "bg-blue-50",
+          border: "group-hover:border-blue-300",
+        },
+        {
+          icon: Landmark,
+          number: "03",
+          t: "Subsidy Discovery",
+          d: "Explore government schemes and funding opportunities relevant to your business.",
+          color: "text-orange-700",
+          iconBg: "bg-orange-50",
+          border: "group-hover:border-orange-300",
+        },
+        {
+          icon: TrendingUp,
+          number: "04",
+          t: "Growth Roadmap",
+          d: "Get a prioritised action plan with practical next steps and timelines.",
+          color: "text-violet-700",
+          iconBg: "bg-violet-50",
+          border: "group-hover:border-violet-300",
+        },
+      ].map((j) => (
+        <div
+          key={j.t}
+          className={`group relative bg-white p-6 rounded-2xl border border-slate-200 ${j.border} shadow-[0_4px_18px_rgba(15,23,42,0.04)] hover:shadow-[0_14px_30px_rgba(15,23,42,0.09)] hover:-translate-y-2 transition-all duration-300 ease-out`}
+        >
+          <div className="flex items-center justify-between mb-6">
+            <div className={`w-12 h-12 rounded-xl ${j.iconBg} ${j.color} flex items-center justify-center border border-current/10 group-hover:scale-110 transition-transform duration-300`}>
+              <j.icon size={22} strokeWidth={2} />
             </div>
 
-            <div
-              className="rounded-xl p-6 mt-10 flex flex-col md:flex-row items-center justify-between gap-4 border border-teal-200 bg-teal-50/80"
-            >
-              <div className="text-left">
-                <p className="text-slate-900 font-bold text-base">Talk to an MSME Specialist</p>
-                <p className="text-slate-600 text-xs font-medium mt-1">We have helped 500+ businesses across India with ArthoVista.</p>
-              </div>
-              <div className="flex gap-3 shrink-0">
-                <button
-                  onClick={() => openConsultationModal("MSME Specialist Consultation")}
-                  className="btn-primary-3d cursor-pointer"
-                >
-                  Book Free Session <ArrowRight size={14} />
-                </button>
-                <a href="tel:+919899902568" className="inline-flex items-center gap-2 bg-white text-slate-900 font-bold px-5 py-2.5 rounded-xl border border-slate-300 shadow-xs hover:bg-slate-50 text-xs">
-                  <PhoneCall size={15} className="text-teal-600" /> +91 98999 02568
-                </a>
-              </div>
-            </div>
+            <span className="text-3xl font-black text-slate-100 group-hover:text-slate-200 transition-colors">
+              {j.number}
+            </span>
           </div>
+
+          <h3 className="font-display font-bold text-[#142D4E] text-base mb-2 group-hover:text-emerald-800 transition-colors">
+            {j.t}
+          </h3>
+
+          <p className="text-slate-600 text-sm font-medium leading-relaxed">
+            {j.d}
+          </p>
+
+          <div className="mt-5 w-10 h-1 rounded-full bg-slate-100 group-hover:w-16 group-hover:bg-emerald-500 transition-all duration-300" />
         </div>
-      </section>
+      ))}
+
+    </div>
+
+    {/* Bottom consultation CTA */}
+    <div className="relative mt-10 rounded-2xl border border-emerald-200/80 bg-gradient-to-r from-[#ECFDF5] via-[#F5FAF7] to-[#FFF7ED] p-6 sm:p-8 overflow-hidden">
+
+      <div className="flex flex-col lg:flex-row items-center justify-between gap-6 relative z-10">
+
+        <div className="text-center lg:text-left">
+          <div className="flex items-center justify-center lg:justify-start gap-2 mb-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-600" />
+            <span className="text-emerald-800 text-xs font-bold uppercase tracking-wider">
+              Your Next Step Starts Here
+            </span>
+          </div>
+
+          <h3 className="font-display font-black text-[#142D4E] text-xl sm:text-2xl">
+            Talk to an MSME Specialist
+          </h3>
+
+          <p className="text-slate-600 text-sm font-medium mt-2">
+            Trusted by 500+ businesses across India with ArthoVista.
+          </p>
+        </div>
+
+        <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full lg:w-auto">
+
+          <button
+            onClick={() => openConsultationModal("MSME Specialist Consultation")}
+            className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#159B68] to-[#087A52] hover:from-[#19AD77] hover:to-[#0A8B5E] text-white font-bold text-sm shadow-[0_6px_18px_rgba(16,145,98,0.22)] hover:shadow-[0_9px_24px_rgba(16,145,98,0.30)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
+          >
+            Book Free Session
+            <ArrowRight size={15} />
+          </button>
+
+          <a
+            href="tel:+919899902568"
+            className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3.5 rounded-xl bg-white text-[#142D4E] font-bold text-sm border border-slate-200 shadow-sm hover:border-emerald-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
+          >
+            <PhoneCall size={16} className="text-emerald-700" />
+            +91 98999 02568
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
 
       {/* ====== SERVICE DETAIL MODAL ====== */}
       {selectedDetail && (

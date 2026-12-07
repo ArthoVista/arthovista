@@ -40,4 +40,37 @@ describe('useDocumentMetadata hook', () => {
     expect(canonical).not.toBeNull();
     expect(canonical.getAttribute('href')).toContain('https://www.arthovista.com');
   });
+
+  it('removes duplicate metadata tags when updating the document head', () => {
+    document.head.insertAdjacentHTML(
+      'beforeend',
+      '<meta name="description" content="old"><meta name="description" content="duplicate">'
+    );
+
+    renderHook(() => useDocumentMetadata('Unique Title', 'Updated description'));
+
+    expect(document.head.querySelectorAll('meta[name="description"]').length).toBe(1);
+    expect(
+      document.head.querySelector('meta[name="description"]').getAttribute('content')
+    ).toBe('Updated description');
+  });
+
+  it('omits canonical URLs for noindex pages when requested', () => {
+    document.head.insertAdjacentHTML(
+      'beforeend',
+      '<link rel="canonical" href="https://www.arthovista.com/old">'
+    );
+
+    renderHook(() =>
+      useDocumentMetadata('Page Not Found', 'Missing page', {
+        canonical: false,
+        robots: 'noindex, nofollow',
+      })
+    );
+
+    expect(document.head.querySelector('link[rel="canonical"]')).toBeNull();
+    expect(document.head.querySelector('meta[name="robots"]').getAttribute('content')).toBe(
+      'noindex, nofollow'
+    );
+  });
 });

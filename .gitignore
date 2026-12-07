@@ -33,3 +33,14 @@ server/uploads/*
 !server/uploads/.gitkeep
 
 .vercel
+
+# Local CGTMSE page test
+src/pages/CgtmseDetails.test.jsx
+src/pages/MudraDetails.test.jsx
+src/pages/StandUpDetails.test.jsx
+src/pages/StartupIndiaDetails.test.jsx
+src/pages/AhidfDetails.test.jsx
+src/pages/NaiffDetails.test.jsx
+src/pages/CgssDetails.test.jsx
+src/pages/BiracDetails.test.jsx
+src/pages/RkvyRaftaarDetails.test.jsx

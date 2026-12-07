@@ -7,7 +7,7 @@ import {
   FileText, TrendingUp, Users, Check, AlertCircle, MessageSquare
 } from "lucide-react";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
-import { blogPosts, categories } from "../data/blogData";
+import { blogSummaries as blogPosts, categories } from "../data/blogSummaries";
 import { useConsultation } from "../context/ConsultationContext";
 
 // Sample Newsletter Gazette Editions

@@ -1,6 +1,5 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import * as faceapi from '@vladmandic/face-api';
 import confetti from 'canvas-confetti';
 import { api, useAuth } from '../../context/AuthContext';
 import {
@@ -16,7 +15,7 @@ import {
   ShieldCheck,
   Sparkles
 } from 'lucide-react';
-import { loadEssentialFaceModels, areFaceModelsLoaded } from '../../utils/faceModelLoader';
+import { getFaceApi, loadEssentialFaceModels, areFaceModelsLoaded } from '../../utils/faceModelLoader';
 import { generate256dEmbedding } from '../../utils/faceEmbedding256';
 import { AntiSpoofDetector } from '../../utils/antiSpoofing';
 
@@ -317,6 +316,7 @@ const AttendancePortal = () => {
       }
 
       try {
+        const faceapi = await getFaceApi();
         const displaySize = { width: video.videoWidth, height: video.videoHeight };
 
         if (canvas.width !== displaySize.width || canvas.height !== displaySize.height) {
@@ -503,6 +503,7 @@ const AttendancePortal = () => {
     setSystemFeedback('Authenticating face signature...');
 
     try {
+      const faceapi = await getFaceApi();
       // Rapid descriptor calculation (< 30ms with 224 inputSize)
       let fullDetection = await faceapi
         .detectSingleFace(video, new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.25 }))

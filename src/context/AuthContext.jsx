@@ -23,7 +23,7 @@ const getJwtPayload = (jwtToken) => {
         .join('')
     );
     return JSON.parse(jsonPayload);
-  } catch (e) {
+  } catch {
     return null;
   }
 };
@@ -38,7 +38,11 @@ const getTokenRemainingMs = (jwtToken) => {
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
-  const [token, setToken] = useState(localStorage.getItem('accessToken') || null);
+  const [token, setToken] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.localStorage.getItem('accessToken') || null
+      : null
+  );
   const [loading, setLoading] = useState(true);
 
   // Helper to handle expired session (1-day limit)

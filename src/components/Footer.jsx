@@ -3,6 +3,8 @@ import { Mail, Clock, MapPin, Phone, MessageCircle, ArrowRight, Shield } from "l
 import { useConsultation } from "../context/ConsultationContext";
 import Logo from "./Logo";
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 const SocialIcon = ({ path }) => (
   <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
     <path d={path} />
@@ -36,14 +38,7 @@ const services = [
   { label: "GST Compliance", to: "/services#compliance" },
 ];
 
-const schemes = [
-  "PMEGP Scheme",
-  "CGTMSE Guarantee",
-  "Mudra Loan",
-  "Stand-Up India",
-  "Startup India",
-  "PM-FME Scheme",
-];
+const schemes = ["PMEGP Scheme", "CGTMSE Guarantee","Mudra Loan","Stand-Up India","Startup India","PM-FME Scheme",];
 
 export default function Footer() {
   const { openConsultationModal } = useConsultation();
@@ -77,8 +72,7 @@ export default function Footer() {
             >
               <span>Book Free Session</span> <ArrowRight size={16} />
             </button>
-            <a
-              href="tel:+919899902568"
+            <a href="tel:+919899902568"
               className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-4 rounded-xl border border-white/20 transition-all hover:scale-105 backdrop-blur-md"
             >
               <Phone size={16} className="text-amber-400" /> +91 98999 02568
@@ -91,10 +85,10 @@ export default function Footer() {
       <div className="border-b border-blue-900/40" style={{ background: "rgba(10, 27, 58, 0.65)" }}>
         <div className="max-w-6xl mx-auto px-6 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           {[
-            { v: "500+", l: "Businesses Served" },
-            { v: "₹50Cr+", l: "Funding Facilitated" },
-            { v: "98%", l: "Success Rate" },
-            { v: "6+", l: "Years of Legacy" },
+            { v: "MSME", l: "Business Advisory" },
+            { v: "Scheme", l: "Funding Guidance" },
+            { v: "Loan", l: "Enquiry Assistance" },
+            { v: "Startup", l: "Business Support" },
           ].map((s) => (
             <div key={s.l}>
               <div className="font-display font-black text-orange-400 text-2xl">{s.v}</div>
@@ -192,18 +186,16 @@ export default function Footer() {
               <span>Mon-Sat: 9:30 AM – 6:00 PM IST</span>
             </li>
           </ul>
-          <a
-            href="https://wa.me/919899902568"
-            target="_blank"
-            rel="noreferrer"
-            className="mt-5 inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500 hover:text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-all"
-          >
-            <MessageCircle size={14} /> Chat on WhatsApp
+          <a href="https://wa.me/919899902568" target="_blank" rel="noreferrer"
+            className="mt-5 inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500 hover:text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-all">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.16 1.6 5.97L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44ZM12.07 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 1 1 8.38 4.63Zm5.42-7.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.5 1.7.64.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" />
+</svg> Chat on WhatsApp
           </a>
         </div>
       </div>
 
-      {/* ====== DISCLAIMER ====== */}
+      {/*  DISCLAIMER  */}
       <div className="border-t border-blue-900/40 max-w-6xl mx-auto px-6 py-6">
         <div className="grid md:grid-cols-2 gap-4 text-xs text-slate-400 leading-relaxed">
           <p>
@@ -215,26 +207,23 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* ====== BOTTOM BAR ====== */}
+      {/*  BOTTOM BAR  */}
       <div className="border-t border-blue-900/40 py-5 px-6 text-center text-xs text-slate-400">
-        © {new Date().getFullYear()} ArthoVista. All rights reserved. &nbsp;·&nbsp;
+        © {CURRENT_YEAR} ArthoVista. All rights reserved. &nbsp;·&nbsp;
         <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
         &nbsp;·&nbsp;
         <Link to="/terms-of-service" className="hover:text-white transition-colors">Terms of Service</Link>
         &nbsp;·&nbsp; 🇮🇳 Made in India
       </div>
 
-      {/* ====== WHATSAPP FAB ====== */}
+      {/*  WHATSAPP FAB  */}
       <div className="fixed bottom-6 right-6 z-40 group">
-        <a
-          href="https://wa.me/919899902568"
-          target="_blank"
-          rel="noreferrer"
+        <a href="https://wa.me/919899902568" target="_blank" rel="noreferrer"
           className="fixed bottom-6 right-6 z-40 bg-emerald-500 hover:bg-emerald-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-all"
-          style={{ boxShadow: "0 8px 30px rgba(16,185,129,0.4)" }}
-          aria-label="Chat on WhatsApp"
-        >
-          <MessageCircle size={26} />
+          style={{ boxShadow: "0 8px 30px rgba(16,185,129,0.4)" }} aria-label="Chat on WhatsApp">
+          <svg  xmlns="http://www.w3.org/2000/svg"  width="26" height="26"  viewBox="0 0 24 24" fill="currentColor">
+             <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.16 1.6 5.97L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44ZM12.07 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 1 1 8.38 4.63Zm5.42-7.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.5 1.7.64.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" />
+          </svg>
         </a>
         <span className="absolute right-14 top-1/2 -translate-y-1/2 whitespace-nowrap bg-gray-900 text-white text-xs px-3 py-1 rounded-lg opacity-0 group-hover:opacity-100 group-hover:translate-x-0 translate-x-2 transition-all duration-300 pointer-events-none">
           Chat on WhatsApp

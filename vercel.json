@@ -10,8 +10,209 @@
       "destination": "/api/app.js"
     },
     {
-      "source": "/(.*)",
+      "source": "/government-schemes",
+      "destination": "/government-schemes/index.html"
+    },
+    {
+      "source": "/government-schemes/cgtmse",
+      "destination": "/government-schemes/cgtmse/index.html"
+    },
+    {
+      "source": "/government-schemes/pmegp",
+      "destination": "/government-schemes/pmegp/index.html"
+    },
+    {
+      "source": "/government-schemes/mudra",
+      "destination": "/government-schemes/mudra/index.html"
+    },
+    {
+      "source": "/government-schemes/stand-up",
+      "destination": "/government-schemes/stand-up/index.html"
+    },
+    {
+      "source": "/government-schemes/startup-india",
+      "destination": "/government-schemes/startup-india/index.html"
+    },
+    {
+      "source": "/government-schemes/pm-fme",
+      "destination": "/government-schemes/pm-fme/index.html"
+    },
+    {
+      "source": "/government-schemes/ahidf",
+      "destination": "/government-schemes/ahidf/index.html"
+    },
+    {
+      "source": "/government-schemes/birac",
+      "destination": "/government-schemes/birac/index.html"
+    },
+    {
+      "source": "/government-schemes/rkvy-raftaar",
+      "destination": "/government-schemes/rkvy-raftaar/index.html"
+    },
+    {
+      "source": "/government-schemes/naiff",
+      "destination": "/government-schemes/naiff/index.html"
+    },
+    {
+      "source": "/government-schemes/cgss",
+      "destination": "/government-schemes/cgss/index.html"
+    },
+    {
+      "source": "/services",
       "destination": "/index.html"
+    },
+    {
+      "source": "/loans",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blogs",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/newsletter",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/resources",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/resources/blogs",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/resources/newsletter",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/terms-of-service",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/login",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/forgot-password",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/verify-otp",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/reset-password",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/employees",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/employees/enroll/:id",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/leaves",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/holidays",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/announcements",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/blogs",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/newsletters",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/reports",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/profile",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/employee",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/employee/attendance",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/employee/leaves",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/employee/holidays",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/employee/announcements",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/employee/profile",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*\\.webp)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(.*\\.html)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
     }
   ]
 }

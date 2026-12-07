@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
  * 
  * Features:
  * - High-definition AV emblem with orange person apex, blue orbital swoosh, and green growth arrow
- * - Bold brand title: "Artho Vista"
+ * - Bold brand title: "ArthoVista"
  * - Hindi Tagline: "सपनों से समृद्धि तक"
  * - Theme variants: 'dark' (for dark navy headers/footers), 'light' (for light/white backgrounds), 'auto' (adapts to system theme)
  * - Size presets: 'sm', 'md', 'lg', 'xl'
@@ -66,7 +66,9 @@ const Logo = ({
       {/* Official AV Emblem Icon */}
       <img
         src="/logo-emblem.png"
-        alt="Artho Vista Logo"
+        alt="ArthoVista"
+        width="524"
+        height="457"
         className={`${currentSize.icon} object-contain shrink-0 transition-transform duration-300 group-hover:scale-105 filter drop-shadow-xs`}
         onError={(e) => {
           // Fallback to logo-icon.png if needed
