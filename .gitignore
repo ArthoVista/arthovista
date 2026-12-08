@@ -45,3 +45,5 @@ src/pages/CgssDetails.test.jsx
 src/pages/BiracDetails.test.jsx
 src/pages/RkvyRaftaarDetails.test.jsx
 src/pages/CheckEligibility.test.jsx
+
+/docs

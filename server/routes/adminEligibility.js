@@ -322,6 +322,57 @@ router.patch('/leads/:id', async (req, res) => {
   }
 });
 
+// DELETE /api/admin/eligibility/leads/:id
+// Removes the lead and all connected data: EligibilityAssessment, AssessmentResult,
+// BusinessProfile, and GeneratedReport for that lead.
+router.delete('/leads/:id', async (req, res) => {
+  try {
+    const lead = await Lead.findById(req.params.id).lean();
+    if (!lead) {
+      return res.status(404).json({ success: false, message: 'Lead not found.' });
+    }
+
+    // Collect all assessment IDs linked to this lead (current + history)
+    const allAssessmentIds = [
+      ...(lead.assessmentId ? [lead.assessmentId] : []),
+      ...(lead.assessmentHistory || []),
+    ].filter(Boolean);
+
+    let profileIds = [];
+    if (allAssessmentIds.length > 0) {
+      // Grab businessProfileIds before deleting assessments
+      const assessments = await EligibilityAssessment.find(
+        { _id: { $in: allAssessmentIds } },
+        'businessProfileId',
+      ).lean();
+      profileIds = assessments.map((a) => a.businessProfileId).filter(Boolean);
+    }
+
+    const BusinessProfile = require('../models/BusinessProfile');
+
+    await Promise.all([
+      Lead.findByIdAndDelete(req.params.id),
+      allAssessmentIds.length > 0
+        ? EligibilityAssessment.deleteMany({ _id: { $in: allAssessmentIds } })
+        : Promise.resolve(),
+      allAssessmentIds.length > 0
+        ? AssessmentResult.deleteMany({ assessmentId: { $in: allAssessmentIds } })
+        : Promise.resolve(),
+      allAssessmentIds.length > 0
+        ? GeneratedReport.deleteMany({ assessmentId: { $in: allAssessmentIds } })
+        : Promise.resolve(),
+      profileIds.length > 0
+        ? BusinessProfile.deleteMany({ _id: { $in: profileIds } })
+        : Promise.resolve(),
+    ]);
+
+    res.json({ success: true, message: 'Lead and all connected assessment data deleted.' });
+  } catch (err) {
+    console.error('Admin delete lead error:', err);
+    res.status(500).json({ success: false, message: 'Failed to delete lead.' });
+  }
+});
+
 // GET /api/admin/eligibility/reports/:reportId/download
 router.get('/reports/:reportId/download', async (req, res) => {
   try {

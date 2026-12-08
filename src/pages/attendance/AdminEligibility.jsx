@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { api } from "../../context/AuthContext";
 import {
   BarChart3, Layers, Users, Plus, Search, Edit3, Trash2, Eye,
-  Download, X, CheckCircle2, Loader2, RefreshCw, ExternalLink
+  X, CheckCircle2, Loader2, RefreshCw, ExternalLink
 } from "lucide-react";
 import {
   BUSINESS_SECTORS,
@@ -71,6 +71,7 @@ export default function AdminEligibility() {
   const [leadCategory, setLeadCategory] = useState("all");
   const [leadState, setLeadState] = useState("all");
   const [leadDetail, setLeadDetail] = useState(null);
+  const [deletingLeadId, setDeletingLeadId] = useState(null);
 
   const loadAnalytics = useCallback(async () => {
     try {
@@ -245,6 +246,19 @@ export default function AdminEligibility() {
       if (data.success) setLeadDetail(data);
     } catch (err) {
       alert("Failed to load assessment details.");
+    }
+  };
+
+  const handleDeleteLead = async (lead) => {
+    if (!window.confirm(`Delete "${lead.fullName}" (${lead.mobileNumber}) and all their assessment data?\n\nThis cannot be undone.`)) return;
+    setDeletingLeadId(lead._id);
+    try {
+      await api.delete(`/admin/eligibility/leads/${lead._id}`);
+      await loadLeads();
+    } catch (err) {
+      alert(err.response?.data?.message || "Failed to delete lead.");
+    } finally {
+      setDeletingLeadId(null);
     }
   };
 
@@ -528,14 +542,18 @@ export default function AdminEligibility() {
                         >
                           <Eye size={13} /> View
                         </button>
-                        {l.report?.reportId && (
-                          <a
-                            href={`/admin/eligibility/reports/${l.report.reportId}/download`}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 font-semibold"
-                          >
-                            <Download size={13} /> PDF
-                          </a>
-                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteLead(l)}
+                          disabled={deletingLeadId === l._id}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-semibold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                          title="Delete lead and all connected data"
+                        >
+                          {deletingLeadId === l._id
+                            ? <Loader2 size={13} className="animate-spin" />
+                            : <Trash2 size={13} />}
+                          Delete
+                        </button>
                       </td>
                     </tr>
                   ))}
