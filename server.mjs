@@ -51,11 +51,11 @@ const MIME_TYPES = {
 const distPath = resolve(__dirname, "dist");
 const knownAppRoutes = [
   /^\/$/,
-  /^\/(?:services|government-schemes|loans|blogs|newsletter|resources|about|contact|privacy-policy|terms-of-service|login|forgot-password|verify-otp|reset-password|admin|employee)\/?$/,
+  /^\/(?:services|government-schemes|check-eligibility|loans|blogs|newsletter|resources|about|contact|privacy-policy|terms-of-service|login|forgot-password|verify-otp|reset-password|admin|employee)\/?$/,
   /^\/government-schemes\/(?:cgtmse|pmegp|mudra|stand-up|startup-india|pm-fme)\/?$/,
   /^\/resources\/(?:blogs|newsletter)\/?$/,
   /^\/blog\/[^/]+\/?$/,
-  /^\/admin\/(?:employees|leaves|holidays|announcements|blogs|newsletters|reports|profile)\/?$/,
+  /^\/admin\/(?:employees|leaves|holidays|announcements|blogs|newsletters|reports|profile|eligibility)\/?$/,
   /^\/admin\/employees\/enroll\/[^/]+\/?$/,
   /^\/employee\/(?:attendance|leaves|holidays|announcements|profile)\/?$/,
 ];

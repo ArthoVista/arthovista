@@ -13,6 +13,7 @@ import StarfieldBackground from "./components/StarfieldBackground";
 
 // Main Site Pages
 const Home = lazy(() => import("./pages/Home"));
+const CheckEligibility = lazy(() => import("./pages/CheckEligibility"));
 const Services = lazy(() => import("./pages/Services"));
 const GovernmentSchemes = lazy(() => import("./pages/GovernmentSchemes"));
 const CgtmseDetails = lazy(() => import("./pages/CgtmseDetails"));
@@ -87,6 +88,7 @@ function MainLayoutWrapper({ prerenderPage = null }) {
           <Suspense fallback={<PageLoader />}>
             {prerenderPage || <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/check-eligibility" element={<CheckEligibility />} />
               <Route path="/services" element={<Services />} />
               <Route path="/government-schemes" element={<GovernmentSchemes />} />
               <Route path="/government-schemes/cgtmse" element={<CgtmseDetails />} />

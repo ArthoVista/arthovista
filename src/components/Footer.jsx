@@ -20,6 +20,7 @@ const navigation = [
   { to: "/", label: "Home" },
   { to: "/services", label: "Services" },
   { to: "/government-schemes", label: "Government Schemes" },
+  { to: "/check-eligibility", label: "Check Eligibility" },
   { to: "/loans", label: "Loans" },
   { to: "/blogs", label: "Blogs" },
   { to: "/newsletter", label: "Newsletter" },

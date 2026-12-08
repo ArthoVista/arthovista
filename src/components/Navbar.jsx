@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
-import { Menu, X, ChevronDown, ChevronRight, Phone, Sparkles, Home, Briefcase, Landmark, PiggyBank, Info, BookOpen,} from "lucide-react";
+import { Menu, X, ChevronDown, ChevronRight, Phone, Sparkles, Home, Briefcase, Landmark, PiggyBank, Info, BookOpen, CheckCircle2 } from "lucide-react";
 
 import { useConsultation } from "../context/ConsultationContext";
 import Logo from "./Logo";
@@ -21,6 +21,7 @@ const navLinks = [
   },
   { to: "/about", label: "About Us", icon: Info },
   { to: "/contact", label: "Contact", icon: Phone },
+  { to: "/check-eligibility", label: "Check Eligibility", icon: CheckCircle2, isHighlight: true },
 ];
 
 export default function Navbar() {
@@ -206,13 +207,20 @@ export default function Navbar() {
         <NavLink key={item.to} to={item.to}
           end={item.to === "/"}
           className={({ isActive }) =>
-            `px-3 py-2 rounded-lg text-[13px] font-semibold whitespace-nowrap transition-all duration-200 ${
-              isActive
-                ? "text-[#0961C8] bg-[#F1F7FD]"
-                : "text-[#52647A] hover:text-[#FF991C] hover:bg-[#F7F9FC]"
-            }`
+            item.isHighlight
+              ? `ml-1.5 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[13px] font-bold whitespace-nowrap transition-all duration-200 ${
+                  isActive
+                    ? "bg-[#091E42] text-white shadow-sm"
+                    : "bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white shadow-sm hover:opacity-95"
+                }`
+              : `px-3 py-2 rounded-lg text-[13px] font-semibold whitespace-nowrap transition-all duration-200 ${
+                  isActive
+                    ? "text-[#0961C8] bg-[#F1F7FD]"
+                    : "text-[#52647A] hover:text-[#FF991C] hover:bg-[#F7F9FC]"
+                }`
           }
         >
+          {item.isHighlight && <CheckCircle2 size={14} />}
           {item.label}
         </NavLink>
       );
@@ -352,17 +360,23 @@ export default function Navbar() {
                 end={item.to === "/"}
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-semibold transition-all ${
-                    isActive? "bg-[#F1F7FD] text-[#0961C8]": "text-[#52647A] hover:bg-[#F7F9FC]"
-                  }`
+                  item.isHighlight
+                    ? `flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-bold transition-all ${
+                        isActive
+                          ? "bg-[#091E42] text-white"
+                          : "bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white shadow-sm"
+                      }`
+                    : `flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-semibold transition-all ${
+                        isActive? "bg-[#F1F7FD] text-[#0961C8]": "text-[#52647A] hover:bg-[#F7F9FC]"
+                      }`
                 }
               >
                 <div className="flex items-center gap-3">
-                  <Icon size={17} className="text-[#718096]"/>
+                  <Icon size={17} className={item.isHighlight ? "text-white" : "text-[#718096]"}/>
                   <span>{item.label}</span>
                 </div>
 
-                <ChevronRight size={15} className="text-[#94A3B8]"
+                <ChevronRight size={15} className={item.isHighlight ? "text-white" : "text-[#94A3B8]"}
                 />
               </NavLink>
             );

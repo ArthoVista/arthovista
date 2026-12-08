@@ -719,6 +719,9 @@ export default function GovernmentSchemes() {
                 Connect with our team to discuss your business requirements and understand relevant scheme options and next steps.
               </p>
               <div className="flex flex-wrap gap-3 justify-center mt-7">
+                <Link to="/check-eligibility" className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#EA580C] to-[#F97316] px-7 py-3.5 text-sm font-bold text-white shadow-orange-glow hover:opacity-95 transition-all">
+                  Check Your Eligibility <ArrowRight size={16} />
+                </Link>
                 <Link to="/contact" className="btn-primary-3d">
                   Talk to Our Team
                 </Link>
