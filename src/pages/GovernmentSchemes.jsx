@@ -68,7 +68,7 @@ const schemes = [
     name: "Prime Minister's Employment Generation Programme",
     amount: "₹50 Lakh",
     amountLabel: "Maximum manufacturing project cost; assistance varies",
-    tag: "Subsidy rates vary",
+    tag: "Sub. rates vary",
     timeline: "Varies by application",
     type: "Manufacturing / Service",
     image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80",
@@ -170,9 +170,9 @@ const schemes = [
     name: "Stand-Up India Scheme",
     amount: "₹10 Lakh–₹1 Crore",
     amountLabel: "Loan amount, subject to lender assessment",
-    tag: "SC/ST & Women Focused",
+    tag: "SCST & Women Focused",
     timeline: "Varies by application",
-    type: "Greenfield Projects",
+    type: "New Ventures",
     image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80",
     overview: "Government scheme facilitating bank loans between ₹10 Lakh and ₹1 Crore to at least one SC/ST borrower and at least one woman borrower per bank branch for setting up greenfield enterprises.",
     subsidyDetails: [
@@ -351,41 +351,6 @@ const schemes = [
     detailPath: "/government-schemes/naiff",
   },
   {
-    code: "RKVY-RAFTAAR",
-    name: "Innovation and Agri-Entrepreneurship Development Programme",
-    amount: "₹25 Lakh",
-    tag: "Grant + Incubation",
-    timeline: "Call-based",
-    type: "Agri Startups",
-    image: "https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&fit=crop&w=900&q=80",
-    overview: "The RKVY-RAFTAAR programme promotes innovation and entrepreneurship in agriculture and allied sectors through startup incubation, mentoring and grant-in-aid support.",
-    subsidyDetails: [
-      "Pre-seed support up to ₹5 lakh under applicable programmes",
-      "Seed-stage grant-in-aid support up to ₹25 lakh",
-      "Funding is subject to selection and project evaluation",
-      "Incubation and mentoring through recognised Agri-Business Incubators"
-    ],
-    eligibility: [
-      "Startups working in agriculture and allied sectors",
-      "Applicants must meet the applicable startup recognition criteria",
-      "Projects should address relevant agricultural challenges",
-      "Selection is subject to the incubator's evaluation process"
-    ],
-    documents: [
-      "Business plan and project proposal",
-      "Pitch deck and details of the proposed innovation",
-      "Startup registration and founder KYC documents",
-      "Financial projections and project implementation plan"
-    ],
-    features: [
-      "Pre-seed and seed funding",
-      "Agri-startup incubation",
-      "Mentorship support",
-      "Agriculture innovation"
-    ],
-    guideSlug: "rkvy-raftaar-scheme"
-  },
-  {
     code: "CGSS",
     name: "Credit Guarantee Scheme for Startups",
     amount: "₹20 Crore",
@@ -456,7 +421,49 @@ const schemes = [
     ],
     guideSlug: "ahidf-scheme",
     detailPath: "/government-schemes/ahidf"
-  }
+  },
+  {
+  code: "RKVY-RAFTAAR",
+  name: "Innovation and Agri-Entrepreneurship Development Programme",
+  amount: "₹25 Lakh",
+  tag: "Grant + Incubation",
+  timeline: "Call-based",
+  type: "Agri. Startups",
+  image: "https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&fit=crop&w=900&q=80",
+
+  overview: "The RKVY-RAFTAAR programme promotes innovation and entrepreneurship in agriculture and allied sectors through startup incubation, mentoring and grant-in-aid support.",
+
+  subsidyDetails: [
+    "Pre-seed support up to ₹5 lakh under applicable programmes",
+    "Seed-stage grant-in-aid support up to ₹25 lakh",
+    "Funding is subject to selection and project evaluation",
+    "Incubation and mentoring through recognised Agri-Business Incubators"
+  ],
+
+  eligibility: [
+    "Startups working in agriculture and allied sectors",
+    "Applicants must meet the applicable startup recognition criteria",
+    "Projects should address relevant agricultural challenges",
+    "Selection is subject to the incubator's evaluation process"
+  ],
+
+  documents: [
+    "Business plan and project proposal",
+    "Pitch deck and details of the proposed innovation",
+    "Startup registration and founder KYC documents",
+    "Financial projections and project implementation plan"
+  ],
+
+  features: [
+    "Pre-seed and seed funding",
+    "Agri-startup incubation",
+    "Mentorship support",
+    "Agriculture innovation"
+  ],
+
+  guideSlug: "rkvy-raftaar-scheme",
+  detailPath: "/government-schemes/rkvy-raftaar",
+},
 ];
 
 export default function GovernmentSchemes() {
@@ -471,7 +478,7 @@ export default function GovernmentSchemes() {
 
   const { openConsultationModal } = useConsultation();
   const listedSchemes = schemes.filter(
-    ({ code }) => code !== "RKVY-RAFTAAR" && code !== "BIRAC - BIG"
+    ({ code }) =>  code !== "BIRAC - BIG"
   );
 
   return (
@@ -545,12 +552,8 @@ export default function GovernmentSchemes() {
                   className="flex min-h-[460px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md transition-all hover:border-slate-300 hover:shadow-lg"
                 >
                   <div className="relative h-56 shrink-0 overflow-hidden">
-                    <div
-                      className={`absolute inset-0 bg-gradient-to-br ${
-                        s.color || "from-slate-800 to-slate-950"
-                      }`}
-                      aria-hidden="true"
-                    />
+                    <div className={`absolute inset-0 bg-gradient-to-br ${s.color || "from-slate-800 to-slate-950"}`}
+                      aria-hidden="true" />
                     {s.image && (
                       <img
                         src={s.image}
@@ -565,10 +568,11 @@ export default function GovernmentSchemes() {
                     />
                     <div className="relative z-10 flex h-full flex-col p-5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="rounded-full bg-black/40 px-3 py-1 text-xs font-black uppercase tracking-wider text-white backdrop-blur-sm">
+                        <span className="rounded-full bg-black/40 px-3 py-1 text-xs font-black uppercase tracking-wider text-white text-center backdrop-blur-sm">
                           {s.type}
                         </span>
-                        <span className="rounded-full bg-white/20 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                        <span className="rounded-full border border-white bg-white/20 px-2.5 py-1 text-xs font-semibold text-white text-center
+                        backdrop-blur-sm">
                           {s.tag}
                         </span>
                       </div>
@@ -626,14 +630,16 @@ export default function GovernmentSchemes() {
                             s.code === "PM-FME" ? "PM-FME" : `${s.code} Scheme Leads`
                           )
                         }
-                        className="btn-3d flex-1 rounded-lg bg-teal-600 py-2.5 text-center text-xs font-bold text-white shadow-md shadow-teal-500/20 transition-all hover:bg-teal-700"
+                        className="btn-3d flex-1 rounded-lg bg-gradient-to-r from-green-600 to-green-500 py-2.5 text-center text-xs
+                         font-bold text-white shadow-md shadow-green-500/25 transition-all hover:from-green-700 hover:to-green-600 hover:shadow-lg hover:shadow-green-500/30"
                       >
                         Enquire Now
                       </button>
                       <Link
                         to={s.detailPath}
                         aria-label={`View ${s.code === "MUDRA LOAN" ? "Mudra" : s.code} scheme details`}
-                        className="flex flex-1 items-center justify-center gap-1 rounded-lg border border-slate-200 py-2.5 text-center text-xs font-bold text-slate-700 transition-all hover:bg-slate-50 hover:text-slate-900"
+                        className="flex flex-1 items-center justify-center gap-1 rounded-lg border
+                         border-slate-200 py-2.5 text-center text-xs font-bold text-slate-700 transition-all hover:bg-slate-50 hover:text-slate-900"
                       >
                         Scheme details
                         <ArrowRight size={12} aria-hidden="true" />
@@ -649,14 +655,14 @@ export default function GovernmentSchemes() {
               <button
                 type="button"
                 onClick={() => setShowAllSchemes((prev) => !prev)}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-[#101E36] shadow-sm transition-all hover:border-[#F65408] hover:text-[#F65408]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3
+                 text-sm font-bold text-[#101E36] shadow-sm transition-all hover:border-[#101e40] hover:text-[#F65408]"
               >
                 {showAllSchemes ? "Show Less Schemes" : "View More Schemes"}
                 <ArrowRight
                   size={16}
-                  className={`transition-transform duration-300 ${
-                    showAllSchemes ? "-rotate-90" : "rotate-90"
-                  }`}
+                  className={`transition-transform duration-300 ${showAllSchemes ? "-rotate-90" : "rotate-90"
+                    }`}
                 />
               </button>
             </div>
@@ -665,70 +671,70 @@ export default function GovernmentSchemes() {
       </section>
 
 
-          {/* ====== FAQ SECTION ====== */}
-          <section className="py-16 px-6 border-t border-slate-200 bg-white/60">
-            <div className="max-w-4xl mx-auto">
-              <div className="text-center mb-10">
-                <div className="eyebrow">Scheme Guidance</div>
-                <h2 className="section-title">Common <span className="highlight">Scheme Questions</span></h2>
-                <p className="text-slate-600 mt-2 font-medium text-sm">Answers to common questions about scheme assistance and application guidance.</p>
-              </div>
+      {/* ====== FAQ SECTION ====== */}
+      <section className="py-16 px-6 border-t border-slate-200 bg-white/60">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-10">
+            <div className="eyebrow">Scheme Guidance</div>
+            <h2 className="section-title">Common <span className="highlight">Scheme Questions</span></h2>
+            <p className="text-slate-600 mt-2 font-medium text-sm">Answers to common questions about scheme assistance and application guidance.</p>
+          </div>
 
-              <div className="space-y-3">
-                {schemeFaqs.map((f, idx) => (
-                  <div
-                    key={f.q}
-                    className={`bg-white rounded-xl overflow-hidden transition-all duration-300 border border-slate-200 shadow-xs ${openFaq === idx ? "ring-2 ring-teal-500" : ""
+          <div className="space-y-3">
+            {schemeFaqs.map((f, idx) => (
+              <div
+                key={f.q}
+                className={`bg-white rounded-xl overflow-hidden transition-all duration-300 border border-slate-200 shadow-xs ${openFaq === idx ? "ring-2 ring-teal-500" : ""
+                  }`}
+              >
+                <button
+                  type="button"
+                  aria-expanded={openFaq === idx}
+                  aria-controls={`scheme-faq-answer-${idx}`}
+                  className="w-full text-left p-5 flex items-center justify-between gap-3 cursor-pointer"
+                  onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
+                >
+                  <span className="font-bold text-slate-900 text-sm sm:text-base">{f.q}</span>
+                  <ChevronDown
+                    size={18}
+                    className={`shrink-0 text-teal-600 transition-transform duration-300 ${openFaq === idx ? "rotate-180" : ""
                       }`}
-                  >
-                    <button
-                      type="button"
-                      aria-expanded={openFaq === idx}
-                      aria-controls={`scheme-faq-answer-${idx}`}
-                      className="w-full text-left p-5 flex items-center justify-between gap-3 cursor-pointer"
-                      onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
-                    >
-                      <span className="font-bold text-slate-900 text-sm sm:text-base">{f.q}</span>
-                      <ChevronDown
-                        size={18}
-                        className={`shrink-0 text-teal-600 transition-transform duration-300 ${openFaq === idx ? "rotate-180" : ""
-                          }`}
-                      />
-                    </button>
-                    <div
-                      id={`scheme-faq-answer-${idx}`}
-                      aria-hidden={openFaq !== idx}
-                      className={`overflow-hidden transition-all duration-300 ${openFaq === idx ? "max-h-60 pb-5 px-5" : "max-h-0"
-                        }`}
-                    >
-                      <p className="text-slate-600 text-xs sm:text-sm font-medium leading-relaxed">{f.a}</p>
-                    </div>
-                  </div>
-                ))}
+                  />
+                </button>
+                <div
+                  id={`scheme-faq-answer-${idx}`}
+                  aria-hidden={openFaq !== idx}
+                  className={`overflow-hidden transition-all duration-300 ${openFaq === idx ? "max-h-60 pb-5 px-5" : "max-h-0"
+                    }`}
+                >
+                  <p className="text-slate-600 text-xs sm:text-sm font-medium leading-relaxed">{f.a}</p>
+                </div>
               </div>
-            </div>
-          </section>
-
-          {/* ====== CTA ====== */}
-          <section className="relative py-16 px-6 overflow-hidden border-t border-slate-200">
-            <div className="relative z-10 max-w-3xl mx-auto text-center">
-              <h2 className="font-display font-black text-slate-900" style={{ fontSize: "clamp(24px, 4vw, 40px)" }}>
-                Not Sure Which Scheme Fits Your Business?
-              </h2>
-              <p className="text-slate-600 mt-3 font-medium text-base max-w-xl mx-auto">
-                Connect with our team to discuss your business requirements and understand relevant scheme options and next steps.
-              </p>
-              <div className="flex flex-wrap gap-3 justify-center mt-7">
-                <Link to="/contact" className="btn-primary-3d">
-                  Talk to Our Team
-                </Link>
-                <a href="tel:+919899902568" className="btn-outline-3d bg-white text-black">
-                  +91 98999 02568
-                </a>
-              </div>
-            </div>
-          </section>
-
+            ))}
+          </div>
         </div>
-        );
+      </section>
+
+      {/* ====== CTA ====== */}
+      <section className="relative py-16 px-6 overflow-hidden border-t border-slate-200">
+        <div className="relative z-10 max-w-3xl mx-auto text-center">
+          <h2 className="font-display font-black text-slate-900" style={{ fontSize: "clamp(24px, 4vw, 40px)" }}>
+            Not Sure Which Scheme Fits Your Business?
+          </h2>
+          <p className="text-slate-600 mt-3 font-medium text-base max-w-xl mx-auto">
+            Connect with our team to discuss your business requirements and understand relevant scheme options and next steps.
+          </p>
+          <div className="flex flex-wrap gap-3 justify-center mt-7">
+            <Link to="/contact" className="btn-primary-3d">
+              Talk to Our Team
+            </Link>
+            <a href="tel:+919899902568" className="btn-outline-3d bg-white text-black">
+              +91 98999 02568
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  );
 }

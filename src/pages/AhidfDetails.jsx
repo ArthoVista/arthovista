@@ -377,12 +377,12 @@ export default function AhidfDetails() {
       </script>
 
       <section className="relative isolate overflow-hidden border-b border-[#e2e8f0] bg-gradient-to-br from-[#f1f5f9] via-[#f8fafc] to-[#f8fafc] px-6 py-10 sm:py-16 lg:py-20"
-          style={{
+        style={{
           backgroundImage:
             "linear-gradient(120deg, rgba(10, 10, 10, 0.65), rgba(35, 35, 38, 0.45), rgba(25, 25, 28, 0.25)), url('/ahidf_bg.webp')",
           backgroundPosition: "center",
           backgroundSize: "cover",
-          }}>
+        }}>
         <div
           className="pointer-events-none absolute -right-36 -top-40 h-[30rem] w-[30rem] rounded-full border border-[#ea580c]/20"
           aria-hidden="true"
@@ -404,7 +404,7 @@ export default function AhidfDetails() {
               </span>
               <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.4rem,6vw,4.6rem)] font-black leading-[1.04] tracking-tight text-white">
                 Build the Future of{" "}
-                <span className="text-orange-500">Animal Husbandry</span>
+                <span className="highlight">Animal Husbandry</span>
               </h1>
               <p className="mt-5 max-w-2xl text-sm leading-7 text-white/85 sm:text-base sm:leading-8">
                 Explore AHIDF financing for eligible dairy, meat, animal feed
@@ -419,8 +419,7 @@ export default function AhidfDetails() {
                   Check Your Project Eligibility
                   <ArrowRight size={17} aria-hidden="true" />
                 </a>
-                <a
-                  href="#support"
+                <a href="#support"
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#cbd5e1] bg-white/80 px-6 py-3.5 text-sm font-bold text-[#334155] shadow-sm transition hover:border-[#ea580c] hover:bg-white"
                 >
                   Explore AHIDF support
@@ -509,7 +508,7 @@ export default function AhidfDetails() {
               Understand the support
             </span>
             <h2 className="mt-3 font-display text-3xl font-black leading-tight text-[#1e293b] sm:text-4xl">
-              AHIDF financing, <span className="text-orange-500">at a glance</span>
+              AHIDF financing, <span className="highlight">at a Glance</span>
             </h2>
             <p className="mt-4 text-sm leading-7 text-[#64748b] sm:text-base">
               The scheme is designed to encourage investment in animal
@@ -545,7 +544,7 @@ export default function AhidfDetails() {
               Eligible project areas
             </span>
             <h2 className="mt-3 font-display text-3xl font-black leading-tight text-[#1e293b] sm:text-4xl">
-              What can <span className="text-orange-500">AHIDF support ?</span>
+              What can <span className="highlight">AHIDF support ?</span>
             </h2>
             <p className="mt-4 text-sm leading-7 text-[#64748b] sm:text-base">
               Project categories include infrastructure for processing,
@@ -576,7 +575,7 @@ export default function AhidfDetails() {
               Your next steps
             </span>
             <h2 className="mt-3 font-display text-3xl font-black leading-tight text-white sm:text-4xl">
-              From project idea to scheme <span className="text-orange-500">enquiry</span>
+              From project idea to scheme <span className="highlight">Enquiry</span>
             </h2>
             <p className="mt-4 text-sm leading-7 text-white/70 sm:text-base">
               Get practical guidance to understand the requirements before
@@ -627,9 +626,8 @@ export default function AhidfDetails() {
               return (
                 <div
                   key={question}
-                  className={`overflow-hidden rounded-xl border border-[#e2e8f0] bg-white shadow-sm transition ${
-                    isOpen ? "ring-2 ring-[#ea580c]/60" : ""
-                  }`}
+                  className={`overflow-hidden rounded-xl border border-[#e2e8f0] bg-white shadow-sm transition ${isOpen ? "ring-2 ring-[#ea580c]/60" : ""
+                    }`}
                 >
                   <button
                     type="button"
@@ -643,18 +641,16 @@ export default function AhidfDetails() {
                     </span>
                     <ChevronDown
                       size={18}
-                      className={`shrink-0 text-[#c2410c] transition-transform duration-300 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
+                      className={`shrink-0 text-[#c2410c] transition-transform duration-300 ${isOpen ? "rotate-180" : ""
+                        }`}
                       aria-hidden="true"
                     />
                   </button>
                   <div
                     id={answerId}
                     aria-hidden={!isOpen}
-                    className={`overflow-hidden transition-all duration-300 ${
-                      isOpen ? "max-h-60 px-5 pb-5" : "max-h-0"
-                    }`}
+                    className={`overflow-hidden transition-all duration-300 ${isOpen ? "max-h-60 px-5 pb-5" : "max-h-0"
+                      }`}
                   >
                     <p className="text-sm leading-relaxed text-[#64748b]">
                       {answer}
@@ -677,7 +673,7 @@ export default function AhidfDetails() {
               AHIDF enquiry
             </span>
             <h2 className="mt-3 font-display text-3xl font-black leading-tight text-[#1e293b] sm:text-4xl">
-              Interested in <span className="text-orange-500">AHIDF ?</span>
+              Interested in <span className="highlight">AHIDF ?</span>
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#64748b] sm:text-base">
               Share a few details about your project. Our team can help you

@@ -313,6 +313,7 @@ app.use('/api/events', require('./routes/events'));
 app.use('/api/announcements', require('./routes/announcements'));
 app.use('/api/blogs', require('./routes/blogs'));
 app.use('/api/newsletters', require('./routes/newsletters'));
+app.use('/api/careers', require('./routes/careers'));
 
 // Base Route
 app.get('/', (req, res) => {

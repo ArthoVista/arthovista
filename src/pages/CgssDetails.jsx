@@ -429,7 +429,7 @@ export default function CgssDetails() {
               </span>
               <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.4rem,5.4vw,4.35rem)] font-black leading-[1.06] tracking-tight text-white">
                 Collateral-Free Debt Support for{" "}
-                <span className="text-orange-500">DPIIT-Recognised Startups</span>
+                <span className="highlight">DPIIT-Recognised Startups</span>
               </h1>
               <p className="mt-5 max-w-xl text-sm leading-7 text-white/80 sm:text-base sm:leading-8">
                 Explore the Credit Guarantee Scheme for Startups (CGSS), which
@@ -523,7 +523,7 @@ export default function CgssDetails() {
         <div className="mx-auto max-w-6xl">
           <div className="mb-9 max-w-2xl">
             <span className="eyebrow">Key Benefits</span>
-            <h2 className="section-title mt-2">Understand <span className="text-orange-500">CGSS support</span></h2>
+            <h2 className="section-title mt-2">Understand <span className="highlight">CGSS support</span></h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
               CGSS is designed to help eligible startups access debt by
               providing guarantee cover to participating lenders.
@@ -559,7 +559,7 @@ export default function CgssDetails() {
         <div className="mx-auto max-w-6xl">
           <div className="mb-9 max-w-2xl">
             <span className="eyebrow">Eligibility</span>
-            <h2 className="section-title mt-2">Who may be eligible for <br/><span className="text-orange-500">CGSS ?</span></h2>
+            <h2 className="section-title mt-2">Who may be eligible for <br /><span className="highlight">CGSS ?</span></h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
               The startup and proposed debt facility must meet current scheme
               requirements, and the Member Institution certifies eligibility.
@@ -597,7 +597,7 @@ export default function CgssDetails() {
               How to Get Started
             </span>
             <h2 className="mt-3 font-display text-3xl font-black leading-tight text-white sm:text-4xl">
-              From startup enquiry to lender assessment
+              From <span className="highlight">Startup Enquiry</span>  to <span className="highlight"> Lender Assessment </span>
             </h2>
             <p className="mt-4 text-sm leading-7 text-white/70 sm:text-base">
               Start with an eligible Member Institution. The institution
@@ -623,7 +623,7 @@ export default function CgssDetails() {
               </li>
             ))}
           </ol>
-          
+
         </div>
       </section>
 
@@ -654,18 +654,16 @@ export default function CgssDetails() {
                       {question}
                       <ChevronDown
                         size={18}
-                        className={`shrink-0 text-green-700 transition-transform ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
+                        className={`shrink-0 text-green-700 transition-transform ${isOpen ? "rotate-180" : ""
+                          }`}
                         aria-hidden="true"
                       />
                     </button>
                   </h3>
                   <div
                     id={answerId}
-                    className={`grid transition-[grid-template-rows] duration-300 ${
-                      isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                    }`}
+                    className={`grid transition-[grid-template-rows] duration-300 ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                      }`}
                   >
                     <div className="overflow-hidden">
                       <p className="px-5 pb-5 text-sm leading-relaxed text-slate-600">
@@ -687,12 +685,12 @@ export default function CgssDetails() {
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:pt-3">
             <span className="eyebrow">CGSS Enquiry</span>
-            <h2 className="section-title mt-2">Exploring <span className="text-orange-500">CGSS</span> options</h2>
+            <h2 className="section-title mt-2">Exploring <span className="highlight">CGSS</span> options</h2>
             <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
               Share your requirements and our team can help you understand
               scheme fit, information requirements and next steps.
             </p>
-            
+
           </div>
 
           <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-900/5 sm:p-8">

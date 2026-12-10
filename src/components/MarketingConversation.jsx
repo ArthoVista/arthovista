@@ -1,116 +1,150 @@
 import { useEffect, useState } from "react";
+import { ArrowRight } from "lucide-react";
 
-const SPEAKERS = {
-  aman: { name: "Aman", role: "MSME Consultant" },
-  priya: { name: "Priya", role: "Business Advisor" },
-};
-
-const LINES = [
-  { who: "aman", text: "Looking to grow your business but unsure which government schemes you qualify for?" },
-  { who: "priya", text: "We help you find the right funding, subsidies and support for your business." },
-  { who: "aman", text: "Need a business loan without heavy collateral requirements?" },
-  { who: "priya", text: "Explore schemes like MUDRA and CGTMSE with guidance at every step." },
-  { who: "aman", text: "Not sure which state or central MSME scheme is right for you?" },
-  { who: "priya", text: "Let's identify the benefits and opportunities your business can access." },
+const conversations = [
+  {
+    question: "Which government schemes can support my business?",
+    answer:
+      "We'll help you explore relevant schemes, eligibility criteria and funding opportunities.",
+    topic: "Government Schemes",
+  },
+  {
+    question: "Can I get funding without heavy collateral?",
+    answer:
+      "Explore suitable credit options and government-backed programmes for your business.",
+    topic: "Funding Guidance",
+  },
+  {
+    question: "How do I register and formalise my business?",
+    answer:
+      "Get guidance on company registration, MSME recognition, licences and certifications.",
+    topic: "Business Setup",
+  },
+  {
+    question: "How can I take my business to the next level?",
+    answer:
+      "Discover practical support across digital presence, business planning and growth.",
+    topic: "Business Growth",
+  },
 ];
 
-const SPEAK_TIME = 4500;
-const PAUSE_TIME = 500;
-
-function SpeechBubble({ who, text, show }) {
-  const { name, role } = SPEAKERS[who];
-  const isRight = who === "priya";
-
-  return (
-    <div
-      aria-hidden={!show}
-      className={`[grid-area:1/1] self-end relative w-[85%] lg:w-[72%] transition-all duration-500 ease-out ${isRight ? "justify-self-end origin-bottom-right" : "justify-self-start origin-bottom-left"
-        } ${show ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-75 translate-y-4 pointer-events-none"}`}
-    >
-      <div
-        className={`relative rounded-3xl bg-white border-2 px-4 py-3 lg:px-5 lg:py-4 shadow-xl ${isRight ? "border-blue-500 shadow-blue-500/15" : "border-green-500 shadow-green-500/15"
-          }`}
-      >
-        <p className="text-xs md:text-sm lg:text-base font-semibold leading-relaxed text-slate-800">
-          {text}
-        </p>
-
-        <p className="mt-1.5 text-[10px] sm:text-xs text-slate-500">
-          <span className={`font-bold ${isRight ? "text-blue-600" : "text-green-600"}`}>
-            {name}
-          </span>
-          {" · "}
-          {role}
-        </p>
-
-        {/* Tail pointing down to the speaker */}
-        <div
-          className={`absolute -bottom-[9px] w-4 h-4 bg-white rotate-45 border-r-2 border-b-2 rounded-br-[3px] ${isRight ? "right-[28%] border-blue-500" : "left-[28%] border-green-500"
-            }`}
-        />
-      </div>
-    </div>
-  );
-}
+const QUESTION_TIME = 3800;
+const ANSWER_TIME = 4800;
 
 export default function MarketingConversation({ className = "" }) {
   const [index, setIndex] = useState(0);
-  const [speaking, setSpeaking] = useState(true);
-          {/* Clean, High-Resolution Cutout */}
-         <div> <img
-            src="/marketing-boy.webp"
-            alt="Aman - MSME Funding Consultant"
-            width="1106"
-            height="1422"
-            className="w-full ml-0 h-auto object-contain block drop-shadow-md select-none pointer-events-none"
-            loading="lazy"
-            draggable={false}
-          />
-        </div>
+  const [stage, setStage] = useState("question");
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      if (speaking) {
-        setSpeaking(false);
+      if (stage === "question") {
+        setStage("answer");
       } else {
-        setIndex((prev) => (prev + 1) % LINES.length);
-        setSpeaking(true);
+        setStage("question");
+        setIndex((current) => (current + 1) % conversations.length);
       }
-    }, speaking ? SPEAK_TIME : PAUSE_TIME);
+    }, stage === "question" ? QUESTION_TIME : ANSWER_TIME);
 
     return () => clearTimeout(timer);
-  }, [speaking]);
+  }, [stage, index]);
+
+  const nextConversation = () => {
+    setIndex((current) => (current + 1) % conversations.length);
+    setStage("question");
+  };
+
+  const current = conversations[index];
 
   return (
-    <div><div className={`flex flex-col w-full ${className}`}>
-      {/* Negative margin pulls the bubble into the PNG's transparent area */}
-      <div className="relative z-20 grid -mb-6 sm:-mb-8 lg:-mb-12">
-        {LINES.map((line, i) => (
-          <SpeechBubble
-            key={line.text}
-            who={line.who}
-            text={line.text}
-            show={speaking && i === index}
-          />
-        ))}
-          {/* Clean, High-Resolution Cutout
-          <img
-            src="/marketing-girl.webp"
-            alt="Priya - Growth & Subsidy Specialist"
-            width="1106"
-            height="1422"
-            className="w-full ml-12 h-auto object-contain block drop-shadow-md select-none pointer-events-none"
-            loading="lazy"
-            draggable={false}
-          /> */}
+    <div className={`relative w-full ${className}`}>
+      {/* CONVERSATION SPEECH BUBBLES (dedicated flow row so bubbles never overlap faces) */}
+      <div className="relative z-30 grid grid-cols-2 gap-2.5 sm:gap-4 items-end min-h-[112px] sm:min-h-[132px] mb-2 sm:mb-3">
+        {/* AMAN QUESTION BUBBLE */}
+        <div
+          className={`transition-all duration-500 ${
+            stage === "question"
+              ? "opacity-100 translate-y-0 scale-100"
+              : "opacity-65 translate-y-0.5 scale-[0.98]"
+          }`}
+        >
+          <div className="relative bg-white/95 backdrop-blur-sm border border-[#DCE6DC] rounded-2xl rounded-bl-sm px-3 py-2.5 sm:px-4 sm:py-3.5 shadow-[0_10px_25px_rgba(23,61,50,0.12)]">
+            <p className="text-[9px] sm:text-[10px] uppercase tracking-wider font-bold text-[#E96A32] mb-1">
+              Aman · Consultant
+            </p>
+            <p className="text-[11px] sm:text-[13px] font-semibold leading-snug sm:leading-relaxed text-[#25342F]">
+              {current.question}
+            </p>
+            <div className="hidden sm:block absolute -bottom-[7px] left-6 w-3.5 h-3.5 rotate-45 bg-white border-r border-b border-[#DCE6DC]" />
+          </div>
+        </div>
+
+        {/* PRIYA ANSWER BUBBLE */}
+        <div
+          className={`transition-all duration-500 ${
+            stage === "answer"
+              ? "opacity-100 translate-y-0 scale-100"
+              : "opacity-0 translate-y-2 scale-95 pointer-events-none"
+          }`}
+        >
+          <div className="relative bg-[#173D32]/95 backdrop-blur-sm rounded-2xl rounded-br-sm px-3 py-2.5 sm:px-4 sm:py-3.5 shadow-[0_12px_30px_rgba(23,61,50,0.2)]">
+            <p className="text-[9px] sm:text-[10px] uppercase tracking-wider font-bold text-[#F2A477] mb-1">
+              Priya · Business Advisor
+            </p>
+            <p className="text-[11px] sm:text-[13px] font-medium leading-snug sm:leading-relaxed text-white">
+              {current.answer}
+            </p>
+            <div className="hidden sm:block absolute -bottom-[7px] right-6 w-3.5 h-3.5 rotate-45 bg-[#173D32]" />
+          </div>
         </div>
       </div>
 
-      <img
-        src="/Consultants.png"
-        alt="Aman and Priya, MSME business consultants"
-        className="block mx-auto w-auto h-auto max-w-full max-h-[300px] sm:max-h-[320px] md:max-h-[400px] lg:max-h-[500px]"
-      />
+      {/* MAIN CONSULTANT STAGE */}
+      <div className="relative w-full h-[220px] sm:h-[290px] md:h-[320px] lg:h-[370px] xl:h-[400px]">
+        {/* AMAN - LEFT */}
+        <div className="absolute bottom-0 left-0 w-[49%] h-full flex items-end justify-center z-10 pointer-events-none">
+          <img
+            src="/marketing-boy.webp"
+            alt="Aman, business consultant"
+            draggable={false}
+            loading="eager"
+            fetchPriority="high"
+            className="w-full h-full object-contain object-bottom select-none"
+          />
+        </div>
+
+        {/* PRIYA - RIGHT */}
+        <div className="absolute bottom-0 right-0 w-[49%] h-full flex items-end justify-center z-10 pointer-events-none">
+          <img
+            src="/marketing-girl.webp"
+            alt="Priya, business advisor"
+            draggable={false}
+            loading="eager"
+            className="w-full h-full object-contain object-bottom select-none"
+          />
+        </div>
+
+        {/* BOTTOM IMAGE BLENDING */}
+        <div className="absolute bottom-0 left-0 w-full h-[24%] z-20 pointer-events-none bg-gradient-to-t from-[#F5F3EB] via-[#F5F3EB]/70 to-transparent" />
+
+        {/* CONVERSATION INDICATOR */}
+        <div className="absolute z-40 bottom-2 right-2 sm:bottom-3 sm:right-3 flex items-center gap-1.5 sm:gap-2 bg-white/95 backdrop-blur-md border border-[#DCE6DC] rounded-full px-2.5 sm:px-3 py-1.5 sm:py-2 shadow-[0_5px_18px_rgba(23,61,50,0.12)]">
+          <span className="text-[10px] sm:text-[11px] font-semibold text-[#64816E] whitespace-nowrap">
+            {current.topic}
+          </span>
+          <span className="w-1.5 h-1.5 rounded-full bg-[#E96A32] shrink-0" />
+          <span className="text-[10px] text-[#829087] tabular-nums">
+            {index + 1}/4
+          </span>
+          <button
+            type="button"
+            onClick={nextConversation}
+            aria-label="Next conversation"
+            className="ml-0.5 w-6 h-6 shrink-0 rounded-full bg-[#173D32] text-white flex items-center justify-center hover:bg-[#245443] transition-colors cursor-pointer"
+          >
+            <ArrowRight size={12} />
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
