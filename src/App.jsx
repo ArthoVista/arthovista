@@ -29,6 +29,7 @@ const NaiffDetails = lazy(() => import("./pages/NaiffDetails"));
 const CgssDetails = lazy(() => import("./pages/CgssDetails"));
 const Loans = lazy(() => import("./pages/Loans"));
 const About = lazy(() => import("./pages/About"));
+const Careers = lazy(() => import("./pages/Careers"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Blogs = lazy(() => import("./pages/Blogs"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
@@ -110,6 +111,7 @@ function MainLayoutWrapper({ prerenderPage = null }) {
               <Route path="/resources/blogs" element={<Navigate to="/blogs" replace />} />
               <Route path="/resources/newsletter" element={<Navigate to="/newsletter" replace />} />
               <Route path="/about" element={<About />} />
+              <Route path="/careers" element={<Careers />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/terms-of-service" element={<TermsOfService />} />

@@ -159,7 +159,8 @@ function HowItWorksTimeline() {
     <section
       ref={timelineRef}
       aria-labelledby="cgtmse-journey-title"
-      className="relative isolate overflow-hidden border-y border-navy-mid bg-[linear-gradient(135deg,_rgb(9,_30,_66)_0%,_rgb(14,_45,_99)_45%,_rgb(7,_23,_51)_100%)] px-6 py-16 sm:py-20"
+      className="relative isolate overflow-hidden border-y border-navy-mid 
+      bg-[linear-gradient(135deg,_rgb(9,_30,_66)_0%,_rgb(14,_45,_99)_45%,_rgb(7,_23,_51)_100%)] px-6 py-16 sm:py-20"
     >
       <div
         className="pointer-events-none absolute -right-32 -top-36 h-96 w-96 rounded-full bg-green-200/10 blur-3xl"
@@ -175,7 +176,7 @@ function HowItWorksTimeline() {
             id="cgtmse-journey-title"
             className="mt-2 font-display text-[clamp(28px,4vw,44px)] font-black leading-[1.15] tracking-[-0.5px] text-white"
           >
-            Your Journey to Business Funding
+            Your Journey to <span className="text-orange-500"> Business Funding </span>
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-green-50/90 sm:text-base">
             Three simple steps to explore collateral-free credit support.
@@ -188,11 +189,10 @@ function HowItWorksTimeline() {
             aria-hidden="true"
           >
             <span
-              className={`block h-full w-full origin-top bg-gradient-to-b from-green-200 via-emerald-200 to-green-200 transition-transform duration-1000 ease-out motion-reduce:scale-y-100 motion-reduce:scale-x-100 lg:origin-left ${
-                isVisible
-                  ? "scale-y-100 lg:scale-x-100"
-                  : "scale-y-0 lg:scale-y-100 lg:scale-x-0"
-              }`}
+              className={`block h-full w-full origin-top bg-gradient-to-b from-green-200 via-emerald-200 to-green-200 transition-transform duration-1000 ease-out motion-reduce:scale-y-100 motion-reduce:scale-x-100 lg:origin-left ${isVisible
+                ? "scale-y-100 lg:scale-x-100"
+                : "scale-y-0 lg:scale-y-100 lg:scale-x-0"
+                }`}
             />
           </span>
 
@@ -200,19 +200,17 @@ function HowItWorksTimeline() {
             {journeySteps.map(({ number, icon: Icon, title, description }, index) => (
               <li
                 key={number}
-                className={`group relative z-10 grid grid-cols-[64px_minmax(0,1fr)] items-center gap-4 transition-all duration-700 ease-out motion-reduce:translate-x-0 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none lg:flex lg:flex-col lg:items-center lg:gap-0 ${
-                  isVisible
-                    ? "translate-x-0 translate-y-0 opacity-100"
-                    : "translate-x-4 opacity-0 lg:translate-x-0 lg:translate-y-5"
-                }`}
+                className={`group relative z-10 grid grid-cols-[64px_minmax(0,1fr)] items-center gap-4 transition-all duration-700 ease-out motion-reduce:translate-x-0 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none lg:flex lg:flex-col lg:items-center lg:gap-0 ${isVisible
+                  ? "translate-x-0 translate-y-0 opacity-100"
+                  : "translate-x-4 opacity-0 lg:translate-x-0 lg:translate-y-5"
+                  }`}
                 style={{ transitionDelay: `${index * 150}ms` }}
               >
                 <span
-                  className={`relative flex h-16 w-16 flex-col items-center justify-center rounded-full border border-white/70 bg-gradient-to-br from-white to-green-100 text-navy-mid transition-all duration-500 group-hover:scale-105 motion-reduce:transition-none lg:h-20 lg:w-20 ${
-                    isVisible
-                      ? "shadow-[0_0_0_8px_rgba(34,197,94,0.12),0_0_28px_rgba(34,197,94,0.24)]"
-                      : "shadow-lg shadow-navy/20"
-                  }`}
+                  className={`relative flex h-16 w-16 flex-col items-center justify-center rounded-full border border-white/70 bg-gradient-to-br from-white to-green-100 text-navy-mid transition-all duration-500 group-hover:scale-105 motion-reduce:transition-none lg:h-20 lg:w-20 ${isVisible
+                    ? "shadow-[0_0_0_8px_rgba(34,197,94,0.12),0_0_28px_rgba(34,197,94,0.24)]"
+                    : "shadow-lg shadow-navy/20"
+                    }`}
                   style={{ transitionDelay: `${index * 150}ms` }}
                   aria-hidden="true"
                 >
@@ -454,7 +452,7 @@ export default function CgtmseDetails() {
                 className="mt-5 max-w-2xl font-display text-[clamp(2.5rem,6.5vw,4.75rem)] font-black leading-[1.06] tracking-tight text-white"
               >
                 Grow Your Business.
-                <span className="block text-orange-500">Not Your Collateral.</span>
+                <span className="block highlight">Not Your Collateral.</span>
               </h1>
               <p className="mt-5 max-w-xl text-sm leading-7 text-white sm:text-base sm:leading-8">
                 Get access to eligible business credit without collateral
@@ -571,7 +569,7 @@ export default function CgtmseDetails() {
         <div className="mx-auto max-w-6xl">
           <div className="mb-10 max-w-2xl">
             <span className="eyebrow">Key Benefits</span>
-            <h2 className="section-title mt-2">Understand the <span className="text-orange-500">support</span> </h2>
+            <h2 className="section-title mt-2">Understand the <span className="highlight">Support</span> </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
               A straightforward overview of how credit guarantee support can
               work for eligible businesses.
@@ -607,7 +605,7 @@ export default function CgtmseDetails() {
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:pt-3">
             <span className="eyebrow">Enquiry</span>
-            <h2 className="section-title mt-2">Let’s discuss your <span className="text-orange-500">requirements</span></h2>
+            <h2 className="section-title mt-2">Let’s discuss your <span className="highlight">requirements</span></h2>
             <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
               Share your mobile number and our team can help you understand
               possible next steps. Other details are optional.
@@ -830,42 +828,39 @@ export default function CgtmseDetails() {
               const answerId = `cgtmse-faq-answer-${index}`;
 
               return (
-              <div
-                key={question}
-                className={`bg-white rounded-xl overflow-hidden transition-all duration-300 border border-slate-200 shadow-xs ${
-                  isOpen ? "ring-2 ring-green-500" : ""
-                }`}
-              >
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={answerId}
-                  className="w-full text-left p-5 flex items-center justify-between gap-3 cursor-pointer"
-                  onClick={() => setOpenFaq(isOpen ? -1 : index)}
-                >
-                  <span className="font-bold text-slate-900 text-sm sm:text-base">
-                    {question}
-                  </span>
-                  <ChevronDown
-                    size={18}
-                    className={`shrink-0 text-navy-mid transition-transform duration-300 ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
                 <div
-                  id={answerId}
-                  aria-hidden={!isOpen}
-                  className={`overflow-hidden transition-all duration-300 ${
-                    isOpen ? "max-h-60 pb-5 px-5" : "max-h-0"
-                  }`}
+                  key={question}
+                  className={`bg-white rounded-xl overflow-hidden transition-all duration-300 border border-slate-200 shadow-xs ${isOpen ? "ring-2 ring-green-500" : ""
+                    }`}
                 >
-                  <p className="text-slate-600 text-xs sm:text-sm font-medium leading-relaxed">
-                    {answer}
-                  </p>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={answerId}
+                    className="w-full text-left p-5 flex items-center justify-between gap-3 cursor-pointer"
+                    onClick={() => setOpenFaq(isOpen ? -1 : index)}
+                  >
+                    <span className="font-bold text-slate-900 text-sm sm:text-base">
+                      {question}
+                    </span>
+                    <ChevronDown
+                      size={18}
+                      className={`shrink-0 text-navy-mid transition-transform duration-300 ${isOpen ? "rotate-180" : ""
+                        }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  <div
+                    id={answerId}
+                    aria-hidden={!isOpen}
+                    className={`overflow-hidden transition-all duration-300 ${isOpen ? "max-h-60 pb-5 px-5" : "max-h-0"
+                      }`}
+                  >
+                    <p className="text-slate-600 text-xs sm:text-sm font-medium leading-relaxed">
+                      {answer}
+                    </p>
+                  </div>
                 </div>
-              </div>
               );
             })}
           </div>

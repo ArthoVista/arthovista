@@ -14,11 +14,13 @@
 }
 
 @keyframes enquireNowGlow {
+
   0%,
   100% {
     opacity: 0.92;
     box-shadow: 0 6px 16px rgba(234, 88, 12, 0.24), 0 0 10px rgba(249, 115, 22, 0.2);
   }
+
   50% {
     opacity: 1;
     box-shadow: 0 7px 20px rgba(234, 88, 12, 0.32), 0 0 18px rgba(249, 115, 22, 0.35);
@@ -508,7 +510,7 @@ input[type="button"],
   font-family: 'Poppins', sans-serif;
   font-size: 42px;
   font-weight: 900;
-  color: #0d9488;
+  color: var(--navy);
   line-height: 1;
 }
 
@@ -656,13 +658,11 @@ input[type="button"],
 .section-title .highlight,
 .highlight,
 .text-brand-gradient {
-  /* background: linear-gradient(
-    90deg,
-    #F65408 0%,
-    #FF8A24 50%,
-    #C94308 100%
-  ); */
-  background: #f97316;
+  background: linear-gradient(90deg,
+      #F65408 0%,
+      #FF8A24 50%,
+      #C94308 100%);
+  /* background: #f97316; */
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -670,6 +670,7 @@ input[type="button"],
   position: relative;
   display: inline-block;
 }
+
 /* ===================== BUTTONS ===================== */
 .btn-primary-3d {
   display: inline-flex;
@@ -1345,6 +1346,7 @@ input[type="button"],
 .dark input::placeholder {
   color: #94a3b8 !important;
 }
+
 /* //marquee effect */
 @theme {
   --animate-bank-marquee: bank-marquee 30s linear infinite;
@@ -1353,8 +1355,110 @@ input[type="button"],
     from {
       transform: translateX(0);
     }
+
     to {
       transform: translateX(-50%);
     }
+  }
+}
+/* ========================================
+   SCROLL REVEAL ANIMATIONS
+======================================== */
+
+.scroll-reveal {
+  opacity: 0;
+  transition:
+    opacity 750ms ease,
+    transform 750ms cubic-bezier(0.2, 0.65, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal-up {
+  transform: translateY(45px);
+}
+
+.reveal-left {
+  transform: translateX(-45px);
+}
+
+.reveal-right {
+  transform: translateX(45px);
+}
+
+.reveal-scale {
+  transform: scale(0.94);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+/* Stagger children inside a revealed grid */
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(25px);
+  transition:
+    opacity 650ms ease,
+    transform 650ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.reveal-stagger.is-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-stagger.is-visible > *:nth-child(1) {
+  transition-delay: 100ms;
+}
+
+.reveal-stagger.is-visible > *:nth-child(2) {
+  transition-delay: 200ms;
+}
+
+.reveal-stagger.is-visible > *:nth-child(3) {
+  transition-delay: 300ms;
+}
+
+.reveal-stagger.is-visible > *:nth-child(4) {
+  transition-delay: 400ms;
+}
+
+.reveal-stagger.is-visible > *:nth-child(5) {
+  transition-delay: 500ms;
+}
+
+/* Hero entrance */
+.hero-enter {
+  opacity: 0;
+  animation: heroEntrance 900ms cubic-bezier(0.2, 0.65, 0.3, 1) forwards;
+}
+
+.hero-enter-left {
+  transform: translateX(-35px);
+}
+
+.hero-enter-right {
+  transform: translateX(35px);
+  animation-delay: 180ms;
+}
+
+@keyframes heroEntrance {
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+/* Respect accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .reveal-stagger > *,
+  .hero-enter {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
   }
 }
