@@ -1,7 +1,6 @@
 import { useState, useRef } from "react";
 import {
-  ArrowRight, CheckCircle2, ShieldCheck, Layers, FileCheck2,
-  ClipboardList, Sparkles, Compass, Award, Users
+  ArrowRight, CheckCircle2, Sparkles
 } from "lucide-react";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import { FUNDING_CATEGORIES } from "../data/eligibilityOptions";
@@ -13,66 +12,6 @@ const TRUST_INDICATORS = [
   "Multiple Funding Categories",
   "Free Initial Assessment",
   "Expert Consultation Available",
-];
-
-const HOW_IT_WORKS = [
-  {
-    step: "01",
-    title: "Tell Us About Your Business",
-    desc: "Share your entity type, sector, location, stage, and registrations in a simple guided flow.",
-    icon: ClipboardList,
-  },
-  {
-    step: "02",
-    title: "Select Your Funding Requirements",
-    desc: "Choose loans, grants, equity, subsidies, or let us evaluate all applicable categories.",
-    icon: Compass,
-  },
-  {
-    step: "03",
-    title: "Discover Matching Schemes",
-    desc: "Get transparent rule-based matches with clear reasons, missing requirements, and documents.",
-    icon: Layers,
-  },
-  {
-    step: "04",
-    title: "Download Your Eligibility Report",
-    desc: "Unlock your personalized A4 PDF report and connect with an Artho Vista consultant.",
-    icon: FileCheck2,
-  },
-];
-
-const WHY_ARTHO_VISTA = [
-  {
-    title: "Multiple Scheme Categories in One Place",
-    desc: "Evaluate business loans, grants, equity funds, subsidies, and support schemes in one assessment.",
-    icon: Layers,
-  },
-  {
-    title: "Personalized Scheme Discovery",
-    desc: "Deterministic rule matching tailored to your sector, entity type, state, and business stage.",
-    icon: Sparkles,
-  },
-  {
-    title: "Clear Eligibility Explanations",
-    desc: "See exactly which criteria are satisfied, what needs verification, and why a scheme may not fit.",
-    icon: ShieldCheck,
-  },
-  {
-    title: "Estimated Benefits Where Calculable",
-    desc: "Published scheme ceilings and indicative benefit structures without misleading guarantees.",
-    icon: Award,
-  },
-  {
-    title: "Document Requirement Checklist",
-    desc: "Know the exact DPR, registration, and compliance documents required before you apply.",
-    icon: FileCheck2,
-  },
-  {
-    title: "Expert Assistance from Artho Vista Consultants",
-    desc: "Get hands-on guidance for DPR preparation, portal filings, and lender/nodal follow-ups.",
-    icon: Users,
-  },
 ];
 
 export default function CheckEligibility() {
@@ -226,90 +165,7 @@ export default function CheckEligibility() {
           })}
         </div>
       </section>
-
-      {/* SECTION C: HOW IT WORKS
-      <section className="py-14 sm:py-16 px-4 sm:px-6 bg-white border-t border-b border-[#E8EDF4]">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#EA580C]">
-              Simple 4-Step Process
-            </span>
-            <h2 className="font-display font-black text-2xl sm:text-4xl text-[#091E42] mt-2">
-              How It Works
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            {HOW_IT_WORKS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.step}
-                  className="relative p-6 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0]"
-                >
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-[#091E42] text-white flex items-center justify-center">
-                      <Icon size={18} />
-                    </div>
-                    <span className="font-display font-black text-2xl text-[#CBD5E1]">{item.step}</span>
-                  </div>
-                  <h3 className="font-display font-bold text-base text-[#091E42]">{item.title}</h3>
-                  <p className="text-xs text-[#52647A] mt-2 leading-relaxed">{item.desc}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION D: WHY USE ARTHO VISTA'S ELIGIBILITY CHECKER? */}
-      {/* <section className="py-16 px-4 sm:px-6 bg-white border-t border-[#E8EDF4]">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#0D9488]">
-              Built for Transparency & Accuracy
-            </span>
-            <h2 className="font-display font-black text-2xl sm:text-4xl text-[#091E42] mt-2">
-              Why Use Artho Vista&apos;s Eligibility Checker?
-            </h2>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {WHY_ARTHO_VISTA.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.title} className="p-6 rounded-2xl border border-[#E8EDF4] bg-[#F8FAFC]">
-                  <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200 text-[#0D9488] flex items-center justify-center mb-4">
-                    <Icon size={19} />
-                  </div>
-                  <h3 className="font-display font-bold text-base text-[#091E42]">{item.title}</h3>
-                  <p className="text-xs sm:text-sm text-[#52647A] mt-2 leading-relaxed">{item.desc}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section> */}
-
-      {/* SECTION E: FINAL CTA */}
-      {/* <section className="py-16 px-4 sm:px-6 bg-gradient-to-br from-[#F0FDFA] via-white to-[#FFF7ED] border-t border-[#E8EDF4]">
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="font-display font-black text-2xl sm:text-4xl text-[#091E42]">
-            Your Next Funding Opportunity Could Be One Step Away.
-          </h2>
-          <p className="text-sm sm:text-base text-[#52647A] mt-3 max-w-xl mx-auto">
-            Discover which government loans, grants, equity funds, and subsidies align with your business profile today.
-          </p>
-          <button
-            type="button"
-            onClick={scrollToQuestionnaire}
-            className="mt-7 inline-flex items-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white font-bold text-sm sm:text-base shadow-orange-glow hover:opacity-95 transition-all cursor-pointer"
-          >
-            Check Your Eligibility Now
-            <ArrowRight size={17} />
-          </button>
-        </div>
-      </section> */}
+      
     </div>
   );
 }
