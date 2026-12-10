@@ -709,6 +709,54 @@ export default function GovernmentSchemes() {
                 >
                   <p className="text-slate-600 text-xs sm:text-sm font-medium leading-relaxed">{f.a}</p>
                 </div>
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={openFaq === idx}
+                      aria-controls={`scheme-faq-answer-${idx}`}
+                      className="w-full text-left p-5 flex items-center justify-between gap-3 cursor-pointer"
+                      onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
+                    >
+                      <span className="font-bold text-slate-900 text-sm sm:text-base">{f.q}</span>
+                      <ChevronDown
+                        size={18}
+                        className={`shrink-0 text-teal-600 transition-transform duration-300 ${openFaq === idx ? "rotate-180" : ""
+                          }`}
+                      />
+                    </button>
+                    <div
+                      id={`scheme-faq-answer-${idx}`}
+                      aria-hidden={openFaq !== idx}
+                      className={`overflow-hidden transition-all duration-300 ${openFaq === idx ? "max-h-60 pb-5 px-5" : "max-h-0"
+                        }`}
+                    >
+                      <p className="text-slate-600 text-xs sm:text-sm font-medium leading-relaxed">{f.a}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* ====== CTA ====== */}
+          <section className="relative py-16 px-6 overflow-hidden border-t border-slate-200">
+            <div className="relative z-10 max-w-3xl mx-auto text-center">
+              <h2 className="font-display font-black text-slate-900" style={{ fontSize: "clamp(24px, 4vw, 40px)" }}>
+                Not Sure Which Scheme Fits Your Business?
+              </h2>
+              <p className="text-slate-600 mt-3 font-medium text-base max-w-xl mx-auto">
+                Connect with our team to discuss your business requirements and understand relevant scheme options and next steps.
+              </p>
+              <div className="flex flex-wrap gap-3 justify-center mt-7">
+                <Link to="/check-eligibility" className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#EA580C] to-[#F97316] px-7 py-3.5 text-sm font-bold text-white shadow-orange-glow hover:opacity-95 transition-all">
+                  Check Your Eligibility <ArrowRight size={16} />
+                </Link>
+                <Link to="/contact" className="btn-primary-3d">
+                  Talk to Our Team
+                </Link>
+                <a href="tel:+919899902568" className="btn-outline-3d bg-white text-black">
+                  +91 98999 02568
+                </a>
               </div>
             ))}
           </div>

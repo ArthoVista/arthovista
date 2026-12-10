@@ -98,6 +98,14 @@
       "destination": "/index.html"
     },
     {
+      "source": "/check-eligibility",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/eligibility",
+      "destination": "/index.html"
+    },
+    {
       "source": "/privacy-policy",
       "destination": "/index.html"
     },
