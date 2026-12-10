@@ -390,12 +390,8 @@ export default function Home() {
 
       {/*  STATS SECTION  */}
       <section className="relative overflow-hidden bg-white pt-6 pb-14 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20">
-
-        {/* Subtle decorative elements */}
-        <div className="absolute -top-32 -right-24 w-96 h-96 rounded-full bg-[#E96A32]/[0.06] blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-32 -left-24 w-96 h-96 rounded-full bg-[#173D32]/[0.05] blur-3xl pointer-events-none" />
-
         <div className="relative z-10 max-w-6xl mx-auto px-6">
+
 
           <ScrollReveal>
             <div className="text-center max-w-5xl max-h-6xl  mx-auto mb-10 lg:mb-12">
@@ -471,8 +467,17 @@ export default function Home() {
             {segments.map((s, i) => (
               <ScrollReveal key={s.title} className="h-full">
                 <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setSelectedSegment(s)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelectedSegment(s);
+                    }
+                  }}
                   className="service-block group relative h-full rounded-2xl bg-white
-              border border-[#E7E9E1] overflow-hidden
+              border border-[#E7E9E1] overflow-hidden cursor-pointer
               shadow-[0_8px_30px_rgba(23,61,50,0.06)]
               transition-all duration-500 ease-out
               hover:-translate-y-2
@@ -553,7 +558,12 @@ export default function Home() {
                     </ul>
 
                     {/* Explore button */}
-                    <button onClick={() => setSelectedSegment(s)}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedSegment(s);
+                      }}
                       className="mt-8 w-full flex items-center justify-between px-4 py-3.5 rounded-xl
                   bg-[#F5F3EB] text-[#173D32] border border-[#E5E8DF] font-bold text-sm
                   transition-all duration-300 hover:bg-[#173D32] hover:text-white hover:border-[#173D32] cursor-pointer"
