@@ -18,6 +18,7 @@ const HolidaysEvents = lazy(() => import("../../pages/attendance/HolidaysEvents"
 const Announcements = lazy(() => import("../../pages/attendance/Announcements"));
 const AdminBlogs = lazy(() => import("../../pages/attendance/AdminBlogs"));
 const AdminNewsletters = lazy(() => import("../../pages/attendance/AdminNewsletters"));
+const AdminEligibility = lazy(() => import("../../pages/attendance/AdminEligibility"));
 const Reports = lazy(() => import("../../pages/attendance/Reports"));
 const Profile = lazy(() => import("../../pages/attendance/Profile"));
 
@@ -72,6 +73,7 @@ export default function AttendanceRoutes() {
             <Route path="/admin/announcements" element={<Announcements />} />
             <Route path="/admin/blogs" element={<AdminBlogs />} />
             <Route path="/admin/newsletters" element={<AdminNewsletters />} />
+            <Route path="/admin/eligibility" element={<AdminEligibility />} />
             <Route path="/admin/reports" element={<Reports />} />
             <Route path="/admin/profile" element={<Profile />} />
           </Route>

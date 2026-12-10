@@ -9,6 +9,21 @@ export const api = axios.create({
   withCredentials: true // send cookies
 });
 
+// Read the latest token for every request, including requests fired during
+// the first render before AuthProvider's state synchronization effect runs.
+api.interceptors.request.use((config) => {
+  if (typeof window !== 'undefined') {
+    const token = window.localStorage.getItem('accessToken');
+    if (token) {
+      config.headers = config.headers || {};
+      config.headers.Authorization = `Bearer ${token}`;
+    } else if (config.headers) {
+      delete config.headers.Authorization;
+    }
+  }
+  return config;
+});
+
 // Helper to decode JWT payload safely without external dependencies
 const getJwtPayload = (jwtToken) => {
   try {

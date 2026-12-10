@@ -1095,6 +1095,19 @@ export default function Home() {
 
           <div className="flex flex-wrap gap-4 justify-center mt-9">
 
+            <Link
+              to="/check-eligibility"
+              className="inline-flex items-center justify-center gap-2.5 rounded-xl px-7 py-3.5
+        bg-gradient-to-r from-[#EA580C] to-[#F97316]
+        text-white font-bold text-sm sm:text-base
+        shadow-[0_7px_20px_rgba(234,88,12,0.25)]
+        hover:opacity-95 hover:-translate-y-0.5
+        transition-all duration-300"
+            >
+              Check Your Eligibility
+              <ArrowRight size={16} />
+            </Link>
+
             <button
               onClick={() => openConsultationModal("General Business Consultation")}
               className="inline-flex items-center justify-center gap-2.5 rounded-xl px-7 py-3.5
