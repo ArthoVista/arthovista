@@ -502,7 +502,7 @@ export default function PmegpDetails() {
       </script>
 
       <section
-        className="relative isolate overflow-hidden border-b border-slate-200 bg-slate-50 px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
+        className="relative isolate overflow-hidden border-b border-slate-200 bg-[#F5F3EB] px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
         style={{
           backgroundImage:
             "linear-gradient(120deg, rgba(44, 42, 42, 0.68), rgba(35, 35, 38, 0.68), rgba(55, 55, 58, 0.25)), url('/pmegp_bg.webp')",
@@ -635,7 +635,7 @@ export default function PmegpDetails() {
                 key={title}
                 className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-50 text-navy">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F5F3EB] text-navy">
                   <Icon size={21} aria-hidden="true" />
                 </span>
                 <h3 className="mt-4 font-display text-base font-bold text-slate-900">

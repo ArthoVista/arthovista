@@ -49,7 +49,7 @@ export default function CheckEligibility() {
   };
 
   return (
-    <div className="bg-[#f8fafc] text-[#334155]">
+    <div className="bg-[#F5F3EB] text-[#334155]">
       {/* SECTION A: COMPACT HERO + IMMEDIATE ELIGIBILITY CHECKER */}
       <section
         className="relative overflow-hidden pt-12 pb-16 px-4 sm:px-6 text-white"

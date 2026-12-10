@@ -238,7 +238,7 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
 
         {/* Summary Counters */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-7">
-          <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0]">
+          <div className="p-4 rounded-2xl bg-[#F5F3EB] border border-[#E2E8F0]">
             <div className="text-2xl font-display font-black text-[#091E42]">{summaryCounts.totalEvaluated || 0}</div>
             <div className="text-xs font-semibold text-[#52647A] mt-0.5">Schemes Evaluated</div>
           </div>
@@ -330,7 +330,7 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
                 )}
 
                 <div className="grid md:grid-cols-2 gap-4 mt-5">
-                  <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                  <div className="p-4 rounded-xl bg-[#F5F3EB] border border-[#E2E8F0]">
                     <div className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] mb-1">
                       Published Benefit (Indicative)
                     </div>
@@ -338,7 +338,7 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
                     <p className="text-xs text-[#475569] mt-1 leading-relaxed">{item.benefitDescription}</p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                  <div className="p-4 rounded-xl bg-[#F5F3EB] border border-[#E2E8F0]">
                     <div className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] mb-1">
                       Why It Matches Your Profile
                     </div>

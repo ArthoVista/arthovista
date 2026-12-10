@@ -527,7 +527,7 @@ export default function PmFmeDetails() {
         </div>
       </section>
 
-      <section id="overview" className="scroll-mt-24 bg-[#f8fafc] px-6 py-16 sm:py-20">
+      <section id="overview" className="scroll-mt-24 bg-[#F5F3EB] px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
             <span className="text-xs font-extrabold uppercase tracking-[0.17em] text-[#060b18]">
@@ -551,7 +551,7 @@ export default function PmFmeDetails() {
               {foodCategories.map((category) => (
                 <span
                   key={category}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#e2e8f0] bg-[#f8fafc]/70 px-3.5 py-2 text-xs font-semibold text-[#334155] sm:text-sm"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#e2e8f0] bg-[#F5F3EB]/90 px-3.5 py-2 text-xs font-semibold text-[#334155] sm:text-sm"
                 >
                   <Factory size={14} className="shrink-0 text-[#060b18]" aria-hidden="true" />
                   {category}
@@ -605,7 +605,7 @@ export default function PmFmeDetails() {
         </div>
       </section>
 
-      <section className="bg-[#f8fafc] px-6 py-16 sm:py-20">
+      <section className="bg-[#F5F3EB] px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <SectionHeading
             eyebrow="Common questions"
@@ -657,7 +657,7 @@ export default function PmFmeDetails() {
         </div>
       </section>
 
-      <section id="enquiry" className="scroll-mt-24 bg-white px-6 py-16 sm:py-20">
+      <section id="enquiry" className="scroll-mt-24 bg-[#F5F3EB] px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:pt-3">
             <span className="text-xs font-extrabold uppercase tracking-[0.17em] text-[#060b18]">
@@ -682,7 +682,7 @@ export default function PmFmeDetails() {
                 </p>
               ))}
             </div>
-            <p className="mt-6 rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-4 text-xs leading-5 text-[#64748b]">
+            <p className="mt-6 rounded-xl border border-[#e2e8f0] bg-[#F5F3EB] p-4 text-xs leading-5 text-[#64748b]">
               An enquiry is for consultation only. It does not submit a
               government application or guarantee scheme assistance.
             </p>
@@ -691,7 +691,7 @@ export default function PmFmeDetails() {
           <div className="rounded-3xl border border-[#e2e8f0] bg-white p-5 shadow-[0_25px_70px_-45px_rgba(29,78,216,0.35)] sm:p-8">
             {status === "success" ? (
               <div className="py-10 text-center" role="status">
-                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#f8fafc] text-[#060b18]">
+                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#F5F3EB] text-[#060b18]">
                   <CheckCircle2 size={30} aria-hidden="true" />
                 </span>
                 <h3 className="mt-5 font-display text-2xl font-black text-[#1e293b]">

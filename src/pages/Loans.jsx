@@ -485,11 +485,11 @@ export default function Loans() {
           </div>
         </div>
         {/* Bank Partners Marquee */}
-        <section className="relative w-full overflow-hidden py-8 bg-[#f8fafc]  border-slate-100">
+        <section className="relative w-full overflow-hidden py-8 bg-[#F5F3EB] border-slate-100">
           <div className="relative flex overflow-hidden">
             {/* Left and Right Fade */}
-            <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-24 z-10 bg-gradient-to-r from-white to-transparent pointer-events-none" />
-            <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-24 z-10 bg-gradient-to-l from-white to-transparent pointer-events-none" />
+            <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-24 z-10 bg-gradient-to-r from-[#F5F3EB] to-transparent pointer-events-none" />
+            <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-24 z-10 bg-gradient-to-l from-[#F5F3EB] to-transparent pointer-events-none" />
             {/* Marquee Track */}
             <div className="flex w-max animate-bank-marquee">
               {[...banks, ...banks].map((bank, index) => (
@@ -563,7 +563,7 @@ export default function Loans() {
 
       {/* ====== BOTTOM CTA ====== */}
 
-      <section className="relative py-16 px-6 border-t border-slate-200 bg-[#F8FAFC] overflow-hidden">
+      <section className="relative py-16 px-6 border-t border-slate-200 bg-[#F5F3EB] overflow-hidden">
         <div className="max-w-3xl mx-auto text-center relative z-10">
 
           <div className="eyebrow">Expert Guidance</div>
@@ -660,7 +660,7 @@ export default function Loans() {
                   <h4 className="text-xs font-bold uppercase text-[#16835D] tracking-wider mb-2 flex items-center gap-2">
                     <Layers size={15} /> Product Overview
                   </h4>
-                  <p className="text-slate-600 text-sm leading-relaxed bg-[#F8FAFC] p-4 rounded-xl border border-slate-200">
+                  <p className="text-slate-600 text-sm leading-relaxed bg-[#F5F3EB] p-4 rounded-xl border border-slate-200">
                     {selectedLoan.overview}
                   </p>
                 </div>
@@ -670,7 +670,7 @@ export default function Loans() {
                   <h4 className="text-xs font-bold uppercase text-[#16835D] tracking-wider mb-3 flex items-center gap-2">
                     <CheckCircle2 size={15} /> Eligibility Criteria
                   </h4>
-                  <div className="space-y-3 bg-[#F8FAFC] p-4 rounded-xl border border-slate-200">
+                  <div className="space-y-3 bg-[#F5F3EB] p-4 rounded-xl border border-slate-200">
                     {selectedLoan.eligibility.map((el, i) => (
                       <div key={i} className="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
                         <CheckCircle size={15} className="text-[#16835D] shrink-0 mt-0.5" />
@@ -685,7 +685,7 @@ export default function Loans() {
                   <h4 className="text-xs font-bold uppercase text-[#C47A2C] tracking-wider mb-3 flex items-center gap-2">
                     <FileText size={15} /> Mandatory Documents Checklist
                   </h4>
-                  <div className="space-y-3 bg-[#F8FAFC] p-4 rounded-xl border border-slate-200">
+                  <div className="space-y-3 bg-[#F5F3EB] p-4 rounded-xl border border-slate-200">
                     {selectedLoan.documents.map((doc, i) => (
                       <div key={i} className="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#D9903D] mt-1.5 shrink-0" />

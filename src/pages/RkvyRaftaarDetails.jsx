@@ -235,24 +235,21 @@ function SectionHeading({ eyebrow, title, description, light = false }) {
   return (
     <div className="mb-10 max-w-3xl">
       <span
-        className={`text-xs font-extrabold uppercase tracking-[0.18em] ${
-          light ? "text-emerald-200" : "text-emerald-700"
-        }`}
+        className={`text-xs font-extrabold uppercase tracking-[0.18em] ${light ? "text-emerald-200" : "text-emerald-700"
+          }`}
       >
         {eyebrow}
       </span>
       <h2
-        className={`mt-3 font-display text-3xl font-black leading-tight sm:text-4xl ${
-          light ? "text-white" : "text-slate-950"
-        }`}
+        className={`mt-3 font-display text-3xl font-black leading-tight sm:text-4xl ${light ? "text-white" : "text-slate-950"
+          }`}
       >
         {title}
       </h2>
       {description && (
         <p
-          className={`mt-4 max-w-2xl text-sm leading-7 sm:text-base ${
-            light ? "text-white/70" : "text-slate-600"
-          }`}
+          className={`mt-4 max-w-2xl text-sm leading-7 sm:text-base ${light ? "text-white/70" : "text-slate-600"
+            }`}
         >
           {description}
         </p>
@@ -420,12 +417,12 @@ export default function RkvyRaftaarDetails() {
       </script>
 
       <section className="relative isolate overflow-hidden px-6 py-10 text-white sm:py-16 lg:py-20"
-      style={{
+        style={{
           backgroundImage:
             "linear-gradient(120deg, rgba(10, 10, 10, 0.65), rgba(35, 35, 38, 0.45), rgba(25, 25, 28, 0.25)), url('/rkvy_bg.webp')",
           backgroundPosition: "center",
           backgroundSize: "cover",
-          }}>
+        }}>
         <div
           className="pointer-events-none absolute -right-32 -top-40 h-[34rem] w-[34rem] rounded-full border border-lime-200/10"
           aria-hidden="true"
@@ -505,45 +502,45 @@ export default function RkvyRaftaarDetails() {
                     transformStyle: "preserve-3d",
                   }}
                 >
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-lime-200/10 text-lime-200">
-                  <CircleDollarSign size={25} aria-hidden="true" />
-                </span>
-                <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.2em] text-lime-200">
-                  Seed-stage grant-in-aid
-                </p>
-                <p className="mt-2 font-display text-2xl font-bold text-white">
-                  Funding up to
-                </p>
-                <p className="mt-1 font-display text-6xl font-black tracking-tight text-white sm:text-7xl">
-                  ₹25<span className="highlight">L</span>
-                </p>
-                <p className="mt-3 max-w-md text-sm leading-relaxed text-white/70">
-                  For selected seed-stage startups under the RKVY-RAFTAAR
-                  Innovation and Agri-Entrepreneurship Development Programme.
-                </p>
-                <div className="mt-7 grid gap-3 border-t border-white/15 pt-5 sm:grid-cols-2">
-                  <div className="flex items-start gap-2 text-sm font-semibold text-white/90">
-                    <CheckCircle2
-                      size={17}
-                      className="mt-0.5 shrink-0 text-lime-300"
-                      aria-hidden="true"
-                    />
-                    Grant-in-aid, not a standard loan
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-lime-200/10 text-lime-200">
+                    <CircleDollarSign size={25} aria-hidden="true" />
+                  </span>
+                  <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.2em] text-lime-200">
+                    Seed-stage grant-in-aid
+                  </p>
+                  <p className="mt-2 font-display text-2xl font-bold text-white">
+                    Funding up to
+                  </p>
+                  <p className="mt-1 font-display text-6xl font-black tracking-tight text-white sm:text-7xl">
+                    ₹25<span className="highlight">L</span>
+                  </p>
+                  <p className="mt-3 max-w-md text-sm leading-relaxed text-white/70">
+                    For selected seed-stage startups under the RKVY-RAFTAAR
+                    Innovation and Agri-Entrepreneurship Development Programme.
+                  </p>
+                  <div className="mt-7 grid gap-3 border-t border-white/15 pt-5 sm:grid-cols-2">
+                    <div className="flex items-start gap-2 text-sm font-semibold text-white/90">
+                      <CheckCircle2
+                        size={17}
+                        className="mt-0.5 shrink-0 text-lime-300"
+                        aria-hidden="true"
+                      />
+                      Grant-in-aid, not a standard loan
+                    </div>
+                    <div className="flex items-start gap-2 text-sm font-semibold text-white/90">
+                      <CheckCircle2
+                        size={17}
+                        className="mt-0.5 shrink-0 text-lime-300"
+                        aria-hidden="true"
+                      />
+                      Released in two 50% instalments
+                    </div>
                   </div>
-                  <div className="flex items-start gap-2 text-sm font-semibold text-white/90">
-                    <CheckCircle2
-                      size={17}
-                      className="mt-0.5 shrink-0 text-lime-300"
-                      aria-hidden="true"
-                    />
-                    Released in two 50% instalments
-                  </div>
+                  <p className="mt-5 text-[11px] leading-relaxed text-white/55">
+                    Selection and instalments are subject to committee
+                    recommendations and the current programme call.
+                  </p>
                 </div>
-                <p className="mt-5 text-[11px] leading-relaxed text-white/55">
-                  Selection and instalments are subject to committee
-                  recommendations and the current programme call.
-                </p>
-              </div>
               </aside>
             </div>
           </div>
@@ -578,7 +575,7 @@ export default function RkvyRaftaarDetails() {
         </div>
       </section>
 
-      <section className="border-y border-slate-200 bg-slate-50 px-6 py-16 sm:py-20">
+      <section className="border-y border-slate-200 bg-[#F5F3EB] px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             eyebrow="Agriculture and allied sectors"
@@ -609,7 +606,7 @@ export default function RkvyRaftaarDetails() {
               title={<>Connect with a <span className='highlight'>Knowledge Partner</span></>}
               description="Knowledge Partners and RKVY Agribusiness Incubators provide the incubation, training and programme guidance for participating startups."
             />
-            
+
           </div>
           <div className="space-y-3">
             {preparationSteps.map(({ number, title, description }) => (
@@ -686,7 +683,7 @@ export default function RkvyRaftaarDetails() {
         </div>
       </section>
 
-      <section className="bg-slate-50 px-6 py-16 sm:py-20">
+      <section className="bg-[#F5F3EB] px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <div className="mb-10 text-center">
             <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-emerald-700">
@@ -707,11 +704,10 @@ export default function RkvyRaftaarDetails() {
               return (
                 <article
                   key={question}
-                  className={`overflow-hidden rounded-xl border bg-white shadow-sm transition ${
-                    isOpen
+                  className={`overflow-hidden rounded-xl border bg-white shadow-sm transition ${isOpen
                       ? "border-lime-400 ring-2 ring-lime-500/15"
                       : "border-slate-200"
-                  }`}
+                    }`}
                 >
                   <button
                     type="button"
@@ -725,18 +721,16 @@ export default function RkvyRaftaarDetails() {
                     </span>
                     <ChevronDown
                       size={18}
-                      className={`shrink-0 text-emerald-700 transition-transform ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
+                      className={`shrink-0 text-emerald-700 transition-transform ${isOpen ? "rotate-180" : ""
+                        }`}
                       aria-hidden="true"
                     />
                   </button>
                   <div
                     id={answerId}
                     aria-hidden={!isOpen}
-                    className={`overflow-hidden transition-all duration-300 ${
-                      isOpen ? "max-h-60 px-5 pb-5" : "max-h-0"
-                    }`}
+                    className={`overflow-hidden transition-all duration-300 ${isOpen ? "max-h-60 px-5 pb-5" : "max-h-0"
+                      }`}
                   >
                     <p className="border-t border-slate-100 pt-4 text-sm leading-relaxed text-slate-600">
                       {answer}
@@ -751,7 +745,7 @@ export default function RkvyRaftaarDetails() {
 
       <section
         id="enquiry"
-        className="scroll-mt-24 border-t border-slate-200 bg-slate-50 px-6 py-16 sm:py-20"
+        className="scroll-mt-24 border-t border-slate-200 bg-[#F5F3EB] px-6 py-16 sm:py-20"
       >
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:pt-3">
@@ -784,7 +778,7 @@ export default function RkvyRaftaarDetails() {
                 </div>
               ))}
             </div>
-            
+
           </div>
 
           <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-900/5 sm:p-8">

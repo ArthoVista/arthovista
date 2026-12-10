@@ -53,8 +53,8 @@
   --accent-orange: #ea580c;
   /* High-conversion Orange CTA */
   --cream: #fffdfa;
-  --surface: #f8fafc;
-  /* Slate 50 background */
+  --surface: #F5F3EB;
+  /* Soft warm beige background */
   --sidebar-w: 260px;
 }
 
@@ -72,7 +72,7 @@ html {
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   color: #334155;
-  background: #f1f5f9;
+  background: #F5F3EB;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

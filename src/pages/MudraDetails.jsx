@@ -442,7 +442,7 @@ export default function MudraDetails() {
       </script>
 
       <section
-        className="relative isolate overflow-hidden border-b border-green-100 bg-slate-50/70 bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
+        className="relative isolate overflow-hidden border-b border-green-100 bg-[#F5F3EB] bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
         style={{
           backgroundImage:
             "linear-gradient(120deg, rgba(10, 10, 10, 0.65), rgba(35, 35, 38, 0.45), rgba(55, 55, 58, 0.25)), url('/mudra_bg.webp')",
@@ -525,46 +525,46 @@ export default function MudraDetails() {
                   className="relative z-10"
                   style={{ transform: "translateZ(24px)", transformStyle: "preserve-3d" }}
                 >
-                <div className="flex items-center gap-3">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-green-200/20 bg-green-200/15 text-green-200">
-                    <Banknote size={26} aria-hidden="true" />
-                  </span>
-                  <span className="text-xs font-bold uppercase tracking-[0.14em] text-green-100 sm:text-sm">
-                    MUDRA Loan Support
-                  </span>
-                </div>
-                <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-green-100/80">
-                  Eligible borrowers may access up to
-                </p>
-                <p className="mt-2 font-display text-[clamp(3.75rem,11vw,6.75rem)] font-black leading-[0.9] tracking-[-0.06em] text-white">
-                  ₹20
-                  <span className="ml-3 text-[0.46em] tracking-[0.04em] text-green-500">
-                    LAKH
-                  </span>
-                </p>
-                <h2 className="mt-5 font-display text-lg font-bold text-white sm:text-xl">
-                  Collateral-free business loans
-                </h2>
-                <p className="mt-4 max-w-md text-xs leading-6 text-slate-200/80 sm:text-sm">
-                  Financial assistance for eligible micro and small business
-                  activities under MUDRA.
-                </p>
-                <div className="mt-6 flex items-start gap-3 border-t border-white/15 pt-5">
-                  <ShieldCheck
-                    size={17}
-                    className="mt-0.5 shrink-0 text-green-200"
-                    aria-hidden="true"
-                  />
-                  <p className="text-[11px] leading-relaxed text-white/70">
-                    ₹20 lakh is available under Tarun Plus, subject to eligibility,
-                    including successful repayment of a previous Tarun loan.
-                    Lending institutions assess applications and decide terms.
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-green-200/20 bg-green-200/15 text-green-200">
+                      <Banknote size={26} aria-hidden="true" />
+                    </span>
+                    <span className="text-xs font-bold uppercase tracking-[0.14em] text-green-100 sm:text-sm">
+                      MUDRA Loan Support
+                    </span>
+                  </div>
+                  <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-green-100/80">
+                    Eligible borrowers may access up to
+                  </p>
+                  <p className="mt-2 font-display text-[clamp(3.75rem,11vw,6.75rem)] font-black leading-[0.9] tracking-[-0.06em] text-white">
+                    ₹20
+                    <span className="ml-3 text-[0.46em] tracking-[0.04em] text-green-500">
+                      LAKH
+                    </span>
+                  </p>
+                  <h2 className="mt-5 font-display text-lg font-bold text-white sm:text-xl">
+                    Collateral-free business loans
+                  </h2>
+                  <p className="mt-4 max-w-md text-xs leading-6 text-slate-200/80 sm:text-sm">
+                    Financial assistance for eligible micro and small business
+                    activities under MUDRA.
+                  </p>
+                  <div className="mt-6 flex items-start gap-3 border-t border-white/15 pt-5">
+                    <ShieldCheck
+                      size={17}
+                      className="mt-0.5 shrink-0 text-green-200"
+                      aria-hidden="true"
+                    />
+                    <p className="text-[11px] leading-relaxed text-white/70">
+                      ₹20 lakh is available under Tarun Plus, subject to eligibility,
+                      including successful repayment of a previous Tarun loan.
+                      Lending institutions assess applications and decide terms.
+                    </p>
+                  </div>
+                  <p className="mt-4 text-[10px] leading-relaxed text-white/55 sm:text-[11px]">
+                    Supporting entrepreneurs in starting and growing their businesses.
                   </p>
                 </div>
-                <p className="mt-4 text-[10px] leading-relaxed text-white/55 sm:text-[11px]">
-                  Supporting entrepreneurs in starting and growing their businesses.
-                </p>
-              </div>
               </aside>
             </div>
           </div>
@@ -590,7 +590,7 @@ export default function MudraDetails() {
                 key={title}
                 className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-50 text-navy">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F5F3EB] text-navy">
                   <Icon size={21} aria-hidden="true" />
                 </span>
                 <h3 className="mt-4 font-display text-base font-bold text-slate-900">
@@ -620,8 +620,8 @@ export default function MudraDetails() {
               Share your contact details and our team will help you understand
               the MUDRA scheme and available financing options.
             </p>
-            
-            
+
+
           </div>
 
           <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-900/5 sm:p-8">
@@ -895,9 +895,8 @@ export default function MudraDetails() {
               return (
                 <div
                   key={question}
-                  className={`overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs transition-all duration-300 ${
-                    isOpen ? "ring-2 ring-green-500" : ""
-                  }`}
+                  className={`overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs transition-all duration-300 ${isOpen ? "ring-2 ring-green-500" : ""
+                    }`}
                 >
                   <button
                     type="button"
@@ -911,18 +910,16 @@ export default function MudraDetails() {
                     </span>
                     <ChevronDown
                       size={18}
-                      className={`shrink-0 text-navy-mid transition-transform duration-300 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
+                      className={`shrink-0 text-navy-mid transition-transform duration-300 ${isOpen ? "rotate-180" : ""
+                        }`}
                       aria-hidden="true"
                     />
                   </button>
                   <div
                     id={answerId}
                     aria-hidden={!isOpen}
-                    className={`overflow-hidden transition-all duration-300 ${
-                      isOpen ? "max-h-60 px-5 pb-5" : "max-h-0"
-                    }`}
+                    className={`overflow-hidden transition-all duration-300 ${isOpen ? "max-h-60 px-5 pb-5" : "max-h-0"
+                      }`}
                   >
                     <p className="text-xs font-medium leading-relaxed text-slate-600 sm:text-sm">
                       {answer}

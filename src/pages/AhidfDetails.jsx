@@ -366,7 +366,7 @@ export default function AhidfDetails() {
   };
 
   return (
-    <div className="bg-[#f8fafc] text-[#1e293b]">
+    <div className="bg-[#F5F3EB] text-[#1e293b]">
       <script type="application/ld+json">
         {JSON.stringify(
           createPageStructuredData(
@@ -376,7 +376,7 @@ export default function AhidfDetails() {
         )}
       </script>
 
-      <section className="relative isolate overflow-hidden border-b border-[#e2e8f0] bg-gradient-to-br from-[#f1f5f9] via-[#f8fafc] to-[#f8fafc] px-6 py-10 sm:py-16 lg:py-20"
+      <section className="relative isolate overflow-hidden border-b border-[#e2e8f0] bg-[#F5F3EB] px-6 py-10 sm:py-16 lg:py-20"
         style={{
           backgroundImage:
             "linear-gradient(120deg, rgba(10, 10, 10, 0.65), rgba(35, 35, 38, 0.45), rgba(25, 25, 28, 0.25)), url('/ahidf_bg.webp')",
@@ -522,7 +522,7 @@ export default function AhidfDetails() {
                 key={title}
                 className="rounded-2xl border border-[#e2e8f0] bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-[#ea580c] hover:shadow-lg"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f8fafc] text-[#060b18]">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F5F3EB] text-[#060b18]">
                   <Icon size={21} aria-hidden="true" />
                 </span>
                 <h3 className="mt-4 font-display text-base font-bold text-[#1e293b]">
@@ -537,7 +537,7 @@ export default function AhidfDetails() {
         </div>
       </section>
 
-      <section className="border-y border-[#e2e8f0] bg-[#f8fafc] px-6 py-16 sm:py-20">
+      <section className="border-y border-[#e2e8f0] bg-[#F5F3EB] px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="mb-10 max-w-2xl">
             <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-green-500">
@@ -558,7 +558,7 @@ export default function AhidfDetails() {
                 key={label}
                 className="flex items-center gap-3 rounded-xl border border-[#e2e8f0] bg-white px-4 py-4 text-sm font-semibold text-[#334155] shadow-sm"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#f8fafc] text-[#060b18]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F5F3EB] text-[#060b18]">
                   <Icon size={18} aria-hidden="true" />
                 </span>
                 {label}
@@ -603,7 +603,7 @@ export default function AhidfDetails() {
         </div>
       </section>
 
-      <section className="border-t border-[#e2e8f0] bg-white/70 px-6 py-16">
+      <section className="border-t border-[#e2e8f0] bg-[#F5F3EB] px-6 py-16">
         <div className="mx-auto max-w-4xl">
           <div className="mb-10 text-center">
             <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-green-500">
@@ -665,7 +665,7 @@ export default function AhidfDetails() {
 
       <section
         id="enquiry"
-        className="scroll-mt-24 border-t border-[#e2e8f0] bg-[#f1f5f9] px-6 py-16 sm:py-20"
+        className="scroll-mt-24 border-t border-[#e2e8f0] bg-[#F5F3EB] px-6 py-16 sm:py-20"
       >
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:pt-3">
@@ -688,7 +688,7 @@ export default function AhidfDetails() {
                 role="status"
                 aria-live="polite"
               >
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#f8fafc] text-[#060b18]">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F5F3EB] text-[#060b18]">
                   <CheckCircle2 size={30} aria-hidden="true" />
                 </span>
                 <h3 className="mt-5 font-display text-xl font-bold text-[#1e293b]">

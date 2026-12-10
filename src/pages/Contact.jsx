@@ -125,10 +125,10 @@ export default function Contact() {
   };
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#F5F3EB]">
 
       {/*  HERO  */}
-      <section className="relative py-16 px-6 overflow-hidden border-b border-slate-200 bg-[#F8FAFC]">
+      <section className="relative py-16 px-6 overflow-hidden border-b border-slate-200 bg-[#F5F3EB]">
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <span className="inline-flex items-center gap-2 bg-[#EAF4EF] text-[#16835D] border border-[#D5E9DD] text-xs font-semibold px-4 py-2 rounded-full mb-6">
             <span className="relative flex h-2 w-2">
@@ -165,7 +165,7 @@ export default function Contact() {
       </section>
 
       {/*  CONTACT CHANNELS  */}
-      <section className="py-14 px-6 bg-[#F8FAFC] border-y border-slate-200">
+      <section className="py-14 px-6 bg-[#F5F3EB] border-y border-slate-200">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-9">
             <div className="eyebrow">Connect With Us</div>
@@ -519,7 +519,7 @@ export default function Contact() {
           <div className="grid lg:grid-cols-[0.85fr_1.5fr] rounded-2xl overflow-hidden border border-slate-200 shadow-md">
 
             {/* Office Information */}
-            <div className="relative p-7 sm:p-9 bg-[#F8FAFC] flex flex-col justify-between">
+            <div className="relative p-7 sm:p-9 bg-[#F5F3EB] flex flex-col justify-between">
               <div>
                 <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#EAF4EF] border border-[#D5E9DD] text-[#16835D] text-xs font-bold">
                   <MapPin size={13} />

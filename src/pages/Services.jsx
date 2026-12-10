@@ -395,7 +395,7 @@ export default function Services() {
       </section>
 
       {/*  CATEGORY TABS  */}
-      <section className="py-10 px-6 border-b border-slate-200 bg-white/60">
+      <section className="py-10 px-6 border-b border-slate-200 bg-[#F5F3EB]">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8">
             <h2 className="section-title">Explore <span className="highlight">All Services</span></h2>
@@ -767,7 +767,7 @@ export default function Services() {
                 <h4 className="text-xs font-bold uppercase text-teal-700 tracking-wider mb-2 flex items-center gap-1.5">
                   <Layers size={14} /> Scope & Advisory Overview
                 </h4>
-                <p className="text-slate-700 text-sm sm:text-base leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200 font-normal">
+                <p className="text-slate-700 text-sm sm:text-base leading-relaxed bg-[#F5F3EB] p-4 rounded-xl border border-slate-200 font-normal">
                   {selectedDetail.longDesc || selectedDetail.desc}
                 </p>
               </div>
@@ -784,7 +784,7 @@ export default function Services() {
                         key={it.t}
                         className={`p-3.5 rounded-xl border transition-all ${selectedDetail.activeItem?.t === it.t
                           ? "bg-teal-50 border-teal-500 ring-1 ring-teal-500"
-                          : "bg-slate-50 border-slate-200"
+                          : "bg-[#F5F3EB] border-slate-200"
                           }`}
                       >
                         <p className="font-bold text-slate-900 text-sm flex items-center gap-2">
@@ -803,7 +803,7 @@ export default function Services() {
               {/* Deliverables & Documents */}
               <div className="grid sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
                 {selectedDetail.deliverables && (
-                  <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div className="p-4 rounded-xl bg-[#F5F3EB] border border-slate-200">
                     <p className="text-xs font-bold uppercase text-amber-700 tracking-wider mb-2 flex items-center gap-1.5">
                       <FileText size={13} /> Official Deliverables
                     </p>
@@ -819,7 +819,7 @@ export default function Services() {
                 )}
 
                 {selectedDetail.documents && (
-                  <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div className="p-4 rounded-xl bg-[#F5F3EB] border border-slate-200">
                     <p className="text-xs font-bold uppercase text-amber-700 tracking-wider mb-2 flex items-center gap-1.5">
                       <Clock size={13} /> Documents & Turnaround
                     </p>
@@ -841,7 +841,7 @@ export default function Services() {
               {/* IN-DEPTH DISTRIBUTED KNOWLEDGE GUIDE (From Knowledge Hub) */}
               {matchedGuide && (
                 <div className="pt-4 border-t border-slate-200">
-                  <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                  <div className="p-5 rounded-2xl bg-[#F5F3EB] border border-slate-200 space-y-4">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <BookOpen size={16} className="text-teal-700" />
@@ -878,7 +878,7 @@ export default function Services() {
             </div>
 
             {/* Footer Actions */}
-            <div className="p-6 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div className="p-6 bg-[#F5F3EB] border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
               <p className="text-xs text-slate-600 text-center sm:text-left font-medium">
                 Speak directly with an ArthoVista advisor for <span className="text-slate-900 font-bold">{selectedDetail.title}</span>.
               </p>

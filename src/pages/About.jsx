@@ -90,7 +90,7 @@ export default function About() {
       </section>
 
       {/* ====== STORY SECTION ====== */}
-      <section className="py-14 md:py-20 px-4 sm:px-6 bg-[#F8FAFC]">
+      <section className="py-14 md:py-20 px-4 sm:px-6 bg-[#F5F3EB]">
   <div className="max-w-6xl mx-auto">
 
     <div className="grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-5">
@@ -103,7 +103,7 @@ export default function About() {
           Democratizing <span className="highlight">Business Growth</span>
         </h2>
 
-        <blockquote className="border-l-4 border-[#16835D] pl-5 italic text-[#101E36] mb-6 bg-[#F8FAFC] py-4 pr-4 rounded-r-xl font-medium text-sm sm:text-base leading-relaxed">
+        <blockquote className="border-l-4 border-[#16835D] pl-5 italic text-[#101E36] mb-6 bg-[#F5F3EB] py-4 pr-4 rounded-r-xl font-medium text-sm sm:text-base leading-relaxed">
           "Every entrepreneur deserves the same access to government support — regardless of their education or connections."
         </blockquote>
 
@@ -116,7 +116,7 @@ export default function About() {
           {highlights.map((h) => (
             <div
               key={h.title}
-              className="bg-[#F8FAFC] rounded-xl p-4 flex gap-3 items-start border border-slate-200 shadow-sm hover:shadow-md hover:border-[#B9D9C8] transition-all duration-300"
+              className="bg-[#F5F3EB] rounded-xl p-4 flex gap-3 items-start border border-slate-200 shadow-sm hover:shadow-md hover:border-[#B9D9C8] transition-all duration-300"
             >
               <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${h.color}`}>
                 <h.icon size={18} />
@@ -346,7 +346,7 @@ export default function About() {
       </section>
 
       {/* ====== TEAM ====== */}
-      <section className="py-16 px-6 border-t border-slate-200 bg-white/60">
+      <section className="py-16 px-6 border-t border-slate-200 bg-[#F5F3EB]">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <div className="eyebrow">The Team</div>
