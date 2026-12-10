@@ -434,7 +434,7 @@ export default function BiracDetails() {
   };
 
   return (
-    <div className="bg-white text-slate-800">
+    <div className="bg-[#F5F3EB] text-slate-800">
       <script type="application/ld+json">
         {JSON.stringify(createPageStructuredData(pageSchema, faqs))}
       </script>
@@ -599,7 +599,7 @@ export default function BiracDetails() {
         </div>
       </section>
 
-      <section className="border-y border-slate-200 bg-slate-50 px-6 py-16 sm:py-20">
+      <section className="border-y border-slate-200 bg-[#F5F3EB] px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
             <SectionHeading
@@ -688,7 +688,7 @@ export default function BiracDetails() {
         </div>
       </section>
 
-      <section className="bg-slate-50 px-6 py-16 sm:py-20">
+      <section className="bg-[#F5F3EB] px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <div className="mb-10 text-center">
             <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-emerald-700">
@@ -711,8 +711,8 @@ export default function BiracDetails() {
                 <article
                   key={question}
                   className={`overflow-hidden rounded-xl border bg-white shadow-sm transition ${isOpen
-                      ? "border-emerald-300 ring-2 ring-emerald-500/15"
-                      : "border-slate-200"
+                    ? "border-emerald-300 ring-2 ring-emerald-500/15"
+                    : "border-slate-200"
                     }`}
                 >
                   <button
@@ -751,7 +751,7 @@ export default function BiracDetails() {
 
       <section
         id="enquiry"
-        className="scroll-mt-24 border-t border-slate-200 bg-slate-50 px-6 py-16 sm:py-20"
+        className="scroll-mt-24 border-t border-slate-200 bg-[#F5F3EB] px-6 py-16 sm:py-20"
       >
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:pt-3">

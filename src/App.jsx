@@ -69,7 +69,7 @@ function MainLayoutWrapper({ prerenderPage = null }) {
 
   if (isAttendanceRoute) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#f1f5f9] text-slate-700 font-sans relative overflow-x-hidden">
+      <div className="min-h-screen flex flex-col bg-[#F5F3EB] text-slate-700 font-sans relative overflow-x-hidden">
         <StarfieldBackground />
         <div className="relative z-10 flex flex-col min-h-screen">
           <Suspense fallback={<PageLoader />}>
@@ -81,7 +81,7 @@ function MainLayoutWrapper({ prerenderPage = null }) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f1f5f9] text-slate-700 font-sans relative overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-[#F5F3EB] text-slate-700 font-sans relative overflow-x-clip">
       <StarfieldBackground />
       <div className="relative z-10 flex flex-col min-h-screen">
         <Navbar />

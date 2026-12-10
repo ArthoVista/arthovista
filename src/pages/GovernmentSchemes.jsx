@@ -423,47 +423,47 @@ const schemes = [
     detailPath: "/government-schemes/ahidf"
   },
   {
-  code: "RKVY-RAFTAAR",
-  name: "Innovation and Agri-Entrepreneurship Development Programme",
-  amount: "₹25 Lakh",
-  tag: "Grant + Incubation",
-  timeline: "Call-based",
-  type: "Agri. Startups",
-  image: "https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&fit=crop&w=900&q=80",
+    code: "RKVY-RAFTAAR",
+    name: "Innovation and Agri-Entrepreneurship Development Programme",
+    amount: "₹25 Lakh",
+    tag: "Grant + Incubation",
+    timeline: "Call-based",
+    type: "Agri. Startups",
+    image: "https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&fit=crop&w=900&q=80",
 
-  overview: "The RKVY-RAFTAAR programme promotes innovation and entrepreneurship in agriculture and allied sectors through startup incubation, mentoring and grant-in-aid support.",
+    overview: "The RKVY-RAFTAAR programme promotes innovation and entrepreneurship in agriculture and allied sectors through startup incubation, mentoring and grant-in-aid support.",
 
-  subsidyDetails: [
-    "Pre-seed support up to ₹5 lakh under applicable programmes",
-    "Seed-stage grant-in-aid support up to ₹25 lakh",
-    "Funding is subject to selection and project evaluation",
-    "Incubation and mentoring through recognised Agri-Business Incubators"
-  ],
+    subsidyDetails: [
+      "Pre-seed support up to ₹5 lakh under applicable programmes",
+      "Seed-stage grant-in-aid support up to ₹25 lakh",
+      "Funding is subject to selection and project evaluation",
+      "Incubation and mentoring through recognised Agri-Business Incubators"
+    ],
 
-  eligibility: [
-    "Startups working in agriculture and allied sectors",
-    "Applicants must meet the applicable startup recognition criteria",
-    "Projects should address relevant agricultural challenges",
-    "Selection is subject to the incubator's evaluation process"
-  ],
+    eligibility: [
+      "Startups working in agriculture and allied sectors",
+      "Applicants must meet the applicable startup recognition criteria",
+      "Projects should address relevant agricultural challenges",
+      "Selection is subject to the incubator's evaluation process"
+    ],
 
-  documents: [
-    "Business plan and project proposal",
-    "Pitch deck and details of the proposed innovation",
-    "Startup registration and founder KYC documents",
-    "Financial projections and project implementation plan"
-  ],
+    documents: [
+      "Business plan and project proposal",
+      "Pitch deck and details of the proposed innovation",
+      "Startup registration and founder KYC documents",
+      "Financial projections and project implementation plan"
+    ],
 
-  features: [
-    "Pre-seed and seed funding",
-    "Agri-startup incubation",
-    "Mentorship support",
-    "Agriculture innovation"
-  ],
+    features: [
+      "Pre-seed and seed funding",
+      "Agri-startup incubation",
+      "Mentorship support",
+      "Agriculture innovation"
+    ],
 
-  guideSlug: "rkvy-raftaar-scheme",
-  detailPath: "/government-schemes/rkvy-raftaar",
-},
+    guideSlug: "rkvy-raftaar-scheme",
+    detailPath: "/government-schemes/rkvy-raftaar",
+  },
 ];
 
 export default function GovernmentSchemes() {
@@ -478,7 +478,7 @@ export default function GovernmentSchemes() {
 
   const { openConsultationModal } = useConsultation();
   const listedSchemes = schemes.filter(
-    ({ code }) =>  code !== "BIRAC - BIG"
+    ({ code }) => code !== "BIRAC - BIG"
   );
 
   return (
@@ -491,7 +491,7 @@ export default function GovernmentSchemes() {
       </script>
 
       {/*  HERO  */}
-      <section className="relative py-16 px-6 border-b border-slate-200 bg-gradient-to-b from-white via-[#FAFCFB] to-[#F3F8F5]">
+      <section className="relative py-16 px-6 border-b border-slate-200 bg-[#F5F3EB]">
         <div className="relative z-10 max-w-6xl mx-auto text-center">
           <div className="eyebrow">Government Initiatives</div>
 
@@ -672,7 +672,7 @@ export default function GovernmentSchemes() {
 
 
       {/* ====== FAQ SECTION ====== */}
-      <section className="py-16 px-6 border-t border-slate-200 bg-white/60">
+      <section className="py-16 px-6 border-t border-slate-200 bg-[#F5F3EB]">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-10">
             <div className="eyebrow">Scheme Guidance</div>
@@ -711,32 +711,32 @@ export default function GovernmentSchemes() {
                 </div>
               </div>
             ))}
-              </div>
-            </div>
-          </section>
+          </div>
+        </div>
+      </section>
 
-          {/* ====== CTA ====== */}
-          <section className="relative py-16 px-6 overflow-hidden border-t border-slate-200">
-            <div className="relative z-10 max-w-3xl mx-auto text-center">
-              <h2 className="font-display font-black text-slate-900" style={{ fontSize: "clamp(24px, 4vw, 40px)" }}>
-                Not Sure Which Scheme Fits Your Business?
-              </h2>
-              <p className="text-slate-600 mt-3 font-medium text-base max-w-xl mx-auto">
-                Connect with our team to discuss your business requirements and understand relevant scheme options and next steps.
-              </p>
-              <div className="flex flex-wrap gap-3 justify-center mt-7">
-                <Link to="/check-eligibility" className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#EA580C] to-[#F97316] px-7 py-3.5 text-sm font-bold text-white shadow-orange-glow hover:opacity-95 transition-all">
-                  Check Your Eligibility <ArrowRight size={16} />
-                </Link>
-                <Link to="/contact" className="btn-primary-3d">
-                  Talk to Our Team
-                </Link>
-                <a href="tel:+919899902568" className="btn-outline-3d bg-white text-black">
-                  +91 98999 02568
-                </a>
-              </div>
-            </div>
-          </section>
+      {/* ====== CTA ====== */}
+      <section className="relative py-16 px-6 overflow-hidden border-t border-slate-200">
+        <div className="relative z-10 max-w-3xl mx-auto text-center">
+          <h2 className="font-display font-black text-slate-900" style={{ fontSize: "clamp(24px, 4vw, 40px)" }}>
+            Not Sure Which Scheme Fits Your Business?
+          </h2>
+          <p className="text-slate-600 mt-3 font-medium text-base max-w-xl mx-auto">
+            Connect with our team to discuss your business requirements and understand relevant scheme options and next steps.
+          </p>
+          <div className="flex flex-wrap gap-3 justify-center mt-7">
+            <Link to="/check-eligibility" className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#EA580C] to-[#F97316] px-7 py-3.5 text-sm font-bold text-white shadow-orange-glow hover:opacity-95 transition-all">
+              Check Your Eligibility <ArrowRight size={16} />
+            </Link>
+            <Link to="/contact" className="btn-primary-3d">
+              Talk to Our Team
+            </Link>
+            <a href="tel:+919899902568" className="btn-outline-3d bg-white text-black">
+              +91 98999 02568
+            </a>
+          </div>
+        </div>
+      </section>
 
     </div>
   );

@@ -368,7 +368,7 @@ export default function NaiffDetails() {
   };
 
   return (
-    <div className="bg-slate-50 text-slate-800">
+    <div className="bg-[#F5F3EB] text-slate-800">
       <script type="application/ld+json">
         {JSON.stringify(
           createPageStructuredData(
@@ -660,7 +660,7 @@ export default function NaiffDetails() {
 
       <section
         id="enquiry"
-        className="scroll-mt-24 border-t border-slate-200 bg-slate-100 px-6 py-16 sm:py-20"
+        className="scroll-mt-24 border-t border-slate-200 bg-[#F5F3EB] px-6 py-16 sm:py-20"
       >
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:pt-3">

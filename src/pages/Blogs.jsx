@@ -59,10 +59,10 @@ export default function Blogs() {
   }, [allBlogs]);
 
   return (
-    <div className="relative overflow-hidden bg-white pt-6 pb-20">
+    <div className="relative overflow-hidden bg-[#F5F3EB] pt-6 pb-20">
 
       {/* HERO SECTION */}
-      <section className="relative bg-[#F8FAFC] border-b border-slate-200">
+      <section className="relative bg-[#F5F3EB] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-12 text-center relative z-10">
 
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EAF4EF] border border-[#D5E9DD] text-[#16835D] text-xs font-bold uppercase tracking-wider mb-5">
@@ -131,7 +131,7 @@ export default function Blogs() {
                   className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer border ${
                     isSelected
                       ? "bg-[#16835D] text-white border-[#16835D] shadow-md shadow-[#16835D]/15"
-                      : "bg-white text-slate-700 border-slate-200 hover:border-[#B9D9C8] hover:bg-[#F8FAFC] hover:text-[#16835D] shadow-sm"
+                      : "bg-white text-slate-700 border-slate-200 hover:border-[#B9D9C8] hover:bg-[#F5F3EB] hover:text-[#16835D] shadow-sm"
                   }`}
                 >
                   {cat}
@@ -190,7 +190,7 @@ export default function Blogs() {
 
                   <button
                     onClick={() => openConsultationModal(featuredPost.title)}
-                    className="inline-flex items-center gap-2 bg-white hover:bg-[#F8FAFC] text-[#101E36] font-bold px-5 py-3 rounded-xl border border-slate-200 hover:border-[#B9D9C8] text-sm transition-all shadow-sm cursor-pointer"
+                    className="inline-flex items-center gap-2 bg-white hover:bg-[#F5F3EB] text-[#101E36] font-bold px-5 py-3 rounded-xl border border-slate-200 hover:border-[#B9D9C8] text-sm transition-all shadow-sm cursor-pointer"
                   >
                     <ShieldCheck size={16} className="text-[#16835D]" />
                     <span>Get Advisory Assistance</span>
@@ -198,7 +198,7 @@ export default function Blogs() {
                 </div>
               </div>
 
-              <div className="md:col-span-5 lg:col-span-4 hidden md:flex flex-col justify-center bg-[#F8FAFC] p-6 rounded-xl border border-slate-200 shadow-inner">
+              <div className="md:col-span-5 lg:col-span-4 hidden md:flex flex-col justify-center bg-[#F5F3EB] p-6 rounded-xl border border-slate-200 shadow-inner">
                 <div className="text-xs font-bold text-[#16835D] uppercase tracking-wider mb-4">
                   What's Inside This Guide
                 </div>

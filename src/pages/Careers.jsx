@@ -152,9 +152,9 @@ export default function Careers() {
   };
 
   return (
-    <div className="bg-[#F7F9FC] text-[#52647A]">
+    <div className="bg-[#F5F3EB] text-[#52647A]">
       {/*  HERO SECTION  */}
-      <section className="bg-white border-b border-[#E8EDF4]">
+      <section className="bg-[#F5F3EB] border-b border-[#E8EDF4]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-14 md:pt-8 md:pb-20">
           {/* Top-right HR contact bar */}
           <div className="flex justify-end mb-8">
@@ -228,7 +228,7 @@ export default function Careers() {
 
           <div className="grid md:grid-cols-2 gap-6">
             {careerJobs.map((job) => (
-              <article key={job.id} className="bg-[#F7F9FC] rounded-2xl border border-[#E8EDF4] p-6 flex flex-col justify-between gap-5">
+              <article key={job.id} className="bg-[#F5F3EB] rounded-2xl border border-[#E8EDF4] p-6 flex flex-col justify-between gap-5">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#FFF0DC] text-[#F65408] text-xs font-bold">
@@ -376,7 +376,7 @@ export default function Careers() {
                   Resume Upload (PDF preferred) *
                 </label>
 
-                <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-[#F7F9FC] p-4">
+                <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-[#F5F3EB] p-4">
                   <input ref={fileInputRef} id="career-resume" type="file" accept=".pdf,.doc,.docx,application/pdf" onChange={handleFileChange}
                     className="sr-only"
                   />
@@ -391,7 +391,7 @@ export default function Careers() {
                         </div>
                       </div>
                       <button type="button" onClick={clearResumeFile}
-                        className="p-1.5 rounded-lg text-[#52647A] hover:text-[#101E36] hover:bg-[#F7F9FC] cursor-pointer"
+                        className="p-1.5 rounded-lg text-[#52647A] hover:text-[#101E36] hover:bg-[#F5F3EB] cursor-pointer"
                         aria-label="Remove selected resume"><X size={16} />
                       </button>
                     </div>

@@ -257,9 +257,9 @@ export default function Home() {
   const [homeNewsletterStatus, setHomeNewsletterStatus] = useState("idle");
 
   return (
-    <div className="w-full">
+    <div className="w-full bg-[#F5F3EB]">
       {/*  HERO SECTION  */}
-      <section className="relative overflow-hidden bg-[#F5F3EB]">
+      <section className="relative overflow-hidden bg-white">
 
         {/* Background image */}
         <div
@@ -269,8 +269,11 @@ export default function Home() {
         {/* Subtle background details */}
         <div className="absolute top-0 right-0 w-[45%] h-full bg-gradient-to-bl from-[#E8EDE3]/70 to-transparent pointer-events-none" />
         <div className="absolute top-20 left-[-100px] w-64 h-64 rounded-full border border-[#173D32]/[0.06] pointer-events-none" />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] items-center gap-8 sm:gap-10 lg:gap-8 pt-8 sm:pt-12 lg:pt-14 pb-10 sm:pb-12 lg:pb-12">
+        {/* Smooth bottom fade into white Stats section (no border seam) */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 sm:h-36 bg-gradient-to-t from-white via-white/85 to-transparent z-10" />
+        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] items-center 
+          gap-8 sm:gap-10 lg:gap-8 pt-8 sm:pt-12 lg:pt-14 pb-12 sm:pb-14 lg:pb-16">
             {/* LEFT CONTENT */}
             <div className="relative z-20 w-full max-w-xl mx-auto lg:max-w-2xl lg:mx-0">
 
@@ -289,13 +292,13 @@ export default function Home() {
                 <br />
                 for your next
                 <span className="block highlight">
-                  business move.
+                  business move
                 </span>
               </h1>
 
               {/* Description Card */}
-              <div className="mt-5 sm:mt-6 w-full max-w-[530px] rounded-2xl border border-[#D8E1D7] border-l-4 border-l-[#E96A32] bg-[#FAF9F5]/85 backdrop-blur-md px-4 py-3.5 sm:px-5 sm:py-4 shadow-[0_8px_24px_rgba(23,61,50,0.06)]">
-                <p className="text-sm sm:text-base lg:text-[17px] text-[#3E5247] font-medium leading-[1.75] sm:leading-[1.8]">
+              <div className="mt-5 sm:mt-6 w-full max-w-[530px] rounded-2xl shadow-[0_6px_20px_rgba(23,61,50,0.9)] border border-[#D8E1D7] border-l-4 border-l-[#E96A32] bg-[#FAF9F5]/85 backdrop-blur-md px-4 py-3.5 sm:px-5 sm:py-4 shadow-[0_8px_24px_rgba(23,61,50,0.06)]">
+                <p className="text-sm sm:text-base lg:text-[17px] text-[#3E5247]  font-medium leading-[1.75] sm:leading-[1.8]">
                   From business registrations and certifications to funding
                   opportunities and growth solutions, we help businesses move
                   forward with clarity and confidence.
@@ -334,9 +337,9 @@ export default function Home() {
 
                 <Link
                   to="/services"
-                  className="group w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-2 px-5 py-3.5 sm:py-4 text-[#173D32] font-semibold text-sm hover:text-[#E96A32] transition-colors rounded-full border border-[#D8E1D7] sm:border-transparent bg-white/60 sm:bg-transparent"
+                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-4 rounded-full bg-white/95 hover:bg-white text-[#173D32] hover:text-[#E96A32] font-semibold text-sm border border-[#173D32]/20 hover:border-[#E96A32] shadow-sm transition-all duration-300"
                 >
-                  Explore Services
+                  <span>Explore Services</span>
                   <ArrowRight
                     size={15}
                     className="transition-transform duration-300 group-hover:translate-x-1"
@@ -346,28 +349,28 @@ export default function Home() {
               </div>
 
               {/* Trust / service reassurance */}
-              <div className="mt-7 sm:mt-9 pt-5 sm:pt-6 border-t border-[#DCE2D9] max-w-[490px]">
+              <div className="mt-7 sm:mt-8 max-w-[490px] rounded-2xl bg-white/92 backdrop-blur-md border border-[#D8E1D7] px-4 py-3 shadow-[0_6px_20px_rgba(23,61,50,0.9)]">
 
                 <div className="flex items-center gap-3">
                   <div className="flex -space-x-2 shrink-0">
-                    <div className="w-8 h-8 rounded-full bg-[#DDE8DB] border-2 border-[#F5F3EB] flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-full bg-[#DDE8DB] border-2 border-white flex items-center justify-center">
                       <CheckCircle size={14} className="text-[#356347]" />
                     </div>
 
-                    <div className="w-8 h-8 rounded-full bg-[#F7E5D9] border-2 border-[#F5F3EB] flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-full bg-[#F7E5D9] border-2 border-white flex items-center justify-center">
                       <Building2 size={14} className="text-[#C66A3A]" />
                     </div>
 
-                    <div className="w-8 h-8 rounded-full bg-[#E7E8DC] border-2 border-[#F5F3EB] flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-full bg-[#E7E8DC] border-2 border-white flex items-center justify-center">
                       <Landmark size={14} className="text-[#687D56]" />
                     </div>
                   </div>
 
                   <div className="min-w-0">
-                    <p className="text-xs sm:text-sm font-bold text-[#294B3A]">
+                    <p className="text-xs sm:text-sm font-bold text-[#173D32]">
                       One partner for multiple business needs
                     </p>
-                    <p className="text-[11px] sm:text-xs text-[#64746C] mt-0.5">
+                    <p className="text-[11px] sm:text-xs font-medium text-[#3E5247] mt-0.5">
                       Registration · Funding · Compliance · Growth
                     </p>
                   </div>
@@ -383,36 +386,37 @@ export default function Home() {
             </div>
           </div>
         </div>
-        {/* Bottom transition */}
-        <div className="absolute bottom-0 left-0 w-full h-px bg-[#DCE3D9]" />
       </section>
 
       {/*  STATS SECTION  */}
-      <section className="relative overflow-hidden bg-[#ffff] py-12 sm:py-14 lg:py-16">
+      <section className="relative overflow-hidden bg-white pt-6 pb-14 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20">
 
         {/* Subtle decorative elements */}
-        <div className="absolute -top-32 -right-24 w-96 h-96 rounded-full bg-[#E96A32]/[0.07] blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-32 -left-24 w-96 h-96 rounded-full bg-[#173D32]/[0.06] blur-3xl pointer-events-none" />
+        <div className="absolute -top-32 -right-24 w-96 h-96 rounded-full bg-[#E96A32]/[0.06] blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-32 -left-24 w-96 h-96 rounded-full bg-[#173D32]/[0.05] blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-6xl mx-auto px-6">
 
           <ScrollReveal>
-            <div className="text-center max-w-2xl mx-auto mb-8 lg:mb-10">
+            <div className="text-center max-w-5xl max-h-6xl  mx-auto mb-10 lg:mb-12">
 
-              <span className="inline-flex items-center gap-2 text-[#C65A2E] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+              <span className="inline-flex items-center gap-2 text-[#C65A2E] text-xs font-bold tracking-[0.2em] uppercase mb-4">
                 <span className="w-7 h-[2px] bg-[#E96A32]" />
                 Our Impact
                 <span className="w-7 h-[2px] bg-[#E96A32]" />
               </span>
 
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-black text-[#173D32] leading-tight tracking-tight">
-                Building Businesses.
-                <span className="block highlight font-black mt-1">
-                  Creating Impact.
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-[55px] font-black 
+              text-[#173D32] leading-[1.2]">
+                <span className="block whitespace-nowrap lg:py-2">
+                  Empowering Businesses
+                </span>
+                <span className="block highlight whitespace-nowrap md:mt-2 lg:mt-4 lg:py-3">
+                  Enabling Growth
                 </span>
               </h2>
 
-              <p className="mt-3 text-sm sm:text-base text-[#52645C] leading-relaxed">
+              <p className="mt-4 text-sm sm:text-base text-[#52645C] leading-relaxed">
                 The numbers behind our commitment to helping businesses
                 grow, access opportunities and achieve more.
               </p>
@@ -1070,7 +1074,7 @@ export default function Home() {
       <Testimonials />
 
       {/* ====== CTA BANNER ====== */}
-      <section className="relative py-20 px-6 overflow-hidden border-t border-slate-200/80 bg-gradient-to-br from-[#F8FAFC] via-white to-[#F0F7F4]">
+      <section className="relative py-20 px-6 overflow-hidden border-t border-slate-200/80 bg-[#F5F3EB]">
 
         {/* Subtle background accents */}
         <div className="absolute top-0 left-1/4 w-72 h-72 rounded-full bg-emerald-100/40 blur-[100px] pointer-events-none" />

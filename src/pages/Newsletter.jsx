@@ -171,7 +171,7 @@ export default function Newsletter() {
   };
 
   return (
-    <div className="relative overflow-hidden pt-6 pb-20 bg-[#F8FAFC]">
+    <div className="relative overflow-hidden pt-6 pb-20 bg-[#F5F3EB]">
       {/* ================= HERO HEADER ================= */}
       <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EAF4EF] border border-[#16835D]/20 text-[#16835D] text-xs font-bold uppercase tracking-wider mb-5">
@@ -294,7 +294,7 @@ export default function Newsletter() {
                         value={newsletterName}
                         onChange={(e) => setNewsletterName(e.target.value)}
                         placeholder="e.g. Rajesh Kumar"
-                        className="w-full px-4 py-3 bg-[#F8FAFC] border border-slate-200 rounded-xl text-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#16835D]/30 focus:border-[#16835D] focus:bg-white font-medium"
+                        className="w-full px-4 py-3 bg-[#F5F3EB] border border-slate-200 rounded-xl text-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#16835D]/30 focus:border-[#16835D] focus:bg-white font-medium"
                       />
                     </div>
 
@@ -309,7 +309,7 @@ export default function Newsletter() {
                         value={newsletterEmail}
                         onChange={(e) => setNewsletterEmail(e.target.value)}
                         placeholder="founder@company.com"
-                        className="w-full px-4 py-3 bg-[#F8FAFC] border border-slate-200 rounded-xl text-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#16835D]/30 focus:border-[#16835D] focus:bg-white font-medium"
+                        className="w-full px-4 py-3 bg-[#F5F3EB] border border-slate-200 rounded-xl text-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#16835D]/30 focus:border-[#16835D] focus:bg-white font-medium"
                       />
                     </div>
                   </div>
@@ -324,7 +324,7 @@ export default function Newsletter() {
                       onChange={(e) =>
                         setNewsletterInterest(e.target.value)
                       }
-                      className="w-full px-4 py-3 bg-[#F8FAFC] border border-slate-200 rounded-xl text-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#16835D]/30 focus:border-[#16835D] focus:bg-white font-medium"
+                      className="w-full px-4 py-3 bg-[#F5F3EB] border border-slate-200 rounded-xl text-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#16835D]/30 focus:border-[#16835D] focus:bg-white font-medium"
                     >
                       <option value="Govt. Subsidies & Grants">
                         Govt. Subsidies & Grants (PMEGP, PMFME, State Schemes)
@@ -645,7 +645,7 @@ export default function Newsletter() {
               {selectedBulletin.desc}
             </p>
 
-            <div className="mt-5 p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200">
+            <div className="mt-5 p-4 rounded-2xl bg-[#F5F3EB] border border-slate-200">
               <h4 className="text-xs font-bold text-[#16835D] uppercase tracking-wider mb-3">
                 Edition Highlights & Policy Takeaways
               </h4>

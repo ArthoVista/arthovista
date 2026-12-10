@@ -419,7 +419,7 @@ export default function CgtmseDetails() {
         {JSON.stringify(createPageStructuredData(pageSchema, faqs))}
       </script>
       <section
-        className="relative isolate overflow-hidden border-b border-slate-200 bg-slate-50 bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
+        className="relative isolate overflow-hidden border-b border-slate-200 bg-[#F5F3EB] bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
         style={{
           backgroundImage:
             "linear-gradient(120deg, rgba(10, 10, 10, 0.65), rgba(35, 35, 38, 0.45), rgba(55, 55, 58, 0.25)), url('/cgtmse_bg.webp')",
@@ -581,7 +581,7 @@ export default function CgtmseDetails() {
                 key={title}
                 className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-50 text-navy">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F5F3EB] text-navy">
                   <Icon size={21} aria-hidden="true" />
                 </div>
                 <p className="mt-5 text-xs font-bold uppercase tracking-wider text-navy">

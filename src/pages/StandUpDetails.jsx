@@ -549,7 +549,7 @@ export default function StandUpDetails() {
 
       <section
         ref={heroSectionRef}
-        className="relative isolate overflow-hidden border-b border-slate-200 bg-slate-50 bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
+        className="relative isolate overflow-hidden border-b border-slate-200 bg-[#F5F3EB] bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
         style={{
           backgroundImage:
             "linear-gradient(120deg, rgba(10, 10, 10, 0.65), rgba(35, 35, 38, 0.45), rgba(55, 55, 58, 0.25)), url('/standup_bg.webp')",
@@ -695,7 +695,7 @@ export default function StandUpDetails() {
                 key={title}
                 className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-green-200 hover:shadow-lg"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-50 text-navy">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F5F3EB] text-navy">
                   <Icon size={21} aria-hidden="true" />
                 </span>
                 <h3 className="mt-4 text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -714,7 +714,7 @@ export default function StandUpDetails() {
         </div>
       </section>
 
-      <section className="border-y border-slate-200 bg-white/60 px-6 py-16 sm:py-20">
+      <section className="border-y border-slate-200 bg-[#F5F3EB] px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-green-500">
@@ -753,7 +753,7 @@ export default function StandUpDetails() {
                   key={title}
                   className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-green-200 hover:shadow-md"
                 >
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-50 text-navy">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F5F3EB] text-navy">
                     <Icon size={18} aria-hidden="true" />
                   </span>
                   <h3 className="mt-3 font-display text-sm font-bold text-slate-900">
@@ -788,7 +788,7 @@ export default function StandUpDetails() {
               Share your details and our team will contact you to understand
               your business funding needs.
             </p>
-            <div className="mt-6 rounded-2xl border border-green-100 bg-slate-50/70 p-5">
+            <div className="mt-6 rounded-2xl border border-green-100 bg-[#F5F3EB] p-5">
               <p className="text-sm leading-relaxed text-slate-700">
                 Your information will be used to respond to this enquiry. A
                 participating bank assesses applications and makes the final
@@ -990,7 +990,7 @@ export default function StandUpDetails() {
         </div>
       </section>
 
-      <section className="border-t border-slate-200 bg-white/60 px-6 py-16 sm:py-20">
+      <section className="border-t border-slate-200 bg-[#F5F3EB] px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <div className="mb-10 text-center">
             <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-green-500">

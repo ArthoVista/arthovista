@@ -553,7 +553,7 @@ export default function StartupIndiaDetails() {
         </div>
       </section>
 
-      <section id="overview" className="scroll-mt-24 bg-white px-6 py-16 sm:py-20">
+      <section id="overview" className="scroll-mt-24 bg-[#F5F3EB] px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             eyebrow={<><span className="text-green-500">Scheme overview</span></>}
@@ -581,9 +581,9 @@ export default function StartupIndiaDetails() {
               ].map(({ icon: Icon, title, text }) => (
                 <article
                   key={title}
-                  className="flex gap-4 rounded-2xl border border-[#e2e8f0] bg-[#F8FAFC] p-5"
+                  className="flex gap-4 rounded-2xl border border-[#e2e8f0] bg-white p-5"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f8fafc] text-[#060b18]">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F5F3EB] text-[#060b18]">
                     <Icon size={21} aria-hidden="true" />
                   </span>
                   <div>
@@ -593,7 +593,7 @@ export default function StartupIndiaDetails() {
                 </article>
               ))}
             </div>
-            <aside className="rounded-3xl border border-[#e2e8f0] bg-gradient-to-br from-white to-[#f8fafc] p-6 shadow-sm sm:p-8">
+            <aside className="rounded-3xl border border-[#e2e8f0] bg-white p-6 shadow-sm sm:p-8">
               <h3 className="mt-3 font-display text-2xl font-black text-[#0d172e]">
                 DPIIT recognition and SISFS are separate steps.
               </h3>
@@ -653,7 +653,7 @@ export default function StartupIndiaDetails() {
         </div>
       </section>
 
-      <section className="bg-white px-6 py-16 sm:py-20">
+      <section className="bg-[#F5F3EB] px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <SectionHeading
             eyebrow={<><span className="text-green-500">START-UP INDIA guidance</span></>}
@@ -705,7 +705,7 @@ export default function StartupIndiaDetails() {
         </div>
       </section>
 
-      <section id="enquiry" className="scroll-mt-24 bg-[#F8FAFC] px-6 py-16 sm:py-20">
+      <section id="enquiry" className="scroll-mt-24 bg-[#F5F3EB] px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:pt-3">
             <span className="text-xs font-extrabold uppercase tracking-[0.17em] text-green-500">

@@ -331,7 +331,7 @@ export default function EligibilityQuestionnaire({
           </button>
 
           {showAdvanced && (
-            <div className="mt-4 grid sm:grid-cols-3 gap-4 p-5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0]">
+            <div className="mt-4 grid sm:grid-cols-3 gap-4 p-5 rounded-2xl bg-[#F5F3EB] border border-[#E2E8F0]">
               <div>
                 <label className="block text-xs font-bold text-[#101E36] mb-1">Location Area</label>
                 <select
