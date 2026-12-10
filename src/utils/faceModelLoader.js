@@ -33,8 +33,8 @@ export const loadEssentialFaceModels = () => {
   }
 
   loadPromise = (async () => {
-    const faceapi = await getFaceApi();
-    const faceapi = await loadFaceApi();
+    let faceapi = await getFaceApi();
+    faceapi = await loadFaceApi();
     try {
       // Parallel fetch from local public/models
       await Promise.all([
