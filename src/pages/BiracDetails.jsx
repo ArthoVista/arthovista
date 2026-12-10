@@ -258,24 +258,21 @@ function SectionHeading({ eyebrow, title, description, light = false }) {
   return (
     <div className="mb-10 max-w-3xl">
       <span
-        className={`text-xs font-extrabold uppercase tracking-[0.18em] ${
-          light ? "text-emerald-200" : "text-emerald-700"
-        }`}
+        className={`text-xs font-extrabold uppercase tracking-[0.18em] ${light ? "text-emerald-200" : "text-emerald-700"
+          }`}
       >
         {eyebrow}
       </span>
       <h2
-        className={`mt-3 font-display text-3xl font-black leading-tight sm:text-4xl ${
-          light ? "text-white" : "text-slate-950"
-        }`}
+        className={`mt-3 font-display text-3xl font-black leading-tight sm:text-4xl ${light ? "text-white" : "text-slate-950"
+          }`}
       >
         {title}
       </h2>
       {description && (
         <p
-          className={`mt-4 max-w-2xl text-sm leading-7 sm:text-base ${
-            light ? "text-white/70" : "text-slate-600"
-          }`}
+          className={`mt-4 max-w-2xl text-sm leading-7 sm:text-base ${light ? "text-white/70" : "text-slate-600"
+            }`}
         >
           {description}
         </p>
@@ -474,7 +471,7 @@ export default function BiracDetails() {
               </span>
               <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.4rem,5.4vw,4.35rem)] font-black leading-[1.04] tracking-tight text-white">
                 Move your biotech idea{" "}
-                <span className="text-orange-500">toward proof of concept</span>
+                <span className="highlight">toward proof of concept</span>
               </h1>
               <p className="mt-5 max-w-2xl text-sm leading-7 text-white/75 sm:text-base sm:leading-8">
                 Explore BIRAC&apos;s BIG scheme for early-stage biotechnology
@@ -528,46 +525,46 @@ export default function BiracDetails() {
                     transformStyle: "preserve-3d",
                   }}
                 >
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-300/10 text-emerald-200">
-                  <CircleDollarSign size={25} aria-hidden="true" />
-                </span>
-                <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-200">
-                  BIRAC BIG grant-in-aid
-                </p>
-                <p className="mt-2 font-display text-2xl font-bold text-white">
-                  Funding up to
-                </p>
-                <p className="mt-1 font-display text-6xl font-black tracking-tight text-white sm:text-7xl">
-                  ₹50<span className="text-orange-500">L</span>
-                </p>
-                <p className="mt-3 max-w-md text-sm leading-relaxed text-white/65">
-                  For eligible biotechnology projects, for up to 18 months.
-                  Support is milestone-based and subject to approval.
-                </p>
-                <div className="mt-7 grid gap-3 border-t border-white/10 pt-5 sm:grid-cols-2">
-                  <div className="flex items-start gap-2 text-sm font-semibold text-white/85">
-                    <CheckCircle2
-                      size={17}
-                      className="mt-0.5 shrink-0 text-emerald-300"
-                      aria-hidden="true"
-                    />
-                    Grant-in-aid, not a standard loan
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-300/10 text-emerald-200">
+                    <CircleDollarSign size={25} aria-hidden="true" />
+                  </span>
+                  <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-200">
+                    BIRAC BIG grant-in-aid
+                  </p>
+                  <p className="mt-2 font-display text-2xl font-bold text-white">
+                    Funding up to
+                  </p>
+                  <p className="mt-1 font-display text-6xl font-black tracking-tight text-white sm:text-7xl">
+                    ₹50<span className="text-orange-500">L</span>
+                  </p>
+                  <p className="mt-3 max-w-md text-sm leading-relaxed text-white/65">
+                    For eligible biotechnology projects, for up to 18 months.
+                    Support is milestone-based and subject to approval.
+                  </p>
+                  <div className="mt-7 grid gap-3 border-t border-white/10 pt-5 sm:grid-cols-2">
+                    <div className="flex items-start gap-2 text-sm font-semibold text-white/85">
+                      <CheckCircle2
+                        size={17}
+                        className="mt-0.5 shrink-0 text-emerald-300"
+                        aria-hidden="true"
+                      />
+                      Grant-in-aid, not a standard loan
+                    </div>
+                    <div className="flex items-start gap-2 text-sm font-semibold text-white/85">
+                      <CheckCircle2
+                        size={17}
+                        className="mt-0.5 shrink-0 text-emerald-300"
+                        aria-hidden="true"
+                      />
+                      Milestone-based fund release
+                    </div>
                   </div>
-                  <div className="flex items-start gap-2 text-sm font-semibold text-white/85">
-                    <CheckCircle2
-                      size={17}
-                      className="mt-0.5 shrink-0 text-emerald-300"
-                      aria-hidden="true"
-                    />
-                    Milestone-based fund release
-                  </div>
+                  <p className="mt-5 text-[11px] leading-relaxed text-white/45">
+                    ₹50 lakh is the scheme ceiling, not a guaranteed award.
+                    Approved funding depends on proposal assessment and current
+                    BIG guidelines.
+                  </p>
                 </div>
-                <p className="mt-5 text-[11px] leading-relaxed text-white/45">
-                  ₹50 lakh is the scheme ceiling, not a guaranteed award.
-                  Approved funding depends on proposal assessment and current
-                  BIG guidelines.
-                </p>
-              </div>
               </aside>
             </div>
           </div>
@@ -576,11 +573,11 @@ export default function BiracDetails() {
 
       <section id="scheme" className="scroll-mt-24 px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          eyebrow="The opportunity"
-          title={<>Early-stage <span className="text-orange-500">biotech support</span>, at a glance</>}
-          description="BIG is built to help translate promising biotechnology ideas into proof of concept and commercially relevant solutions."
-        />
+          <SectionHeading
+            eyebrow="The opportunity"
+            title={<>Early-stage <span className="text-orange-500">biotech support</span>, at a glance</>}
+            description="BIG is built to help translate promising biotechnology ideas into proof of concept and commercially relevant solutions."
+          />
           <div className="grid gap-4 md:grid-cols-3">
             {supportHighlights.map(({ icon: Icon, title, description }) => (
               <article
@@ -610,7 +607,7 @@ export default function BiracDetails() {
               title={<>For ideas with a <span className="text-orange-500">biotech</span> pathway</>}
               description="Use these broad signals to decide whether to review the current BIG call and detailed eligibility rules."
             />
-            
+
           </div>
           <div className="space-y-3">
             {eligibilityPoints.map(({ number, title, description }) => (
@@ -713,11 +710,10 @@ export default function BiracDetails() {
               return (
                 <article
                   key={question}
-                  className={`overflow-hidden rounded-xl border bg-white shadow-sm transition ${
-                    isOpen
+                  className={`overflow-hidden rounded-xl border bg-white shadow-sm transition ${isOpen
                       ? "border-emerald-300 ring-2 ring-emerald-500/15"
                       : "border-slate-200"
-                  }`}
+                    }`}
                 >
                   <button
                     type="button"
@@ -731,18 +727,16 @@ export default function BiracDetails() {
                     </span>
                     <ChevronDown
                       size={18}
-                      className={`shrink-0 text-emerald-700 transition-transform ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
+                      className={`shrink-0 text-emerald-700 transition-transform ${isOpen ? "rotate-180" : ""
+                        }`}
                       aria-hidden="true"
                     />
                   </button>
                   <div
                     id={answerId}
                     aria-hidden={!isOpen}
-                    className={`overflow-hidden transition-all duration-300 ${
-                      isOpen ? "max-h-60 px-5 pb-5" : "max-h-0"
-                    }`}
+                    className={`overflow-hidden transition-all duration-300 ${isOpen ? "max-h-60 px-5 pb-5" : "max-h-0"
+                      }`}
                   >
                     <p className="border-t border-slate-100 pt-4 text-sm leading-relaxed text-slate-600">
                       {answer}
@@ -765,7 +759,7 @@ export default function BiracDetails() {
               BIRAC BIG scheme enquiry
             </span>
             <h2 className="mt-3 font-display text-3xl font-black leading-tight text-slate-950 sm:text-4xl">
-              Tell us about your <span className="text-orange-500">biotech project</span> 
+              Tell us about your <span className="text-orange-500">biotech project</span>
             </h2>
             <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
               Share a few details so our advisory team can discuss your BIG

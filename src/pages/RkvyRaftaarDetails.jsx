@@ -451,7 +451,7 @@ export default function RkvyRaftaarDetails() {
               </span>
               <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.4rem,5.4vw,4.35rem)] font-black leading-[1.04] tracking-tight text-white">
                 Take your agri-innovation{" "}
-                <span className="text-orange-500">from idea to impact</span>
+                <span className="highlight">from idea to impact</span>
               </h1>
               <p className="mt-5 max-w-2xl text-sm leading-7 text-white/75 sm:text-base sm:leading-8">
                 Explore RKVY-RAFTAAR support for innovative agriculture and
@@ -515,7 +515,7 @@ export default function RkvyRaftaarDetails() {
                   Funding up to
                 </p>
                 <p className="mt-1 font-display text-6xl font-black tracking-tight text-white sm:text-7xl">
-                  ₹25<span className="text-orange-500">L</span>
+                  ₹25<span className="highlight">L</span>
                 </p>
                 <p className="mt-3 max-w-md text-sm leading-relaxed text-white/70">
                   For selected seed-stage startups under the RKVY-RAFTAAR
@@ -554,7 +554,7 @@ export default function RkvyRaftaarDetails() {
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             eyebrow="Programme support"
-            title={<>A funding path for different <span class='text-orange-500'>startup stages</span></>}
+            title={<>A funding path for different <span class='highlight'>startup stages</span></>}
             description="The programme offers separate assistance tracks. The maximum ₹25 lakh amount applies to selected seed-stage startups."
           />
           <div className="grid gap-4 md:grid-cols-3">
@@ -582,7 +582,7 @@ export default function RkvyRaftaarDetails() {
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             eyebrow="Agriculture and allied sectors"
-            title={<>Ideas that can move the <span className='text-orange-500'>agri-sector forward</span></>}
+            title={<>Ideas that can move the <span className='highlight'>agri-sector forward</span></>}
             description="The programme supports startups working on challenges across agriculture and allied sectors. Confirm detailed fit with the current incubator call."
           />
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -606,7 +606,7 @@ export default function RkvyRaftaarDetails() {
           <div>
             <SectionHeading
               eyebrow="Incubation-led support"
-              title={<>Connect with a <span className='text-orange-500'>Knowledge Partner</span></>}
+              title={<>Connect with a <span className='highlight'>Knowledge Partner</span></>}
               description="Knowledge Partners and RKVY Agribusiness Incubators provide the incubation, training and programme guidance for participating startups."
             />
             
@@ -638,7 +638,7 @@ export default function RkvyRaftaarDetails() {
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             eyebrow="Your next steps"
-            title={<>Build an application around your <span className='text-orange-500'>agriculture impact</span></>}
+            title={<>Build an application around your <span className='highlight'>agriculture impact</span></>}
             description="Check the current call, confirm your startup stage and prepare a focused case for the problem you are solving."
             light
           />
@@ -759,7 +759,7 @@ export default function RkvyRaftaarDetails() {
               RKVY-RAFTAAR startup enquiry
             </span>
             <h2 className="mt-3 font-display text-3xl font-black leading-tight text-slate-950 sm:text-4xl">
-              Tell us about your <span className="text-orange-500">agriculture startup</span>
+              Tell us about your <span className="highlight">agriculture startup</span>
             </h2>
             <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
               Share a few details so our advisory team can discuss programme

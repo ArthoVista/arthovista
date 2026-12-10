@@ -13,6 +13,7 @@ import StarfieldBackground from "./components/StarfieldBackground";
 
 // Main Site Pages
 const Home = lazy(() => import("./pages/Home"));
+const CheckEligibility = lazy(() => import("./pages/CheckEligibility"));
 const Services = lazy(() => import("./pages/Services"));
 const GovernmentSchemes = lazy(() => import("./pages/GovernmentSchemes"));
 const CgtmseDetails = lazy(() => import("./pages/CgtmseDetails"));
@@ -28,6 +29,7 @@ const NaiffDetails = lazy(() => import("./pages/NaiffDetails"));
 const CgssDetails = lazy(() => import("./pages/CgssDetails"));
 const Loans = lazy(() => import("./pages/Loans"));
 const About = lazy(() => import("./pages/About"));
+const Careers = lazy(() => import("./pages/Careers"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Blogs = lazy(() => import("./pages/Blogs"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
@@ -87,6 +89,7 @@ function MainLayoutWrapper({ prerenderPage = null }) {
           <Suspense fallback={<PageLoader />}>
             {prerenderPage || <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/check-eligibility" element={<CheckEligibility />} />
               <Route path="/services" element={<Services />} />
               <Route path="/government-schemes" element={<GovernmentSchemes />} />
               <Route path="/government-schemes/cgtmse" element={<CgtmseDetails />} />
@@ -108,6 +111,7 @@ function MainLayoutWrapper({ prerenderPage = null }) {
               <Route path="/resources/blogs" element={<Navigate to="/blogs" replace />} />
               <Route path="/resources/newsletter" element={<Navigate to="/newsletter" replace />} />
               <Route path="/about" element={<About />} />
+              <Route path="/careers" element={<Careers />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/terms-of-service" element={<TermsOfService />} />

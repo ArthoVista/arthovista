@@ -19,7 +19,8 @@ import {
   ArrowLeft,
   User,
   BookOpen,
-  Mail
+  Mail,
+  CheckCircle2
 } from 'lucide-react';
 
 const Layout = ({ children }) => {
@@ -54,6 +55,7 @@ const Layout = ({ children }) => {
     { name: 'Broadcasts', href: '/admin/announcements', icon: Megaphone },
     { name: 'Blog Studio', href: '/admin/blogs', icon: BookOpen },
     { name: 'Gazette Studio', href: '/admin/newsletters', icon: Mail },
+    { name: 'Eligibility Checker', href: '/admin/eligibility', icon: CheckCircle2 },
     { name: 'Reports & Logs', href: '/admin/reports', icon: FileText },
     { name: 'My Profile', href: '/admin/profile', icon: User },
   ] : [

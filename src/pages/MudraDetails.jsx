@@ -614,7 +614,7 @@ export default function MudraDetails() {
               MUDRA Enquiry
             </span>
             <h2 className="mt-2 font-display text-3xl font-black leading-tight text-slate-900 sm:text-4xl">
-              Looking for Business Funding Through <span className="text-orange-500">MUDRA ?</span>
+              Looking for Business Funding Through <span className="highlight">MUDRA ?</span>
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
               Share your contact details and our team will help you understand
@@ -663,10 +663,8 @@ export default function MudraDetails() {
                 </div>
 
                 {status === "error" && (
-                  <div
-                    className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
-                    role="alert"
-                  >
+                  <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+                    role="alert">
                     <AlertCircle size={17} className="mt-0.5 shrink-0" aria-hidden="true" />
                     <span>{feedback}</span>
                   </div>

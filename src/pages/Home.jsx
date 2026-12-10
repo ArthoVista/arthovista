@@ -6,12 +6,13 @@ import {
   Building2, Rocket, HeartHandshake, FileCheck2, Landmark,
   Percent, ArrowRight, Phone, Star, CheckCircle, TrendingUp,
   Shield, Award, Users, BookOpen, Clock, X, Sparkles, CheckCircle2, FileText, Layers,
-  Mail, Send, Check, Bell
+  Mail, Send, Check, Wallet, ShieldCheck
 } from "lucide-react";
 import { homeBlogSummaries } from "../data/homeBlogSummaries";
 import MarketingConversation from "../components/MarketingConversation";
 import Testimonials from "../components/Testimonial-home";
 // import { StatCard } from "../components/home-stats";
+import ScrollReveal from "../components/ScrollReveal";
 
 /*  DATA  */
 const stats = [
@@ -136,11 +137,40 @@ const segments = [
 ];
 
 const quickLinks = [
-  { icon: FileCheck2, title: "Business Registration", desc: "Start smart — from OPC, LLP to full company setup", to: "/services#registration", color: "bg-blue-50 text-blue-600" },
-  { icon: Landmark, title: "Government Loan Schemes", desc: "MSME, PMEGP, Mudra Loan & every scheme you qualify for", to: "/government-schemes", color: "bg-orange-50 text-orange-600" },
   {
-    icon: Percent, title: "Certifications",
-    desc: "Get certified with ISO, FSSAI, GeM, GST, Udyam, NSIC and more.", to: "/services#certifications", color: "bg-green-50 text-green-600"
+    icon: FileCheck2,
+    title: "Business Registration",
+    desc: "Start smart — from OPC and LLP to complete company setup.",
+    to: "/services#registration",
+    color: "bg-blue-50 text-blue-600",
+  },
+  {
+    icon: Landmark,
+    title: "Government Loan Schemes",
+    desc: "Explore MSME, PMEGP, Mudra and other funding opportunities.",
+    to: "/government-schemes",
+    color: "bg-orange-50 text-orange-600",
+  },
+  {
+    icon: Percent,
+    title: "Certifications",
+    desc: "Get support with ISO, FSSAI, GeM, GST, Udyam, NSIC and more.",
+    to: "/services#certifications",
+    color: "bg-green-50 text-green-600",
+  },
+  {
+    icon: Wallet,
+    title: "Business Finance",
+    desc: "Discover business loans, working capital and financial assistance.",
+    to: "/services#finance",
+    color: "bg-orange-50 text-orange-600",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Compliance Services",
+    desc: "Stay compliant with essential statutory and regulatory requirements.",
+    to: "/services#compliance",
+    color: "bg-green-50 text-green-600",
   },
 ];
 
@@ -190,21 +220,27 @@ function useCountUp(target, duration = 2000) {
 }
 
 /*  STAT CARD  */
-function StatCard({ value, label, icon: Icon, delay }) {
+function StatCard({ value, label, icon: Icon }) {
   const { count, ref } = useCountUp(value);
   return (
     <div
       ref={ref}
-      className="stat-card"
-      style={{ animationDelay: `${delay}ms` }}
+      className="group relative flex flex-col items-center justify-center text-center px-4 py-6 sm:px-5 sm:py-7 border-r border-b border-[#173D32]/12 transition-colors duration-300 hover:bg-white/80"
     >
-      <div className="flex justify-center mb-3">
-        <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center">
-          <Icon size={22} className="text-orange-400" />
-        </div>
+      <div
+        className="mb-3 w-10 h-10 rounded-xl flex items-center justify-center
+          bg-[#E96A32]/10 text-[#D96836]
+          transition-transform duration-300 group-hover:bg-[#E96A32]/15 group-hover:scale-105"
+      >
+        <Icon size={20} strokeWidth={1.9} />
       </div>
-      <div className="stat-value">{count || value}</div>
-      <div className="stat-label">{label}</div>
+
+      <div className="font-display text-3xl sm:text-[34px] lg:text-[38px] font-black text-[#173D32] tracking-tight tabular-nums leading-none">
+        {count || value}
+      </div>
+      <div className="mt-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#3E5247]">
+        {label}
+      </div>
     </div>
   );
 }
@@ -223,274 +259,461 @@ export default function Home() {
   return (
     <div className="w-full">
       {/*  HERO SECTION  */}
-      <section
-        className="relative flex items-center overflow-hidden border-b 
-  border-slate-200 pt-2 sm:pt-4 lg:pt-6 pb-2 sm:pb-4 lg:pb-6"
-      // style={{
-      //   backgroundImage: "url('/hero_bg.webp')",
-      //   backgroundSize: "auto",
-      //   backgroundPosition: "center",
-      //   backgroundRepeat: "no-repeat",
-      // }}
-      >
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-10 grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8 lg:gap-12 items-center">
+      <section className="relative overflow-hidden bg-[#F5F3EB]">
 
-          {/* Left Content */}
-          <div className="animate-slide-left">
-            <h1 className="font-display font-black text-slate-900 leading-tight tracking-tight"
-              style={{ fontSize: "clamp(28px, 4.5vw, 54px)" }}>
-              Accelerate Your{" "}
-              <span className="bg-gradient-to-r from-[#F65408] via-[#FF8A24] to-[#C94308] bg-clip-text text-transparent relative font-black inline-block">
-                Business Growth
-                <svg className="absolute -bottom-1.5 sm:-bottom-2 left-0 w-full" height="4" viewBox="0 0 200 4" >
-                  <path d="M0 2 Q50 0 100 2 Q150 4 200 2" stroke="#F65408" strokeWidth="2.5" fill="none"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
-              <br />With ArthoVista
-            </h1>
+        {/* Background image */}
+        <div
+          className="absolute inset-0 bg-[url('/Artho-Hero-Buildings.webp')] bg-cover bg-center" />
+        {/* Soft translucent overlay for legibility on smaller screens */}
+        <div className="absolute inset-0 bg-[#F5F3EB]/45 lg:bg-transparent pointer-events-none" />
+        {/* Subtle background details */}
+        <div className="absolute top-0 right-0 w-[45%] h-full bg-gradient-to-bl from-[#E8EDE3]/70 to-transparent pointer-events-none" />
+        <div className="absolute top-20 left-[-100px] w-64 h-64 rounded-full border border-[#173D32]/[0.06] pointer-events-none" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] items-center gap-8 sm:gap-10 lg:gap-8 pt-8 sm:pt-12 lg:pt-14 pb-10 sm:pb-12 lg:pb-12">
+            {/* LEFT CONTENT */}
+            <div className="relative z-20 w-full max-w-xl mx-auto lg:max-w-2xl lg:mx-0">
 
-            <p className="text-slate-600 mt-4 sm:mt-5 text-sm sm:text-base font-normal leading-relaxed max-w-lg">
-              Official end-to-end consulting for MSMEs, Corporates, and NGOs — registrations, ISO/FSSAI certifications, government scheme grants, and loan facilitation.
-            </p>
-
-            {/* Badges */}
-            <div className="flex flex-wrap gap-4 sm:gap-8 mt-6 sm:mt-8">
-              {[
-                { val: "500+", lab: "Clients Empowered" },
-                { val: "₹50Cr+", lab: "Funding Facilitated" },
-                { val: "98%", lab: "Approval Rate" },
-              ].map((b) => (
-                <div key={b.lab} className="text-left">
-                  <div className="text-xl sm:text-2xl md:text-3xl font-display font-black text-slate-900">{b.val}</div>
-                  <div className="text-[11px] sm:text-xs font-semibold text-slate-500 mt-0.5 tracking-wide">{b.lab}</div>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap gap-3 sm:gap-4 mt-6 sm:mt-8">
-              <button onClick={() => openConsultationModal("General Consultation")}
-                className="btn-3d inline-flex items-center gap-2 bg-green-500 hover:opacity-95 text-white font-bold text-xs sm:text-sm px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl shadow-lg shadow-green-500/25 transition-all cursor-pointer">
-                <Phone size={14} className="shrink-0" />
-                <span>Free Consultation</span>
-                <ArrowRight size={14} className="shrink-0" />
-              </button>
-
-              <Link to="/services" className="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold text-xs sm:text-sm px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl shadow-xs transition-all">
-                Explore Services
-              </Link>
-            </div>
-
-            {/* Trust badges */}
-            <div className="flex flex-wrap gap-3 sm:gap-5 mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-slate-200">
-              {["KVIC Empanelled", "MSME Certified", "Startup India Partner"].map((b) => (
-                <span key={b} className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-slate-700">
-                  <CheckCircle size={13} className="text-teal-600 shrink-0" />
-                  {b}
+              {/* Eyebrow */}
+              <div className="inline-flex items-center gap-2 mb-5 sm:mb-7">
+                <span className="w-7 sm:w-8 h-[2px] bg-[#E96A32]" />
+                <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.22em] font-bold text-[#64816E]">
+                  Business Advisory · Across India
                 </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Right-side consultant area */}
-          <div className="w-full max-w-xl mx-auto self-end -mb-2 sm:-mb-4 lg:-mb-6">
-            <MarketingConversation />
-          </div>
-        </div>
-
-      </section>
-
-
-      {/*  STATS SECTION  */}
-      <section className="stats-section">
-        <div className="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 divide-x divide-slate-200">
-          {stats.map((s, i) => (
-            <StatCard key={s.label} {...s} delay={i * 100} />
-          ))}
-        </div>
-      </section>
-
-      {/*  WE SERVE SECTION  */}
-      <section className="py-20 px-6 max-w-6xl mx-auto">
-        <div className="text-center mb-14">
-          {/* <div className="eyebrow">Solutions for Every Business</div> */}
-          <h2 className="section-title text-[#142D4E]">
-            We Serve <span className="highlight bg-gradient-to-r from-[#F65408] via-[#FF8A24] to-[#C94308] bg-clip-text text-transparent">
-              Every Business
-            </span>
-          </h2>
-
-          <p className="text-slate-600 mt-3 max-w-xl mx-auto font-medium text-base">
-            Tailored consulting & scheme solutions for businesses of all sizes and types.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-7">
-          {segments.map((s, i) => (
-            <div
-              key={s.title}
-              className="service-block group relative rounded-2xl bg-white border border-[#E8EDF4] overflow-hidden
-      shadow-[0_8px_25px_rgba(16,30,54,0.07)]
-      transition-all duration-500 ease-out
-      hover:-translate-y-2
-      hover:shadow-[0_24px_55px_rgba(16,30,54,0.16)]
-      hover:border-[#D5DFEA]"
-              style={{
-                animationDelay: `${i * 150}ms`,
-                transformStyle: "preserve-3d",
-                perspective: "1000px",
-              }}
-            >
-              {/* IMAGE AREA */}
-              <div className="relative h-56 overflow-hidden bg-[#F7F9FC]">
-                <img src={s.image} alt={s.title}
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out
-          group-hover:scale-[1.08]"
-                />
-
-                {/* Image overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#101E36]/75 via-[#101E36]/10 to-transparent" />
-
-                {/* Floating icon */}
-                <div className="absolute top-5 left-5 w-12 h-12 rounded-xl
-          bg-white/90 backdrop-blur-md border border-white/70 shadow-[0_8px_25px_rgba(0,0,0,0.15)]
-          flex items-center justify-center transition-all duration-500
-          group-hover:-translate-y-1 group-hover:rotate-[-5deg]"
-                >
-                  <s.icon size={22} className="text-[#C94308]" />
-                </div>
-
-                {/* Category badge */}
-                <div className="absolute top-5 right-5">
-                  <span className="px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-[#101E36] text-[10px] font-bold tracking-wide shadow-sm">
-                    {s.badge}
-                  </span>
-                </div>
-
-                {/* Image bottom title */}
-                <div className="absolute bottom-5 left-6 right-6">
-                  <h3 className="font-display font-black text-white text-2xl drop-shadow-md">
-                    {s.title}
-                  </h3>
-                  <p className="text-white/90 font-semibold text-xs mt-1">
-                    {s.subtitle}
-                  </p>
-                </div>
               </div>
 
-              {/* CARD CONTENT */}
+              {/* Main heading */}
+              <h1 className="font-display font-bold text-[#173D32] leading-[1.08] tracking-[-0.035em] sm:tracking-[-0.045em]"
+                style={{ fontSize: "clamp(32px, 4.8vw, 66px)" }}>
+                The right guidance
+                <br />
+                for your next
+                <span className="block highlight">
+                  business move.
+                </span>
+              </h1>
 
-              <div className="relative p-6">
-                <p className="text-[#52647A] text-sm leading-relaxed mb-5">
-                  {s.description}
+              {/* Description Card */}
+              <div className="mt-5 sm:mt-6 w-full max-w-[530px] rounded-2xl border border-[#D8E1D7] border-l-4 border-l-[#E96A32] bg-[#FAF9F5]/85 backdrop-blur-md px-4 py-3.5 sm:px-5 sm:py-4 shadow-[0_8px_24px_rgba(23,61,50,0.06)]">
+                <p className="text-sm sm:text-base lg:text-[17px] text-[#3E5247] font-medium leading-[1.75] sm:leading-[1.8]">
+                  From business registrations and certifications to funding
+                  opportunities and growth solutions, we help businesses move
+                  forward with clarity and confidence.
                 </p>
-                <div className="h-px bg-[#E8EDF4] mb-5 transition-colors duration-300 group-hover:bg-[#F4D8C7]" />
-                <ul className="space-y-3">
-                  {s.items.map((item) => (
-                    <li key={item}
-                      className="flex items-start gap-2.5 text-sm font-medium text-[#52647A]"
-                    >
-                      <CheckCircle
-                        size={16}
-                        className="text-[#087F32] mt-0.5 shrink-0"
-                      />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                {/* LEARN MORE */}
+              </div>
+
+              {/* Audience tags */}
+              <div className="flex flex-wrap gap-2 mt-5 sm:mt-6">
+                {[
+                  "Startups & MSMEs",
+                  "Corporates",
+                  "NGOs & Trusts",
+                ].map((item) => (
+                  <span
+                    key={item}
+                    className="px-3 py-1.5 rounded-full border border-[#D8E1D7] text-[#456050] text-[11px] sm:text-xs font-semibold bg-white/70"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+
+              {/* CTAs */}
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 mt-6 sm:mt-8">
+
                 <button
-                  onClick={() => setSelectedSegment(s)} className="mt-7 w-full flex items-center justify-between
-          px-4 py-3 rounded-xl bg-[#F7F9FC] text-[#101E36] border border-[#E8EDF4]
-          font-bold text-sm transition-all duration-300 group-hover:bg-[#101E36]
-          group-hover:text-white group-hover:border-[#101E36] cursor-pointer">
-                  <span>Explore Solutions</span>
-                  <ArrowRight size={16}
-                    className="transition-transform duration-300 group-hover:translate-x-1.5"
+                  onClick={() => openConsultationModal("General Consultation")}
+                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#173D32] hover:bg-[#245443] text-white font-semibold text-sm px-6 py-3.5 sm:py-4 rounded-full transition-all duration-300 shadow-[0_8px_22px_rgba(23,61,50,0.16)] hover:shadow-[0_12px_28px_rgba(23,61,50,0.23)] cursor-pointer"
+                >
+                  <span>Book a Consultation</span>
+                  <ArrowRight
+                    size={16}
+                    className="transition-transform duration-300 group-hover:translate-x-1"
                   />
                 </button>
 
+                <Link
+                  to="/services"
+                  className="group w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-2 px-5 py-3.5 sm:py-4 text-[#173D32] font-semibold text-sm hover:text-[#E96A32] transition-colors rounded-full border border-[#D8E1D7] sm:border-transparent bg-white/60 sm:bg-transparent"
+                >
+                  Explore Services
+                  <ArrowRight
+                    size={15}
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  />
+                </Link>
+
               </div>
-              {/* SUBTLE BOTTOM ACCENT */}
-              <div className="absolute bottom-0 left-0 w-0 h-[3px] bg-gradient-to-r from-[#C94308] to-[#087F32] transition-all duration-500 group-hover:w-full" />
+
+              {/* Trust / service reassurance */}
+              <div className="mt-7 sm:mt-9 pt-5 sm:pt-6 border-t border-[#DCE2D9] max-w-[490px]">
+
+                <div className="flex items-center gap-3">
+                  <div className="flex -space-x-2 shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[#DDE8DB] border-2 border-[#F5F3EB] flex items-center justify-center">
+                      <CheckCircle size={14} className="text-[#356347]" />
+                    </div>
+
+                    <div className="w-8 h-8 rounded-full bg-[#F7E5D9] border-2 border-[#F5F3EB] flex items-center justify-center">
+                      <Building2 size={14} className="text-[#C66A3A]" />
+                    </div>
+
+                    <div className="w-8 h-8 rounded-full bg-[#E7E8DC] border-2 border-[#F5F3EB] flex items-center justify-center">
+                      <Landmark size={14} className="text-[#687D56]" />
+                    </div>
+                  </div>
+
+                  <div className="min-w-0">
+                    <p className="text-xs sm:text-sm font-bold text-[#294B3A]">
+                      One partner for multiple business needs
+                    </p>
+                    <p className="text-[11px] sm:text-xs text-[#64746C] mt-0.5">
+                      Registration · Funding · Compliance · Growth
+                    </p>
+                  </div>
+                </div>
+
+              </div>
 
             </div>
-          ))}
+
+            {/* RIGHT CONSULTANT COMPOSITION */}
+            <div className="relative z-10 w-full max-w-[540px] lg:max-w-none mx-auto">
+              <MarketingConversation />
+            </div>
+          </div>
+        </div>
+        {/* Bottom transition */}
+        <div className="absolute bottom-0 left-0 w-full h-px bg-[#DCE3D9]" />
+      </section>
+
+      {/*  STATS SECTION  */}
+      <section className="relative overflow-hidden bg-[#ffff] py-12 sm:py-14 lg:py-16">
+
+        {/* Subtle decorative elements */}
+        <div className="absolute -top-32 -right-24 w-96 h-96 rounded-full bg-[#E96A32]/[0.07] blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-32 -left-24 w-96 h-96 rounded-full bg-[#173D32]/[0.06] blur-3xl pointer-events-none" />
+
+        <div className="relative z-10 max-w-6xl mx-auto px-6">
+
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-8 lg:mb-10">
+
+              <span className="inline-flex items-center gap-2 text-[#C65A2E] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+                <span className="w-7 h-[2px] bg-[#E96A32]" />
+                Our Impact
+                <span className="w-7 h-[2px] bg-[#E96A32]" />
+              </span>
+
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-black text-[#173D32] leading-tight tracking-tight">
+                Building Businesses.
+                <span className="block highlight font-black mt-1">
+                  Creating Impact.
+                </span>
+              </h2>
+
+              <p className="mt-3 text-sm sm:text-base text-[#52645C] leading-relaxed">
+                The numbers behind our commitment to helping businesses
+                grow, access opportunities and achieve more.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal className="reveal-stagger">
+            <div className="grid grid-cols-2 lg:grid-cols-4 rounded-2xl overflow-hidden bg-white/60 border-t border-l border-[#173D32]/12 shadow-[0_8px_24px_rgba(23,61,50,0.04)]">
+              {stats.map((s) => (
+                <StatCard key={s.label} {...s} />
+              ))}
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal>
+            <p className="text-center text-xs sm:text-sm text-[#64746C] mt-6">
+              Supporting businesses at every stage of their growth journey.
+            </p>
+          </ScrollReveal>
+
+        </div>
+      </section>
+      {/*  WE SERVE SECTION  */}
+      <section className="py-20 sm:py-24 px-6 bg-[#F5F3EB]">
+        <div className="max-w-7xl mx-auto">
+
+          {/* Section heading */}
+          <ScrollReveal>
+            <div className="text-center mb-14 lg:mb-16">
+              <span className="inline-flex items-center gap-2 text-[#C65A2E] text-xs sm:text-sm font-bold tracking-[0.18em] uppercase mb-4">
+                <span className="w-7 h-[2px] bg-[#E96A32]" />
+                Who We Work With
+                <span className="w-7 h-[2px] bg-[#E96A32]" />
+              </span>
+              <h2 className="section-title text-[#173D32]">
+                We Serve{" "}
+                <span className="highlight bg-gradient-to-r from-[#F65408] via-[#FF8A24] to-[#C94308] bg-clip-text text-transparent">
+                  Every Business
+                </span>
+              </h2>
+
+              <p className="text-[#64746C] mt-4 max-w-xl mx-auto font-medium text-sm sm:text-base leading-relaxed">
+                Tailored consulting and scheme solutions for businesses
+                of all sizes, industries and stages of growth.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          {/* Business segment cards */}
+          <div className="grid md:grid-cols-3 gap-7 lg:gap-8">
+
+            {segments.map((s, i) => (
+              <ScrollReveal key={s.title} className="h-full">
+                <div
+                  className="service-block group relative h-full rounded-2xl bg-white
+              border border-[#E7E9E1] overflow-hidden
+              shadow-[0_8px_30px_rgba(23,61,50,0.06)]
+              transition-all duration-500 ease-out
+              hover:-translate-y-2
+              hover:shadow-[0_22px_45px_rgba(23,61,50,0.13)]
+              hover:border-[#E96A32]/30"
+                  style={{
+                    animationDelay: `${i * 150}ms`,
+                  }}
+                >
+
+                  {/* IMAGE AREA */}
+                  <div className="relative h-56 sm:h-60 overflow-hidden bg-[#EAEDE6]">
+
+                    <img
+                      src={s.image}
+                      alt={s.title}
+                      className="w-full h-full object-cover
+                  transition-transform duration-700 ease-out
+                  group-hover:scale-105"
+                    />
+
+                    {/* Image overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t
+                from-[#102A25]/90 via-[#102A25]/20 to-transparent"
+                    />
+
+                    {/* Floating icon */}
+                    <div className="absolute top-5 left-5 w-11 h-11 rounded-xl
+                bg-white/95 backdrop-blur-md
+                border border-white/70
+                flex items-center justify-center
+                shadow-lg transition-all duration-300
+                group-hover:-translate-y-1"
+                    >
+                      <s.icon size={21} className="text-[#D96836]" />
+                    </div>
+
+                    {/* Category badge */}
+                    <div className="absolute top-5 right-5">
+                      <span className="px-3 py-1.5 rounded-full
+                  bg-white/90 backdrop-blur-md
+                  text-[#173D32] text-[10px] font-bold
+                  tracking-wide shadow-sm"
+                      >
+                        {s.badge}
+                      </span>
+                    </div>
+
+                    {/* Image title */}
+                    <div className="absolute bottom-5 left-6 right-6">
+                      <h3 className="font-display font-bold text-white text-2xl
+                  leading-tight drop-shadow-md"
+                      >
+                        {s.title}
+                      </h3>
+
+                      <p className="text-white/85 font-medium text-xs mt-1.5">
+                        {s.subtitle}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* CARD CONTENT */}
+                  <div className="relative p-6 lg:p-7">
+                    <p className="text-[#52645C] text-sm leading-relaxed mb-6 min-h-[60px]">
+                      {s.description}
+                    </p>
+                    <div className="h-px bg-[#E9EDE8] mb-5 transition-colors duration-300 group-hover:bg-[#F4D8C7]" />
+
+                    {/* Solutions list */}
+                    <ul className="space-y-3">
+                      {s.items.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5text-sm font-medium text-[#52645C]">
+                          <CheckCircle size={16} className="text-[#16835D] mt-0.5 shrink-0" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {/* Explore button */}
+                    <button onClick={() => setSelectedSegment(s)}
+                      className="mt-8 w-full flex items-center justify-between px-4 py-3.5 rounded-xl
+                  bg-[#F5F3EB] text-[#173D32] border border-[#E5E8DF] font-bold text-sm
+                  transition-all duration-300 hover:bg-[#173D32] hover:text-white hover:border-[#173D32] cursor-pointer"
+                    >
+                      <span>Explore Solutions</span>
+
+                      <ArrowRight size={17} className="transition-transform duration-300
+                    group-hover:translate-x-1.5"/>
+                    </button>
+                  </div>
+
+                  {/* Bottom accent */}
+                  <div className="absolute bottom-0 left-0 w-full h-[3px] bg-gradient-to-r from-[#E96A32] to-[#16835D]
+              scale-x-0 origin-left transition-transform duration-500 group-hover:scale-x-100"/>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
         </div>
       </section>
 
       {/*  QUICK LINKS SECTION  */}
-      <section className="py-16 border-t border-b border-white/10 bg-[#0B1424]">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="text-center mb-12">
-            <div className="eyebrow text-slate-300">Quick Access</div>
+      <section className="relative overflow-hidden py-20 sm:py-24"
+        style={{ background: "linear-gradient(120deg, #0B172B 0%, #101E36 48%, #142D4D 100%)", }}>
+        {/* Background decoration */}
+        <div className="absolute -top-40 -right-32 w-[450px] h-[450px] rounded-full bg-[#E96A32]/10 blur-[100px] pointer-events-none" />
+        <div className="absolute -bottom-40 -left-32 w-[400px] h-[400px] rounded-full bg-[#16835D]/10 blur-[100px] pointer-events-none" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6">
 
-            <h2 className="font-display text-[29px] sm:text-4xl lg:text-[45px] font-black text-white leading-tight tracking-tight mt-2">
-              Popular <span className="highlight">Services</span>
-            </h2>
-          </div>
+          {/* Heading */}
+          <ScrollReveal>
+            <div className="text-center mb-14">
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {quickLinks.map((q) => (
-              <Link
-                key={q.title}
-                to={q.to}
-                className="bg-white rounded-2xl p-6 border border-white/80
-          shadow-[0_0_22px_rgba(255,255,255,0.12)]
-          hover:shadow-[0_0_32px_rgba(255,255,255,0.22)]
-          hover:border-white transition-all duration-300 group"
-              >
-                <div className={`w-12 h-12 rounded-xl ${q.color} bg-opacity-20 flex items-center justify-center mb-4 shadow-xs`}>
-                  <q.icon size={22} />
-                </div>
+              <span className="inline-flex items-center gap-2 text-[#F2A16F] text-xs sm:text-sm font-bold tracking-[0.2em] uppercase">
+                <span className="w-7 h-[2px] bg-[#E96A32]" />
+                Quick Access
+                <span className="w-7 h-[2px] bg-[#E96A32]" />
+              </span>
 
-                <h4 className="font-display font-bold text-slate-900 text-lg mb-2">
-                  {q.title}
-                </h4>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-[45px] font-bold text-white leading-tight tracking-tight mt-4">
+                Popular{" "}
+                <span className="highlight">Services</span>
+              </h2>
 
-                <p className="text-slate-600 text-sm font-medium leading-relaxed">
-                  {q.desc}
-                </p>
+              <p className="text-blue-100/65 text-sm sm:text-base mt-4 max-w-xl mx-auto leading-relaxed">
+                Explore the essential services and expert support
+                your business needs to move forward.
+              </p>
+            </div>
+          </ScrollReveal>
 
-                <div className="mt-4 flex items-center gap-1.5 text-teal-600 font-bold text-sm opacity-0 group-hover:opacity-100 transition-opacity">
-                  Get Started <ArrowRight size={13} />
-                </div>
-              </Link>
+          {/* Service grid */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+
+            {quickLinks.map((q, i) => (
+              <ScrollReveal key={q.title} className="h-full">
+                <Link
+                  to={q.to}
+                  className="group relative flex flex-col h-full min-h-[245px]
+              bg-white rounded-2xl p-6 sm:p-7
+              border border-white/70
+              shadow-[0_8px_30px_rgba(0,0,0,0.12)]
+              transition-all duration-300
+              hover:-translate-y-2
+              hover:shadow-[0_20px_40px_rgba(0,0,0,0.22)]
+              hover:border-[#F2A16F]/50"
+                >
+
+                  {/* Icon */}
+                  <div
+                    className={`w-12 h-12 rounded-xl ${q.color}
+                flex items-center justify-center mb-6
+                transition-transform duration-300
+                group-hover:scale-110`}
+                  >
+                    <q.icon size={22} />
+                  </div>
+
+                  {/* Content */}
+                  <h4 className="font-display font-bold text-[#173D32] text-lg mb-2">
+                    {q.title}
+                  </h4>
+
+                  <p className="text-[#64746C] text-sm font-medium leading-relaxed">
+                    {q.desc}
+                  </p>
+
+                  {/* Action */}
+                  <div className="mt-auto pt-6 flex items-center gap-2
+              text-[#16835D] font-bold text-sm
+              transition-all duration-300
+              group-hover:gap-3"
+                  >
+                    Explore Service
+                    <ArrowRight size={15} />
+                  </div>
+
+                  {/* Bottom accent */}
+                  <div className="absolute bottom-0 left-0 h-[3px] w-0
+              bg-gradient-to-r from-[#E96A32] to-[#16835D]
+              transition-all duration-500 group-hover:w-full"
+                  />
+
+                </Link>
+              </ScrollReveal>
             ))}
 
-            {/* CTA Card */}
-            <div
-              className="lg:col-start-2 rounded-2xl p-6 text-white flex flex-col justify-between
-        border border-white/20
-        shadow-[0_0_28px_rgba(255,255,255,0.13)]
-        hover:shadow-[0_0_36px_rgba(255,255,255,0.20)]
-        transition-all duration-300"
-              style={{
-                background: "linear-gradient(135deg, #164E45 0%, #142D4E 55%, #101C32 100%)"
-              }}
-            >
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center mb-4 shadow-[0_0_18px_rgba(255,255,255,0.15)]">
-                  <Phone size={22} className="text-white" />
+            {/* Consultation CTA */}
+            <ScrollReveal className="h-full">
+              <div className="group relative h-full min-h-[245px] rounded-2xl p-7 sm:p-8
+            overflow-hidden flex flex-col justify-between border border-white/15
+            shadow-[0_12px_35px_rgba(0,0,0,0.2)] transition-all duration-300
+            hover:-translate-y-2 hover:border-[#F2A16F]/50"
+                style={{
+                  background: "linear-gradient(145deg, #164E45 0%, #123B36 55%, #102A34 100%)",
+                }}
+              >
+
+                {/* Decorative glow */}
+                <div className="absolute -top-20 -right-20 w-52 h-52
+            rounded-full bg-[#E96A32]/20 blur-3xl
+            transition-all duration-500 group-hover:bg-[#E96A32]/30"
+                />
+
+                <div className="relative z-10">
+
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="w-12 h-12 rounded-xl
+                bg-white/10 border border-white/15
+                flex items-center justify-center text-[#F2A16F]"
+                    >
+                      <Phone size={23} />
+                    </div>
+
+                    <span className="text-[10px] font-bold tracking-[0.16em]
+                uppercase text-[#F2A16F] border border-[#F2A16F]/30
+                rounded-full px-3 py-1.5"
+                    >
+                      Let's Talk
+                    </span>
+                  </div>
+
+                  <h3 className="font-display font-bold text-2xl text-white leading-snug mb-3">
+                    Have a business goal in mind?
+                  </h3>
                 </div>
 
-                <h4 className="font-display font-bold text-xl mb-2 text-white">
-                  Free 30-min Consultation
-                </h4>
+                <button onClick={() =>
+                  openConsultationModal("Popular Services Consultation")
+                }
+                  className="relative z-10 mt-8 w-full flex items-center
+              justify-center gap-2 px-5 py-3.5 rounded-xl
+              bg-[#E96A32] text-white font-bold text-sm
+              shadow-lg shadow-black/15
+              transition-all duration-300
+              hover:bg-[#D85B29] hover:shadow-xl cursor-pointer"
+                >
+                  Book Free Consultation
+                  <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                </button>
 
-                <p className="text-white/85 text-sm font-medium">
-                  No commitment. No hidden fees. Just expert guidance.
-                </p>
               </div>
+            </ScrollReveal>
 
-              <button
-                onClick={() => openConsultationModal("Popular Services Consultation")}
-                className="btn-primary-3d mt-6 justify-center shadow-lg shadow-white/10 cursor-pointer"
-              >
-                Book Now <ArrowRight size={15} />
-              </button>
-            </div>
           </div>
         </div>
       </section>
@@ -872,11 +1095,23 @@ export default function Home() {
 
           <div className="flex flex-wrap gap-4 justify-center mt-9">
 
+            <Link
+              to="/check-eligibility"
+              className="inline-flex items-center justify-center gap-2.5 rounded-xl px-7 py-3.5
+        bg-gradient-to-r from-[#EA580C] to-[#F97316]
+        text-white font-bold text-sm sm:text-base
+        shadow-[0_7px_20px_rgba(234,88,12,0.25)]
+        hover:opacity-95 hover:-translate-y-0.5
+        transition-all duration-300"
+            >
+              Check Your Eligibility
+              <ArrowRight size={16} />
+            </Link>
+
             <button
               onClick={() => openConsultationModal("General Business Consultation")}
               className="inline-flex items-center justify-center gap-2.5 rounded-xl px-7 py-3.5
-        bg-gradient-to-r from-[#159B68] to-[#087A52]
-        text-white font-bold text-sm sm:text-base
+        bg-gradient-to-r from-[#159B68] to-[#087A52] text-white font-bold text-sm sm:text-base
         border border-emerald-700/20
         shadow-[0_7px_20px_rgba(16,145,98,0.20)]
         hover:from-[#19AD77] hover:to-[#0A8B5E]
