@@ -5,6 +5,7 @@ const bcrypt = require('bcryptjs');
 const mongoose = require('mongoose');
 const rateLimit = require('express-rate-limit');
 const User = require('../models/User');
+const Department = require('../models/Department');
 const { protect } = require('../middleware/auth');
 const sendEmail = require('../utils/email');
 
@@ -193,7 +194,6 @@ router.get('/me', protect, async (req, res, next) => {
     if (dept && typeof dept === 'object' && dept._id) {
       // already populated object
     } else if (dept) {
-      const Department = require('../models/Department');
       dept = await Department.findById(dept).select('name code').lean();
     }
 

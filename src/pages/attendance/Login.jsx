@@ -58,14 +58,13 @@ const Login = () => {
     }
   };
 
-  // React to successful login
+  // React to successful login (only Admin/Manager portal exists here)
   useEffect(() => {
-    if (user) {
-      if (from) {
+    if (user && ['Admin', 'Manager'].includes(user.role)) {
+      if (from && from.startsWith('/admin')) {
         navigate(from, { replace: true });
       } else {
-        // Employee HRMS portal migrated to Task Tracker & Sales CRM:
-        navigate(['Admin', 'Manager'].includes(user.role) ? '/admin/blogs' : '/', { replace: true });
+        navigate('/admin/blogs', { replace: true });
       }
     }
   }, [user, navigate, from]);

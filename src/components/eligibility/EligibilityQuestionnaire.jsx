@@ -137,7 +137,7 @@ export default function EligibilityQuestionnaire({
       }
       if (!res.ok || !data?.success) {
         if (res.status >= 502 && res.status <= 504) {
-          throw new Error("Backend API server is not running on port 5000. Please start it with 'npm run dev:attendance' or 'npm run dev:all'.");
+          throw new Error("Backend API server is not running on port 5001. Please start it with 'npm run dev:attendance' or 'npm run dev:all'.");
         }
         throw new Error(data?.message || `Unable to evaluate eligibility (HTTP ${res.status}).`);
       }

@@ -109,4 +109,30 @@ describe('AuthContext login unit tests', () => {
     expect(response.success).toBe(false);
     expect(response.message).toContain('Unable to connect to backend server');
   });
+
+  it('rejects Employee role login without persisting session so /login stays accessible', async () => {
+    const mockUser = { id: 'u2', fullName: 'Employee User', role: 'Employee' };
+    const mockToken = createValidMockToken();
+
+    vi.spyOn(api, 'post').mockResolvedValueOnce({
+      data: {
+        success: true,
+        accessToken: mockToken,
+        user: mockUser
+      }
+    });
+
+    const { result } = renderHook(() => useAuth(), { wrapper });
+
+    let response;
+    await act(async () => {
+      response = await result.current.login('employee@example.com', 'pass123');
+    });
+
+    expect(response).toBeDefined();
+    expect(response.success).toBe(false);
+    expect(response.message).toContain('Employee portal has been migrated');
+    expect(result.current.user).toBeNull();
+    expect(localStorage.getItem('accessToken')).toBeNull();
+  });
 });
