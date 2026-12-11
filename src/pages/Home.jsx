@@ -259,7 +259,7 @@ export default function Home() {
   return (
     <div className="w-full bg-[#F5F3EB]">
       {/*  HERO SECTION  */}
-      <section className="relative overflow-hidden bg-white">
+      <section className="relative overflow-hidden ">
 
         {/* Background image */}
         <div
@@ -267,7 +267,7 @@ export default function Home() {
         {/* Soft translucent overlay for legibility on smaller screens */}
         <div className="absolute inset-0 bg-[#F5F3EB]/45 lg:bg-transparent pointer-events-none" />
         {/* Subtle background details */}
-        <div className="absolute top-0 right-0 w-[45%] h-full bg-gradient-to-bl from-[#E8EDE3]/70 to-transparent pointer-events-none" />
+        <div className="absolute top-0 right-0 w-[45%] h-full pointer-events-none" />
         <div className="absolute top-20 left-[-100px] w-64 h-64 rounded-full border border-[#173D32]/[0.06] pointer-events-none" />
         {/* Smooth bottom fade into white Stats section (no border seam) */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 sm:h-36 bg-gradient-to-t from-white via-white/85 to-transparent z-10" />
