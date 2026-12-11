@@ -2,6 +2,7 @@ import React, { createContext, useState, useEffect, useContext } from 'react';
 import axios from 'axios';
 
 const AuthContext = createContext(null);
+const ALLOWED_PORTAL_ROLES = ['Admin', 'Manager'];
 
 // Create Axios custom instance
 export const api = axios.create({
@@ -99,7 +100,12 @@ export const AuthProvider = ({ children }) => {
         try {
           const res = await api.get('/auth/me');
           if (res.data.success) {
-            setUser(res.data.user);
+            if (ALLOWED_PORTAL_ROLES.includes(res.data.user?.role)) {
+              setUser(res.data.user);
+            } else {
+              // Employee HRMS portal migrated to Task Tracker & Sales CRM; clear stale non-admin session
+              await logout();
+            }
           }
         } catch (error) {
           console.error('Error fetching initial profile:', error);
@@ -190,6 +196,20 @@ export const AuthProvider = ({ children }) => {
       sessionStorage.removeItem('authErrorMessage');
       const res = await api.post('/auth/login', { username: cleanUsername, password });
       if (res.data?.success) {
+        if (!ALLOWED_PORTAL_ROLES.includes(res.data.user?.role)) {
+          Promise.resolve(
+            api.post('/auth/logout', null, {
+              headers: { Authorization: `Bearer ${res.data.accessToken}` }
+            })
+          ).catch(() => {});
+          localStorage.removeItem('accessToken');
+          setToken(null);
+          setUser(null);
+          return {
+            success: false,
+            message: 'Employee portal has been migrated to Task Tracker & Sales CRM. Please sign in with an Admin or Manager account.'
+          };
+        }
         setToken(res.data.accessToken);
         setUser(res.data.user);
         return { success: true, user: res.data.user };
@@ -210,7 +230,7 @@ export const AuthProvider = ({ children }) => {
       if (error.code === 'ERR_NETWORK' || !error.response || error.response?.status >= 500) {
         return {
           success: false,
-          message: 'Unable to connect to backend server. Please verify backend is running on port 5000.'
+          message: 'Unable to connect to backend server. Please verify backend is running on port 5001.'
         };
       }
       return {

@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { NavLink, Link } from "react-router-dom";
 import {
   Home, Briefcase, Landmark, PiggyBank, Info, Phone,
-  TrendingUp, PhoneCall, X, LogIn, Sparkles, ChevronRight
+  TrendingUp, PhoneCall, X, Sparkles, ChevronRight
 } from "lucide-react";
 import Logo from "./Logo";
 
@@ -13,7 +13,7 @@ const navItems = [
   { to: "/loans", label: "Loan", icon: PiggyBank },
   { to: "/about", label: "About Us", icon: Info },
   { to: "/contact", label: "Contact", icon: Phone },
-  { to: "/employee", label: "Employee", icon: LogIn },
+  // { to: "/employee", label: "Employee", icon: LogIn }, // Migrated to Task Tracker & Sales CRM
 ];
 
 export default function Sidebar() {
