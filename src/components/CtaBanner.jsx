@@ -24,8 +24,8 @@ export default function CtaBanner({
             {primaryLabel} <ArrowRight size={16} />
           </button>
           {showPhone && (
-            <a href="tel:+919899902568" className="bg-white/15 hover:bg-white/25 text-white font-bold px-6 py-3.5 rounded-xl transition-all border border-white/20 inline-flex items-center gap-2">
-              <Phone size={16} /> +91 98999 02568
+            <a href="tel:+919319013789" className="bg-white/15 hover:bg-white/25 text-white font-bold px-6 py-3.5 rounded-xl transition-all border border-white/20 inline-flex items-center gap-2">
+              <Phone size={16} /> +91 93190 13789
             </a>
           )}
         </div>

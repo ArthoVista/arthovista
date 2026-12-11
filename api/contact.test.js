@@ -51,7 +51,7 @@ describe('Vercel Contact API Handler (/api/contact)', () => {
   it('validates required fields: returns 400 if name is missing', async () => {
     const req = {
       method: 'POST',
-      body: { phone: '9899902568' },
+      body: { phone: '9319013789' },
     };
     const res = createMockRes();
 

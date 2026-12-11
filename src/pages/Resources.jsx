@@ -545,7 +545,7 @@ export default function Resources() {
                   </p>
                 </div>
                 <a
-                  href="https://wa.me/919899902568"
+                  href="https://wa.me/919319013789"
                   target="_blank"
                   rel="noreferrer"
                   className="px-3.5 py-2 rounded-xl bg-green-500 hover:bg-green-600 text-white font-bold text-xs shrink-0 transition-all shadow-sm"

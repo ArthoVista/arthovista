@@ -476,8 +476,8 @@ export default function GovernmentSchemes() {
               Check Scheme Eligibility <ArrowRight size={15} />
             </button>
 
-            <a href="tel:+919899902568" className="btn-outline-3d">
-              <PhoneCall size={15} /> +91 98999 02568
+            <a href="tel:+919319013789" className="btn-outline-3d">
+              <PhoneCall size={15} /> +91 93190 13789
             </a>
           </div>
         </div>
@@ -722,7 +722,7 @@ export default function GovernmentSchemes() {
       </section>
 
       {/* ====== CTA ====== */}
-      <section className="relative py-16 px-6 overflow-hidden border-t border-slate-200">
+      {/* <section className="relative py-16 px-6 overflow-hidden border-t border-slate-200">
         <div className="relative z-10 max-w-3xl mx-auto text-center">
           <h2 className="font-display font-black text-slate-900" style={{ fontSize: "clamp(24px, 4vw, 40px)" }}>
             Not Sure Which Scheme Fits Your Business?
@@ -737,12 +737,12 @@ export default function GovernmentSchemes() {
             <Link to="/contact" className="btn-primary-3d">
               Talk to Our Team
             </Link>
-            <a href="tel:+919899902568" className="btn-outline-3d bg-white text-black">
-              +91 98999 02568
+            <a href="tel:+919319013789" className="btn-outline-3d bg-white text-black">
+              +91 93190 13789
             </a>
           </div>
         </div>
-      </section>
+      </section> */}
 
     </div>
   );

@@ -216,24 +216,21 @@ function SectionHeading({ eyebrow, title, description, light = false }) {
   return (
     <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-14">
       <span
-        className={`text-xs font-extrabold uppercase tracking-[0.18em] ${
-          light ? "text-[#bbf7d0]" : "text-[#060b18]"
-        }`}
+        className={`text-xs font-extrabold uppercase tracking-[0.18em] ${light ? "text-[#bbf7d0]" : "text-[#060b18]"
+          }`}
       >
         {eyebrow}
       </span>
       <h2
-        className={`mt-3 font-display text-3xl font-black leading-tight sm:text-4xl ${
-          light ? "text-white" : "text-[#0d172e]"
-        }`}
+        className={`mt-3 font-display text-3xl font-black leading-tight sm:text-4xl ${light ? "text-white" : "text-[#0d172e]"
+          }`}
       >
         {title}
       </h2>
       {description && (
         <p
-          className={`mx-auto mt-4 max-w-2xl text-sm leading-7 sm:text-base ${
-            light ? "text-white/75" : "text-[#64748B]"
-          }`}
+          className={`mx-auto mt-4 max-w-2xl text-sm leading-7 sm:text-base ${light ? "text-white/75" : "text-[#64748B]"
+            }`}
         >
           {description}
         </p>
@@ -387,6 +384,16 @@ export default function StartupIndiaDetails() {
         {JSON.stringify(createPageStructuredData(pageSchema, faqs))}
       </script>
 
+      <section
+        className="relative isolate overflow-hidden border-b border-white/10 bg-[#0d172e] bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 text-white sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
+        style={{
+          backgroundImage:
+            "linear-gradient(120deg, rgba(10, 10, 10, 0.63), rgba(35, 35, 38, 0.45), rgba(55, 55, 58, 0.25)), url('/startup_bg.webp')",
+          backgroundPosition: "center",
+          backgroundSize: "cover",
+        }}
+      >
+
       <section className="relative isolate overflow-hidden border-b border-white/10 bg-[#0d172e] px-6 pt-6 pb-12 text-white sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20">
         <img
           src="/startup_bg.webp"
@@ -441,7 +448,7 @@ export default function StartupIndiaDetails() {
                   Check Your Eligibility
                   <ArrowRight size={17} aria-hidden="true" />
                 </a>
-    
+
               </div>
 
               <div className="mt-5 flex max-w-2xl flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-semibold text-white/85">
@@ -670,12 +677,28 @@ export default function StartupIndiaDetails() {
               return (
                 <article
                   key={question}
-                  className={`overflow-hidden rounded-2xl border bg-white shadow-sm transition ${
-                    isOpen
+                  className={`overflow-hidden rounded-2xl border bg-white shadow-sm transition ${isOpen
                       ? "border-[#22c55e]/50 ring-2 ring-[#22c55e]/15"
                       : "border-[#e2e8f0]"
-                  }`}
+                    }`}
                 >
+                  <button
+                    type="button"
+                    className="flex w-full items-center justify-between gap-4 p-5 text-left"
+                    aria-expanded={isOpen}
+                    aria-controls={answerId}
+                    onClick={() => setOpenFaq(isOpen ? -1 : index)}
+                  >
+                    <span className="text-sm font-bold text-[#0d172e] sm:text-base">
+                      {question}
+                    </span>
+                    <ChevronDown
+                      size={19}
+                      className={`shrink-0 text-[#060b18] transition-transform ${isOpen ? "rotate-180" : ""
+                        }`}
+                      aria-hidden="true"
+                    />
+                  </button>
                   <h3>
                     <button
                       type="button"
@@ -843,6 +866,7 @@ export default function StartupIndiaDetails() {
                       id="startup-name"
                       type="text"
                       autoComplete="organization"
+                      required
                       value={formData.startupName}
                       onChange={updateField("startupName")}
                       placeholder="Your startup name"

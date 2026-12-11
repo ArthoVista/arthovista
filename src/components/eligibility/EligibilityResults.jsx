@@ -238,7 +238,7 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
       const data = await res.json();
       setConsultationMsg(data.success ? data.message : "Consultation request noted. You can also call +91 98999 02568.");
     } catch {
-      setConsultationMsg("Consultation request noted. You can also call +91 98999 02568.");
+      setConsultationMsg("Consultation request noted. You can also call +91 93190 13789.");
     } finally {
       setRequestingConsult(false);
     }

@@ -709,12 +709,13 @@ export default function MudraDetails() {
 
                   <div>
                     <label htmlFor="mudra-name" className="mb-1.5 block text-sm font-bold text-slate-800">
-                      Full Name <span className="font-normal text-slate-500">(Optional)</span>
+                      Full Name <span className="text-rose-600">*</span>
                     </label>
                     <input
                       id="mudra-name"
                       type="text"
                       autoComplete="name"
+                      required
                       value={formData.name}
                       onChange={updateField("name")}
                       placeholder="Your name"

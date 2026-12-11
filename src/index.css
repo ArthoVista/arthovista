@@ -639,7 +639,7 @@ input[type="button"],
   content: '';
   width: 24px;
   height: 2.5px;
-  background: #0d9488;
+  background: #15ab45;
   border-radius: 2px;
 }
 
@@ -1173,7 +1173,6 @@ input[type="button"],
 /* ===================== FOOTER ===================== */
 .footer-dark {
   background: linear-gradient(180deg, #0b1e3f 0%, #07152e 50%, #040d1c 100%);
-  border-top: 1px solid rgba(59, 130, 246, 0.2);
 }
 
 /* ===================== JOURNEY / ABOUT CARDS ===================== */
@@ -1359,9 +1358,8 @@ input[type="button"],
     }
   }
 }
-/* ========================================
-   SCROLL REVEAL ANIMATIONS
-======================================== */
+
+/* SCROLL REVEAL ANIMATIONS */
 
 .scroll-reveal {
   opacity: 0;
@@ -1394,7 +1392,7 @@ input[type="button"],
 }
 
 /* Stagger children inside a revealed grid */
-.reveal-stagger > * {
+.reveal-stagger>* {
   opacity: 0;
   transform: translateY(25px);
   transition:
@@ -1402,28 +1400,28 @@ input[type="button"],
     transform 650ms cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 
-.reveal-stagger.is-visible > * {
+.reveal-stagger.is-visible>* {
   opacity: 1;
   transform: translateY(0);
 }
 
-.reveal-stagger.is-visible > *:nth-child(1) {
+.reveal-stagger.is-visible>*:nth-child(1) {
   transition-delay: 100ms;
 }
 
-.reveal-stagger.is-visible > *:nth-child(2) {
+.reveal-stagger.is-visible>*:nth-child(2) {
   transition-delay: 200ms;
 }
 
-.reveal-stagger.is-visible > *:nth-child(3) {
+.reveal-stagger.is-visible>*:nth-child(3) {
   transition-delay: 300ms;
 }
 
-.reveal-stagger.is-visible > *:nth-child(4) {
+.reveal-stagger.is-visible>*:nth-child(4) {
   transition-delay: 400ms;
 }
 
-.reveal-stagger.is-visible > *:nth-child(5) {
+.reveal-stagger.is-visible>*:nth-child(5) {
   transition-delay: 500ms;
 }
 
@@ -1451,8 +1449,9 @@ input[type="button"],
 
 /* Respect accessibility preferences */
 @media (prefers-reduced-motion: reduce) {
+
   .scroll-reveal,
-  .reveal-stagger > *,
+  .reveal-stagger>*,
   .hero-enter {
     opacity: 1;
     transform: none;

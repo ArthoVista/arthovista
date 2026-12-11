@@ -305,11 +305,11 @@ export default function Loans() {
         trackFormSubmit(selectedLoan ? `${selectedLoan.title} Leads` : "Business & MSME Loan Leads");
       } else {
         setFormStatus("error");
-        setFormMsg("Submission error. Please call +91 98999 02568 directly.");
+        setFormMsg("Submission error. Please call +91 93190 13789 directly.");
       }
     } catch (err) {
       setFormStatus("error");
-      setFormMsg("Network error. Please call +91 98999 02568 directly.");
+      setFormMsg("Network error. Please call +91 93190 13789 directly.");
     }
   };
 
@@ -336,8 +336,8 @@ export default function Loans() {
             >
               Check Loan Eligibility <ArrowRight size={15} />
             </button>
-            <a href="tel:+919899902568" className="btn-outline-3d">
-              <PhoneCall size={15} /> +91 98999 02568
+            <a href="tel:+919319013789" className="btn-outline-3d">
+              <PhoneCall size={15} /> +91 93190 13789
             </a>
           </div>
         </div>
@@ -572,7 +572,7 @@ export default function Loans() {
       </section>
 
       {/* ====== BOTTOM CTA ====== */}
-
+      {/* 
       <section className="relative py-16 px-6 border-t border-slate-200 bg-[#F5F3EB] overflow-hidden">
         <div className="max-w-3xl mx-auto text-center relative z-10">
 
@@ -599,18 +599,16 @@ export default function Loans() {
               Get Free Loan Assessment <ArrowRight size={15} />
             </button>
 
-            <a href="tel:+919899902568" className="btn-outline-3d">
-              <PhoneCall size={15} /> +91 98999 02568
+            <a href="tel:+919319013789" className="btn-outline-3d">
+              <PhoneCall size={15} /> +91 93190 13789
             </a>
           </div>
 
           <p className="text-slate-500 font-semibold text-xs mt-5">400+ businesses funded · No hidden fees</p>
 
         </div>
-      </section>
+      </section> */}
 
-
-      {/* ====== DEDICATED INDIVIDUAL LOAN MODAL & CUSTOM FORM ====== */}
       {/* ====== DEDICATED INDIVIDUAL LOAN MODAL & CUSTOM FORM ====== */}
       {selectedLoan && (
         <div

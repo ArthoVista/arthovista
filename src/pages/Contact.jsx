@@ -21,8 +21,8 @@ const channels = [
     title: "Call Us Directly",
     desc: "Speak with an expert immediately. No IVR, no waiting.",
     action: "Call Now",
-    href: "tel:+919899902568",
-    meta: "+91 98999 02568",
+    href: "tel:+919319013789",
+    meta: "+91 93190 13789",
     badge: "Fastest",
   },
   {
@@ -30,7 +30,7 @@ const channels = [
     title: "WhatsApp Chat",
     desc: "Send documents, ask questions — get replies fast.",
     action: "Open WhatsApp",
-    href: "https://wa.me/919899902568",
+    href: "https://wa.me/919319013789",
     meta: "Avg. reply: 10 mins",
     badge: "Popular",
   },
@@ -434,7 +434,7 @@ export default function Contact() {
                             Phone Number *
                           </label>
 
-                          <input type="tel" placeholder="98999 02568"required value={formData.phone}
+                          <input type="tel" placeholder="93190 13789"required value={formData.phone}
                             className="w-full px-4 py-3 rounded-xl bg-white text-slate-900 placeholder-slate-400 border border-slate-300 text-sm font-medium focus:outline-none focus:border-[#16835D] focus:ring-2 focus:ring-[#16835D]/10 transition-all shadow-2xs"
                             onChange={(e) =>setFormData({...formData,phone: e.target.value,})
                             }
@@ -579,9 +579,9 @@ export default function Contact() {
                     <div>
                       <p className="text-xs font-bold text-slate-500 uppercase tracking-wide">Phone</p>
 
-                      <a href="tel:+919899902568"
+                      <a href="tel:+919319013789"
                         className="text-sm font-semibold text-slate-800 mt-1 inline-block hover:text-[#16835D] transition-colors"
-                      >+91 98999 02568</a>
+                      >+91 93190 13789</a>
                     </div>
                   </div>
 
@@ -623,13 +623,13 @@ export default function Contact() {
               </div>
 
               <div className="flex flex-wrap gap-3 mt-9">
-                <a href="tel:+919899902568" className="btn-primary-3d">
+                <a href="tel:+919319013789" className="btn-primary-3d">
                   <PhoneCall size={14} />
                   Call Now
                 </a>
 
                 <a
-                  href="https://wa.me/919899902568"
+                  href="https://wa.me/919319013789"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 bg-white text-[#16835D] border border-[#B9D9C8] hover:bg-[#EAF4EF] font-bold text-sm px-5 py-3 rounded-xl transition-colors"
