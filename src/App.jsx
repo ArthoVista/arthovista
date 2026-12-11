@@ -10,6 +10,7 @@ import Footer from "./components/Footer";
 import CookieConsent from "./components/CookieConsent";
 import ConsultationModal from "./components/ConsultationModal";
 import StarfieldBackground from "./components/StarfieldBackground";
+import AnalyticsTracker from "./components/AnalyticsTracker";
 
 // Main Site Pages
 const Home = lazy(() => import("./pages/Home"));
@@ -132,6 +133,7 @@ export function AppContent({ prerenderPage = null }) {
   return (
     <ConsultationProvider>
       <ScrollToTop />
+      <AnalyticsTracker />
       <MainLayoutWrapper prerenderPage={prerenderPage} />
     </ConsultationProvider>
   );

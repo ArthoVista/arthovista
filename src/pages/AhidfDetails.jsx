@@ -18,7 +18,14 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
-import { createPageStructuredData, publicSeoPages } from "../data/publicSeoPages";
+import useFormTracking from "../hooks/useFormTracking";
+import {
+  createPageStructuredData,
+  createSchemeWebPageSchema,
+  publicSeoPages,
+} from "../data/publicSeoPages";
+import SchemeGuideSection from "../components/SchemeGuideSection";
+import { schemeSeoGuides } from "../data/schemeSeoGuides";
 
 const API_URL = "/api/contact";
 const SEO_PAGE = publicSeoPages.ahidf;
@@ -180,58 +187,36 @@ const faqs = [
   {
     question: "What is the AHIDF scheme?",
     answer:
-      "The Animal Husbandry Infrastructure Development Fund (AHIDF) is a government scheme that supports eligible investments in animal husbandry infrastructure, including dairy and meat processing, animal feed, veterinary facilities and other notified project areas.",
+      "The Animal Husbandry Infrastructure Development Fund (AHIDF) is a central sector scheme implemented by DAHD that supports eligible investments in dairy processing, meat processing, animal feed plants, breed improvement, veterinary vaccines/medicines, waste-to-wealth, and primary wool processing.",
   },
   {
     question: "Can AHIDF finance up to 90% of project cost?",
     answer:
-      "AHIDF guidelines provide for loans of up to 90% of estimated or actual project cost for eligible, viable projects. The final loan amount depends on scheme conditions, project assessment and the lending institution's decision.",
+      "AHIDF guidelines provide for term loans of up to 90% of estimated or actual eligible project cost for Micro and Small Enterprises (10% margin contribution), up to 85% for Medium Enterprises, and up to 75% for other categories, subject to lender appraisal.",
   },
   {
     question: "What interest subvention is available under AHIDF?",
     answer:
-      "Eligible entities may receive 3% interest subvention on eligible loan components, subject to AHIDF guidelines. Some project expenses are excluded, and support is conditional on continued eligibility and repayment status.",
+      "Eligible entities may receive a 3% per annum interest subvention on eligible term loan components for up to 8 years (including up to 2 years principal moratorium). Subvention is transferred directly by DAHD to the lending bank.",
+  },
+  {
+    question: "What costs are excluded from AHIDF financing and subvention?",
+    answer:
+      "AHIDF loans and 3% interest subvention do not cover land purchase, working capital, old or used machinery, or personal-use vehicles. Beneficiaries also cannot claim duplicate interest subvention on the same components under other government schemes.",
   },
   {
     question: "Who can apply for AHIDF assistance?",
     answer:
-      "Eligible applicant categories include individual entrepreneurs, MSMEs, private companies, Farmer Producer Organizations, Section 8 companies and dairy cooperatives. Applicants and projects must meet the applicable scheme criteria.",
+      "Eligible applicant categories include individual entrepreneurs, MSMEs, private companies, Farmer Producer Organizations (FPOs), Section 8 companies, and dairy cooperatives meeting scheme criteria.",
   },
   {
     question: "Does an AHIDF enquiry guarantee loan approval?",
     answer:
-      "No. AHIDF assistance is subject to scheme availability, eligibility, project viability and assessment by the relevant lending institution or authority. An enquiry does not guarantee a loan, subvention or approval.",
+      "No. AHIDF assistance is subject to scheme guidelines, project viability, and appraisal by the participating bank and DAHD. An enquiry does not guarantee a loan, subvention, or approval.",
   },
 ];
 
-const pageSchema = {
-  "@type": "WebPage",
-  name: SEO_PAGE.title,
-  description: SEO_PAGE.description,
-  url: SEO_PAGE.canonical,
-  isPartOf: {
-    "@type": "WebSite",
-    name: "ArthoVista",
-    url: "https://www.arthovista.com",
-  },
-  breadcrumb: {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Government Schemes",
-        item: "https://www.arthovista.com/government-schemes",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "AHIDF Scheme",
-        item: SEO_PAGE.canonical,
-      },
-    ],
-  },
-};
+const pageSchema = createSchemeWebPageSchema(SEO_PAGE);
 
 export default function AhidfDetails() {
   const [openFaq, setOpenFaq] = useState(0);
@@ -251,11 +236,17 @@ export default function AhidfDetails() {
   const [feedback, setFeedback] = useState("");
   const submitLockRef = useRef(false);
   const heroTilt = useCardTilt();
+  const { trackFieldInteraction, trackFormSubmit, resetFormTracking } =
+    useFormTracking({
+      formId: "ahidf_enquiry_form",
+      formName: "ahidf_scheme_enquiry",
+      serviceName: "AHIDF Scheme Enquiry",
+    });
 
   useDocumentMetadata(SEO_PAGE.title, SEO_PAGE.description, {
     canonical: SEO_PAGE.canonical,
     image: SEO_PAGE.image,
-    imageAlt: "AHIDF animal husbandry infrastructure scheme guidance",
+    imageAlt: SEO_PAGE.imageAlt,
     heroImage: SEO_PAGE.heroImage,
   });
 
@@ -272,6 +263,7 @@ export default function AhidfDetails() {
 
   const updateField = (field) => (event) => {
     const value = event.target.value;
+    trackFieldInteraction(field, value);
     setFormData((current) => ({ ...current, [field]: value }));
     setErrors((current) =>
       current[field]
@@ -342,6 +334,8 @@ export default function AhidfDetails() {
 
       setStatus("success");
       setFeedback(data.message || "Your enquiry was received.");
+      trackFormSubmit();
+      resetFormTracking();
       setFormData({
         phone: "",
         name: "",
@@ -376,13 +370,24 @@ export default function AhidfDetails() {
         )}
       </script>
 
-      <section className="relative isolate overflow-hidden border-b border-[#e2e8f0] bg-[#F5F3EB] px-6 py-10 sm:py-16 lg:py-20"
-        style={{
-          backgroundImage:
-            "linear-gradient(120deg, rgba(10, 10, 10, 0.65), rgba(35, 35, 38, 0.45), rgba(25, 25, 28, 0.25)), url('/ahidf_bg.webp')",
-          backgroundPosition: "center",
-          backgroundSize: "cover",
-        }}>
+      <section className="relative isolate overflow-hidden border-b border-[#e2e8f0] bg-slate-900 px-6 py-10 sm:py-16 lg:py-20">
+        <img
+          src="/ahidf_bg.webp"
+          alt={SEO_PAGE.imageAlt}
+          width={1600}
+          height={900}
+          fetchPriority="high"
+          decoding="sync"
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
+        />
+        <div
+          className="absolute inset-0 -z-10"
+          style={{
+            background:
+              "linear-gradient(120deg, rgba(10, 10, 10, 0.72), rgba(35, 35, 38, 0.55), rgba(25, 25, 28, 0.35))",
+          }}
+          aria-hidden="true"
+        />
         <div
           className="pointer-events-none absolute -right-36 -top-40 h-[30rem] w-[30rem] rounded-full border border-[#ea580c]/20"
           aria-hidden="true"
@@ -402,9 +407,9 @@ export default function AhidfDetails() {
                 <Leaf size={15} aria-hidden="true" />
                 Animal Husbandry Infrastructure Development Fund
               </span>
-              <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.4rem,6vw,4.6rem)] font-black leading-[1.04] tracking-tight text-white">
-                Build the Future of{" "}
-                <span className="highlight">Animal Husbandry</span>
+              <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.3rem,5.5vw,4.35rem)] font-black leading-[1.04] tracking-tight text-white">
+                AHIDF Scheme: Build{" "}
+                <span className="highlight">Animal Husbandry Infrastructure</span>
               </h1>
               <p className="mt-5 max-w-2xl text-sm leading-7 text-white/85 sm:text-base sm:leading-8">
                 Explore AHIDF financing for eligible dairy, meat, animal feed
@@ -603,6 +608,8 @@ export default function AhidfDetails() {
         </div>
       </section>
 
+      <SchemeGuideSection guide={schemeSeoGuides.ahidf} />
+
       <section className="border-t border-[#e2e8f0] bg-[#F5F3EB] px-6 py-16">
         <div className="mx-auto max-w-4xl">
           <div className="mb-10 text-center">
@@ -629,23 +636,25 @@ export default function AhidfDetails() {
                   className={`overflow-hidden rounded-xl border border-[#e2e8f0] bg-white shadow-sm transition ${isOpen ? "ring-2 ring-[#ea580c]/60" : ""
                     }`}
                 >
-                  <button
-                    type="button"
-                    className="flex w-full items-center justify-between gap-4 p-5 text-left"
-                    aria-expanded={isOpen}
-                    aria-controls={answerId}
-                    onClick={() => setOpenFaq(isOpen ? -1 : index)}
-                  >
-                    <span className="text-sm font-bold text-[#1e293b] sm:text-base">
-                      {question}
-                    </span>
-                    <ChevronDown
-                      size={18}
-                      className={`shrink-0 text-[#c2410c] transition-transform duration-300 ${isOpen ? "rotate-180" : ""
-                        }`}
-                      aria-hidden="true"
-                    />
-                  </button>
+                  <h3>
+                    <button
+                      type="button"
+                      className="flex w-full items-center justify-between gap-4 p-5 text-left"
+                      aria-expanded={isOpen}
+                      aria-controls={answerId}
+                      onClick={() => setOpenFaq(isOpen ? -1 : index)}
+                    >
+                      <span className="text-sm font-bold text-[#1e293b] sm:text-base">
+                        {question}
+                      </span>
+                      <ChevronDown
+                        size={18}
+                        className={`shrink-0 text-[#c2410c] transition-transform duration-300 ${isOpen ? "rotate-180" : ""
+                          }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </h3>
                   <div
                     id={answerId}
                     aria-hidden={!isOpen}

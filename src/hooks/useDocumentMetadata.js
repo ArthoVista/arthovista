@@ -13,9 +13,10 @@ export default function useDocumentMetadata(
         ? ""
         : options.canonical ||
           (currentPath === "/"
-            ? siteUrl
+            ? `${siteUrl}/`
             : `${siteUrl}${currentPath.replace(/\/+$/, "")}`);
     const image = options.image || `${siteUrl}/logo.png`;
+    const imageAlt = options.imageAlt || title || "ArthoVista";
     const heroImage = options.heroImage;
     const robots =
       options.robots ||
@@ -45,21 +46,29 @@ export default function useDocumentMetadata(
         (element) => element.setAttribute("content", content)
       );
 
+    const removeMetaTag = (attribute, key) => {
+      document.head
+        .querySelectorAll(`meta[${attribute}="${key}"]`)
+        .forEach((element) => element.remove());
+    };
+
     setMetaTag("name", "description", description);
     setMetaTag("name", "robots", robots);
     setMetaTag("property", "og:title", title);
     setMetaTag("property", "og:description", description);
-    setMetaTag("property", "og:url", canonicalUrl);
     setMetaTag("property", "og:type", type);
+    setMetaTag("property", "og:locale", "en_IN");
     setMetaTag("property", "og:site_name", "ArthoVista");
-    setMetaTag("property", "og:image", image);
-    setMetaTag("property", "og:image:alt", options.imageAlt || "ArthoVista");
     setMetaTag("name", "twitter:card", "summary_large_image");
     setMetaTag("name", "twitter:title", title);
     setMetaTag("name", "twitter:description", description);
-    setMetaTag("name", "twitter:image", image);
 
     if (canonicalUrl) {
+      setMetaTag("property", "og:url", canonicalUrl);
+      setMetaTag("property", "og:image", image);
+      setMetaTag("property", "og:image:alt", imageAlt);
+      setMetaTag("name", "twitter:image", image);
+      setMetaTag("name", "twitter:image:alt", imageAlt);
       upsertHeadElement(
         'link[rel="canonical"]',
         () => {
@@ -70,6 +79,7 @@ export default function useDocumentMetadata(
         (element) => element.setAttribute("href", canonicalUrl)
       );
     } else {
+      removeMetaTag("property", "og:url");
       document.head
         .querySelectorAll('link[rel="canonical"]')
         .forEach((element) => element.remove());

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
+import useFormTracking from "../hooks/useFormTracking";
 import { Phone, MessageCircle, Mail, MapPin,Send,Building2,HandCoins, Landmark,  Clock, PhoneCall, CheckCircle, ArrowRight, Star,
 } from "lucide-react";
 
@@ -82,6 +83,12 @@ export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const { trackFieldInteraction, trackFormSubmit, resetFormTracking } =
+    useFormTracking({
+      formId: "contact_page_form",
+      formName: "contact_page_form",
+      serviceName: formData.service || "General Consultation",
+    });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -104,6 +111,7 @@ export default function Contact() {
       }
 
       setSubmitted(true);
+      trackFormSubmit(formData.service || "General Consultation");
 
       if (
         typeof window !== "undefined" &&
@@ -116,6 +124,7 @@ export default function Contact() {
         });
       }
       setFormData({name: "",phone: "",email: "",service: "",message: "",});
+      resetFormTracking();
       setTimeout(() => setSubmitted(false), 6000);
     } catch (err) {
       setError(err.message);
@@ -394,7 +403,17 @@ export default function Contact() {
                       </p>
                     </div>
                   ) : (
-                    <form className="space-y-4" onSubmit={handleSubmit}>
+                    <form
+                      className="space-y-4"
+                      onSubmit={handleSubmit}
+                      onChange={(e) => {
+                        const target = e.target;
+                        trackFieldInteraction(
+                          target.name || target.placeholder || target.tagName.toLowerCase(),
+                          target.value
+                        );
+                      }}
+                    >
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div>
                           <label className="text-xs font-bold text-slate-700 block mb-1.5">

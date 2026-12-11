@@ -25,6 +25,11 @@
   <!-- Mobile -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Mukta:wght@500;600;700;800&display=swap" />
+
   <!-- Default SEO -->
   <title>MSME &amp; Startup Business Support | ArthoVista</title>
 
@@ -46,9 +51,13 @@
 
   <meta property="og:type" content="website" />
 
+  <meta property="og:locale" content="en_IN" />
+
   <meta property="og:site_name" content="ArthoVista" />
 
   <meta property="og:image" content="https://www.arthovista.com/logo.png" />
+
+  <meta property="og:image:alt" content="ArthoVista MSME and Startup Business Advisory" />
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -60,26 +69,53 @@
 
   <meta name="twitter:image" content="https://www.arthovista.com/logo.png" />
 
-  <!-- Organization Schema -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "ArthoVista",
-    "url": "https://www.arthovista.com/",
-    "logo": "https://www.arthovista.com/logo.png",
-    "description": "ArthoVista provides MSME and startup business support, government scheme consulting, loans, funding and financial support across India.",
-    "telephone": "+91 98999 02568"
-  }
-  </script>
+  <meta name="twitter:image:alt" content="ArthoVista MSME and Startup Business Advisory" />
 
-  <!-- Website Schema -->
+  <!-- Organization & Website Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "ArthoVista",
-    "url": "https://www.arthovista.com/"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.arthovista.com/#organization",
+        "name": "ArthoVista",
+        "url": "https://www.arthovista.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.arthovista.com/logo.png"
+        },
+        "description": "ArthoVista provides MSME and startup business support, government scheme consulting, loans, funding and financial support across India.",
+        "telephone": "+91-98999-02568",
+        "email": "support@arthovista.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Logix Cyber Park, Sector 62",
+          "addressLocality": "Noida",
+          "addressRegion": "Uttar Pradesh",
+          "postalCode": "201309",
+          "addressCountry": "IN"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+91-98999-02568",
+          "email": "support@arthovista.com",
+          "contactType": "customer support",
+          "areaServed": "IN",
+          "availableLanguage": ["en", "hi"]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.arthovista.com/#website",
+        "name": "ArthoVista",
+        "url": "https://www.arthovista.com/",
+        "inLanguage": "en-IN",
+        "publisher": {
+          "@id": "https://www.arthovista.com/#organization"
+        }
+      }
+    ]
   }
   </script>
 </head>

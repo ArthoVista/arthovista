@@ -49,6 +49,15 @@ function setMeta(html, attribute, key, content) {
   );
 }
 
+function removeMeta(html, attribute, key) {
+  const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const matcher = new RegExp(
+    `<meta\\b(?=[^>]*\\b${attribute}\\s*=\\s*["']${escapedKey}["'])[^>]*>`,
+    "gi"
+  );
+  return html.replace(matcher, "");
+}
+
 function setCanonical(html, canonical) {
   const matcher = /<link\b(?=[^>]*\brel\s*=\s*["']canonical["'])[^>]*>/i;
   return canonical
@@ -67,6 +76,7 @@ function updateHead(template, page, { notFound = false } = {}) {
     : page.description;
   const canonical = notFound ? "" : page.canonical;
   const image = notFound ? "" : page.image;
+  const imageAlt = notFound ? "" : (page.imageAlt || title);
   let html = template.replace(
     /<title\b[^>]*>[\s\S]*?<\/title>/i,
     `<title>${escapeHtml(title)}</title>`
@@ -83,15 +93,26 @@ function updateHead(template, page, { notFound = false } = {}) {
   );
   html = setMeta(html, "property", "og:title", title);
   html = setMeta(html, "property", "og:description", description);
-  html = setMeta(html, "property", "og:url", canonical);
   html = setMeta(html, "property", "og:type", "website");
+  html = setMeta(html, "property", "og:locale", "en_IN");
   html = setMeta(html, "property", "og:site_name", "ArthoVista");
-  html = setMeta(html, "property", "og:image", image);
-  html = setMeta(html, "property", "og:image:alt", title);
   html = setMeta(html, "name", "twitter:card", "summary_large_image");
   html = setMeta(html, "name", "twitter:title", title);
   html = setMeta(html, "name", "twitter:description", description);
-  html = setMeta(html, "name", "twitter:image", image);
+
+  if (notFound) {
+    html = removeMeta(html, "property", "og:url");
+    html = removeMeta(html, "property", "og:image");
+    html = removeMeta(html, "property", "og:image:alt");
+    html = removeMeta(html, "name", "twitter:image");
+    html = removeMeta(html, "name", "twitter:image:alt");
+  } else {
+    html = setMeta(html, "property", "og:url", canonical);
+    html = setMeta(html, "property", "og:image", image);
+    html = setMeta(html, "property", "og:image:alt", imageAlt);
+    html = setMeta(html, "name", "twitter:image", image);
+    html = setMeta(html, "name", "twitter:image:alt", imageAlt);
+  }
   html = setCanonical(html, canonical);
 
   html = html.replace(
