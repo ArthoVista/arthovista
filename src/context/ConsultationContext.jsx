@@ -28,7 +28,7 @@ export function ConsultationProvider({ children }) {
 
       setPresetService("General Consultation");
       setIsOpen(true);
-    }, 5000);
+    }, 12000);
 
     return () => clearTimeout(timer);
   }, []);
