@@ -14,6 +14,7 @@ const GeneratedReport = require('../models/GeneratedReport');
 const { evaluateAllSchemes } = require('../utils/eligibilityEngine');
 const { generateEligibilityReportPDF } = require('../utils/pdfReportGenerator');
 const { SEED_SCHEMES } = require('../utils/seedEligibility');
+const { syncEligibilityLeadToCrm } = require('../services/crmSyncService');
 
 const memoryStore = {
   assessments: new Map(),
@@ -449,6 +450,14 @@ router.post('/lead-submit', leadLimiter, async (req, res) => {
       };
       memoryStore.reports.set(reportId, memReport);
 
+      syncEligibilityLeadToCrm({
+        lead: memLead,
+        assessment: memAssessment,
+        report: memReport,
+        results: memAssessment.results || [],
+        eventType: 'lead_submitted',
+      });
+
       return res.status(200).json({
         success: true,
         reportId,
@@ -528,6 +537,18 @@ router.post('/lead-submit', leadLimiter, async (req, res) => {
       });
     }
 
+    const assessmentResults = await AssessmentResult.find({ assessmentId: assessment._id })
+      .sort({ matchScore: -1 })
+      .lean();
+
+    syncEligibilityLeadToCrm({
+      lead,
+      assessment,
+      report,
+      results: assessmentResults,
+      eventType: 'lead_submitted',
+    });
+
     res.status(200).json({
       success: true,
       reportId: report.reportId,
@@ -563,10 +584,28 @@ router.post('/consultation-request', leadLimiter, async (req, res) => {
     await assessment.save();
 
     if (assessment.leadId) {
-      await Lead.findByIdAndUpdate(assessment.leadId, {
-        consultationRequested: true,
-        consultationRequestedAt: new Date(),
-      });
+      const [updatedLead, report, assessmentResults] = await Promise.all([
+        Lead.findByIdAndUpdate(
+          assessment.leadId,
+          {
+            consultationRequested: true,
+            consultationRequestedAt: new Date(),
+          },
+          { new: true }
+        ).lean(),
+        GeneratedReport.findOne({ assessmentId: assessment._id }).lean(),
+        AssessmentResult.find({ assessmentId: assessment._id }).sort({ matchScore: -1 }).lean(),
+      ]);
+
+      if (updatedLead) {
+        syncEligibilityLeadToCrm({
+          lead: updatedLead,
+          assessment,
+          report,
+          results: assessmentResults,
+          eventType: 'consultation_requested',
+        });
+      }
     }
 
     res.json({ success: true, message: 'Consultation request recorded. Our funding advisor will connect with you shortly.' });
