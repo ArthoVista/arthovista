@@ -51,13 +51,16 @@ const MIME_TYPES = {
 const distPath = resolve(__dirname, "dist");
 const knownAppRoutes = [
   /^\/$/,
-  /^\/(?:services|government-schemes|check-eligibility|loans|blogs|newsletter|resources|about|contact|privacy-policy|terms-of-service|login|forgot-password|verify-otp|reset-password|admin|employee)\/?$/,
+  /^\/(?:services|government-schemes|check-eligibility|loans|blogs|newsletter|resources|about|contact|privacy-policy|terms-of-service|login|forgot-password|verify-otp|reset-password|admin)\/?$/,
   /^\/government-schemes\/(?:cgtmse|pmegp|mudra|stand-up|startup-india|pm-fme)\/?$/,
   /^\/resources\/(?:blogs|newsletter)\/?$/,
   /^\/blog\/[^/]+\/?$/,
-  /^\/admin\/(?:employees|leaves|holidays|announcements|blogs|newsletters|reports|profile|eligibility)\/?$/,
-  /^\/admin\/employees\/enroll\/[^/]+\/?$/,
-  /^\/employee\/(?:attendance|leaves|holidays|announcements|profile)\/?$/,
+  /^\/admin\/(?:blogs|newsletters|profile|eligibility)\/?$/,
+  // HRMS Attendance / Employee routes migrated to Task Tracker & Sales CRM:
+  // /^\/employee\/?$/,
+  // /^\/admin\/(?:employees|leaves|holidays|announcements|reports)\/?$/,
+  // /^\/admin\/employees\/enroll\/[^/]+\/?$/,
+  // /^\/employee\/(?:attendance|leaves|holidays|announcements|profile)\/?$/,
 ];
 
 function isKnownAppRoute(pathname) {

@@ -27,7 +27,7 @@ const navigation = [
   { to: "/about", label: "About Us" },
   { to: "/careers", label: "Careers" },
   { to: "/contact", label: "Contact" },
-  { to: "/employee", label: "Employee" },
+  // { to: "/employee", label: "Employee" }, // Migrated to Task Tracker & Sales CRM
 ];
 
 const services = [

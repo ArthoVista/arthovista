@@ -64,8 +64,9 @@ function MainLayoutWrapper({ prerenderPage = null }) {
     location.pathname === "/forgot-password" ||
     location.pathname === "/verify-otp" ||
     location.pathname === "/reset-password" ||
-    location.pathname.startsWith("/admin") ||
-    location.pathname.startsWith("/employee");
+    location.pathname.startsWith("/admin");
+    // HRMS employee routes migrated to Task Tracker & Sales CRM:
+    // || location.pathname.startsWith("/employee");
 
   if (isAttendanceRoute) {
     return (

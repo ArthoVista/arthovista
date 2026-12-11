@@ -64,7 +64,8 @@ const Login = () => {
       if (from) {
         navigate(from, { replace: true });
       } else {
-        navigate(['Admin', 'Manager'].includes(user.role) ? '/admin' : '/employee', { replace: true });
+        // Employee HRMS portal migrated to Task Tracker & Sales CRM:
+        navigate(['Admin', 'Manager'].includes(user.role) ? '/admin/blogs' : '/', { replace: true });
       }
     }
   }, [user, navigate, from]);
