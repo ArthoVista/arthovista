@@ -131,13 +131,13 @@ export default function Sidebar() {
         {/* Contact Info */}
         <div className="px-6 pb-6 pt-2 border-t border-white/05 mt-auto">
           <a
-            href="tel:+919899902568"
+            href="tel:+919319013789"
             className="flex items-center gap-2 text-white/50 hover:text-white text-xs transition-colors group"
           >
             <div className="w-6 h-6 rounded-full bg-orange-500/10 flex items-center justify-center text-orange-400 group-hover:bg-orange-500 group-hover:text-white transition-all">
               <PhoneCall size={12} />
             </div>
-            <span className="font-semibold">+91 98999 02568</span>
+            <span className="font-semibold">+91 93190 13789</span>
           </a>
         </div>
       </aside>

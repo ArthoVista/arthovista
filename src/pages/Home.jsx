@@ -11,6 +11,7 @@ import {
 import { homeBlogSummaries } from "../data/homeBlogSummaries";
 import MarketingConversation from "../components/MarketingConversation";
 import Testimonials from "../components/Testimonial-home";
+import Achievements from "../components/Achievement";
 // import { StatCard } from "../components/home-stats";
 import ScrollReveal from "../components/ScrollReveal";
 
@@ -335,16 +336,16 @@ export default function Home() {
                   />
                 </button>
 
-                <Link
-                  to="/services"
+                <a
+                  href="#achievements"
                   className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-4 rounded-full bg-white/95 hover:bg-white text-[#173D32] hover:text-[#E96A32] font-semibold text-sm border border-[#173D32]/20 hover:border-[#E96A32] shadow-sm transition-all duration-300"
                 >
-                  <span>Explore Services</span>
+                  <span>View Our Achievements</span>
                   <ArrowRight
                     size={15}
                     className="transition-transform duration-300 group-hover:translate-x-1"
                   />
-                </Link>
+                </a>
 
               </div>
 
@@ -1082,49 +1083,51 @@ export default function Home() {
       </section>
       {/*  TESTIMONIALS  */}
       <Testimonials />
+      {/* Success Stories */}
+      <Achievements />
 
       {/* ====== CTA BANNER ====== */}
-      <section className="relative py-20 px-6 overflow-hidden border-t border-slate-200/80 bg-[#F5F3EB]">
+      {/* <section className="relative py-20 px-6 overflow-hidden border-t border-slate-200/80 bg-[#F5F3EB]">
 
-        {/* Subtle background accents */}
-        <div className="absolute top-0 left-1/4 w-72 h-72 rounded-full bg-emerald-100/40 blur-[100px] pointer-events-none" />
-        <div className="absolute bottom-0 right-1/4 w-72 h-72 rounded-full bg-orange-100/40 blur-[100px] pointer-events-none" />
+        {/* Subtle background accents 
+      <div className="absolute top-0 left-1/4 w-72 h-72 rounded-full bg-emerald-100/40 blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-72 h-72 rounded-full bg-orange-100/40 blur-[100px] pointer-events-none" />
 
-        <div className="relative z-10 max-w-3xl mx-auto text-center">
+      <div className="relative z-10 max-w-3xl mx-auto text-center">
 
-          <div className="eyebrow text-emerald-700">
-            Get Started Today
-          </div>
+        <div className="eyebrow text-emerald-700">
+          Get Started Today
+        </div>
 
-          <h2 className="font-display font-black text-[#142D4E] text-[30px] sm:text-4xl lg:text-[46px] leading-tight tracking-tight mt-3">
-            Ready to{" "}
-            <span className="bg-gradient-to-r from-[#E85D16] via-[#F58A35] to-[#C94B13] bg-clip-text text-transparent">
-              Grow Your Business?
-            </span>
-          </h2>
+        <h2 className="font-display font-black text-[#142D4E] text-[30px] sm:text-4xl lg:text-[46px] leading-tight tracking-tight mt-3">
+          Ready to{" "}
+          <span className="bg-gradient-to-r from-[#E85D16] via-[#F58A35] to-[#C94B13] bg-clip-text text-transparent">
+            Grow Your Business?
+          </span>
+        </h2>
 
-          <p className="text-slate-600 font-medium text-base sm:text-lg mt-5 max-w-xl mx-auto leading-relaxed">
-            Join 500+ businesses that chose ArthoVista as their trusted growth partner.
-          </p>
+        <p className="text-slate-600 font-medium text-base sm:text-lg mt-5 max-w-xl mx-auto leading-relaxed">
+          Join 500+ businesses that chose ArthoVista as their trusted growth partner.
+        </p>
 
-          <div className="flex flex-wrap gap-4 justify-center mt-9">
+        <div className="flex flex-wrap gap-4 justify-center mt-9">
 
-            <Link
-              to="/check-eligibility"
-              className="inline-flex items-center justify-center gap-2.5 rounded-xl px-7 py-3.5
+          <Link
+            to="/check-eligibility"
+            className="inline-flex items-center justify-center gap-2.5 rounded-xl px-7 py-3.5
         bg-gradient-to-r from-[#EA580C] to-[#F97316]
         text-white font-bold text-sm sm:text-base
         shadow-[0_7px_20px_rgba(234,88,12,0.25)]
         hover:opacity-95 hover:-translate-y-0.5
         transition-all duration-300"
-            >
-              Check Your Eligibility
-              <ArrowRight size={16} />
-            </Link>
+          >
+            Check Your Eligibility
+            <ArrowRight size={16} />
+          </Link>
 
-            <button
-              onClick={() => openConsultationModal("General Business Consultation")}
-              className="inline-flex items-center justify-center gap-2.5 rounded-xl px-7 py-3.5
+          <button
+            onClick={() => openConsultationModal("General Business Consultation")}
+            className="inline-flex items-center justify-center gap-2.5 rounded-xl px-7 py-3.5
         bg-gradient-to-r from-[#159B68] to-[#087A52] text-white font-bold text-sm sm:text-base
         border border-emerald-700/20
         shadow-[0_7px_20px_rgba(16,145,98,0.20)]
@@ -1132,186 +1135,188 @@ export default function Home() {
         hover:shadow-[0_10px_26px_rgba(16,145,98,0.28)]
         hover:-translate-y-0.5
         transition-all duration-300 cursor-pointer"
-            >
-              <Phone size={16} />
-              Book Free Consultation
-              <ArrowRight size={16} />
-            </button>
+          >
+            <Phone size={16} />
+            Book Free Consultation
+            <ArrowRight size={16} />
+          </button>
 
-            <a href="tel:+919899902568"
-              className="inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5
+          <a href="tel:+919319013789"
+            className="inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5
         bg-white text-[#142D4E] font-bold text-sm sm:text-base border border-slate-300
         shadow-[0_4px_14px_rgba(20,45,78,0.07)] hover:border-[#142D4E]/40 hover:bg-slate-50
         hover:shadow-[0_7px_18px_rgba(20,45,78,0.12)] hover:-translate-y-0.5
         transition-all duration-300"
-            >
-              <Phone size={15} />
-              +91 98999 02568
-            </a>
-
-          </div>
-
-          <p className="text-slate-500 font-medium text-xs sm:text-sm mt-7">
-            <span className="text-amber-500 tracking-wider">★★★★★</span>
-            <span className="mx-2">·</span>
-            Rated 5.0
-            <span className="mx-2">·</span>
-            No hidden fees
-            <span className="mx-2">·</span>
-            Callback in 24 hours
-          </p>
+          >
+            <Phone size={15} />
+            +91 93190 13789
+          </a>
 
         </div>
-      </section>
+
+        <p className="text-slate-500 font-medium text-xs sm:text-sm mt-7">
+          <span className="text-amber-500 tracking-wider">★★★★★</span>
+          <span className="mx-2">·</span>
+          Rated 5.0
+          <span className="mx-2">·</span>
+          No hidden fees
+          <span className="mx-2">·</span>
+          Callback in 24 hours
+        </p>
+
+      </div>
+    </section> */}
 
       {/* ====== SEGMENT DETAIL MODAL ====== */}
-      {selectedSegment && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in"
-          onClick={() => setSelectedSegment(null)}
-        >
+      {
+        selectedSegment && (
           <div
-            className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white border border-slate-200 rounded-3xl shadow-2xl custom-scrollbar"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in"
+            onClick={() => setSelectedSegment(null)}
           >
-            {/* Modal Header Bar */}
-            <div className={`bg-gradient-to-r ${selectedSegment.color} p-6 sm:p-8 relative`}>
-              <button
-                onClick={() => setSelectedSegment(null)}
-                className="absolute top-5 right-5 p-2 rounded-full bg-black/20 hover:bg-black/40 text-white transition cursor-pointer"
-                title="Close"
-              >
-                <X size={18} />
-              </button>
+            <div
+              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white border border-slate-200 rounded-3xl shadow-2xl custom-scrollbar"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Modal Header Bar */}
+              <div className={`bg-gradient-to-r ${selectedSegment.color} p-6 sm:p-8 relative`}>
+                <button
+                  onClick={() => setSelectedSegment(null)}
+                  className="absolute top-5 right-5 p-2 rounded-full bg-black/20 hover:bg-black/40 text-white transition cursor-pointer"
+                  title="Close"
+                >
+                  <X size={18} />
+                </button>
 
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wider mb-3">
-                <Sparkles size={12} /> {selectedSegment.badge}
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wider mb-3">
+                  <Sparkles size={12} /> {selectedSegment.badge}
+                </div>
+
+                <div className="flex items-center gap-4">
+                  <div className="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-white shrink-0 shadow-xs">
+                    <selectedSegment.icon size={28} />
+                  </div>
+                  <div>
+                    <h3 className="font-display font-black text-2xl sm:text-3xl text-white">
+                      {selectedSegment.title}
+                    </h3>
+                    <p className="text-white font-semibold text-xs sm:text-sm mt-0.5">
+                      {selectedSegment.subtitle}
+                    </p>
+                  </div>
+                </div>
               </div>
 
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-white shrink-0 shadow-xs">
-                  <selectedSegment.icon size={28} />
-                </div>
+              {/* Modal Body */}
+              <div className="p-6 sm:p-8 space-y-6 bg-white">
+                {/* Executive Overview */}
                 <div>
-                  <h3 className="font-display font-black text-2xl sm:text-3xl text-white">
-                    {selectedSegment.title}
-                  </h3>
-                  <p className="text-white font-semibold text-xs sm:text-sm mt-0.5">
-                    {selectedSegment.subtitle}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Modal Body */}
-            <div className="p-6 sm:p-8 space-y-6 bg-white">
-              {/* Executive Overview */}
-              <div>
-                <h4 className="text-xs font-bold uppercase text-teal-700 tracking-wider mb-2 flex items-center gap-1.5">
-                  <Layers size={14} /> Scope & Strategic Overview
-                </h4>
-                <p className="text-slate-700 text-sm sm:text-base leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200 font-normal">
-                  {selectedSegment.description}
-                </p>
-              </div>
-
-              {/* Detailed Services Grid */}
-              <div>
-                <h4 className="text-xs font-bold uppercase text-teal-700 tracking-wider mb-3 flex items-center gap-1.5">
-                  <CheckCircle2 size={14} /> Included Services & Turnkey Solutions
-                </h4>
-                <div className="grid sm:grid-cols-2 gap-3">
-                  {selectedSegment.detailedServices.map((srv) => (
-                    <div
-                      key={srv.name}
-                      className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-500/40 transition-colors shadow-2xs"
-                    >
-                      <div className="font-bold text-slate-900 text-sm flex items-start gap-2">
-                        <CheckCircle size={15} className="text-teal-600 mt-0.5 shrink-0" />
-                        <span>{srv.name}</span>
-                      </div>
-                      <p className="text-xs text-slate-600 mt-1.5 ml-6 leading-relaxed font-normal">
-                        {srv.desc}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Deliverables & SLA */}
-              <div className="grid sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                  <p className="text-xs font-bold uppercase text-amber-700 tracking-wider mb-2 flex items-center gap-1.5">
-                    <Clock size={13} /> Turnaround SLA
-                  </p>
-                  <p className="text-sm font-bold text-slate-900">
-                    {selectedSegment.timeline}
-                  </p>
-                </div>
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                  <p className="text-xs font-bold uppercase text-amber-700 tracking-wider mb-2 flex items-center gap-1.5">
-                    <FileText size={13} /> Key Deliverables
-                  </p>
-                  <ul className="space-y-1">
-                    {selectedSegment.deliverables.map((del) => (
-                      <li key={del} className="text-xs text-slate-700 flex items-center gap-1.5 font-medium">
-                        <span className="w-1.5 h-1.5 rounded-full bg-teal-600" />
-                        <span>{del}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              {/* Related Knowledge Hub Guides */}
-              {selectedSegment.relatedGuides && (
-                <div className="pt-2 border-t border-slate-200">
-                  <h4 className="text-xs font-bold uppercase text-teal-700 tracking-wider mb-3 flex items-center gap-1.5">
-                    <BookOpen size={14} /> Relevant Scheme & Advisory Guides
+                  <h4 className="text-xs font-bold uppercase text-teal-700 tracking-wider mb-2 flex items-center gap-1.5">
+                    <Layers size={14} /> Scope & Strategic Overview
                   </h4>
-                  <div className="grid sm:grid-cols-2 gap-2">
-                    {selectedSegment.relatedGuides.map((guide) => (
-                      <Link
-                        key={guide.slug}
-                        to={`/blog/${guide.slug}`}
-                        onClick={() => setSelectedSegment(null)}
-                        className="p-3 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 text-xs font-bold text-teal-800 transition flex items-center justify-between group shadow-2xs"
+                  <p className="text-slate-700 text-sm sm:text-base leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200 font-normal">
+                    {selectedSegment.description}
+                  </p>
+                </div>
+
+                {/* Detailed Services Grid */}
+                <div>
+                  <h4 className="text-xs font-bold uppercase text-teal-700 tracking-wider mb-3 flex items-center gap-1.5">
+                    <CheckCircle2 size={14} /> Included Services & Turnkey Solutions
+                  </h4>
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    {selectedSegment.detailedServices.map((srv) => (
+                      <div
+                        key={srv.name}
+                        className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-500/40 transition-colors shadow-2xs"
                       >
-                        <span className="line-clamp-1">{guide.title}</span>
-                        <ArrowRight size={13} className="shrink-0 group-hover:translate-x-1 transition-transform text-teal-700" />
-                      </Link>
+                        <div className="font-bold text-slate-900 text-sm flex items-start gap-2">
+                          <CheckCircle size={15} className="text-teal-600 mt-0.5 shrink-0" />
+                          <span>{srv.name}</span>
+                        </div>
+                        <p className="text-xs text-slate-600 mt-1.5 ml-6 leading-relaxed font-normal">
+                          {srv.desc}
+                        </p>
+                      </div>
                     ))}
                   </div>
                 </div>
-              )}
-            </div>
 
-            {/* Modal Footer CTA */}
-            <div className="p-6 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <p className="text-xs text-slate-600 text-center sm:text-left font-medium">
-                Need tailored consultation for <span className="text-slate-900 font-bold">{selectedSegment.title}</span>?
-              </p>
-              <div className="flex gap-2 w-full sm:w-auto">
-                <button
-                  onClick={() => setSelectedSegment(null)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:text-slate-900 hover:bg-slate-100 text-xs font-bold transition cursor-pointer flex-1 sm:flex-none shadow-2xs"
-                >
-                  Close
-                </button>
-                <button
-                  onClick={() => {
-                    const segTitle = `${selectedSegment.title} Leads`;
-                    setSelectedSegment(null);
-                    openConsultationModal(segTitle);
-                  }}
-                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-green-500 via-blue-500 to-green-500 hover:opacity-95 text-white text-xs font-bold shadow-md transition cursor-pointer flex items-center justify-center gap-1.5 flex-1 sm:flex-none">
-                  <span>Book Free Strategy Call</span> <ArrowRight size={14} />
-                </button>
+                {/* Deliverables & SLA */}
+                <div className="grid sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
+                  <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <p className="text-xs font-bold uppercase text-amber-700 tracking-wider mb-2 flex items-center gap-1.5">
+                      <Clock size={13} /> Turnaround SLA
+                    </p>
+                    <p className="text-sm font-bold text-slate-900">
+                      {selectedSegment.timeline}
+                    </p>
+                  </div>
+                  <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <p className="text-xs font-bold uppercase text-amber-700 tracking-wider mb-2 flex items-center gap-1.5">
+                      <FileText size={13} /> Key Deliverables
+                    </p>
+                    <ul className="space-y-1">
+                      {selectedSegment.deliverables.map((del) => (
+                        <li key={del} className="text-xs text-slate-700 flex items-center gap-1.5 font-medium">
+                          <span className="w-1.5 h-1.5 rounded-full bg-teal-600" />
+                          <span>{del}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Related Knowledge Hub Guides */}
+                {selectedSegment.relatedGuides && (
+                  <div className="pt-2 border-t border-slate-200">
+                    <h4 className="text-xs font-bold uppercase text-teal-700 tracking-wider mb-3 flex items-center gap-1.5">
+                      <BookOpen size={14} /> Relevant Scheme & Advisory Guides
+                    </h4>
+                    <div className="grid sm:grid-cols-2 gap-2">
+                      {selectedSegment.relatedGuides.map((guide) => (
+                        <Link
+                          key={guide.slug}
+                          to={`/blog/${guide.slug}`}
+                          onClick={() => setSelectedSegment(null)}
+                          className="p-3 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 text-xs font-bold text-teal-800 transition flex items-center justify-between group shadow-2xs"
+                        >
+                          <span className="line-clamp-1">{guide.title}</span>
+                          <ArrowRight size={13} className="shrink-0 group-hover:translate-x-1 transition-transform text-teal-700" />
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Modal Footer CTA */}
+              <div className="p-6 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p className="text-xs text-slate-600 text-center sm:text-left font-medium">
+                  Need tailored consultation for <span className="text-slate-900 font-bold">{selectedSegment.title}</span>?
+                </p>
+                <div className="flex gap-2 w-full sm:w-auto">
+                  <button
+                    onClick={() => setSelectedSegment(null)}
+                    className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:text-slate-900 hover:bg-slate-100 text-xs font-bold transition cursor-pointer flex-1 sm:flex-none shadow-2xs"
+                  >
+                    Close
+                  </button>
+                  <button
+                    onClick={() => {
+                      const segTitle = `${selectedSegment.title} Leads`;
+                      setSelectedSegment(null);
+                      openConsultationModal(segTitle);
+                    }}
+                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-green-500 via-blue-500 to-green-500 hover:opacity-95 text-white text-xs font-bold shadow-md transition cursor-pointer flex items-center justify-center gap-1.5 flex-1 sm:flex-none">
+                    <span>Book Free Strategy Call</span> <ArrowRight size={14} />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      )}
-    </div>
+        )
+      }
+    </div >
   );
 }

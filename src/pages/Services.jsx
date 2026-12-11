@@ -365,8 +365,8 @@ export default function Services() {
                   Free Consultation <ArrowRight size={15} />
                 </button>
 
-                <a href="tel:+919899902568" className="btn-outline-3d">
-                  <PhoneCall size={15} /> +91 98999 02568
+                <a href="tel:+919319013789" className="btn-outline-3d">
+                  <PhoneCall size={15} /> +91 93190 13789
                 </a>
               </div>
             </div>
@@ -707,11 +707,11 @@ export default function Services() {
                 </button>
 
                 <a
-                  href="tel:+919899902568"
+                  href="tel:+919319013789"
                   className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3.5 rounded-xl bg-white text-[#142D4E] font-bold text-sm border border-slate-200 shadow-sm hover:border-emerald-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
                 >
                   <PhoneCall size={16} className="text-emerald-700" />
-                  +91 98999 02568
+                  +91 93190 13789
                 </a>
 
               </div>

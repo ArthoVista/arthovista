@@ -410,8 +410,8 @@ export default function About() {
 
           {/* Contact Details */}
           {/* <div className="flex flex-wrap justify-center gap-8 mt-12 text-sm text-slate-700 font-medium">
-            <a href="tel:+919899902568" className="flex items-center gap-2 hover:text-teal-600 transition-colors">
-              <Phone size={16} className="text-teal-600" /> +91 98999 02568
+            <a href="tel:+919319013789" className="flex items-center gap-2 hover:text-teal-600 transition-colors">
+              <Phone size={16} className="text-teal-600" /> +91 93190 13789
             </a>
             <a href="mailto:support@arthovista.com" className="flex items-center gap-2 hover:text-teal-600 transition-colors">
               <Mail size={16} className="text-teal-600" /> support@arthovista.com

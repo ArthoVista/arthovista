@@ -7,7 +7,7 @@ const SEED_CONSULTANTS = [
   {
     name: 'Arjun Mehta',
     email: 'arjun.mehta@arthovista.com',
-    phone: '+919899902568',
+    phone: '+919319013789',
     designation: 'Senior MSME Credit & Subsidy Advisor',
     specializations: ['business_loans', 'subsidies_tax'],
     states: ['All India'],
