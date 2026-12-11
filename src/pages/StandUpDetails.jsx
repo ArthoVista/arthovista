@@ -18,7 +18,14 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
-import { createPageStructuredData, publicSeoPages } from "../data/publicSeoPages";
+import useFormTracking from "../hooks/useFormTracking";
+import {
+  createPageStructuredData,
+  createSchemeWebPageSchema,
+  publicSeoPages,
+} from "../data/publicSeoPages";
+import SchemeGuideSection from "../components/SchemeGuideSection";
+import { schemeSeoGuides } from "../data/schemeSeoGuides";
 
 const API_URL = "/api/contact";
 const SEO_PAGE = publicSeoPages.standUp;
@@ -148,35 +155,7 @@ const faqs = [
 const inputClassName =
   "w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15";
 
-const pageSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  name: PAGE_TITLE,
-  description: PAGE_DESCRIPTION,
-  url: CANONICAL_URL,
-  isPartOf: {
-    "@type": "WebSite",
-    name: "ArthoVista",
-    url: "https://www.arthovista.com",
-  },
-  breadcrumb: {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Government Schemes",
-        item: "https://www.arthovista.com/government-schemes",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Stand-Up India Scheme",
-        item: CANONICAL_URL,
-      },
-    ],
-  },
-};
+const pageSchema = createSchemeWebPageSchema(SEO_PAGE);
 
 function isValidIndianMobile(value) {
   const compactNumber = value.trim().replace(/[\s()-]/g, "");
@@ -398,14 +377,19 @@ export default function StandUpDetails() {
   useDocumentMetadata(PAGE_TITLE, PAGE_DESCRIPTION, {
     canonical: CANONICAL_URL,
     image: SEO_PAGE.image,
-    imageAlt: "Stand-Up India scheme",
+    imageAlt: SEO_PAGE.imageAlt,
     heroImage: SEO_PAGE.heroImage,
-    robots: "index, follow, max-image-preview:large",
   });
 
   const heroTilt = useCardTilt();
   const heroSectionRef = useRef(null);
   const submitLockRef = useRef(false);
+  const { trackFieldInteraction, trackFormSubmit, resetFormTracking } =
+    useFormTracking({
+      formId: "stand_up_enquiry_form",
+      formName: "stand_up_scheme_enquiry",
+      serviceName: "Stand-Up India",
+    });
   const [formData, setFormData] = useState({
     phone: "",
     name: "",
@@ -459,6 +443,7 @@ export default function StandUpDetails() {
 
   const updateField = (field) => (event) => {
     const value = event.target.value;
+    trackFieldInteraction(field, value);
     setFormData((current) => ({ ...current, [field]: value }));
     if (field === "phone" || field === "email") {
       setErrors((current) => ({ ...current, [field]: getFieldError(field, value) }));
@@ -520,6 +505,8 @@ export default function StandUpDetails() {
 
       setStatus("success");
       setFeedback(data.message || "Your enquiry was received.");
+      trackFormSubmit();
+      resetFormTracking();
       setFormData({
         phone: "",
         name: "",
@@ -549,14 +536,25 @@ export default function StandUpDetails() {
 
       <section
         ref={heroSectionRef}
-        className="relative isolate overflow-hidden border-b border-slate-200 bg-slate-50 bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
-        style={{
-          backgroundImage:
-            "linear-gradient(120deg, rgba(10, 10, 10, 0.65), rgba(35, 35, 38, 0.45), rgba(55, 55, 58, 0.25)), url('/standup_bg.webp')",
-          backgroundPosition: "center",
-          backgroundSize: "cover",
-        }}
+        className="relative isolate overflow-hidden border-b border-slate-200 bg-slate-900 px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
       >
+        <img
+          src="/standup_bg.webp"
+          alt={SEO_PAGE.imageAlt}
+          width={1600}
+          height={900}
+          fetchPriority="high"
+          decoding="sync"
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
+        />
+        <div
+          className="absolute inset-0 -z-10"
+          style={{
+            background:
+              "linear-gradient(120deg, rgba(10, 10, 10, 0.72), rgba(35, 35, 38, 0.55), rgba(55, 55, 58, 0.3))",
+          }}
+          aria-hidden="true"
+        />
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <div className="absolute -right-28 -top-28 h-96 w-96 rounded-full bg-green-200/20 blur-3xl" />
           <div className="absolute -bottom-40 left-1/4 h-80 w-80 rounded-full bg-green-100/20 blur-3xl" />
@@ -576,9 +574,8 @@ export default function StandUpDetails() {
                 <BadgeCheck size={15} aria-hidden="true" />
                 Government Business Loan Scheme
               </span>
-              <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.5rem,5vw,4rem)] font-black leading-[1.06] tracking-tight text-orange-500">
-                <span className="text-white">Stand-Up India</span>{" "}
-                Scheme
+              <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.3rem,4.6vw,3.75rem)] font-black leading-[1.06] tracking-tight text-orange-500">
+                <span className="text-white">Stand-Up India Scheme</span> for Women &amp; SC/ST Entrepreneurs
               </h1>
               <p className="mt-5 max-w-xl text-sm leading-7 text-white sm:text-base sm:leading-8">
                 Empowering SC/ST and{" "}
@@ -774,6 +771,8 @@ export default function StandUpDetails() {
       </section>
 
       <StandUpTimeline />
+
+      <SchemeGuideSection guide={schemeSeoGuides.standUp} />
 
       <section id="enquiry" className="scroll-mt-24 px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
@@ -1011,24 +1010,26 @@ export default function StandUpDetails() {
                     isOpen ? "ring-2 ring-green-500" : ""
                   }`}
                 >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={answerId}
-                    className="flex w-full cursor-pointer items-center justify-between gap-3 p-5 text-left"
-                    onClick={() => setOpenFaq(isOpen ? -1 : index)}
-                  >
-                    <span className="text-sm font-bold text-slate-900 sm:text-base">
-                      {question}
-                    </span>
-                    <ChevronDown
-                      size={18}
-                      className={`shrink-0 text-navy-mid transition-transform duration-300 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={answerId}
+                      className="flex w-full cursor-pointer items-center justify-between gap-3 p-5 text-left"
+                      onClick={() => setOpenFaq(isOpen ? -1 : index)}
+                    >
+                      <span className="text-sm font-bold text-slate-900 sm:text-base">
+                        {question}
+                      </span>
+                      <ChevronDown
+                        size={18}
+                        className={`shrink-0 text-navy-mid transition-transform duration-300 ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </h3>
                   <div
                     id={answerId}
                     aria-hidden={!isOpen}

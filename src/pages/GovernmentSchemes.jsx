@@ -10,19 +10,25 @@ import { useConsultation } from "../context/ConsultationContext";
 const SEO_PAGE = publicSeoPages.schemes;
 const pageSchema = {
   "@type": "CollectionPage",
+  "@id": `${SEO_PAGE.canonical}#collection`,
   name: SEO_PAGE.title,
   description: SEO_PAGE.description,
   url: SEO_PAGE.canonical,
+  inLanguage: "en-IN",
   mainEntity: {
     "@type": "ItemList",
     itemListElement: [
-      { name: "CGTMSE Scheme", url: publicSeoPages.cgtmse.canonical },
       { name: "PMEGP Scheme", url: publicSeoPages.pmegp.canonical },
-      { name: "Mudra Loan Scheme", url: publicSeoPages.mudra.canonical },
+      { name: "CGTMSE Scheme", url: publicSeoPages.cgtmse.canonical },
+      { name: "Mudra Loan Scheme (PMMY)", url: publicSeoPages.mudra.canonical },
       { name: "Stand-Up India Scheme", url: publicSeoPages.standUp.canonical },
-      { name: "Startup India Seed Fund Scheme", url: publicSeoPages.startupIndia.canonical },
-      { name: "PMFME Scheme", url: publicSeoPages.pmFme.canonical },
-      { name: "BIRAC BIG Scheme", url: publicSeoPages.birac.canonical },
+      { name: "Startup India Seed Fund Scheme (SISFS)", url: publicSeoPages.startupIndia.canonical },
+      { name: "PM-FME Scheme", url: publicSeoPages.pmFme.canonical },
+      { name: "AHIDF Scheme", url: publicSeoPages.ahidf.canonical },
+      { name: "BIRAC BIG Grant", url: publicSeoPages.birac.canonical },
+      { name: "NAIFF / Agriculture Infrastructure Fund", url: publicSeoPages.naiff.canonical },
+      { name: "CGSS Scheme", url: publicSeoPages.cgss.canonical },
+      { name: "RKVY-RAFTAAR Scheme", url: publicSeoPages.rkvyRaftaar.canonical },
     ].map(({ name, url }, index) => ({
       "@type": "ListItem",
       position: index + 1,
@@ -91,7 +97,6 @@ const schemes = [
       "Highest Educational Qualification Certificate & EDP training certificate",
       "Rent / Lease agreement or land ownership document with electricity bill"
     ],
-    features: ["Government backed grant", "No collateral required", "Subsidy up to 35%", "For new enterprises"],
     guideSlug: "pmegp-loan-scheme",
     color: "from-blue-600 to-indigo-800",
     features: ["Eligible subsidy support", "Bank-linked financing", "New enterprises", "Rural and urban projects"],
@@ -125,7 +130,6 @@ const schemes = [
       "Past 2–3 years audited balance sheet & ITR (for existing units)",
       "Promoter KYC, net worth statement & business bank account statements"
     ],
-    features: ["Collateral free lending", "Up to ₹5 Crore limit", "Low interest rates", "Direct credit guarantee"],
     guideSlug: "cgtmse-loan-scheme",
     color: "from-indigo-600 to-purple-800",
     features: ["Collateral-free support", "Credit guarantee", "Lender assessment", "MSME credit"],
@@ -159,7 +163,6 @@ const schemes = [
       "Bank account statement for past 6 months",
       "Quotation of machinery/items to be purchased & trade license / Udyam"
     ],
-    features: ["Quick approval in 7-15 days", "Low documentation", "Flexible repayment terms", "No collateral required"],
     guideSlug: "business-loan-india",
     color: "from-emerald-600 to-teal-800",
     features: ["Shishu, Kishore and Tarun", "Tarun Plus option", "Collateral-free loans", "Lender-set terms"],
@@ -193,7 +196,6 @@ const schemes = [
       "Land/premises lease or ownership documents & pollution NOC (if applicable)",
       "Proforma invoices for machinery, tools, and preliminary expenses"
     ],
-    features: ["SC/ST focused funding", "Women entrepreneurs priority", "₹10L to ₹1Cr ticket size", "Greenfield project support"],
     guideSlug: "stand-up-india-scheme-2026",
     color: "from-amber-600 to-amber-800",
     features: ["SC/ST and women entrepreneurs", "Greenfield enterprises", "Bank-linked loan", "Lender assessment"],
@@ -227,7 +229,6 @@ const schemes = [
       "DPIIT Startup Recognition Certificate & Form 1/2 filing",
       "Prototype demo link, patent filing numbers, or website URL"
     ],
-    features: ["DPIIT recognition support", "Seed funding & grants", "3-year tax holiday", "Simplified compliance"],
     guideSlug: "venture-capital-fund-india",
     color: "from-sky-600 to-blue-800",
     features: ["DPIIT recognition", "Incubator-led funding", "Grant and debt options", "Selection-based support"],
@@ -261,7 +262,6 @@ const schemes = [
       "Quotation of food processing machinery and equipment with GST breakdown",
       "Aadhaar, PAN, Bank passbook & electricity bill of production facility"
     ],
-    features: ["35% capital cash subsidy", "Food sector specialization", "Technology & equipment upgrade", "Market branding linkage"],
     guideSlug: "pmfme-scheme-2026",
     color: "from-[#174B35] to-[#28734D]",
     features: ["35% credit-linked subsidy", "Food-sector guidance", "SHG and group support", "Common infrastructure"],
@@ -275,44 +275,11 @@ const schemes = [
     tag: "Biotech Innovation",
     timeline: "Up to 18 months",
     type: "Early-stage Biotech",
+    image: "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=80",
     color: "from-emerald-700 to-teal-900",
     features: ["Grant-in-aid support", "Proof-of-concept focus", "Milestone-based release", "Call-based applications"],
+    guideSlug: "birac-big-grant",
     detailPath: "/government-schemes/birac",
-  },
-  {
-    code: "BIRAC - BIG",
-    name: "Biotechnology Ignition Grant",
-    amount: "₹50 Lakh",
-    tag: "Grant-in-Aid",
-    timeline: "As per call",
-    type: "Biotech Startups",
-    image: "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=80",
-    overview: "BIRAC's Biotechnology Ignition Grant supports innovative biotechnology ideas and early-stage startups in taking research concepts towards proof of concept and commercialisation.",
-    subsidyDetails: [
-      "Grant-in-aid support up to ₹50 lakh",
-      "Funding support for projects with commercial potential",
-      "Designed to support development up to proof of concept",
-      "Project duration under the BIG scheme can be up to 18 months"
-    ],
-    eligibility: [
-      "Innovators and startups working in biotechnology and related areas",
-      "Projects should demonstrate innovation and commercial potential",
-      "Applicants must meet the eligibility conditions of the relevant BIG call",
-      "Incubation and entity requirements may apply depending on applicant type"
-    ],
-    documents: [
-      "Detailed project proposal and technical concept",
-      "Project budget and milestone plan",
-      "Applicant or company registration details, as applicable",
-      "KYC and supporting documents required under the current call"
-    ],
-    features: [
-      "Grant support up to ₹50 lakh",
-      "Biotechnology innovation",
-      "Proof-of-concept funding",
-      "Mentorship and incubation support"
-    ],
-    guideSlug: "birac-big-grant"
   },
   {
     code: "NAIFF",
@@ -470,16 +437,14 @@ export default function GovernmentSchemes() {
   useDocumentMetadata(SEO_PAGE.title, SEO_PAGE.description, {
     canonical: SEO_PAGE.canonical,
     image: SEO_PAGE.image,
-    imageAlt: "ArthoVista government scheme guidance",
+    imageAlt: SEO_PAGE.imageAlt,
     heroImage: SEO_PAGE.heroImage,
   });
   const [showAllSchemes, setShowAllSchemes] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
 
   const { openConsultationModal } = useConsultation();
-  const listedSchemes = schemes.filter(
-    ({ code }) =>  code !== "BIRAC - BIG"
-  );
+  const listedSchemes = schemes;
 
   return (
     <div>
@@ -557,7 +522,10 @@ export default function GovernmentSchemes() {
                     {s.image && (
                       <img
                         src={s.image}
-                        alt=""
+                        alt={`${s.code} - ${s.name}`}
+                        width={900}
+                        height={506}
+                        decoding="async"
                         className="absolute inset-0 h-full w-full object-cover"
                         loading="lazy"
                       />
@@ -667,6 +635,42 @@ export default function GovernmentSchemes() {
               </button>
             </div>
           )}
+
+          {/* Crawlable Quick Links to All 11 Scheme Guides & Services */}
+          <div className="mt-14 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+            <h3 className="font-display text-lg font-bold text-slate-900">
+              Complete Directory of Government Scheme Guides
+            </h3>
+            <p className="mt-1 text-sm text-slate-600">
+              Explore eligibility, financial limits, documents, and FAQs for every scheme we cover.
+            </p>
+            <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+              {listedSchemes.map((s) => (
+                <Link
+                  key={s.detailPath}
+                  to={s.detailPath}
+                  className="inline-flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs font-bold text-slate-800 transition hover:border-emerald-500 hover:text-emerald-800 sm:text-sm"
+                >
+                  <span>{s.code} — {s.name}</span>
+                  <ArrowRight size={14} className="shrink-0 text-emerald-700" aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
+            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-200 pt-4 text-xs font-semibold text-navy sm:text-sm">
+              <Link to="/loans" className="hover:text-orange-600 hover:underline underline-offset-4">
+                MSME &amp; Business Loan Options
+              </Link>
+              <Link to="/services" className="hover:text-orange-600 hover:underline underline-offset-4">
+                Udyam, DPR &amp; Registration Services
+              </Link>
+              <Link to="/blogs" className="hover:text-orange-600 hover:underline underline-offset-4">
+                Government Scheme &amp; Business Guides
+              </Link>
+              <Link to="/check-eligibility" className="hover:text-orange-600 hover:underline underline-offset-4">
+                Multi-Scheme Eligibility Checker
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -687,20 +691,22 @@ export default function GovernmentSchemes() {
                 className={`bg-white rounded-xl overflow-hidden transition-all duration-300 border border-slate-200 shadow-xs ${openFaq === idx ? "ring-2 ring-teal-500" : ""
                   }`}
               >
-                <button
-                  type="button"
-                  aria-expanded={openFaq === idx}
-                  aria-controls={`scheme-faq-answer-${idx}`}
-                  className="w-full text-left p-5 flex items-center justify-between gap-3 cursor-pointer"
-                  onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
-                >
-                  <span className="font-bold text-slate-900 text-sm sm:text-base">{f.q}</span>
-                  <ChevronDown
-                    size={18}
-                    className={`shrink-0 text-teal-600 transition-transform duration-300 ${openFaq === idx ? "rotate-180" : ""
-                      }`}
-                  />
-                </button>
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded={openFaq === idx}
+                    aria-controls={`scheme-faq-answer-${idx}`}
+                    className="w-full text-left p-5 flex items-center justify-between gap-3 cursor-pointer"
+                    onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
+                  >
+                    <span className="font-bold text-slate-900 text-sm sm:text-base">{f.q}</span>
+                    <ChevronDown
+                      size={18}
+                      className={`shrink-0 text-teal-600 transition-transform duration-300 ${openFaq === idx ? "rotate-180" : ""
+                        }`}
+                    />
+                  </button>
+                </h3>
                 <div
                   id={`scheme-faq-answer-${idx}`}
                   aria-hidden={openFaq !== idx}

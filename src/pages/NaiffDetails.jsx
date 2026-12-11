@@ -19,7 +19,14 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
-import { createPageStructuredData, publicSeoPages } from "../data/publicSeoPages";
+import useFormTracking from "../hooks/useFormTracking";
+import {
+  createPageStructuredData,
+  createSchemeWebPageSchema,
+  publicSeoPages,
+} from "../data/publicSeoPages";
+import SchemeGuideSection from "../components/SchemeGuideSection";
+import { schemeSeoGuides } from "../data/schemeSeoGuides";
 
 const API_URL = "/api/contact";
 const SEO_PAGE = publicSeoPages.naiff;
@@ -200,60 +207,38 @@ const processSteps = [
 
 const faqs = [
   {
-    question: "What is NAIFF?",
+    question: "What is NAIFF (Agriculture Infrastructure Fund)?",
     answer:
-      "NAIFF refers to the National Agriculture Infrastructure Financing Facility, commonly presented on the Government of India's portal as the Agriculture Infrastructure Fund (AIF). It supports eligible post-harvest management infrastructure and community farming assets through participating lending institutions.",
+      "NAIFF refers to the National Agriculture Infrastructure Financing Facility, implemented on the Government of India portal as the Agriculture Infrastructure Fund (AIF). It supports viable post-harvest management infrastructure and community farming assets through participating lenders.",
   },
   {
-    question: "How does the 3% interest subvention work?",
+    question: "How does the 3% interest subvention work under NAIFF?",
     answer:
-      "Eligible AIF loans may receive an interest subvention of 3% per annum on up to ₹2 crore per project at one location, for a maximum of seven years, subject to current scheme conditions and lender assessment.",
+      "Eligible AIF loans receive an interest subvention of 3% per annum on up to ₹2 crore per project at one distinct LGD location, for a maximum of 7 years (including a 6-month to 2-year moratorium), subject to lender and scheme terms.",
+  },
+  {
+    question: "Is CGTMSE credit guarantee available for NAIFF loans?",
+    answer:
+      "Yes. Eligible borrowers can access credit guarantee coverage under CGTMSE for loans up to ₹2 crore, with the CGTMSE guarantee fee paid directly by the Government (FPOs may also avail guarantee support via NABSanrakshan).",
   },
   {
     question: "Can a project receive a loan above ₹2 crore?",
     answer:
-      "A lender may consider a loan above ₹2 crore based on the project and its credit assessment. The scheme's 3% interest subvention is capped at the eligible ₹2 crore amount per project at one location.",
+      "A lender may sanction a loan above ₹2 crore based on project viability and credit appraisal. However, the 3% interest subvention and government-borne CGTMSE guarantee fee remain capped at ₹2 crore per project at one location.",
   },
   {
-    question: "Which projects may be eligible?",
+    question: "Which projects and applicants are eligible?",
     answer:
-      "Eligible project categories include notified post-harvest management infrastructure—such as warehouses, cold-chain, sorting, grading, packaging, logistics and eligible processing—as well as community farming assets. Check the current scheme guidelines for the complete list and crop-specific conditions.",
+      "Eligible applicants include farmers, agri-entrepreneurs, startups, FPOs, PACS, SHGs, JLGs, cooperative societies, and APMCs setting up warehouses, cold chains, silos, sorting/grading units, primary processing, or community farming assets.",
   },
   {
     question: "Does an enquiry guarantee a loan or subsidy?",
     answer:
-      "No. Scheme eligibility, interest subvention and any credit guarantee are subject to applicable rules, project assessment and decisions by the participating lender or authority. An enquiry does not guarantee approval or funding.",
+      "No. Scheme eligibility, interest subvention, and credit guarantee are subject to AIF guidelines, project viability, and appraisal by the participating lender. An enquiry does not guarantee approval or funding.",
   },
 ];
 
-const pageSchema = {
-  "@type": "WebPage",
-  name: SEO_PAGE.title,
-  description: SEO_PAGE.description,
-  url: SEO_PAGE.canonical,
-  isPartOf: {
-    "@type": "WebSite",
-    name: "ArthoVista",
-    url: "https://www.arthovista.com",
-  },
-  breadcrumb: {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Government Schemes",
-        item: "https://www.arthovista.com/government-schemes",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "NAIFF Scheme",
-        item: SEO_PAGE.canonical,
-      },
-    ],
-  },
-};
+const pageSchema = createSchemeWebPageSchema(SEO_PAGE);
 
 const initialFormData = {
   phone: "",
@@ -274,15 +259,23 @@ export default function NaiffDetails() {
   const [feedback, setFeedback] = useState("");
   const submitLockRef = useRef(false);
   const heroTilt = useCardTilt();
+  const { trackFieldInteraction, trackFormSubmit, resetFormTracking } =
+    useFormTracking({
+      formId: "naiff_enquiry_form",
+      formName: "naiff_scheme_enquiry",
+      serviceName: "NAIFF Scheme Enquiry",
+    });
 
   useDocumentMetadata(SEO_PAGE.title, SEO_PAGE.description, {
     canonical: SEO_PAGE.canonical,
     image: SEO_PAGE.image,
-    imageAlt: "NAIFF agriculture infrastructure financing scheme",
+    imageAlt: SEO_PAGE.imageAlt,
+    heroImage: SEO_PAGE.heroImage,
   });
 
   const updateField = (field) => (event) => {
     const value = event.target.value;
+    trackFieldInteraction(field, value);
     setFormData((current) => ({ ...current, [field]: value }));
     setErrors((current) =>
       current[field]
@@ -353,6 +346,8 @@ export default function NaiffDetails() {
 
       setStatus("success");
       setFeedback(data.message || "Your enquiry was received.");
+      trackFormSubmit();
+      resetFormTracking();
       setFormData(initialFormData);
       setErrors({ name: "", phone: "", email: "" });
     } catch (error) {
@@ -378,13 +373,24 @@ export default function NaiffDetails() {
         )}
       </script>
 
-      <section className="relative isolate overflow-hidden border-b border-navy/20 bg-navy px-6 pb-14 pt-6 text-white sm:pb-16 sm:pt-8 lg:pb-20 lg:pt-10"
-      style={{
-          backgroundImage:
-            "linear-gradient(120deg, rgba(10, 10, 10, 0.65), rgba(35, 35, 38, 0.45), rgba(55, 55, 58, 0.25)), url('/naiff_bg.webp')",
-          backgroundPosition: "center",
-          backgroundSize: "cover",
-          }}>
+      <section className="relative isolate overflow-hidden border-b border-navy/20 bg-navy px-6 pb-14 pt-6 text-white sm:pb-16 sm:pt-8 lg:pb-20 lg:pt-10">
+        <img
+          src="/naiff_bg.webp"
+          alt={SEO_PAGE.imageAlt}
+          width={1600}
+          height={900}
+          fetchPriority="high"
+          decoding="sync"
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
+        />
+        <div
+          className="absolute inset-0 -z-10"
+          style={{
+            background:
+              "linear-gradient(120deg, rgba(10, 10, 10, 0.72), rgba(35, 35, 38, 0.55), rgba(55, 55, 58, 0.35))",
+          }}
+          aria-hidden="true"
+        />
         <div
           className="pointer-events-none absolute -right-36 -top-40 h-[30rem] w-[30rem] rounded-full border border-[#ea580c]/20"
           aria-hidden="true"
@@ -405,10 +411,10 @@ export default function NaiffDetails() {
                 <BadgeCheck size={15} aria-hidden="true" />
                 Agriculture Infrastructure Financing Facility
               </span>
-              <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.4rem,5.4vw,4.35rem)] font-black leading-[1.06] tracking-tight text-white">
-                Build Better{" "}
+              <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.3rem,5vw,4.1rem)] font-black leading-[1.06] tracking-tight text-white">
+                Build{" "}
                 <span className="text-orange-500">Agriculture Infrastructure</span>{" "}
-                with NAIFF
+                with NAIFF Scheme
               </h1>
               <p className="mt-5 max-w-xl text-sm leading-7 text-white/80 sm:text-base sm:leading-8">
                 Explore financing support for eligible post-harvest management
@@ -604,6 +610,8 @@ export default function NaiffDetails() {
           </ol>
         </div>
       </section>
+
+      <SchemeGuideSection guide={schemeSeoGuides.naiff} />
 
       <section className="px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl">

@@ -15,38 +15,18 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
-import { createPageStructuredData, publicSeoPages } from "../data/publicSeoPages";
+import useFormTracking from "../hooks/useFormTracking";
+import {
+  createPageStructuredData,
+  createSchemeWebPageSchema,
+  publicSeoPages,
+} from "../data/publicSeoPages";
+import SchemeGuideSection from "../components/SchemeGuideSection";
+import { schemeSeoGuides } from "../data/schemeSeoGuides";
 
 const API_URL = "/api/contact";
 const SEO_PAGE = publicSeoPages.cgtmse;
-const pageSchema = {
-  "@type": "WebPage",
-  name: SEO_PAGE.title,
-  description: SEO_PAGE.description,
-  url: SEO_PAGE.canonical,
-  isPartOf: {
-    "@type": "WebSite",
-    name: "ArthoVista",
-    url: "https://www.arthovista.com/",
-  },
-  breadcrumb: {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Government Schemes",
-        item: publicSeoPages.schemes.canonical,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "CGTMSE Scheme",
-        item: SEO_PAGE.canonical,
-      },
-    ],
-  },
-};
+const pageSchema = createSchemeWebPageSchema(SEO_PAGE);
 
 const benefits = [
   {
@@ -97,22 +77,32 @@ const faqs = [
   {
     question: "What is CGTMSE?",
     answer:
-      "CGTMSE is a credit guarantee scheme that supports eligible credit facilities extended to micro and small enterprises by participating lending institutions.",
+      "The Credit Guarantee Fund Trust for Micro and Small Enterprises (CGTMSE), set up by the Ministry of MSME and SIDBI, provides credit guarantee coverage to participating Member Lending Institutions (MLIs) for collateral-free credit facilities extended to eligible Micro and Small Enterprises.",
   },
   {
-    question: "Is collateral required?",
+    question: "What is the maximum loan limit covered under CGTMSE?",
     answer:
-      "Eligible facilities may be considered without collateral or third-party guarantee under the scheme. The lender assesses each application and its applicable conditions.",
+      "Eligible Member Lending Institutions can extend collateral-free credit facilities with CGTMSE guarantee cover up to ₹10 crore per borrower, subject to lender credit appraisal and scheme guidelines.",
   },
   {
-    question: "Who can apply?",
+    question: "How much guarantee coverage and fee does CGTMSE charge?",
     answer:
-      "Eligible micro and small enterprises may approach a participating lender. The business and proposed credit facility must meet current scheme and lender requirements.",
+      "Guarantee coverage generally ranges from 75% to 85% (and up to 90% for eligible women entrepreneurs and Agniveer-promoted MSEs). Standard Annual Guarantee Fee (AGF) slabs start at 0.37% p.a. for facilities up to ₹10 lakh and go up to 1.20% p.a. for facilities above ₹8 crore to ₹10 crore.",
+  },
+  {
+    question: "Is collateral required for CGTMSE loans?",
+    answer:
+      "Eligible facilities may be considered without collateral security or third-party guarantee under the scheme. The lending institution still evaluates each proposal's viability and sets its sanction terms.",
+  },
+  {
+    question: "Who can apply for CGTMSE credit?",
+    answer:
+      "New and existing Micro and Small Enterprises (MSEs) in manufacturing, services, or eligible retail trade with a valid Udyam Registration Certificate can approach a participating bank or NBFC.",
   },
   {
     question: "Does CGTMSE directly provide loans?",
     answer:
-      "No. A participating lending institution provides and assesses the loan. CGTMSE provides eligible guarantee support to that institution; it does not assure approval.",
+      "No. A participating Member Lending Institution provides and assesses the loan. CGTMSE provides guarantee cover to that institution; it does not directly disburse loans or assure sanction.",
   },
 ];
 
@@ -251,7 +241,7 @@ export default function CgtmseDetails() {
     {
       canonical: SEO_PAGE.canonical,
       image: SEO_PAGE.image,
-      imageAlt: "CGTMSE scheme",
+      imageAlt: SEO_PAGE.imageAlt,
       heroImage: SEO_PAGE.heroImage,
     }
   );
@@ -271,6 +261,12 @@ export default function CgtmseDetails() {
   const [isEnquiryVisible, setIsEnquiryVisible] = useState(false);
   const fundingCardRef = useRef(null);
   const fundingCardFrameRef = useRef(null);
+  const { trackFieldInteraction, trackFormSubmit, resetFormTracking } =
+    useFormTracking({
+      formId: "cgtmse_enquiry_form",
+      formName: "cgtmse_scheme_enquiry",
+      serviceName: "CGTMSE",
+    });
 
   const prefersReducedMotion = () =>
     typeof window !== "undefined" &&
@@ -345,7 +341,9 @@ export default function CgtmseDetails() {
   }, []);
 
   const updateField = (field) => (event) => {
-    setFormData((current) => ({ ...current, [field]: event.target.value }));
+    const value = event.target.value;
+    trackFieldInteraction(field, value);
+    setFormData((current) => ({ ...current, [field]: value }));
   };
 
   const handleSubmit = async (event) => {
@@ -394,6 +392,8 @@ export default function CgtmseDetails() {
 
       setStatus("success");
       setFeedback(data.message || "Your enquiry was received.");
+      trackFormSubmit();
+      resetFormTracking();
       setFormData({
         phone: "",
         name: "",
@@ -418,15 +418,24 @@ export default function CgtmseDetails() {
       <script type="application/ld+json">
         {JSON.stringify(createPageStructuredData(pageSchema, faqs))}
       </script>
-      <section
-        className="relative isolate overflow-hidden border-b border-slate-200 bg-slate-50 bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
-        style={{
-          backgroundImage:
-            "linear-gradient(120deg, rgba(10, 10, 10, 0.65), rgba(35, 35, 38, 0.45), rgba(55, 55, 58, 0.25)), url('/cgtmse_bg.webp')",
-          backgroundPosition: "center",
-          backgroundSize: "cover",
-        }}
-      >
+      <section className="relative isolate overflow-hidden border-b border-slate-200 bg-slate-900 px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20">
+        <img
+          src="/cgtmse_bg.webp"
+          alt={SEO_PAGE.imageAlt}
+          width={1600}
+          height={900}
+          fetchPriority="high"
+          decoding="sync"
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
+        />
+        <div
+          className="absolute inset-0 -z-10"
+          style={{
+            background:
+              "linear-gradient(120deg, rgba(10, 10, 10, 0.72), rgba(35, 35, 38, 0.55), rgba(55, 55, 58, 0.3))",
+          }}
+          aria-hidden="true"
+        />
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <div className="absolute -right-28 -top-28 h-96 w-96 rounded-full bg-green-200/25 blur-3xl" />
           <div className="absolute -bottom-40 left-1/4 h-80 w-80 rounded-full bg-green-100/30 blur-3xl" />
@@ -448,10 +457,9 @@ export default function CgtmseDetails() {
                 CGTMSE Credit Guarantee Scheme
               </span>
               <h1
-                aria-label="Grow Your Business. Not Your Collateral."
-                className="mt-5 max-w-2xl font-display text-[clamp(2.5rem,6.5vw,4.75rem)] font-black leading-[1.06] tracking-tight text-white"
+                className="mt-5 max-w-2xl font-display text-[clamp(2.3rem,5.8vw,4.35rem)] font-black leading-[1.06] tracking-tight text-white"
               >
-                Grow Your Business.
+                CGTMSE Scheme: Grow Your Business,{" "}
                 <span className="block highlight">Not Your Collateral.</span>
               </h1>
               <p className="mt-5 max-w-xl text-sm leading-7 text-white sm:text-base sm:leading-8">
@@ -600,6 +608,8 @@ export default function CgtmseDetails() {
       </section>
 
       <HowItWorksTimeline />
+
+      <SchemeGuideSection guide={schemeSeoGuides.cgtmse} />
 
       <section id="enquiry" className="scroll-mt-24 px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
@@ -833,23 +843,25 @@ export default function CgtmseDetails() {
                   className={`bg-white rounded-xl overflow-hidden transition-all duration-300 border border-slate-200 shadow-xs ${isOpen ? "ring-2 ring-green-500" : ""
                     }`}
                 >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={answerId}
-                    className="w-full text-left p-5 flex items-center justify-between gap-3 cursor-pointer"
-                    onClick={() => setOpenFaq(isOpen ? -1 : index)}
-                  >
-                    <span className="font-bold text-slate-900 text-sm sm:text-base">
-                      {question}
-                    </span>
-                    <ChevronDown
-                      size={18}
-                      className={`shrink-0 text-navy-mid transition-transform duration-300 ${isOpen ? "rotate-180" : ""
-                        }`}
-                      aria-hidden="true"
-                    />
-                  </button>
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={answerId}
+                      className="w-full text-left p-5 flex items-center justify-between gap-3 cursor-pointer"
+                      onClick={() => setOpenFaq(isOpen ? -1 : index)}
+                    >
+                      <span className="font-bold text-slate-900 text-sm sm:text-base">
+                        {question}
+                      </span>
+                      <ChevronDown
+                        size={18}
+                        className={`shrink-0 text-navy-mid transition-transform duration-300 ${isOpen ? "rotate-180" : ""
+                          }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </h3>
                   <div
                     id={answerId}
                     aria-hidden={!isOpen}

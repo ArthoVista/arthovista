@@ -14,7 +14,14 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
-import { createPageStructuredData, publicSeoPages } from "../data/publicSeoPages";
+import useFormTracking from "../hooks/useFormTracking";
+import {
+  createPageStructuredData,
+  createSchemeWebPageSchema,
+  publicSeoPages,
+} from "../data/publicSeoPages";
+import SchemeGuideSection from "../components/SchemeGuideSection";
+import { schemeSeoGuides } from "../data/schemeSeoGuides";
 
 const API_URL = "/api/contact";
 const SEO_PAGE = publicSeoPages.pmegp;
@@ -70,54 +77,34 @@ const processSteps = [
 const pmegpFaqs = [
   {
     q: "What is the PMEGP scheme?",
-    a: "PMEGP is a government programme that supports eligible entrepreneurs in establishing new micro-enterprises through bank-linked financing and margin-money subsidy, subject to applicable guidelines.",
+    a: "The Prime Minister's Employment Generation Programme (PMEGP) is a credit-linked subsidy scheme administered by the Ministry of MSME and implemented by KVIC to help eligible entrepreneurs establish new non-farm micro-enterprises through bank-linked loans and margin money subsidy.",
+  },
+  {
+    q: "What is the maximum project cost and subsidy under PMEGP?",
+    a: "For new enterprises, the maximum admissible project cost is ₹50 lakh for manufacturing units and ₹20 lakh for business or service units. Margin money subsidy ranges from 15% (General, Urban) and 25% (General, Rural / Special, Urban) up to 35% (Special Category in Rural areas).",
   },
   {
     q: "Who can apply for PMEGP?",
-    a: "The scheme is intended to support eligible entrepreneurs setting up new micro-enterprises. Eligibility and project conditions depend on current PMEGP guidelines and are assessed for each application.",
+    a: "Any individual above 18 years of age setting up a new micro-enterprise can apply, along with eligible SHGs, cooperative societies, and registered institutions. Projects above ₹10 lakh in manufacturing or ₹5 lakh in services require at least an 8th standard pass qualification.",
   },
   {
     q: "Is the PMEGP subsidy paid directly to me?",
-    a: "No. Any approved margin-money subsidy is processed through the banking process under PMEGP guidelines. It is not an upfront cash payment.",
+    a: "No. Approved margin money subsidy is credit-linked and processed through the financing bank. It is retained in a Term Deposit Receipt (TDR) lock-in account for 3 years and adjusted against the loan subject to physical verification and satisfactory operations.",
+  },
+  {
+    q: "Can existing businesses apply for a second loan under PMEGP?",
+    a: "While the first-time track is strictly for new units, existing profit-making PMEGP, REGP, or MUDRA units can apply for a 2nd loan for upgradation up to ₹1 crore (manufacturing) or ₹25 lakh (services) with 15% subsidy (20% in NER and Hill states).",
   },
   {
     q: "Does PMEGP guarantee a loan or subsidy?",
-    a: "No. A participating bank assesses the credit application, while subsidy support is subject to scheme eligibility, approval and verification. An enquiry does not guarantee funding.",
+    a: "No. Participating banks independently appraise the project report and creditworthiness before sanctioning a loan, while subsidy release is subject to eligibility, verification, and KVIC guidelines. An enquiry does not guarantee funding.",
   },
 ];
 
 const inputClassName =
   "w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15";
 
-const pageSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  name: PAGE_TITLE,
-  description: PAGE_DESCRIPTION,
-  url: CANONICAL_URL,
-  isPartOf: {
-    "@type": "WebSite",
-    name: "ArthoVista",
-    url: "https://www.arthovista.com",
-  },
-  breadcrumb: {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Government Schemes",
-        item: "https://www.arthovista.com/government-schemes",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "PMEGP Scheme",
-        item: CANONICAL_URL,
-      },
-    ],
-  },
-};
+const pageSchema = createSchemeWebPageSchema(SEO_PAGE);
 
 function isValidIndianMobile(value) {
   const compactNumber = value.trim().replace(/[\s()-]/g, "");
@@ -370,13 +357,18 @@ export default function PmegpDetails() {
   useDocumentMetadata(PAGE_TITLE, PAGE_DESCRIPTION, {
     canonical: CANONICAL_URL,
     image: SEO_PAGE.image,
-    imageAlt: "PMEGP scheme",
+    imageAlt: SEO_PAGE.imageAlt,
     heroImage: SEO_PAGE.heroImage,
-    robots: "index, follow, max-image-preview:large",
   });
 
   const heroTilt = useCardTilt();
   const submitLockRef = useRef(false);
+  const { trackFieldInteraction, trackFormSubmit, resetFormTracking } =
+    useFormTracking({
+      formId: "pmegp_enquiry_form",
+      formName: "pmegp_scheme_enquiry",
+      serviceName: "PMEGP Scheme Enquiry",
+    });
   const [openFaq, setOpenFaq] = useState(-1);
   const [isEnquiryVisible, setIsEnquiryVisible] = useState(false);
   const [formData, setFormData] = useState({
@@ -406,6 +398,7 @@ export default function PmegpDetails() {
 
   const updateField = (field) => (event) => {
     const value = event.target.value;
+    trackFieldInteraction(field, value);
     setFormData((current) => ({ ...current, [field]: value }));
     setErrors((current) =>
       current[field] ? { ...current, [field]: getFieldError(field, value) } : current
@@ -472,6 +465,8 @@ export default function PmegpDetails() {
 
       setStatus("success");
       setFeedback(data.message || "Your enquiry was received.");
+      trackFormSubmit();
+      resetFormTracking();
       setFormData({
         phone: "",
         name: "",
@@ -501,15 +496,24 @@ export default function PmegpDetails() {
         {JSON.stringify(createPageStructuredData(pageSchema, pmegpFaqs))}
       </script>
 
-      <section
-        className="relative isolate overflow-hidden border-b border-slate-200 bg-slate-50 px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
-        style={{
-          backgroundImage:
-            "linear-gradient(120deg, rgba(44, 42, 42, 0.68), rgba(35, 35, 38, 0.68), rgba(55, 55, 58, 0.25)), url('/pmegp_bg.webp')",
-          backgroundPosition: "center",
-          backgroundSize: "cover",
-        }}
-      >
+      <section className="relative isolate overflow-hidden border-b border-slate-200 bg-slate-900 px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20">
+        <img
+          src="/pmegp_bg.webp"
+          alt={SEO_PAGE.imageAlt}
+          width={1600}
+          height={900}
+          fetchPriority="high"
+          decoding="sync"
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
+        />
+        <div
+          className="absolute inset-0 -z-10"
+          style={{
+            background:
+              "linear-gradient(120deg, rgba(44, 42, 42, 0.72), rgba(35, 35, 38, 0.68), rgba(55, 55, 58, 0.35))",
+          }}
+          aria-hidden="true"
+        />
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <div className="absolute -right-28 -top-28 h-96 w-96 rounded-full bg-green-200/20 blur-3xl" />
           <div className="absolute -bottom-40 left-1/4 h-80 w-80 rounded-full bg-green-100/20 blur-3xl" />
@@ -531,7 +535,7 @@ export default function PmegpDetails() {
               </span>
               <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.4rem,6vw,4.5rem)] font-black leading-[1.06] tracking-tight text-white">
                 Start Your Business with{" "}
-                <span className="text-orange-500">PMEGP Support</span>
+                <span className="text-orange-500">PMEGP Scheme Support</span>
               </h1>
               <p className="mt-5 max-w-xl text-sm leading-7 text-white/80 sm:text-base sm:leading-8">
                 PMEGP supports eligible entrepreneurs in establishing new
@@ -651,6 +655,8 @@ export default function PmegpDetails() {
       </section>
 
       <PmegpTimeline />
+
+      <SchemeGuideSection guide={schemeSeoGuides.pmegp} />
 
       <section id="enquiry" className="scroll-mt-24 px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
@@ -918,24 +924,26 @@ export default function PmegpDetails() {
                     isOpen ? "ring-2 ring-green-500" : ""
                   }`}
                 >
-                  <button
-                    type="button"
-                    className="flex w-full cursor-pointer items-center justify-between gap-3 p-5 text-left"
-                    aria-expanded={isOpen}
-                    aria-controls={answerId}
-                    onClick={() => setOpenFaq(isOpen ? -1 : index)}
-                  >
-                    <span className="text-sm font-bold text-slate-900 sm:text-base">
-                      {faq.q}
-                    </span>
-                    <ChevronDown
-                      size={18}
-                      className={`shrink-0 text-navy-mid transition-transform duration-300 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
+                  <h3>
+                    <button
+                      type="button"
+                      className="flex w-full cursor-pointer items-center justify-between gap-3 p-5 text-left"
+                      aria-expanded={isOpen}
+                      aria-controls={answerId}
+                      onClick={() => setOpenFaq(isOpen ? -1 : index)}
+                    >
+                      <span className="text-sm font-bold text-slate-900 sm:text-base">
+                        {faq.q}
+                      </span>
+                      <ChevronDown
+                        size={18}
+                        className={`shrink-0 text-navy-mid transition-transform duration-300 ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </h3>
                   <div
                     id={answerId}
                     aria-hidden={!isOpen}
