@@ -8,6 +8,7 @@ import {
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import { useConsultation } from "../context/ConsultationContext";
+import useFormTracking from "../hooks/useFormTracking";
 import axisLogo from "../assets/banks/Axis.png";
 import iciciLogo from "../assets/banks/ICICI.png";
 import hdfcLogo from "../assets/banks/HDFC.png";
@@ -246,11 +247,19 @@ export default function Loans() {
   const [formMsg, setFormMsg] = useState("");
 
   const { openConsultationModal } = useConsultation();
+  const { trackFieldInteraction, trackFormSubmit, resetFormTracking } =
+    useFormTracking({
+      formId: `loan_modal_${selectedLoan?.id || "general"}`,
+      formName: "loan_application_form",
+      serviceName: selectedLoan ? `${selectedLoan.title} Leads` : "Business & MSME Loan Leads",
+      isActive: Boolean(selectedLoan),
+    });
 
   const handleApplyClick = (loan) => {
     setSelectedLoan(loan);
     setFormStatus("idle");
     setFormMsg("");
+    resetFormTracking();
   };
 
   const handleLoanFormSubmit = async (e) => {
@@ -293,6 +302,7 @@ export default function Loans() {
       if (res.ok) {
         setFormStatus("success");
         setFormMsg(`Your application for ${selectedLoan?.title} has been received! Our specialized loan desk will verify your profile and contact you within 24 hours.`);
+        trackFormSubmit(selectedLoan ? `${selectedLoan.title} Leads` : "Business & MSME Loan Leads");
       } else {
         setFormStatus("error");
         setFormMsg("Submission error. Please call +91 93190 13789 directly.");
@@ -725,6 +735,7 @@ export default function Loans() {
                         onClick={() => {
                           setFormStatus("idle");
                           setFormMsg("");
+                          resetFormTracking();
                         }}
                         className="mt-2 text-sm text-[#16835D] underline font-semibold cursor-pointer"
                       >
@@ -732,7 +743,17 @@ export default function Loans() {
                       </button>
                     </div>
                   ) : (
-                    <form onSubmit={handleLoanFormSubmit} className="space-y-4">
+                    <form
+                      onSubmit={handleLoanFormSubmit}
+                      onChange={(e) => {
+                        const target = e.target;
+                        trackFieldInteraction(
+                          target.name || target.placeholder || target.tagName.toLowerCase(),
+                          target.value
+                        );
+                      }}
+                      className="space-y-4"
+                    >
                       {formStatus === "error" && (
                         <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
                           <AlertCircle size={15} className="shrink-0" />

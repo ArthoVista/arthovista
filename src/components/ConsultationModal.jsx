@@ -11,6 +11,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useConsultation } from "../context/ConsultationContext";
+import useFormTracking from "../hooks/useFormTracking";
 
 export default function ConsultationModal() {
   const { isOpen, presetService, closeConsultationModal } =
@@ -25,6 +26,13 @@ export default function ConsultationModal() {
 
   const [status, setStatus] = useState("idle");
   const [errMsg, setErrMsg] = useState("");
+  const { trackFieldInteraction, trackFormSubmit, resetFormTracking } =
+    useFormTracking({
+      formId: "global_consultation_modal",
+      formName: "consultation_modal_form",
+      serviceName: form.service || presetService || "General Consultation",
+      isActive: isOpen,
+    });
 
   useEffect(() => {
     if (isOpen) {
@@ -37,6 +45,7 @@ export default function ConsultationModal() {
 
       setStatus("idle");
       setErrMsg("");
+      resetFormTracking();
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
@@ -45,7 +54,7 @@ export default function ConsultationModal() {
     return () => {
       document.body.style.overflow = "";
     };
-  }, [isOpen, presetService]);
+  }, [isOpen, presetService, resetFormTracking]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -82,6 +91,7 @@ export default function ConsultationModal() {
 
       if (data.success) {
         setStatus("success");
+        trackFormSubmit(form.service || presetService || "General Consultation");
       } else {
         setErrMsg(
           data.message || "Unable to send request. Please try again."
@@ -169,7 +179,17 @@ export default function ConsultationModal() {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form
+              onSubmit={handleSubmit}
+              onChange={(e) => {
+                const target = e.target;
+                trackFieldInteraction(
+                  target.name || target.placeholder || target.tagName.toLowerCase(),
+                  target.value
+                );
+              }}
+              className="space-y-4"
+            >
 
               <div>
                 <label className={labelClass}>

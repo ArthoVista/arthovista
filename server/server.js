@@ -255,8 +255,9 @@ async function seedBlogsAndNewsletters() {
 
 mongoose.connection.on('connected', () => {
   seedAdmin();
-  scheduleHolidayCheck();
-  recalculateExistingAttendanceWorkHours();
+  // HRMS attendance startup tasks disabled after migration to Task Tracker & Sales CRM:
+  // scheduleHolidayCheck();
+  // recalculateExistingAttendanceWorkHours();
   seedBlogsAndNewsletters();
   require('./utils/seedEligibility').seedEligibilityData();
 });
@@ -272,6 +273,7 @@ const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:3000',
   'http://localhost:5000',
+  'http://localhost:5001',
   'https://arthovista.com',
   'https://www.arthovista.com'
 ];
@@ -304,14 +306,15 @@ app.use('/uploads', express.static(uploadsDir));
 
 // Routes
 app.use('/api/auth', require('./routes/auth'));
-app.use('/api/departments', require('./routes/departments'));
-app.use('/api/employees', require('./routes/employees'));
-app.use('/api/attendance', require('./routes/attendance'));
-app.use('/api/dashboard', require('./routes/dashboard'));
-app.use('/api/leaves', require('./routes/leaves'));
-app.use('/api/holidays', require('./routes/holidays'));
-app.use('/api/events', require('./routes/events'));
-app.use('/api/announcements', require('./routes/announcements'));
+// HRMS / Attendance backend routes commented out (migrated to Task Tracker & Sales CRM):
+// app.use('/api/departments', require('./routes/departments'));
+// app.use('/api/employees', require('./routes/employees'));
+// app.use('/api/attendance', require('./routes/attendance'));
+// app.use('/api/dashboard', require('./routes/dashboard'));
+// app.use('/api/leaves', require('./routes/leaves'));
+// app.use('/api/holidays', require('./routes/holidays'));
+// app.use('/api/events', require('./routes/events'));
+// app.use('/api/announcements', require('./routes/announcements'));
 app.use('/api/blogs', require('./routes/blogs'));
 app.use('/api/newsletters', require('./routes/newsletters'));
 app.use('/api/careers', require('./routes/careers'));
@@ -327,7 +330,7 @@ app.get('/', (req, res) => {
 app.use(errorHandler);
 
 if (require.main === module) {
-  const PORT = process.env.PORT || 5000;
+  const PORT = process.env.PORT || 5001;
   app.listen(PORT, () => {
     console.log(`Attendance Server running on port ${PORT}`);
   });

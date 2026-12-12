@@ -566,6 +566,25 @@ export default function BlogPost() {
                   <Sparkles size={14} className="text-amber-300" />
                   <span>Book a Consultation</span>
                 </button>
+                {(() => {
+                  const blogToScheme = {
+                    "pmegp-loan-scheme": { to: "/government-schemes/pmegp", label: "Explore PMEGP Scheme Page" },
+                    "cgtmse-loan-scheme": { to: "/government-schemes/cgtmse", label: "Explore CGTMSE Scheme Page" },
+                    "pmfme-scheme-2026": { to: "/government-schemes/pm-fme", label: "Explore PM-FME Scheme Page" },
+                    "stand-up-india-scheme-2026": { to: "/government-schemes/stand-up", label: "Explore Stand-Up India Page" },
+                    "startup-india-registration-benefits": { to: "/government-schemes/startup-india", label: "Explore Startup India (SISFS)" },
+                  };
+                  const matched = blogToScheme[post.slug];
+                  return (
+                    <Link
+                      to={matched ? matched.to : "/government-schemes"}
+                      className="mt-3 inline-flex items-center justify-center gap-1 text-xs font-bold text-teal-700 hover:text-orange-600 transition-colors"
+                    >
+                      <span>{matched ? matched.label : "Explore Government Schemes"}</span>
+                      <ArrowRight size={12} />
+                    </Link>
+                  );
+                })()}
               </div>
 
             </div>

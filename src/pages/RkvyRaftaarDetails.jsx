@@ -17,10 +17,16 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
-import { createPageStructuredData, publicSeoPages } from "../data/publicSeoPages";
+import useFormTracking from "../hooks/useFormTracking";
+import {
+  createPageStructuredData,
+  createSchemeWebPageSchema,
+  publicSeoPages,
+} from "../data/publicSeoPages";
+import SchemeGuideSection from "../components/SchemeGuideSection";
+import { schemeSeoGuides } from "../data/schemeSeoGuides";
 
 const SEO_PAGE = publicSeoPages.rkvyRaftaar;
-const OFFICIAL_PROGRAMME_URL = "https://agristartup.gov.in/rkvyBrief.aspx";
 const API_URL = "/api/contact";
 const inputClassName =
   "w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 shadow-sm transition focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/15";
@@ -202,34 +208,7 @@ const faqs = [
   },
 ];
 
-const pageSchema = {
-  "@type": "WebPage",
-  name: SEO_PAGE.title,
-  description: SEO_PAGE.description,
-  url: SEO_PAGE.canonical,
-  isPartOf: {
-    "@type": "WebSite",
-    name: "ArthoVista",
-    url: "https://www.arthovista.com",
-  },
-  breadcrumb: {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Government Schemes",
-        item: publicSeoPages.schemes.canonical,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "RKVY-RAFTAAR",
-        item: SEO_PAGE.canonical,
-      },
-    ],
-  },
-};
+const pageSchema = createSchemeWebPageSchema(SEO_PAGE);
 
 function SectionHeading({ eyebrow, title, description, light = false }) {
   return (
@@ -276,11 +255,17 @@ export default function RkvyRaftaarDetails() {
   const [status, setStatus] = useState("idle");
   const [feedback, setFeedback] = useState("");
   const submitLockRef = useRef(false);
+  const { trackFieldInteraction, trackFormSubmit, resetFormTracking } =
+    useFormTracking({
+      formId: "rkvy_raftaar_enquiry_form",
+      formName: "rkvy_raftaar_scheme_enquiry",
+      serviceName: "RKVY-RAFTAAR Agri Startup Grant Enquiry",
+    });
 
   useDocumentMetadata(SEO_PAGE.title, SEO_PAGE.description, {
     canonical: SEO_PAGE.canonical,
     image: SEO_PAGE.image,
-    imageAlt: "RKVY-RAFTAAR agriculture innovation and startup support",
+    imageAlt: SEO_PAGE.imageAlt,
     heroImage: SEO_PAGE.heroImage,
   });
 
@@ -316,6 +301,7 @@ export default function RkvyRaftaarDetails() {
 
   const updateField = (field) => (event) => {
     const value = event.target.value;
+    trackFieldInteraction(field, value);
     setFormData((current) => ({ ...current, [field]: value }));
     if (field === "name" || field === "phone" || field === "email") {
       setErrors((current) =>
@@ -387,6 +373,8 @@ export default function RkvyRaftaarDetails() {
 
       setStatus("success");
       setFeedback(data.message || "Your enquiry was received.");
+      trackFormSubmit();
+      resetFormTracking();
       setFormData({
         name: "",
         phone: "",
@@ -416,13 +404,24 @@ export default function RkvyRaftaarDetails() {
         {JSON.stringify(createPageStructuredData(pageSchema, faqs))}
       </script>
 
-      <section className="relative isolate overflow-hidden px-6 py-10 text-white sm:py-16 lg:py-20"
-        style={{
-          backgroundImage:
-            "linear-gradient(120deg, rgba(10, 10, 10, 0.65), rgba(35, 35, 38, 0.45), rgba(25, 25, 28, 0.25)), url('/rkvy_bg.webp')",
-          backgroundPosition: "center",
-          backgroundSize: "cover",
-        }}>
+      <section className="relative isolate overflow-hidden bg-slate-900 px-6 py-10 text-white sm:py-16 lg:py-20">
+        <img
+          src="/rkvy_bg.webp"
+          alt={SEO_PAGE.imageAlt}
+          width={1600}
+          height={900}
+          fetchPriority="high"
+          decoding="sync"
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
+        />
+        <div
+          className="absolute inset-0 -z-10"
+          style={{
+            background:
+              "linear-gradient(120deg, rgba(10, 10, 10, 0.72), rgba(35, 35, 38, 0.55), rgba(25, 25, 28, 0.35))",
+          }}
+          aria-hidden="true"
+        />
         <div
           className="pointer-events-none absolute -right-32 -top-40 h-[34rem] w-[34rem] rounded-full border border-lime-200/10"
           aria-hidden="true"
@@ -446,9 +445,9 @@ export default function RkvyRaftaarDetails() {
                 <Leaf size={15} aria-hidden="true" />
                 RKVY-RAFTAAR · Agri-Entrepreneurship
               </span>
-              <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.4rem,5.4vw,4.35rem)] font-black leading-[1.04] tracking-tight text-white">
-                Take your agri-innovation{" "}
-                <span className="highlight">from idea to impact</span>
+              <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.25rem,5vw,4rem)] font-black leading-[1.04] tracking-tight text-white">
+                RKVY-RAFTAAR Scheme: Agri-Innovation{" "}
+                <span className="highlight">From Idea to Impact</span>
               </h1>
               <p className="mt-5 max-w-2xl text-sm leading-7 text-white/75 sm:text-base sm:leading-8">
                 Explore RKVY-RAFTAAR support for innovative agriculture and
@@ -551,7 +550,7 @@ export default function RkvyRaftaarDetails() {
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             eyebrow="Programme support"
-            title={<>A funding path for different <span class='highlight'>startup stages</span></>}
+            title={<>A funding path for different <span className="highlight">startup stages</span></>}
             description="The programme offers separate assistance tracks. The maximum ₹25 lakh amount applies to selected seed-stage startups."
           />
           <div className="grid gap-4 md:grid-cols-3">
@@ -683,6 +682,8 @@ export default function RkvyRaftaarDetails() {
         </div>
       </section>
 
+      <SchemeGuideSection guide={schemeSeoGuides.rkvyRaftaar} />
+
       <section className="bg-[#F5F3EB] px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <div className="mb-10 text-center">
@@ -709,23 +710,26 @@ export default function RkvyRaftaarDetails() {
                       : "border-slate-200"
                     }`}
                 >
-                  <button
-                    type="button"
-                    className="flex w-full items-center justify-between gap-4 p-5 text-left"
-                    aria-expanded={isOpen}
-                    aria-controls={answerId}
-                    onClick={() => setOpenFaq(isOpen ? -1 : index)}
-                  >
-                    <span className="text-sm font-bold text-slate-900 sm:text-base">
-                      {question}
-                    </span>
-                    <ChevronDown
-                      size={18}
-                      className={`shrink-0 text-emerald-700 transition-transform ${isOpen ? "rotate-180" : ""
+                  <h3>
+                    <button
+                      type="button"
+                      className="flex w-full items-center justify-between gap-4 p-5 text-left"
+                      aria-expanded={isOpen}
+                      aria-controls={answerId}
+                      onClick={() => setOpenFaq(isOpen ? -1 : index)}
+                    >
+                      <span className="text-sm font-bold text-slate-900 sm:text-base">
+                        {question}
+                      </span>
+                      <ChevronDown
+                        size={18}
+                        className={`shrink-0 text-emerald-700 transition-transform ${
+                          isOpen ? "rotate-180" : ""
                         }`}
-                      aria-hidden="true"
-                    />
-                  </button>
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </h3>
                   <div
                     id={answerId}
                     aria-hidden={!isOpen}

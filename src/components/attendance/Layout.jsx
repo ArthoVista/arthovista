@@ -46,25 +46,26 @@ const Layout = ({ children }) => {
     navigate('/login');
   };
 
-  // Sidebar navigation configuration based on role
+  // Sidebar navigation configuration based on role (HRMS Attendance items migrated to Task Tracker & CRM)
   const navigation = (user?.role === 'Admin' || user?.role === 'Manager') ? [
-    { name: 'Admin Dashboard', href: '/admin', icon: LayoutDashboard },
-    { name: 'Employees', href: '/admin/employees', icon: Users },
-    { name: 'Leaves Board', href: '/admin/leaves', icon: Briefcase },
-    { name: 'Holidays & Events', href: '/admin/holidays', icon: Calendar },
-    { name: 'Broadcasts', href: '/admin/announcements', icon: Megaphone },
+    // { name: 'Admin Dashboard', href: '/admin', icon: LayoutDashboard },
+    // { name: 'Employees', href: '/admin/employees', icon: Users },
+    // { name: 'Leaves Board', href: '/admin/leaves', icon: Briefcase },
+    // { name: 'Holidays & Events', href: '/admin/holidays', icon: Calendar },
+    // { name: 'Broadcasts', href: '/admin/announcements', icon: Megaphone },
     { name: 'Blog Studio', href: '/admin/blogs', icon: BookOpen },
     { name: 'Gazette Studio', href: '/admin/newsletters', icon: Mail },
     { name: 'Eligibility Checker', href: '/admin/eligibility', icon: CheckCircle2 },
-    { name: 'Reports & Logs', href: '/admin/reports', icon: FileText },
+    // { name: 'Reports & Logs', href: '/admin/reports', icon: FileText },
     { name: 'My Profile', href: '/admin/profile', icon: User },
   ] : [
-    { name: 'Dashboard', href: '/employee', icon: LayoutDashboard },
-    { name: 'Mark Attendance', href: '/employee/attendance', icon: UserCheck },
-    { name: 'My Leaves', href: '/employee/leaves', icon: Briefcase },
-    { name: 'Holidays & Events', href: '/employee/holidays', icon: Calendar },
-    { name: 'Announcements', href: '/employee/announcements', icon: Megaphone },
-    { name: 'My Profile', href: '/employee/profile', icon: User },
+    // Employee HRMS routes migrated to Task Tracker & Sales CRM:
+    // { name: 'Dashboard', href: '/employee', icon: LayoutDashboard },
+    // { name: 'Mark Attendance', href: '/employee/attendance', icon: UserCheck },
+    // { name: 'My Leaves', href: '/employee/leaves', icon: Briefcase },
+    // { name: 'Holidays & Events', href: '/employee/holidays', icon: Calendar },
+    // { name: 'Announcements', href: '/employee/announcements', icon: Megaphone },
+    // { name: 'My Profile', href: '/employee/profile', icon: User },
   ];
 
   return (
@@ -130,7 +131,7 @@ const Layout = ({ children }) => {
           </Link>
 
           <Link
-            to={user?.role === 'Admin' || user?.role === 'Manager' ? '/admin/profile' : '/employee/profile'}
+            to="/admin/profile"
             className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-white dark:hover:bg-slate-800 transition-all group border border-slate-200/60 dark:border-slate-800 bg-white/80 dark:bg-slate-950/40 shadow-2xs"
             title="View Profile Console"
           >

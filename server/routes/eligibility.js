@@ -14,6 +14,7 @@ const GeneratedReport = require('../models/GeneratedReport');
 const { evaluateAllSchemes } = require('../utils/eligibilityEngine');
 const { generateEligibilityReportPDF } = require('../utils/pdfReportGenerator');
 const { SEED_SCHEMES } = require('../utils/seedEligibility');
+const { syncEligibilityLeadToCrm } = require('../services/crmSyncService');
 
 const memoryStore = {
   assessments: new Map(),
@@ -80,6 +81,96 @@ function generateId(prefix) {
   const yr = new Date().getFullYear();
   return `${prefix}-${yr}-${rand}`;
 }
+
+// ── Twilio Line Status Check (Lookup v2) ──
+let twilioClient = null;
+if (process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN) {
+  try {
+    twilioClient = require('twilio')(process.env.TWILIO_ACCOUNT_SID, process.env.TWILIO_AUTH_TOKEN);
+    console.log('✅  Twilio Lookup client initialized for mobile verification.');
+  } catch (err) {
+    console.warn('⚠️  Twilio SDK failed to initialize:', err.message);
+  }
+} else {
+  console.warn('⚠️  TWILIO_ACCOUNT_SID / TWILIO_AUTH_TOKEN not set — mobile verification disabled.');
+}
+
+// POST /api/eligibility/verify-mobile
+// Verifies an Indian mobile number is reachable via Twilio Lookup v2 line_status field
+const verifyMobileLimiter = rateLimit({
+  windowMs: 10 * 60 * 1000, // 10 min
+  max: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, message: 'Too many verification attempts. Please try again in a few minutes.' },
+});
+
+router.post('/verify-mobile', verifyMobileLimiter, async (req, res) => {
+  try {
+    const { mobileNumber } = req.body || {};
+
+    // Normalize to +91XXXXXXXXXX
+    const normalized = normalizeIndianMobile(mobileNumber);
+    if (!normalized) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid mobile number format. Please enter a valid 10-digit Indian mobile number.',
+      });
+    }
+
+    // Check if Twilio is available
+    if (!twilioClient) {
+      // Graceful degradation — allow any normalized number if Twilio not configured
+      return res.json({
+        success: true,
+        verified: true,
+        reachable: true,
+        message: 'Mobile verification is currently unavailable. Number accepted.',
+        mobileNumber: normalized,
+      });
+    }
+
+    // Call Twilio Lookup v2 with line_status field
+    const lookup = await twilioClient.lookups.v2
+      .phoneNumbers(normalized)
+      .fetch({ fields: 'line_status' });
+
+    const lineStatus = lookup.lineStatus?.status;
+
+    // Accept only 'reachable'. Reject: 'unreachable', 'disconnected', 'unknown', null
+    const isReachable = lineStatus === 'reachable';
+
+    if (!isReachable) {
+      return res.status(400).json({
+        success: false,
+        reachable: false,
+        lineStatus,
+        message: `This number is not currently reachable (status: ${lineStatus || 'unknown'}). Please use an active Indian mobile number.`,
+        mobileNumber: normalized,
+      });
+    }
+
+    return res.json({
+      success: true,
+      reachable: true,
+      lineStatus,
+      mobileNumber: normalized,
+    });
+  } catch (err) {
+    console.error('Twilio Lookup error:', err.message);
+    // Degrade gracefully on Twilio errors — don't block the user
+    const normalized = normalizeIndianMobile(req.body?.mobileNumber);
+    if (normalized) {
+      return res.json({
+        success: true,
+        reachable: null,
+        message: 'Verification service temporarily unavailable. Number accepted.',
+        mobileNumber: normalized,
+      });
+    }
+    return res.status(500).json({ success: false, message: 'Unable to verify mobile number. Please try again.' });
+  }
+});
 
 // GET /api/eligibility/categories
 router.get('/categories', async (req, res) => {
@@ -359,6 +450,14 @@ router.post('/lead-submit', leadLimiter, async (req, res) => {
       };
       memoryStore.reports.set(reportId, memReport);
 
+      syncEligibilityLeadToCrm({
+        lead: memLead,
+        assessment: memAssessment,
+        report: memReport,
+        results: memAssessment.results || [],
+        eventType: 'lead_submitted',
+      });
+
       return res.status(200).json({
         success: true,
         reportId,
@@ -438,6 +537,18 @@ router.post('/lead-submit', leadLimiter, async (req, res) => {
       });
     }
 
+    const assessmentResults = await AssessmentResult.find({ assessmentId: assessment._id })
+      .sort({ matchScore: -1 })
+      .lean();
+
+    syncEligibilityLeadToCrm({
+      lead,
+      assessment,
+      report,
+      results: assessmentResults,
+      eventType: 'lead_submitted',
+    });
+
     res.status(200).json({
       success: true,
       reportId: report.reportId,
@@ -473,10 +584,28 @@ router.post('/consultation-request', leadLimiter, async (req, res) => {
     await assessment.save();
 
     if (assessment.leadId) {
-      await Lead.findByIdAndUpdate(assessment.leadId, {
-        consultationRequested: true,
-        consultationRequestedAt: new Date(),
-      });
+      const [updatedLead, report, assessmentResults] = await Promise.all([
+        Lead.findByIdAndUpdate(
+          assessment.leadId,
+          {
+            consultationRequested: true,
+            consultationRequestedAt: new Date(),
+          },
+          { new: true }
+        ).lean(),
+        GeneratedReport.findOne({ assessmentId: assessment._id }).lean(),
+        AssessmentResult.find({ assessmentId: assessment._id }).sort({ matchScore: -1 }).lean(),
+      ]);
+
+      if (updatedLead) {
+        syncEligibilityLeadToCrm({
+          lead: updatedLead,
+          assessment,
+          report,
+          results: assessmentResults,
+          eventType: 'consultation_requested',
+        });
+      }
     }
 
     res.json({ success: true, message: 'Consultation request recorded. Our funding advisor will connect with you shortly.' });

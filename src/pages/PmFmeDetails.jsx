@@ -14,7 +14,14 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
-import { createPageStructuredData, publicSeoPages } from "../data/publicSeoPages";
+import useFormTracking from "../hooks/useFormTracking";
+import {
+  createPageStructuredData,
+  createSchemeWebPageSchema,
+  publicSeoPages,
+} from "../data/publicSeoPages";
+import SchemeGuideSection from "../components/SchemeGuideSection";
+import { schemeSeoGuides } from "../data/schemeSeoGuides";
 
 const API_URL = "/api/contact";
 const SEO_PAGE = publicSeoPages.pmFme;
@@ -62,27 +69,32 @@ const faqs = [
   {
     question: "What is the PM-FME Scheme?",
     answer:
-      "PM-FME is a government scheme designed to support the formalisation and growth of micro food-processing enterprises.",
+      "The Pradhan Mantri Formalisation of Micro Food Processing Enterprises (PM-FME) Scheme is a centrally sponsored MoFPI programme designed to support the formalisation, technology upgradation, and growth of micro food processing businesses.",
   },
   {
-    question: "What is the maximum subsidy available?",
+    question: "What is the maximum subsidy available under PM-FME?",
     answer:
-      "Eligible individual units may receive a credit-linked capital subsidy of 35% of eligible project costs, up to ₹10 lakh, subject to applicable conditions.",
+      "Eligible individual micro food processing units may receive a credit-linked capital subsidy of 35% of eligible project costs up to ₹10 lakh per unit, with a minimum 10% beneficiary contribution and bank term loan linkage.",
   },
   {
-    question: "Who can enquire about the scheme?",
+    question: "What is ODOP and SHG seed capital under PM-FME?",
     answer:
-      "Individuals and eligible food-processing businesses, as well as qualifying groups and organisations, can enquire to understand the assistance that may apply.",
+      "PM-FME follows the One District One Product (ODOP) approach to prioritize district-specific food value chains, though non-ODOP micro units are also eligible. In addition, eligible Self Help Group (SHG) members engaged in food processing may receive ₹40,000 seed capital per member (up to ₹4 lakh per SHG) via SHG Federations.",
   },
   {
-    question: "What documents are required?",
+    question: "Who can apply for the PM-FME scheme?",
     answer:
-      "Documents depend on the applicant and project. ArthoVista's team can guide you regarding relevant documents during consultation.",
+      "Individual micro food processing entrepreneurs, proprietorships, partnerships, Farmer Producer Organizations (FPOs), Self Help Groups (SHGs), and Producer Cooperatives in eligible food sectors can apply.",
   },
   {
-    question: "Does ArthoVista help with the process?",
+    question: "What documents are required for PM-FME?",
     answer:
-      "Yes. ArthoVista provides consultation and assistance to help clients understand the scheme, eligibility conditions, documentation, and applicable next steps.",
+      "Key documents include a Detailed Project Report (DPR), Udyam Registration, FSSAI registration/licence, supplier machinery quotations, Aadhaar/PAN, bank statements, and premises ownership or lease proof.",
+  },
+  {
+    question: "Does ArthoVista help with the PM-FME process?",
+    answer:
+      "Yes. ArthoVista provides consultation and documentation assistance to help clients understand eligibility, ODOP alignment, FSSAI/Udyam compliance, DPR preparation, and next steps—without guaranteeing government or bank approval.",
   },
 ];
 
@@ -220,47 +232,24 @@ function useCardTilt() {
   };
 }
 
-const pageSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  name: PAGE_TITLE,
-  description: PAGE_DESCRIPTION,
-  url: CANONICAL_URL,
-  isPartOf: {
-    "@type": "WebSite",
-    name: "ArthoVista",
-    url: "https://www.arthovista.com",
-  },
-  breadcrumb: {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Government Schemes",
-        item: "https://www.arthovista.com/government-schemes",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "PM-FME Scheme",
-        item: CANONICAL_URL,
-      },
-    ],
-  },
-};
+const pageSchema = createSchemeWebPageSchema(SEO_PAGE);
 
 export default function PmFmeDetails() {
   useDocumentMetadata(PAGE_TITLE, PAGE_DESCRIPTION, {
     canonical: CANONICAL_URL,
     image: SEO_PAGE.image,
-    imageAlt: "PMFME food processing scheme",
+    imageAlt: SEO_PAGE.imageAlt,
     heroImage: SEO_PAGE.heroImage,
-    robots: "index, follow, max-image-preview:large",
   });
 
   const cardTilt = useCardTilt();
   const submitLockRef = useRef(false);
+  const { trackFieldInteraction, trackFormSubmit, resetFormTracking } =
+    useFormTracking({
+      formId: "pm_fme_enquiry_form",
+      formName: "pm_fme_scheme_enquiry",
+      serviceName: "PM-FME",
+    });
   const [openFaq, setOpenFaq] = useState(-1);
   const [formData, setFormData] = useState({
     name: "",
@@ -294,6 +283,7 @@ export default function PmFmeDetails() {
 
   const updateField = (field) => (event) => {
     const value = event.target.value;
+    trackFieldInteraction(field, value);
     setFormData((current) => ({ ...current, [field]: value }));
     setErrors((current) => ({
       ...current,
@@ -360,6 +350,8 @@ export default function PmFmeDetails() {
 
       setStatus("success");
       setFeedback(data.message || "Your enquiry was received.");
+      trackFormSubmit();
+      resetFormTracking();
       setFormData({
         name: "",
         phone: "",
@@ -393,15 +385,24 @@ export default function PmFmeDetails() {
         {JSON.stringify(createPageStructuredData(pageSchema, faqs))}
       </script>
 
-      <section
-        className="relative isolate overflow-hidden border-b border-[#060b18]/20 bg-[#060b18] bg-cover bg-center px-6 pb-14 pt-6 text-white sm:pb-16 sm:pt-8 lg:pb-20 lg:pt-10"
-        style={{
-          backgroundImage:
-            "linear-gradient(120deg, rgba(10, 10, 10, 0.65), rgba(35, 35, 38, 0.45), rgba(55, 55, 58, 0.25)), url('/pm-fme_bg.webp')",
-          backgroundPosition: "center",
-          backgroundSize: "cover",
-        }}
-      >
+      <section className="relative isolate overflow-hidden border-b border-[#060b18]/20 bg-[#060b18] px-6 pb-14 pt-6 text-white sm:pb-16 sm:pt-8 lg:pb-20 lg:pt-10">
+        <img
+          src="/pm-fme_bg.webp"
+          alt={SEO_PAGE.imageAlt}
+          width={1600}
+          height={900}
+          fetchPriority="high"
+          decoding="sync"
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
+        />
+        <div
+          className="absolute inset-0 -z-10"
+          style={{
+            background:
+              "linear-gradient(120deg, rgba(10, 10, 10, 0.72), rgba(35, 35, 38, 0.55), rgba(55, 55, 58, 0.35))",
+          }}
+          aria-hidden="true"
+        />
         
         <div className="relative mx-auto max-w-6xl">
           <Link
@@ -420,12 +421,12 @@ export default function PmFmeDetails() {
                 <span className="text-[#ea580c]">|</span>
                 Food processing
               </span>
-              <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.4rem,5vw,4.25rem)] font-black leading-[1.06] tracking-tight text-white">
+              <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.3rem,4.8vw,4rem)] font-black leading-[1.06] tracking-tight text-white">
                 Grow Your{" "}
                 <span className="text-orange-500">
                   Food Processing Business
                 </span>{" "}
-                with PM-FME
+                with PM-FME Scheme
               </h1>
               <p className="mt-5 max-w-xl text-sm leading-7 text-white sm:text-base sm:leading-8">
                 Discover financial assistance opportunities for eligible micro
@@ -605,6 +606,8 @@ export default function PmFmeDetails() {
         </div>
       </section>
 
+      <SchemeGuideSection guide={schemeSeoGuides.pmFme} />
+
       <section className="bg-[#F5F3EB] px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <SectionHeading
@@ -625,24 +628,26 @@ export default function PmFmeDetails() {
                       : "border-[#e2e8f0]"
                   }`}
                 >
-                  <button
-                    type="button"
-                    className="flex w-full items-center justify-between gap-4 p-5 text-left"
-                    aria-expanded={isOpen}
-                    aria-controls={answerId}
-                    onClick={() => setOpenFaq(isOpen ? -1 : index)}
-                  >
-                    <span className="text-sm font-bold text-[#1e293b] sm:text-base">
-                      {question}
-                    </span>
-                    <ChevronDown
-                      size={19}
-                      className={`shrink-0 text-[#060b18] transition-transform ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
+                  <h3>
+                    <button
+                      type="button"
+                      className="flex w-full items-center justify-between gap-4 p-5 text-left"
+                      aria-expanded={isOpen}
+                      aria-controls={answerId}
+                      onClick={() => setOpenFaq(isOpen ? -1 : index)}
+                    >
+                      <span className="text-sm font-bold text-[#1e293b] sm:text-base">
+                        {question}
+                      </span>
+                      <ChevronDown
+                        size={19}
+                        className={`shrink-0 text-[#060b18] transition-transform ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </h3>
                   {isOpen && (
                     <div id={answerId} className="px-5 pb-5">
                       <p className="border-t border-[#e2e8f0] pt-4 text-sm leading-6 text-[#64748b]">

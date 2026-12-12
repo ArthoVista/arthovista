@@ -17,7 +17,14 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
-import { createPageStructuredData, publicSeoPages } from "../data/publicSeoPages";
+import useFormTracking from "../hooks/useFormTracking";
+import {
+  createPageStructuredData,
+  createSchemeWebPageSchema,
+  publicSeoPages,
+} from "../data/publicSeoPages";
+import SchemeGuideSection from "../components/SchemeGuideSection";
+import { schemeSeoGuides } from "../data/schemeSeoGuides";
 
 const API_URL = "/api/contact";
 const SEO_PAGE = publicSeoPages.mudra;
@@ -78,59 +85,41 @@ const journeySteps = [
 
 const faqs = [
   {
-    question: "What is the MUDRA loan scheme?",
+    question: "What is the MUDRA loan scheme (PMMY)?",
     answer:
-      "Pradhan Mantri MUDRA Yojana (PMMY) facilitates institutional credit for eligible non-corporate, non-farm micro and small business activities.",
+      "Pradhan Mantri MUDRA Yojana (PMMY) facilitates institutional, collateral-free credit for eligible non-corporate, non-farm micro and small business activities in manufacturing, trading, services, and allied agricultural activities.",
   },
   {
-    question: "What is the maximum loan amount under MUDRA?",
+    question: "What are the Shishu, Kishore, Tarun, and Tarun Plus categories?",
     answer:
-      "Eligible borrowers may access up to ₹20 lakh under Tarun Plus. It is available to entrepreneurs who have successfully repaid a previous Tarun loan; the lender assesses each application.",
+      "PMMY divides loans into four stages: Shishu (up to ₹50,000), Kishore (above ₹50,000 up to ₹5 lakh), Tarun (above ₹5 lakh up to ₹10 lakh), and Tarun Plus (above ₹10 lakh up to ₹20 lakh).",
   },
   {
-    question: "Is collateral required for MUDRA loans?",
+    question: "What is the maximum loan amount under MUDRA and who qualifies for Tarun Plus?",
     answer:
-      "PMMY loans are collateral-free, subject to applicable scheme rules and lender requirements. The lending institution still assesses the application and decides the terms.",
+      "Eligible borrowers may access up to ₹20 lakh under the Tarun Plus category. Tarun Plus is available to entrepreneurs who have previously availed and successfully repaid a Tarun category loan, subject to lender assessment.",
   },
   {
-    question: "Who can apply for a MUDRA loan?",
+    question: "Is collateral or a capital subsidy provided under MUDRA loans?",
     answer:
-      "Eligible small and micro business owners with qualifying non-farm income-generating activities may apply through a participating lending institution. Eligibility and approval are assessed by the lender.",
+      "PMMY loans are collateral-free institutional credit backed by credit guarantee funds—not a subsidy or grant scheme. Borrowers repay principal and interest per the lending institution's terms.",
+  },
+  {
+    question: "Who can apply for a MUDRA loan and which institutions offer it?",
+    answer:
+      "Individuals, proprietorships, partnerships, and eligible micro enterprises with non-farm income-generating plans and clean credit records can apply through Commercial Banks, RRBs, Small Finance Banks, MFIs, and eligible NBFCs.",
+  },
+  {
+    question: "What documents are typically required for a MUDRA loan application?",
+    answer:
+      "Lenders commonly ask for KYC proof (Aadhaar, PAN), business address and registration proof (Udyam or trade license), past 6 months bank statements, machinery/stock quotations, and prior Tarun closure proof for Tarun Plus.",
   },
 ];
 
 const inputClassName =
   "w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15";
 
-const pageSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  name: PAGE_TITLE,
-  description: PAGE_DESCRIPTION,
-  url: CANONICAL_URL,
-  isPartOf: {
-    "@type": "WebSite",
-    name: "ArthoVista",
-    url: "https://www.arthovista.com",
-  },
-  breadcrumb: {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Government Schemes",
-        item: "https://www.arthovista.com/government-schemes",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "MUDRA Loan Scheme",
-        item: CANONICAL_URL,
-      },
-    ],
-  },
-};
+const pageSchema = createSchemeWebPageSchema(SEO_PAGE);
 
 function isValidIndianMobile(value) {
   const compactNumber = value.trim().replace(/[\s()-]/g, "");
@@ -303,9 +292,8 @@ export default function MudraDetails() {
   useDocumentMetadata(PAGE_TITLE, PAGE_DESCRIPTION, {
     canonical: CANONICAL_URL,
     image: SEO_PAGE.image,
-    imageAlt: "Mudra loan scheme",
+    imageAlt: SEO_PAGE.imageAlt,
     heroImage: SEO_PAGE.heroImage,
-    robots: "index, follow, max-image-preview:large",
   });
 
   const [formData, setFormData] = useState({
@@ -327,6 +315,12 @@ export default function MudraDetails() {
   const [isEnquiryVisible, setIsEnquiryVisible] = useState(false);
   const submitLockRef = useRef(false);
   const heroTilt = useCardTilt();
+  const { trackFieldInteraction, trackFormSubmit, resetFormTracking } =
+    useFormTracking({
+      formId: "mudra_enquiry_form",
+      formName: "mudra_scheme_enquiry",
+      serviceName: "Mudra Loan",
+    });
 
   useEffect(() => {
     const enquirySection = document.getElementById("enquiry");
@@ -341,6 +335,7 @@ export default function MudraDetails() {
 
   const updateField = (field) => (event) => {
     const value = field === "consent" ? event.target.checked : event.target.value;
+    trackFieldInteraction(field, value);
     setFormData((current) => ({ ...current, [field]: value }));
     if (field === "phone" || field === "email") {
       setErrors((current) => ({ ...current, [field]: getFieldError(field, value) }));
@@ -410,6 +405,8 @@ export default function MudraDetails() {
 
       setStatus("success");
       setFeedback(data.message || "Your enquiry was received.");
+      trackFormSubmit();
+      resetFormTracking();
       setFormData({
         phone: "",
         name: "",
@@ -441,15 +438,24 @@ export default function MudraDetails() {
         {JSON.stringify(createPageStructuredData(pageSchema, faqs))}
       </script>
 
-      <section
-        className="relative isolate overflow-hidden border-b border-green-100 bg-[#F5F3EB] bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
-        style={{
-          backgroundImage:
-            "linear-gradient(120deg, rgba(10, 10, 10, 0.65), rgba(35, 35, 38, 0.45), rgba(55, 55, 58, 0.25)), url('/mudra_bg.webp')",
-          backgroundPosition: "center",
-          backgroundSize: "cover",
-        }}
-      >
+      <section className="relative isolate overflow-hidden border-b border-green-100 bg-slate-900 px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20">
+        <img
+          src="/mudra_bg.webp"
+          alt={SEO_PAGE.imageAlt}
+          width={1600}
+          height={900}
+          fetchPriority="high"
+          decoding="sync"
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
+        />
+        <div
+          className="absolute inset-0 -z-10"
+          style={{
+            background:
+              "linear-gradient(120deg, rgba(10, 10, 10, 0.72), rgba(35, 35, 38, 0.55), rgba(55, 55, 58, 0.3))",
+          }}
+          aria-hidden="true"
+        />
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <div className="absolute -right-28 -top-28 h-96 w-96 rounded-full bg-green-200/20 blur-3xl" />
           <div className="absolute -bottom-40 left-1/4 h-80 w-80 rounded-full bg-orange-200/20 blur-3xl" />
@@ -606,6 +612,8 @@ export default function MudraDetails() {
       </section>
 
       <HowItWorksTimeline />
+
+      <SchemeGuideSection guide={schemeSeoGuides.mudra} />
 
       <section id="enquiry" className="scroll-mt-24 px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
@@ -899,23 +907,26 @@ export default function MudraDetails() {
                   className={`overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs transition-all duration-300 ${isOpen ? "ring-2 ring-green-500" : ""
                     }`}
                 >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={answerId}
-                    className="flex w-full cursor-pointer items-center justify-between gap-3 p-5 text-left"
-                    onClick={() => setOpenFaq(isOpen ? -1 : index)}
-                  >
-                    <span className="text-sm font-bold text-slate-900 sm:text-base">
-                      {question}
-                    </span>
-                    <ChevronDown
-                      size={18}
-                      className={`shrink-0 text-navy-mid transition-transform duration-300 ${isOpen ? "rotate-180" : ""
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={answerId}
+                      className="flex w-full cursor-pointer items-center justify-between gap-3 p-5 text-left"
+                      onClick={() => setOpenFaq(isOpen ? -1 : index)}
+                    >
+                      <span className="text-sm font-bold text-slate-900 sm:text-base">
+                        {question}
+                      </span>
+                      <ChevronDown
+                        size={18}
+                        className={`shrink-0 text-navy-mid transition-transform duration-300 ${
+                          isOpen ? "rotate-180" : ""
                         }`}
-                      aria-hidden="true"
-                    />
-                  </button>
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </h3>
                   <div
                     id={answerId}
                     aria-hidden={!isOpen}

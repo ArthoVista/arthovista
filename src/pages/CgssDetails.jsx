@@ -17,7 +17,14 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
-import { createPageStructuredData, publicSeoPages } from "../data/publicSeoPages";
+import useFormTracking from "../hooks/useFormTracking";
+import {
+  createPageStructuredData,
+  createSchemeWebPageSchema,
+  publicSeoPages,
+} from "../data/publicSeoPages";
+import SchemeGuideSection from "../components/SchemeGuideSection";
+import { schemeSeoGuides } from "../data/schemeSeoGuides";
 
 const API_URL = "/api/contact";
 const SEO_PAGE = publicSeoPages.cgss;
@@ -217,34 +224,7 @@ const faqs = [
   },
 ];
 
-const pageSchema = {
-  "@type": "WebPage",
-  name: SEO_PAGE.title,
-  description: SEO_PAGE.description,
-  url: SEO_PAGE.canonical,
-  isPartOf: {
-    "@type": "WebSite",
-    name: "ArthoVista",
-    url: "https://www.arthovista.com",
-  },
-  breadcrumb: {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Government Schemes",
-        item: publicSeoPages.schemes.canonical,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "CGSS Scheme",
-        item: SEO_PAGE.canonical,
-      },
-    ],
-  },
-};
+const pageSchema = createSchemeWebPageSchema(SEO_PAGE);
 
 const initialFormData = {
   name: "",
@@ -265,11 +245,17 @@ export default function CgssDetails() {
   const [isEnquiryVisible, setIsEnquiryVisible] = useState(false);
   const submitLockRef = useRef(false);
   const heroTilt = useCardTilt();
+  const { trackFieldInteraction, trackFormSubmit, resetFormTracking } =
+    useFormTracking({
+      formId: "cgss_enquiry_form",
+      formName: "cgss_scheme_enquiry",
+      serviceName: "CGSS Scheme Enquiry",
+    });
 
   useDocumentMetadata(SEO_PAGE.title, SEO_PAGE.description, {
     canonical: SEO_PAGE.canonical,
     image: SEO_PAGE.image,
-    imageAlt: "Credit Guarantee Scheme for Startups",
+    imageAlt: SEO_PAGE.imageAlt,
     heroImage: SEO_PAGE.heroImage,
   });
 
@@ -305,6 +291,7 @@ export default function CgssDetails() {
 
   const updateField = (field) => (event) => {
     const value = event.target.value;
+    trackFieldInteraction(field, value);
     setFormData((current) => ({ ...current, [field]: value }));
     setErrors((current) =>
       current[field]
@@ -374,6 +361,8 @@ export default function CgssDetails() {
 
       setStatus("success");
       setFeedback(data.message || "Your enquiry was received.");
+      trackFormSubmit();
+      resetFormTracking();
       setFormData(initialFormData);
       setErrors({ name: "", phone: "", email: "" });
     } catch (error) {
@@ -399,15 +388,24 @@ export default function CgssDetails() {
         )}
       </script>
 
-      <section
-        className="relative isolate overflow-hidden border-b border-navy/20 bg-navy px-6 pb-14 pt-6 text-white sm:pb-16 sm:pt-8 lg:pb-20 lg:pt-10"
-        style={{
-          backgroundImage:
-            "linear-gradient(120deg, rgba(6, 11, 24, 0.84), rgba(21, 23, 28, 0.72), rgba(21, 22, 27, 0.78)), url('/cgss_bg.webp')",
-          backgroundPosition: "center",
-          backgroundSize: "cover",
-        }}
-      >
+      <section className="relative isolate overflow-hidden border-b border-navy/20 bg-navy px-6 pb-14 pt-6 text-white sm:pb-16 sm:pt-8 lg:pb-20 lg:pt-10">
+        <img
+          src="/cgss_bg.webp"
+          alt={SEO_PAGE.imageAlt}
+          width={1600}
+          height={900}
+          fetchPriority="high"
+          decoding="sync"
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
+        />
+        <div
+          className="absolute inset-0 -z-10"
+          style={{
+            background:
+              "linear-gradient(120deg, rgba(6, 11, 24, 0.84), rgba(21, 23, 28, 0.72), rgba(21, 22, 27, 0.78))",
+          }}
+          aria-hidden="true"
+        />
         <div
           className="pointer-events-none absolute -right-36 -top-40 h-[30rem] w-[30rem] rounded-full border border-orange-300/20"
           aria-hidden="true"
@@ -427,8 +425,8 @@ export default function CgssDetails() {
                 <BadgeCheck size={15} aria-hidden="true" />
                 Credit Guarantee Scheme for Startups
               </span>
-              <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.4rem,5.4vw,4.35rem)] font-black leading-[1.06] tracking-tight text-white">
-                Collateral-Free Debt Support for{" "}
+              <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.25rem,5vw,4rem)] font-black leading-[1.06] tracking-tight text-white">
+                CGSS Scheme: Collateral-Free Debt for{" "}
                 <span className="highlight">DPIIT-Recognised Startups</span>
               </h1>
               <p className="mt-5 max-w-xl text-sm leading-7 text-white/80 sm:text-base sm:leading-8">
@@ -626,6 +624,8 @@ export default function CgssDetails() {
 
         </div>
       </section>
+
+      <SchemeGuideSection guide={schemeSeoGuides.cgss} />
 
       <section className="px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl">

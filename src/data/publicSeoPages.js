@@ -3,120 +3,193 @@ const siteUrl = "https://www.arthovista.com";
 export const publicSeoPages = {
   schemes: {
     path: "/government-schemes",
+    breadcrumbName: "Government Schemes",
     title: "Government Business Loans & MSME Schemes | ArthoVista",
     description:
-      "Explore government business loan schemes and MSME funding options, including PMEGP, CGTMSE, Mudra and more, with guidance from ArthoVista.",
+      "Explore government MSME schemes and grants including PMEGP, CGTMSE, Mudra, Stand-Up India, PM-FME, AHIDF, BIRAC BIG, NAIFF, CGSS and RKVY-RAFTAAR.",
     canonical: `${siteUrl}/government-schemes`,
-    image: `${siteUrl}/logo.png`,
+    image: `${siteUrl}/govtScheme-herobg.webp`,
+    imageAlt: "Government business loan and MSME funding schemes guidance by ArthoVista",
     heroImage: null,
   },
   cgtmse: {
     path: "/government-schemes/cgtmse",
-    title: "CGTMSE Loan Scheme for Collateral-Free Credit | ArthoVista",
+    breadcrumbName: "CGTMSE Scheme",
+    title: "CGTMSE Scheme: Collateral-Free MSME Loans | ArthoVista",
     description:
-      "Learn how the CGTMSE loan scheme supports eligible MSMEs with collateral-free credit through participating lenders. Enquire with ArthoVista for guidance.",
+      "Explore CGTMSE collateral-free MSME loans up to ₹10 crore, 75%–90% guarantee cover, annual guarantee fees, eligibility, documents and bank process.",
     canonical: `${siteUrl}/government-schemes/cgtmse`,
     image: `${siteUrl}/cgtmse_bg.webp`,
+    imageAlt: "CGTMSE collateral-free MSME credit guarantee scheme overview",
     heroImage: "/cgtmse_bg.webp",
   },
   pmegp: {
     path: "/government-schemes/pmegp",
-    title: "PMEGP Scheme & Subsidy for New Businesses | ArthoVista",
+    breadcrumbName: "PMEGP Scheme",
+    title: "PMEGP Scheme: Loan, 15%–35% Subsidy & Guide | ArthoVista",
     description:
-      "Explore the PMEGP scheme and subsidy for eligible new businesses. Get guidance on eligibility, project requirements and your business loan enquiry.",
+      "Complete PMEGP scheme guide: ₹50L manufacturing & ₹20L service limits, 15%–35% margin money subsidy, eligibility, documents and DPR assistance.",
     canonical: `${siteUrl}/government-schemes/pmegp`,
     image: `${siteUrl}/pmegp_bg.webp`,
+    imageAlt: "PMEGP scheme loan and margin money subsidy for new micro-enterprises",
     heroImage: "/pmegp_bg.webp",
   },
   mudra: {
     path: "/government-schemes/mudra",
-    title: "Mudra Loan Scheme (PMMY) for Small Businesses | ArthoVista",
+    breadcrumbName: "Mudra Loan (PMMY)",
+    title: "Mudra Loan (PMMY): Limit, Eligibility & Guide | ArthoVista",
     description:
-      "Explore the Mudra loan scheme (PMMY) for eligible small businesses. Understand loan categories and connect with ArthoVista for application guidance.",
+      "Explore Pradhan Mantri Mudra Yojana (PMMY) collateral-free loans up to ₹20 lakh across Shishu, Kishore, Tarun and Tarun Plus tiers and eligibility.",
     canonical: `${siteUrl}/government-schemes/mudra`,
     image: `${siteUrl}/mudra_bg.webp`,
+    imageAlt: "Pradhan Mantri Mudra Yojana PMMY business loan categories",
     heroImage: "/mudra_bg.webp",
   },
   standUp: {
     path: "/government-schemes/stand-up",
-    title: "Stand-Up India Scheme for Women Entrepreneurs | ArthoVista",
+    breadcrumbName: "Stand-Up India Scheme",
+    title: "Stand-Up India Scheme: Loans for Women & SC/ST | ArthoVista",
     description:
-      "Understand Stand-Up India business loan support for eligible women and SC/ST entrepreneurs. Explore requirements and enquiry assistance with ArthoVista.",
+      "Explore Stand-Up India greenfield business loans from ₹10 lakh to ₹1 crore for SC/ST and women entrepreneurs, continued through March 2031.",
     canonical: `${siteUrl}/government-schemes/stand-up`,
-    image: `${siteUrl}/standup2_bg.webp`,
-    heroImage: "/standup2_bg.webp",
+    image: `${siteUrl}/standup_bg.webp`,
+    imageAlt: "Stand-Up India scheme bank loans for SC/ST and women entrepreneurs",
+    heroImage: "/standup_bg.webp",
   },
   startupIndia: {
     path: "/government-schemes/startup-india",
-    title: "Startup India Seed Fund (SISFS) Scheme | ArthoVista",
+    breadcrumbName: "Startup India Seed Fund (SISFS)",
+    title: "Startup India Seed Fund (SISFS): Grant & Debt | ArthoVista",
     description:
-      "Understand Startup India and SISFS funding options, eligibility and incubator-led selection. Get practical guidance from ArthoVista for your startup.",
+      "Understand Startup India Seed Fund (SISFS) grants up to ₹20 lakh and debt funding up to ₹50 lakh, DPIIT eligibility, incubators and cohort status.",
     canonical: `${siteUrl}/government-schemes/startup-india`,
     image: `${siteUrl}/startup_bg.webp`,
+    imageAlt: "Startup India Seed Fund Scheme SISFS grants and early-stage funding",
     heroImage: "/startup_bg.webp",
   },
   pmFme: {
     path: "/government-schemes/pm-fme",
-    title: "PMFME Scheme & Food Processing Subsidy | ArthoVista",
+    breadcrumbName: "PM-FME Scheme",
+    title: "PM-FME Scheme: 35% Food Processing Subsidy | ArthoVista",
     description:
-      "Learn about PMFME food processing subsidy support for eligible micro businesses. Discuss scheme requirements and your enquiry with ArthoVista.",
+      "Learn about PM-FME 35% credit-linked capital subsidy up to ₹10 lakh for micro food processing units, ODOP focus, SHG seed capital and eligibility.",
     canonical: `${siteUrl}/government-schemes/pm-fme`,
     image: `${siteUrl}/pm-fme_bg.webp`,
+    imageAlt: "PM-FME scheme capital subsidy for micro food processing enterprises",
     heroImage: "/pm-fme_bg.webp",
   },
   ahidf: {
     path: "/government-schemes/ahidf",
-    title: "AHIDF Scheme: Up to 90% Project Finance | ArthoVista",
+    breadcrumbName: "AHIDF Scheme",
+    title: "AHIDF Scheme: 90% Loan & 3% Interest Subvention | ArthoVista",
     description:
-      "Explore AHIDF financing for eligible animal husbandry infrastructure projects. Learn about loans up to 90% of project cost, 3% interest subvention and eligibility.",
+      "Explore AHIDF financing for dairy, meat, animal feed and veterinary projects: up to 90% project loans, 3% interest subvention and eligibility.",
     canonical: `${siteUrl}/government-schemes/ahidf`,
-    image: `${siteUrl}/logo.png`,
-    heroImage: null,
+    image: `${siteUrl}/ahidf_bg.webp`,
+    imageAlt: "AHIDF Animal Husbandry Infrastructure Development Fund project finance",
+    heroImage: "/ahidf_bg.webp",
   },
   birac: {
     path: "/government-schemes/birac",
-    title: "BIRAC BIG Grant: Up to ₹50 Lakh for Biotech Innovation | ArthoVista",
+    breadcrumbName: "BIRAC BIG Grant",
+    title: "BIRAC BIG Grant: ₹50 Lakh Biotech Funding | ArthoVista",
     description:
-      "Explore BIRAC's Biotechnology Ignition Grant (BIG), offering eligible early-stage biotech projects grant-in-aid up to ₹50 lakh for up to 18 months, subject to current calls and assessment.",
+      "Explore BIRAC Biotechnology Ignition Grant (BIG): up to ₹50 lakh grant-in-aid for up to 18 months to take biotech ideas to proof of concept.",
     canonical: `${siteUrl}/government-schemes/birac`,
     image: `${siteUrl}/birac_bg.webp`,
+    imageAlt: "BIRAC Biotechnology Ignition Grant BIG proof-of-concept funding",
     heroImage: "/birac_bg.webp",
   },
   rkvyRaftaar: {
     path: "/government-schemes/rkvy-raftaar",
-    title: "RKVY-RAFTAAR Grant: Up to ₹25 Lakh for Agri-Startups | ArthoVista",
+    breadcrumbName: "RKVY-RAFTAAR Scheme",
+    title: "RKVY-RAFTAAR Scheme: Agri-Startup Grant Guide | ArthoVista",
     description:
-      "Explore RKVY-RAFTAAR agri-startup support, including grant-in-aid up to ₹25 lakh for selected seed-stage startups and separate idea-stage assistance, subject to programme rules and committee selection.",
+      "Explore RKVY-RAFTAAR agri-startup grants up to ₹5 lakh (pre-seed) and ₹25 lakh (seed stage) through recognized Knowledge Partners and R-ABIs.",
     canonical: `${siteUrl}/government-schemes/rkvy-raftaar`,
-    image: `${siteUrl}/logo.png`,
-    heroImage: null,
+    image: `${siteUrl}/rkvy_bg.webp`,
+    imageAlt: "RKVY-RAFTAAR Innovation and Agri-Entrepreneurship grant programme",
+    heroImage: "/rkvy_bg.webp",
   },
   naiff: {
     path: "/government-schemes/naiff",
-    title: "NAIFF Scheme: 3% Interest Subvention up to ₹2 Crore | ArthoVista",
+    breadcrumbName: "NAIFF / Agri Infra Fund",
+    title: "NAIFF (Agri Infra Fund): 3% Interest Subvention | ArthoVista",
     description:
-      "Explore the National Agriculture Infrastructure Financing Facility (NAIFF) for eligible post-harvest and community farming projects. Learn about 3% interest subvention up to ₹2 crore and project eligibility.",
+      "Explore NAIFF (Agriculture Infrastructure Fund) for warehouses, cold chains and FPO projects with 3% interest subvention up to ₹2 crore.",
     canonical: `${siteUrl}/government-schemes/naiff`,
-    image: `${siteUrl}/logo.png`,
-    heroImage: null,
+    image: `${siteUrl}/naiff_bg.webp`,
+    imageAlt: "NAIFF National Agriculture Infrastructure Financing Facility overview",
+    heroImage: "/naiff_bg.webp",
   },
   cgss: {
     path: "/government-schemes/cgss",
-    title: "CGSS Scheme: Collateral-Free Startup Credit up to ₹20 Crore | ArthoVista",
+    breadcrumbName: "CGSS Scheme",
+    title: "CGSS Scheme: Startup Credit Guarantee up to ₹20 Cr | ArthoVista",
     description:
-      "Explore the Credit Guarantee Scheme for Startups (CGSS), designed to support collateral-free debt funding for eligible DPIIT-recognised startups with guarantee cover up to ₹20 crore per borrower.",
+      "Understand CGSS collateral-free debt guarantee for DPIIT-recognised startups: 75%–85% coverage up to ₹20 crore via Member Institutions.",
     canonical: `${siteUrl}/government-schemes/cgss`,
-    image: `${siteUrl}/startup_bg.webp`,
-    heroImage: "/startup_bg.webp",
+    image: `${siteUrl}/cgss_bg.webp`,
+    imageAlt: "CGSS Credit Guarantee Scheme for DPIIT-recognised startups",
+    heroImage: "/cgss_bg.webp",
   },
 };
 
+export function createSchemeWebPageSchema(seoPage) {
+  return {
+    "@type": "WebPage",
+    "@id": `${seoPage.canonical}#webpage`,
+    name: seoPage.title,
+    description: seoPage.description,
+    url: seoPage.canonical,
+    inLanguage: "en-IN",
+    isPartOf: {
+      "@id": `${siteUrl}/#website`,
+    },
+    about: {
+      "@id": `${siteUrl}/#organization`,
+    },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: seoPage.image,
+    },
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      "@id": `${seoPage.canonical}#breadcrumb`,
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: `${siteUrl}/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Government Schemes",
+          item: `${siteUrl}/government-schemes`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: seoPage.breadcrumbName || seoPage.title,
+          item: seoPage.canonical,
+        },
+      ],
+    },
+  };
+}
+
 export function createPageStructuredData(pageSchema, faqs = []) {
-  const graph = [pageSchema];
+  const cleanPageSchema = { ...pageSchema };
+  delete cleanPageSchema["@context"];
+
+  const graph = [cleanPageSchema];
 
   if (faqs.length > 0) {
     graph.push({
       "@type": "FAQPage",
+      ...(cleanPageSchema.url ? { "@id": `${cleanPageSchema.url}#faq` } : {}),
       mainEntity: faqs.map(({ question, answer, q, a }) => ({
         "@type": "Question",
         name: question || q,
