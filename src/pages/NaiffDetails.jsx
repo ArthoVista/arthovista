@@ -212,9 +212,9 @@ const faqs = [
       "NAIFF refers to the National Agriculture Infrastructure Financing Facility, implemented on the Government of India portal as the Agriculture Infrastructure Fund (AIF). It supports viable post-harvest management infrastructure and community farming assets through participating lenders.",
   },
   {
-    question: "How does the 3% interest subvention work under NAIFF?",
+    question: "How does the 3% interest subvention work?",
     answer:
-      "Eligible AIF loans receive an interest subvention of 3% per annum on up to ₹2 crore per project at one distinct LGD location, for a maximum of 7 years (including a 6-month to 2-year moratorium), subject to lender and scheme terms.",
+      "Eligible AIF loans receive an interest subvention of 3% per annum on up to ₹2 crore per project at one distinct LGD location, for a maximum of seven years, subject to current scheme conditions (including a 6-month to 2-year moratorium) and lender appraisal.",
   },
   {
     question: "Is CGTMSE credit guarantee available for NAIFF loans?",
@@ -412,9 +412,9 @@ export default function NaiffDetails() {
                 Agriculture Infrastructure Financing Facility
               </span>
               <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.3rem,5vw,4.1rem)] font-black leading-[1.06] tracking-tight text-white">
-                Build{" "}
+                Build Better{" "}
                 <span className="text-orange-500">Agriculture Infrastructure</span>{" "}
-                with NAIFF Scheme
+                with NAIFF
               </h1>
               <p className="mt-5 max-w-xl text-sm leading-7 text-white/80 sm:text-base sm:leading-8">
                 Explore financing support for eligible post-harvest management

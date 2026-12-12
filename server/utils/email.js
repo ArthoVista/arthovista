@@ -41,7 +41,7 @@ const sendEmail = async (options) => {
       let responseJson = {};
       try {
         responseJson = JSON.parse(responseText);
-      } catch (e) {}
+      } catch {}
 
       if (res.status === 200 && responseJson.status === 'SUCCESS') {
         console.log(`Email dispatched successfully to ${toAddresses.length} recipient(s) via Mailercloud API.`);

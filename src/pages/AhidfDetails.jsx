@@ -192,7 +192,7 @@ const faqs = [
   {
     question: "Can AHIDF finance up to 90% of project cost?",
     answer:
-      "AHIDF guidelines provide for term loans of up to 90% of estimated or actual eligible project cost for Micro and Small Enterprises (10% margin contribution), up to 85% for Medium Enterprises, and up to 75% for other categories, subject to lender appraisal.",
+      "AHIDF guidelines provide for term loans of up to 90% of estimated or actual eligible project cost for Micro and Small Enterprises (10% margin contribution), up to 85% for Medium Enterprises, and up to 75% for other categories. The final loan amount depends on scheme conditions, applicant category and lender appraisal.",
   },
   {
     question: "What interest subvention is available under AHIDF?",
@@ -408,8 +408,8 @@ export default function AhidfDetails() {
                 Animal Husbandry Infrastructure Development Fund
               </span>
               <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.3rem,5.5vw,4.35rem)] font-black leading-[1.04] tracking-tight text-white">
-                AHIDF Scheme: Build{" "}
-                <span className="highlight">Animal Husbandry Infrastructure</span>
+                Build the Future of{" "}
+                <span className="highlight">Animal Husbandry</span> with AHIDF
               </h1>
               <p className="mt-5 max-w-2xl text-sm leading-7 text-white/85 sm:text-base sm:leading-8">
                 Explore AHIDF financing for eligible dairy, meat, animal feed

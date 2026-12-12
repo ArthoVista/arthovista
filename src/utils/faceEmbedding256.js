@@ -17,10 +17,9 @@ const dist = (p1, p2) => {
 /**
  * Extracts a normalized 128-D geometric morphology vector from 68 landmarks
  * @param {Array<{x: number, y: number}>} pts 68 facial landmark positions
- * @param {{x: number, y: number, width: number, height: number}} box Face bounding box
  * @returns {Array<number>} 128-length array of normalized geometric features
  */
-const extractGeometricFeatures128 = (pts, box) => {
+const extractGeometricFeatures128 = (pts) => {
   if (!pts || pts.length < 68) {
     return new Array(128).fill(0);
   }

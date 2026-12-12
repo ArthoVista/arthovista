@@ -36,8 +36,7 @@ import {
   MapPin,
   Building2,
   Copy,
-  Check,
-  Fingerprint
+  Check
 } from 'lucide-react';
 
 const AdminDashboard = () => {

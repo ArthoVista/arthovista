@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import axios from "axios";
 import {
   Search, BookOpen, Clock, Calendar, ArrowRight,
-  Sparkles, Filter, ShieldCheck, Tag, CheckCircle2, TrendingUp
+  Sparkles, Filter, ShieldCheck, Tag, CheckCircle2
 } from "lucide-react";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import { blogSummaries as blogPosts, categories } from "../data/blogSummaries";

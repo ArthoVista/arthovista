@@ -83,7 +83,7 @@ const Announcements = () => {
           setSuccess('Announcement deleted successfully.');
           fetchAnnouncements();
         }
-      } catch (err) {
+      } catch {
         setError('Failed to delete announcement.');
       }
     }

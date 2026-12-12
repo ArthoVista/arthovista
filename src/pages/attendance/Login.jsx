@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { Shield, Lock, User, AlertCircle, Eye, EyeOff, ArrowLeft, Globe, CheckCircle2 } from 'lucide-react';
+import { Lock, User, AlertCircle, Eye, EyeOff, ArrowLeft, Globe, CheckCircle2 } from 'lucide-react';
 import StarfieldBackground from '../../components/StarfieldBackground';
 import Logo from '../../components/Logo';
 

@@ -141,7 +141,7 @@ router.post('/login', loginLimiter, async (req, res, next) => {
   }
 });
 
-router.post('/refresh', async (req, res, next) => {
+router.post('/refresh', async (req, res) => {
   let refreshToken = req.cookies.refreshToken;
 
   if (!refreshToken && req.body.refreshToken) {
@@ -179,7 +179,7 @@ router.post('/refresh', async (req, res, next) => {
       success: true,
       accessToken: newAccessToken
     });
-  } catch (error) {
+  } catch {
     return res.status(401).json({
       success: false,
       message: 'Invalid or expired refresh token'

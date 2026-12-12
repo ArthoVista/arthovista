@@ -71,7 +71,7 @@ describe('Server & Routing Integration Tests', () => {
     try {
       const mongoose = (await import('mongoose')).default;
       await mongoose.disconnect();
-    } catch (_) {}
+    } catch {}
   });
 
   test('Vite production build dist directory exists', () => {

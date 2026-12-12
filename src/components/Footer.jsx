@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, Clock, MapPin, Phone, MessageCircle, ArrowRight, Shield } from "lucide-react";
+import { Mail, Clock, MapPin, Phone, ArrowRight, Shield } from "lucide-react";
 import { useConsultation } from "../context/ConsultationContext";
 import Logo from "./Logo";
 

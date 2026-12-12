@@ -1,6 +1,6 @@
 import {
   MapPin, Eye, Target, Award, Lightbulb, ShieldCheck,
-  User, BarChart3, FileText, Phone, Mail, Clock,
+  User, BarChart3, FileText, Phone,
   TrendingUp, Heart, HandCoins, Star, Building2
 } from "lucide-react";
 import { Link } from "react-router-dom";

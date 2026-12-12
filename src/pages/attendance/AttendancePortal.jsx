@@ -16,7 +16,6 @@ import {
   Sparkles
 } from 'lucide-react';
 import { getFaceApi, loadEssentialFaceModels, areFaceModelsLoaded } from '../../utils/faceModelLoader';
-import { generate256dEmbedding } from '../../utils/faceEmbedding256';
 import { AntiSpoofDetector } from '../../utils/antiSpoofing';
 
 const OFFICE_LAT = 28.6126546;
@@ -38,37 +37,6 @@ const calculateHaversineDistance = (lat1, lon1, lat2, lon2) => {
 };
 
 // Euclidean distance between 2 landmark points
-const dist = (p1, p2) => {
-  if (!p1 || !p2) return 0;
-  const dx = (p1.x || 0) - (p2.x || 0);
-  const dy = (p1.y || 0) - (p2.y || 0);
-  return Math.sqrt(dx * dx + dy * dy);
-};
-
-// Eye Aspect Ratio (EAR) using 68 facial landmarks
-const computeEyeMetrics = (landmarks) => {
-  if (!landmarks) return { ear: 0.30, leftEAR: 0.30, rightEAR: 0.30 };
-  const pts = landmarks.positions || (typeof landmarks.getPositions === 'function' ? landmarks.getPositions() : null);
-  if (!pts || pts.length < 48) return { ear: 0.30, leftEAR: 0.30, rightEAR: 0.30 };
-
-  // Left eye: 36 (outer), 39 (inner), 37 & 38 (top), 40 & 41 (bottom)
-  const leftDistH = dist(pts[36], pts[39]);
-  const leftDistV1 = dist(pts[37], pts[41]);
-  const leftDistV2 = dist(pts[38], pts[40]);
-  const leftEAR = leftDistH > 0 ? (leftDistV1 + leftDistV2) / (2.0 * leftDistH) : 0.30;
-
-  // Right eye: 42 (inner), 45 (outer), 43 & 44 (top), 46 & 47 (bottom)
-  const rightDistH = dist(pts[42], pts[45]);
-  const rightDistV1 = dist(pts[43], pts[47]);
-  const rightDistV2 = dist(pts[44], pts[46]);
-  const rightEAR = rightDistH > 0 ? (rightDistV1 + rightDistV2) / (2.0 * rightDistH) : 0.30;
-
-  const ear = (leftEAR + rightEAR) / 2.0;
-  return { ear, leftEAR, rightEAR };
-};
-
-const computeEAR = (landmarks) => computeEyeMetrics(landmarks).ear;
-
 const AttendancePortal = () => {
   const { user, refreshProfile } = useAuth();
   const isAdmin = user?.role === 'Admin' || user?.email?.toLowerCase() === 'shivamthakur12012@gmail.com';
@@ -88,7 +56,7 @@ const AttendancePortal = () => {
   const lastLandmarksRef = useRef(null);
 
   const [todayStatus, setTodayStatus] = useState(null);
-  const [modelsLoaded, setModelsLoaded] = useState(areFaceModelsLoaded());
+  const [, setModelsLoaded] = useState(false);
   const [cameraActive, setCameraActive] = useState(false);
   const [loadingStatus, setLoadingStatus] = useState(true);
   const [processing, setProcessing] = useState(false);
@@ -245,7 +213,7 @@ const AttendancePortal = () => {
           video: { width: 640, height: 480, facingMode: 'user' },
           audio: false,
         });
-      } catch (_constraintErr) {
+      } catch {
         stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
       }
 
@@ -324,7 +292,7 @@ const AttendancePortal = () => {
           canvas.height = displaySize.height;
           try {
             faceapi.matchDimensions(canvas, displaySize);
-          } catch (_e) {}
+          } catch {}
         }
 
         // High-speed landmark tracking with single face detection (30-60 FPS)

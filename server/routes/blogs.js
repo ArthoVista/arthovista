@@ -23,7 +23,7 @@ router.get('/', async (req, res, next) => {
         if (user && user.status === 'Active' && ['Admin', 'Manager'].includes(user.role)) {
           canViewNonPublished = true;
         }
-      } catch (_) {}
+      } catch {}
     }
 
     if (canViewNonPublished && status) {

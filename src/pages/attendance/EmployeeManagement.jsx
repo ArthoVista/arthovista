@@ -18,9 +18,7 @@ import {
   AlertCircle,
   Users,
   Eye,
-  ShieldCheck,
-  Calendar,
-  Building2
+  ShieldCheck
 } from 'lucide-react';
 
 const EmployeeManagement = () => {

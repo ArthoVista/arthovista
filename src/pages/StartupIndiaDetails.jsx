@@ -384,16 +384,6 @@ export default function StartupIndiaDetails() {
         {JSON.stringify(createPageStructuredData(pageSchema, faqs))}
       </script>
 
-      <section
-        className="relative isolate overflow-hidden border-b border-white/10 bg-[#0d172e] bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 text-white sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
-        style={{
-          backgroundImage:
-            "linear-gradient(120deg, rgba(10, 10, 10, 0.63), rgba(35, 35, 38, 0.45), rgba(55, 55, 58, 0.25)), url('/startup_bg.webp')",
-          backgroundPosition: "center",
-          backgroundSize: "cover",
-        }}
-      >
-
       <section className="relative isolate overflow-hidden border-b border-white/10 bg-[#0d172e] px-6 pt-6 pb-12 text-white sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20">
         <img
           src="/startup_bg.webp"

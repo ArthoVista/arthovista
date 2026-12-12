@@ -3,19 +3,12 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import Logo from '../Logo';
 import {
-  LayoutDashboard,
-  Users,
-  Calendar,
-  FileText,
   LogOut,
   Menu,
   X,
   Sun,
   Moon,
   Bell,
-  Megaphone,
-  Briefcase,
-  UserCheck,
   ArrowLeft,
   User,
   BookOpen,

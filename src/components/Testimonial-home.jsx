@@ -48,8 +48,6 @@ const Testimonials = () => {
   }, [isAnimating]);
 
   const active = testimonials[activeIndex];
-  const next = testimonials[(activeIndex + 1) % testimonials.length];
-  const last = testimonials[(activeIndex + 2) % testimonials.length];
 
   if (!active) return null;
 

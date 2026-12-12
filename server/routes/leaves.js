@@ -6,7 +6,6 @@ const { protect, authorize } = require('../middleware/auth');
 const sendEmail = require('../utils/email');
 const multer = require('multer');
 const path = require('path');
-const fs = require('fs');
 
 const storage = multer.memoryStorage();
 

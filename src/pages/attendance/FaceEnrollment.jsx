@@ -14,8 +14,6 @@ import {
 } from 'lucide-react';
 
 import { getFaceApi, loadEssentialFaceModels, areFaceModelsLoaded } from '../../utils/faceModelLoader';
-import { generate256dEmbedding } from '../../utils/faceEmbedding256';
-import { AntiSpoofDetector } from '../../utils/antiSpoofing';
 
 const FaceEnrollment = () => {
   const { id } = useParams();
@@ -25,7 +23,6 @@ const FaceEnrollment = () => {
   const streamRef = useRef(null);
   const intervalRef = useRef(null);
   const videoReadyRef = useRef(false);
-  const antiSpoofRef = useRef(new AntiSpoofDetector());
 
   const [employee, setEmployee] = useState(null);
   const [modelsLoaded, setModelsLoaded] = useState(areFaceModelsLoaded());
@@ -94,7 +91,7 @@ const FaceEnrollment = () => {
           video: { width: 640, height: 480, facingMode: 'user' },
           audio: false
         });
-      } catch (_e) {
+      } catch {
         stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
       }
 

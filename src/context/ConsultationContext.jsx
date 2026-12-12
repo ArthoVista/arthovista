@@ -3,7 +3,7 @@ import { createContext, useContext, useState, useEffect } from "react";
 const ConsultationContext = createContext({
   isOpen: false,
   presetService: "",
-  openConsultationModal: (service = "") => { },
+  openConsultationModal: () => { },
   closeConsultationModal: () => { },
 });
 

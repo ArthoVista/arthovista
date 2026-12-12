@@ -9,8 +9,6 @@ import {
   Loader2,
   CalendarCheck2,
   AlertCircle,
-  Calendar as CalendarIcon,
-  ListFilter,
   ChevronLeft,
   Search,
   Sparkles,

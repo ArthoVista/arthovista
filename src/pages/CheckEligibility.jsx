@@ -26,14 +26,9 @@ export default function CheckEligibility() {
   const [assessmentData, setAssessmentData] = useState(null);
 
   const questionnaireRef = useRef(null);
-  const categoriesRef = useRef(null);
 
   const scrollToQuestionnaire = () => {
     questionnaireRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  const scrollToCategories = () => {
-    categoriesRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const handleExploreCategory = (cat) => {

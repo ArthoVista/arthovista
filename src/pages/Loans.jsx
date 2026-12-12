@@ -1,11 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   Briefcase, User, Home as HomeIcon, Building, GraduationCap, Cog,
-  ChevronDown, PhoneCall, ArrowRight, CheckCircle, TrendingUp, Shield,
-  X, Loader2, Sparkles, Clock, FileText, CheckCircle2, BookOpen, AlertCircle, Layers
+  ChevronDown, PhoneCall, ArrowRight, CheckCircle,
+  X, Loader2, Sparkles, FileText, CheckCircle2, AlertCircle, Layers
 } from "lucide-react";
 // import { Marquee } from "@/registry/magicui/marquee";
-import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import { useConsultation } from "../context/ConsultationContext";
 import useFormTracking from "../hooks/useFormTracking";
@@ -307,7 +306,7 @@ export default function Loans() {
         setFormStatus("error");
         setFormMsg("Submission error. Please call +91 93190 13789 directly.");
       }
-    } catch (err) {
+    } catch {
       setFormStatus("error");
       setFormMsg("Network error. Please call +91 93190 13789 directly.");
     }

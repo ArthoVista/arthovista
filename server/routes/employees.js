@@ -1,11 +1,9 @@
 const express = require('express');
 const router = express.Router();
 const User = require('../models/User');
-const Department = require('../models/Department');
 const { protect, authorize } = require('../middleware/auth');
 const multer = require('multer');
 const path = require('path');
-const fs = require('fs');
 
 const storage = multer.memoryStorage();
 

@@ -1,16 +1,14 @@
 import { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import { useConsultation } from "../context/ConsultationContext";
 import {
   Building2, ShieldCheck, HandCoins, Banknote, Laptop2,
   ClipboardCheck, Scale, ArrowRight, PhoneCall, CheckCircle,
-  X, Loader2, Sparkles, Clock, FileText, BookOpen, Layers, CheckCircle2, ChevronDown, MapPin, TrendingUp, Landmark
+  X, Sparkles, Clock, FileText, BookOpen, Layers, CheckCircle2, ChevronDown, MapPin, TrendingUp, Landmark
 } from "lucide-react";
 import { blogSummaries as blogPosts } from "../data/blogSummaries";
 import Map from "../components/stateWiseData/map";
-
-const API_URL = "/api/contact";
 
 const serviceFaqs = [
   {
@@ -270,7 +268,6 @@ export default function Services() {
   const [active, setActive] = useState("registration");
   const [selectedDetail, setSelectedDetail] = useState(null);
   const [openFaq, setOpenFaq] = useState(0);
-  const [showGuideDetails, setShowGuideDetails] = useState(true);
   const { openConsultationModal } = useConsultation();
   const location = useLocation();
 

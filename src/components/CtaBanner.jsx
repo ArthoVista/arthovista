@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { ArrowRight, Phone } from "lucide-react";
 import { useConsultation } from "../context/ConsultationContext";
 
@@ -6,7 +5,6 @@ export default function CtaBanner({
   title = "Ready to Grow Your Business?",
   subtitle = "Book a free consultation with our experts. Get a tailored roadmap for your business growth.",
   primaryLabel = "Get Free Consultation",
-  primaryTo = "/contact",
   showPhone = true,
 }) {
   const { openConsultationModal } = useConsultation();

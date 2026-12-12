@@ -2,9 +2,9 @@
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import {
-  BookOpen, Mail, Search, Sparkles, Clock, Calendar, ArrowRight,
-  CheckCircle2, Filter, ShieldCheck, Tag, Download, Bell, Send,
-  FileText, TrendingUp, Users, Check, AlertCircle, MessageSquare
+  BookOpen, Mail, Search, Sparkles, Clock, ArrowRight,
+  CheckCircle2, ShieldCheck, Bell, Send,
+  FileText, Check, AlertCircle, MessageSquare
 } from "lucide-react";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import { blogSummaries as blogPosts, categories } from "../data/blogSummaries";

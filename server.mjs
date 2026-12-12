@@ -27,7 +27,7 @@ try {
     }
     console.log("✅ Loaded .env");
   }
-} catch (e) {
+} catch {
   // Ignore in production
 }
 
@@ -222,7 +222,7 @@ const server = http.createServer(async (req, res) => {
       if (raw === null) return;
       try {
         body = JSON.parse(raw);
-      } catch (e) {
+      } catch {
         body = {};
       }
     }
