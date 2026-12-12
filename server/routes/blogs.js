@@ -1,9 +1,8 @@
 const express = require('express');
 const router = express.Router();
-const jwt = require('jsonwebtoken');
 const Blog = require('../models/Blog');
-const User = require('../models/User');
-const { protect, authorize } = require('../middleware/auth');
+const { protect, authorize, isOptionalAdminOrManager } = require('../middleware/auth');
+const { buildSafeSearchRegex } = require('../utils/regex');
 
 // @route   GET /api/blogs
 // @desc    Get all published blogs (with category filter and search)
@@ -14,17 +13,7 @@ router.get('/', async (req, res, next) => {
     const query = {};
 
     // Filter by status: only authenticated Admins/Managers can query non-published blogs
-    let canViewNonPublished = false;
-    if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
-      try {
-        const token = req.headers.authorization.split(' ')[1];
-        const decoded = jwt.verify(token, process.env.JWT_SECRET || 'arthovista_secure_jwt_secret_key_2026');
-        const user = await User.findById(decoded.id).select('role status').lean();
-        if (user && user.status === 'Active' && ['Admin', 'Manager'].includes(user.role)) {
-          canViewNonPublished = true;
-        }
-      } catch (_) {}
-    }
+    const canViewNonPublished = await isOptionalAdminOrManager(req);
 
     if (canViewNonPublished && status) {
       query.status = status;
@@ -37,13 +26,21 @@ router.get('/', async (req, res, next) => {
     }
 
     if (search) {
-      const regex = new RegExp(search, 'i');
-      query.$or = [
-        { title: regex },
-        { excerpt: regex },
-        { category: regex },
-        { keywords: regex }
-      ];
+      const { regex, error, statusCode } = buildSafeSearchRegex(search);
+      if (error) {
+        return res.status(statusCode || 400).json({
+          success: false,
+          message: error,
+        });
+      }
+      if (regex) {
+        query.$or = [
+          { title: regex },
+          { excerpt: regex },
+          { category: regex },
+          { keywords: regex }
+        ];
+      }
     }
 
     const blogs = await Blog.find(query)

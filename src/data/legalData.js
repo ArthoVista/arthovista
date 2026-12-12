@@ -8,7 +8,7 @@ export const legalData = {
     registeredOffice: "Logix Cyber Park, Sector 62, Noida, Uttar Pradesh - 201309",
     communicationOffice: "Logix Cyber Park, Sector 62, Noida, Uttar Pradesh - 201309",
     email: "support@arthovista.com",
-    phone: "+91 98999 02568",
+    phone: "+91 93190 13789",
     website: "https://www.arthovista.com",
     grievanceOfficer: "Compliance & Grievance Officer, Legal Department",
   },

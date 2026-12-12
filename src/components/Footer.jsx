@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, Clock, MapPin, Phone, MessageCircle, ArrowRight, Shield } from "lucide-react";
+import { Mail, Clock, MapPin, Phone, ArrowRight, Shield } from "lucide-react";
 import { useConsultation } from "../context/ConsultationContext";
 import Logo from "./Logo";
 
@@ -27,7 +27,6 @@ const navigation = [
   { to: "/about", label: "About Us" },
   { to: "/careers", label: "Careers" },
   { to: "/contact", label: "Contact" },
-  // { to: "/employee", label: "Employee" }, // Migrated to Task Tracker & Sales CRM
 ];
 
 const services = [
@@ -58,62 +57,87 @@ export default function Footer() {
   const { openConsultationModal } = useConsultation();
 
   return (
-    <footer className="footer-dark bg-gradient-to-b from-[#0b1e3f] via-[#07152e] to-[#040d1c] text-slate-200">
+    <footer className="footer-dark border-0">
       {/* ====== PRE-FOOTER CTA ====== */}
-      <div
-        className="relative py-16 px-6 overflow-hidden border-t border-b border-blue-500/20"
-        style={{ background: "linear-gradient(135deg, #091e42 0%, #0e2d63 45%, #071733 100%)" }}
-      >
-        <div className="absolute top-0 right-0 w-[500px] h-[300px] bg-blue-500/20 blur-[130px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[250px] bg-indigo-600/25 blur-[100px] rounded-full pointer-events-none" />
+      <section className="relative py-20 px-6 overflow-hidden bg-[#F5F3EB] border-0">
+        {/* Subtle background accents */}
+        <div className="absolute top-0 left-1/4 w-72 h-72 rounded-full bg-emerald-100/40 blur-[100px] pointer-events-none" />
+        <div className="absolute bottom-0 right-1/4 w-72 h-72 rounded-full bg-orange-100/40 blur-[100px] pointer-events-none" />
 
-        <div className="relative z-10 max-w-6xl mx-auto grid md:grid-cols-2 gap-8 items-center text-white">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-400/20 border border-blue-400/30 text-blue-200 text-xs font-bold uppercase tracking-wider mb-3 shadow-xs">
-              Fast Track Your MSME Funding
-            </div>
-            <h3 className="font-display font-black text-3xl md:text-4xl leading-tight text-white drop-shadow-sm">
-              Ready to Accelerate Your Business Growth?
-            </h3>
-            <p className="text-slate-200 mt-3 text-sm md:text-base leading-relaxed font-normal">
-              Book a 1-on-1 strategy session with our empanelled MSME advisors. Discover applicable government grants, subsidies, and credit options with zero upfront commitment.
-            </p>
+        <div className="relative z-10 max-w-3xl mx-auto text-center">
+
+          <div className="eyebrow text-emerald-700">
+            Get Started Today
           </div>
-          <div className="flex flex-wrap gap-4 md:justify-end">
+
+          <h2 className="font-display font-black text-[#142D4E] text-[30px] sm:text-4xl lg:text-[46px] leading-tight tracking-tight mt-3">
+            <span className="!text-[#142D4E]">Ready to</span>{" "}
+            <span className="bg-gradient-to-r from-[#E85D16] via-[#F58A35] to-[#C94B13] bg-clip-text text-transparent">
+              Grow Your Business?
+            </span>
+          </h2>
+
+          <p className="text-slate-600 font-medium text-base sm:text-lg mt-5 max-w-xl mx-auto leading-relaxed">
+            Join 500+ businesses that chose ArthoVista as their trusted growth partner.
+          </p>
+
+          <div className="flex flex-wrap gap-4 justify-center mt-9">
+
+            <Link to="/check-eligibility" className="inline-flex items-center justify-center gap-2.5 rounded-xl px-7 py-3.5
+        bg-gradient-to-r from-[#EA580C] to-[#F97316]
+        text-white font-bold text-sm sm:text-base
+        shadow-[0_7px_20px_rgba(234,88,12,0.25)]
+        hover:opacity-95 hover:-translate-y-0.5
+        transition-all duration-300"
+            >
+              Check Your Eligibility
+              <ArrowRight size={16} />
+            </Link>
+
             <button
-              onClick={() => openConsultationModal("Strategy Session")}
-              className="btn-3d inline-flex items-center gap-2.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 hover:opacity-95 text-white font-bold px-7 py-4 rounded-xl shadow-lg shadow-emerald-500/25 transition-all cursor-pointer"
+              onClick={() => openConsultationModal("General Business Consultation")}
+              className="inline-flex items-center justify-center gap-2.5 rounded-xl px-7 py-3.5
+        bg-gradient-to-r from-[#159B68] to-[#087A52] text-white font-bold text-sm sm:text-base
+        border border-emerald-700/20
+        shadow-[0_7px_20px_rgba(16,145,98,0.20)]
+        hover:from-[#19AD77] hover:to-[#0A8B5E]
+        hover:shadow-[0_10px_26px_rgba(16,145,98,0.28)]
+        hover:-translate-y-0.5
+        transition-all duration-300 cursor-pointer"
             >
-              <span>Book Free Session</span> <ArrowRight size={16} />
+              <Phone size={16} />
+              Book Free Consultation
+              <ArrowRight size={16} />
             </button>
-            <a href="tel:+919899902568"
-              className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-4 rounded-xl border border-white/20 transition-all hover:scale-105 backdrop-blur-md"
-            >
-              <Phone size={16} className="text-amber-400" /> +91 98999 02568
-            </a>
-          </div>
-        </div>
-      </div>
 
-      {/* ====== STATS STRIP ====== */}
-      <div className="border-b border-blue-900/40" style={{ background: "rgba(10, 27, 58, 0.65)" }}>
-        <div className="max-w-6xl mx-auto px-6 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          {[
-            { v: "MSME", l: "Business Advisory" },
-            { v: "Scheme", l: "Funding Guidance" },
-            { v: "Loan", l: "Enquiry Assistance" },
-            { v: "Startup", l: "Business Support" },
-          ].map((s) => (
-            <div key={s.l}>
-              <div className="font-display font-black text-orange-400 text-2xl">{s.v}</div>
-              <div className="text-slate-300 text-xs mt-1">{s.l}</div>
-            </div>
-          ))}
+            <a href="tel:+919319013789"
+              className="inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5
+        bg-white text-[#142D4E] font-bold text-sm sm:text-base border border-slate-300
+        shadow-[0_4px_14px_rgba(20,45,78,0.07)] hover:border-[#142D4E]/40 hover:bg-slate-50
+        hover:shadow-[0_7px_18px_rgba(20,45,78,0.12)] hover:-translate-y-0.5
+        transition-all duration-300"
+            >
+              <Phone size={15} />
+              +91 93190 13789
+            </a>
+
+          </div>
+
+          <p className="text-slate-500 font-medium text-xs sm:text-sm mt-7">
+            <span className="text-amber-500 tracking-wider">★★★★★</span>
+            <span className="mx-2">·</span>
+            Rated 5.0
+            <span className="mx-2">·</span>
+            No hidden fees
+            <span className="mx-2">·</span>
+            Callback in 24 hours
+          </p>
+
         </div>
-      </div>
+      </section>
 
       {/* ====== MAIN FOOTER GRID ====== */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-14 grid sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+      <div className=" text-slate-200 max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-14 grid sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
         {/* Brand */}
         <div>
           <div className="mb-4">
@@ -184,9 +208,9 @@ export default function Footer() {
               <span>Logix Cyber Park, Sector 62, Noida, Uttar Pradesh - 201309</span>
             </li>
             <li>
-              <a href="tel:+919899902568" className="flex gap-3 hover:text-orange-400 transition-colors">
+              <a href="tel:+919319013789" className="flex gap-3 hover:text-orange-400 transition-colors">
                 <Phone size={16} className="shrink-0 text-orange-500" />
-                +91 98999 02568
+                +91 93190 13789
               </a>
             </li>
             <li>
@@ -200,7 +224,7 @@ export default function Footer() {
               <span>Mon-Sat: 9:30 AM – 6:00 PM IST</span>
             </li>
           </ul>
-          <a href="https://wa.me/919899902568" target="_blank" rel="noreferrer"
+          <a href="https://wa.me/919319013789" target="_blank" rel="noreferrer"
             className="mt-5 inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500 hover:text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-all">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
               <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.16 1.6 5.97L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44ZM12.07 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 1 1 8.38 4.63Zm5.42-7.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.5 1.7.64.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" />
@@ -250,7 +274,7 @@ export default function Footer() {
 
       {/*  WHATSAPP FAB  */}
       <div className="fixed bottom-6 right-6 z-40 group">
-        <a href="https://wa.me/919899902568" target="_blank" rel="noreferrer"
+        <a href="https://wa.me/919319013789" target="_blank" rel="noreferrer"
           className="fixed bottom-6 right-6 z-40 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-all"
           style={{ boxShadow: "0 8px 30px rgba(16, 185, 50, 0.4)" }} aria-label="Chat on WhatsApp">
           <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
@@ -261,6 +285,6 @@ export default function Footer() {
           Chat on WhatsApp
         </span>
       </div>
-    </footer>
+    </footer >
   );
 }

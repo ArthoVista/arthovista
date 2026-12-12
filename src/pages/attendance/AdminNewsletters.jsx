@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import {
-  Mail, Plus, Search, Users, Edit3, Trash2, Send,
-  CheckCircle2, AlertCircle, FileText, Bell, Sparkles,
-  ExternalLink, Download, RefreshCw, Calendar, Tag,
-  Copy, Check, Wand2, Zap
+  Plus, Search, Edit3, Trash2, Send,
+  CheckCircle2, AlertCircle, Sparkles,
+  RefreshCw, Copy, Check, Wand2, Zap
 } from 'lucide-react';
 
 const newsletterPresets = [

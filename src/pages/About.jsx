@@ -1,6 +1,6 @@
 import {
   MapPin, Eye, Target, Award, Lightbulb, ShieldCheck,
-  User, BarChart3, FileText, Phone, Mail, Clock,
+  User, BarChart3, FileText, Phone,
   TrendingUp, Heart, HandCoins, Star, Building2
 } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -375,56 +375,6 @@ export default function About() {
           </div>
         </div>
       </section>
-
-      {/* ====== CONTACT INFO + CTA ====== */}
-      {/* <section className="py-16 px-6 border-t border-slate-200">
-        <div className="max-w-6xl mx-auto">
-          <div
-            className="rounded-2xl p-8 md:p-12 text-center text-white relative overflow-hidden border border-teal-600/40 shadow-xl"
-            style={{ background: "linear-gradient(135deg, #0f766e, #0d9488)" }}
-          >
-            <div className="relative z-10">
-              <h3
-                className="font-display font-black text-white"
-                style={{ fontSize: "clamp(24px, 4vw, 40px)" }}
-              >
-                Let's Grow Together
-              </h3>
-              <p className="text-white/95 mt-3 max-w-lg mx-auto text-base font-medium">
-                Join 500+ businesses that chose ArthoVista as their growth partner. Book a free consultation today.
-              </p>
-              <div className="flex flex-wrap gap-3 justify-center mt-7">
-                <button
-                  onClick={() => openConsultationModal("About Us Consultation")}
-                  className="bg-white text-teal-900 font-bold px-8 py-3.5 rounded-xl hover:bg-slate-100 transition-all inline-flex items-center gap-2 shadow-md cursor-pointer"
-                >
-                  <Phone size={15} /> Book Free Consultation
-                </button>
-                <Link to="/services" className="bg-white/20 hover:bg-white/30 text-white font-bold px-7 py-3.5 rounded-xl transition-all border border-white/30">
-                  <Eye size={15} /> View Services
-                </Link>
-              </div>
-              <p className="text-white font-bold text-xs mt-5">★★★★★ 500+ businesses served</p>
-            </div>
-          </div>
-
-          {/* Contact Details */}
-          {/* <div className="flex flex-wrap justify-center gap-8 mt-12 text-sm text-slate-700 font-medium">
-            <a href="tel:+919899902568" className="flex items-center gap-2 hover:text-teal-600 transition-colors">
-              <Phone size={16} className="text-teal-600" /> +91 98999 02568
-            </a>
-            <a href="mailto:support@arthovista.com" className="flex items-center gap-2 hover:text-teal-600 transition-colors">
-              <Mail size={16} className="text-teal-600" /> support@arthovista.com
-            </a>
-            <span className="flex items-center gap-2">
-              <MapPin size={16} className="text-teal-600" /> Noida, Uttar Pradesh
-            </span>
-            <span className="flex items-center gap-2">
-              <Clock size={16} className="text-teal-600" /> Mon-Sat, 9:30 AM - 6:00 PM
-            </span>
-          </div>
-        </div> */}
-      {/* </section> }  */}
     </div>
   );
 }

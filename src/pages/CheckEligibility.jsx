@@ -26,14 +26,9 @@ export default function CheckEligibility() {
   const [assessmentData, setAssessmentData] = useState(null);
 
   const questionnaireRef = useRef(null);
-  const categoriesRef = useRef(null);
 
   const scrollToQuestionnaire = () => {
     questionnaireRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  const scrollToCategories = () => {
-    categoriesRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const handleExploreCategory = (cat) => {
@@ -103,7 +98,7 @@ export default function CheckEligibility() {
       </section>
 
       {/* SECTION B: FUNDING CATEGORIES */}
-      <section ref={categoriesRef} className="py-16 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+      <section className="py-16 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="text-xs font-bold uppercase tracking-widest text-[#0D9488]">
             5 Financial Assistance Categories

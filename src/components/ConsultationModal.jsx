@@ -7,7 +7,6 @@ import {
   PhoneCall,
   ArrowRight,
   Loader2,
-  MessageCircle,
   ShieldCheck,
 } from "lucide-react";
 import { useConsultation } from "../context/ConsultationContext";
@@ -354,11 +353,11 @@ export default function ConsultationModal() {
                 <span className="hidden sm:block text-[#D5D2CA]">|</span>
 
                 <a
-                  href="tel:+919899902568"
+                  href="tel:+919319013789"
                   className="flex items-center gap-1.5 hover:text-[#D96B2D] transition-colors"
                 >
                   <PhoneCall size={13} className="text-[#E87532]" />
-                  +91 98999 02568
+                  +91 93190 13789
                 </a>
               </div>
 

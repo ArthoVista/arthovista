@@ -84,9 +84,8 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${
-        scrolled ? "shadow-md" : "shadow-sm"
-      }`}
+      className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${scrolled ? "shadow-md" : "shadow-sm"
+        }`}
     >
       <div className="w-full mx-auto">
 
@@ -116,10 +115,10 @@ export default function Navbar() {
 
             <div className="flex items-center gap-5 pr-5">
               <a
-                href="tel:+919899902568"
+                href="tel:+919319013789"
                 className="inline-flex items-center gap-2 text-white/90 hover:text-white text-xs font-medium transition-colors"
               >
-                <Phone size={13} />+91 98999 02568
+                <Phone size={13} />+91 93190 13789
               </a>
               <span className="h-4 w-px bg-white/30" />
               <button
@@ -149,11 +148,10 @@ export default function Navbar() {
                       type="button"
                       onClick={() => setDropdownOpen((prev) => !prev)}
                       aria-expanded={dropdownOpen}
-                      className={`inline-flex items-center gap-1 px-3 py-2 rounded-lg text-[14px] font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer ${
-                        isResourceActive
+                      className={`inline-flex items-center gap-1 px-3 py-2 rounded-lg text-[14px] font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer ${isResourceActive
                           ? "text-[#0961C8] bg-[#F1F7FD]"
                           : "text-[#52647A] hover:text-[#0961C8] hover:bg-[#F7F9FC]"
-                      }`}
+                        }`}
                     >
                       {item.label}
                     </button>
@@ -171,11 +169,10 @@ export default function Navbar() {
                                 key={subItem.to}
                                 to={subItem.to}
                                 onClick={() => setDropdownOpen(false)}
-                                className={`px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-colors ${
-                                  isSubActive
+                                className={`px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-colors ${isSubActive
                                     ? "bg-[#F1F7FD] text-[#0961C8]"
                                     : "text-[#52647A] hover:text-[#083F9B] hover:bg-[#F7F9FC]"
-                                }`}
+                                  }`}
                               >
                                 {subItem.label}
                               </Link>
@@ -195,16 +192,14 @@ export default function Navbar() {
                   end={item.to === "/"}
                   className={({ isActive }) =>
                     item.isHighlight
-                      ? `ml-1.5 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[13px] font-bold whitespace-nowrap transition-all duration-200 ${
-                          isActive
-                            ? "bg-[#091E42] text-white shadow-sm"
-                            : "bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white shadow-sm hover:opacity-95"
-                        }`
-                      : `px-3 py-2 rounded-lg text-[14px] font-semibold whitespace-nowrap transition-all duration-200 ${
-                          isActive
-                            ? "text-[#0961C8] bg-[#F1F7FD]"
-                            : "text-[#52647A] hover:text-[#FF991C] hover:bg-[#F7F9FC]"
-                        }`
+                      ? `ml-1.5 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[13px] font-bold whitespace-nowrap transition-all duration-200 ${isActive
+                        ? "bg-[#091E42] text-white shadow-sm"
+                        : "bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white shadow-sm hover:opacity-95"
+                      }`
+                      : `px-3 py-2 rounded-lg text-[14px] font-semibold whitespace-nowrap transition-all duration-200 ${isActive
+                        ? "text-[#0961C8] bg-[#F1F7FD]"
+                        : "text-[#52647A] hover:text-[#FF991C] hover:bg-[#F7F9FC]"
+                      }`
                   }
                 >
                   {item.isHighlight && <CheckCircle2 size={14} />}
@@ -260,9 +255,8 @@ export default function Navbar() {
                   <button
                     type="button"
                     onClick={() => setMobileResourcesOpen((prev) => !prev)}
-                    className={`w-full flex items-center justify-between px-4 py-3.5 text-sm font-semibold transition-all ${
-                      isResourceActive ? "bg-[#F1F7FD] text-[#0961C8]" : "text-[#52647A]"
-                    }`}
+                    className={`w-full flex items-center justify-between px-4 py-3.5 text-sm font-semibold transition-all ${isResourceActive ? "bg-[#F1F7FD] text-[#0961C8]" : "text-[#52647A]"
+                      }`}
                   >
                     <div className="flex items-center gap-3">
                       <BookOpen size={17} className="text-[#0961C8]" />
@@ -270,9 +264,8 @@ export default function Navbar() {
                     </div>
                     <ChevronDown
                       size={16}
-                      className={`transition-transform duration-200 ${
-                        mobileResourcesOpen ? "rotate-180 text-[#0961C8]" : "text-[#718096]"
-                      }`}
+                      className={`transition-transform duration-200 ${mobileResourcesOpen ? "rotate-180 text-[#0961C8]" : "text-[#718096]"
+                        }`}
                     />
                   </button>
 
@@ -288,11 +281,10 @@ export default function Navbar() {
                             key={subItem.to}
                             to={subItem.to}
                             onClick={() => setOpen(false)}
-                            className={`block px-3 py-2.5 rounded-lg text-xs font-semibold transition-all ${
-                              isSubActive
+                            className={`block px-3 py-2.5 rounded-lg text-xs font-semibold transition-all ${isSubActive
                                 ? "bg-[#F1F7FD] text-[#0961C8]"
                                 : "text-[#52647A] hover:bg-[#F7F9FC]"
-                            }`}
+                              }`}
                           >
                             {subItem.label}
                           </Link>
@@ -314,16 +306,14 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
                   item.isHighlight
-                    ? `flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-bold transition-all ${
-                        isActive
-                          ? "bg-[#091E42] text-white"
-                          : "bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white shadow-sm"
-                      }`
-                    : `flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-semibold transition-all ${
-                        isActive
-                          ? "bg-[#F1F7FD] text-[#0961C8]"
-                          : "text-[#52647A] hover:bg-[#F7F9FC]"
-                      }`
+                    ? `flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-bold transition-all ${isActive
+                      ? "bg-[#091E42] text-white"
+                      : "bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white shadow-sm"
+                    }`
+                    : `flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-semibold transition-all ${isActive
+                      ? "bg-[#F1F7FD] text-[#0961C8]"
+                      : "text-[#52647A] hover:bg-[#F7F9FC]"
+                    }`
                 }
               >
                 <div className="flex items-center gap-3">
@@ -344,11 +334,11 @@ export default function Navbar() {
           {/* Mobile footer actions */}
           <div className="pt-4 mt-3 border-t border-[#E8EDF4] flex flex-col gap-2">
             <a
-              href="tel:+919899902568"
+              href="tel:+919319013789"
               className="flex items-center justify-center gap-2 py-3 rounded-xl bg-[#F7F9FC] hover:bg-[#F1F7FD] text-[#101E36] text-sm font-bold border border-[#E8EDF4] transition-colors"
             >
               <Phone size={16} className="text-[#0961C8]" />
-              +91 98999 02568
+              +91 93190 13789
             </a>
             <button
               type="button"

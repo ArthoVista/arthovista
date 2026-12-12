@@ -1,11 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   Briefcase, User, Home as HomeIcon, Building, GraduationCap, Cog,
-  ChevronDown, PhoneCall, ArrowRight, CheckCircle, TrendingUp, Shield,
-  X, Loader2, Sparkles, Clock, FileText, CheckCircle2, BookOpen, AlertCircle, Layers
+  ChevronDown, PhoneCall, ArrowRight, CheckCircle,
+  X, Loader2, Sparkles, FileText, CheckCircle2, AlertCircle, Layers
 } from "lucide-react";
-// import { Marquee } from "@/registry/magicui/marquee";
-import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import { useConsultation } from "../context/ConsultationContext";
 import useFormTracking from "../hooks/useFormTracking";
@@ -305,11 +303,11 @@ export default function Loans() {
         trackFormSubmit(selectedLoan ? `${selectedLoan.title} Leads` : "Business & MSME Loan Leads");
       } else {
         setFormStatus("error");
-        setFormMsg("Submission error. Please call +91 98999 02568 directly.");
+        setFormMsg("Submission error. Please call +91 93190 13789 directly.");
       }
-    } catch (err) {
+    } catch {
       setFormStatus("error");
-      setFormMsg("Network error. Please call +91 98999 02568 directly.");
+      setFormMsg("Network error. Please call +91 93190 13789 directly.");
     }
   };
 
@@ -336,8 +334,8 @@ export default function Loans() {
             >
               Check Loan Eligibility <ArrowRight size={15} />
             </button>
-            <a href="tel:+919899902568" className="btn-outline-3d">
-              <PhoneCall size={15} /> +91 98999 02568
+            <a href="tel:+919319013789" className="btn-outline-3d">
+              <PhoneCall size={15} /> +91 93190 13789
             </a>
           </div>
         </div>
@@ -571,46 +569,6 @@ export default function Loans() {
         </div>
       </section>
 
-      {/* ====== BOTTOM CTA ====== */}
-
-      <section className="relative py-16 px-6 border-t border-slate-200 bg-[#F5F3EB] overflow-hidden">
-        <div className="max-w-3xl mx-auto text-center relative z-10">
-
-          <div className="eyebrow">Expert Guidance</div>
-
-          <h2
-            className="font-display font-black text-[#101E36] mt-2"
-            style={{ fontSize: "clamp(24px, 4vw, 40px)" }}
-          >
-            Not Sure Which Loan{" "}
-            <span className="highlight">Suits You Best?</span>
-          </h2>
-
-          <p className="text-slate-600 mt-3 max-w-lg mx-auto text-base font-medium leading-relaxed">
-            Our loan experts will evaluate your profile and recommend the best
-            product with the highest approval chance — completely free.
-          </p>
-
-          <div className="flex flex-wrap gap-3 justify-center mt-8">
-            <button
-              onClick={() => openConsultationModal("Business & MSME Loan Leads")}
-              className="btn-primary-3d"
-            >
-              Get Free Loan Assessment <ArrowRight size={15} />
-            </button>
-
-            <a href="tel:+919899902568" className="btn-outline-3d">
-              <PhoneCall size={15} /> +91 98999 02568
-            </a>
-          </div>
-
-          <p className="text-slate-500 font-semibold text-xs mt-5">400+ businesses funded · No hidden fees</p>
-
-        </div>
-      </section>
-
-
-      {/* ====== DEDICATED INDIVIDUAL LOAN MODAL & CUSTOM FORM ====== */}
       {/* ====== DEDICATED INDIVIDUAL LOAN MODAL & CUSTOM FORM ====== */}
       {selectedLoan && (
         <div

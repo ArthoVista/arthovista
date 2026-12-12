@@ -398,8 +398,8 @@ function generateEligibilityReportPDF({ report, assessment, lead, results }) {
       ny += 8;
       doc.roundedRect(45, ny, pageWidth, 74, 5).fillAndStroke(BRAND.bgLight, BRAND.border);
       doc.font('Helvetica-Bold').fontSize(10.5).fillColor(BRAND.navy).text('Artho Vista Advisory Contact', 58, ny + 12);
-      doc.font('Helvetica').fontSize(9.2).fillColor(BRAND.slateDark).text('Phone: +91 98999 02568  |  Email: info@arthovista.com', 58, ny + 30);
-      doc.font('Helvetica').fontSize(9.2).fillColor(BRAND.slateDark).text('Website: https://arthovista.com  |  Check Eligibility: https://arthovista.com/check-eligibility', 58, ny + 46);
+      doc.font('Helvetica').fontSize(9.2).fillColor(BRAND.slateDark).text('Phone: +91 93190 13789  |  Email: info@arthovista.com', 58, ny + 30);
+      doc.font('Helvetica').fontSize(9.2).fillColor(BRAND.slateDark).text('Website: https://www.arthovista.com  |  Check Eligibility: https://www.arthovista.com/check-eligibility', 58, ny + 46);
 
       ny += 94;
 

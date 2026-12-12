@@ -138,26 +138,6 @@
       "destination": "/index.html"
     },
     {
-      "source": "/admin/employees",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/admin/employees/enroll/:id",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/admin/leaves",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/admin/holidays",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/admin/announcements",
-      "destination": "/index.html"
-    },
-    {
       "source": "/admin/blogs",
       "destination": "/index.html"
     },
@@ -166,35 +146,7 @@
       "destination": "/index.html"
     },
     {
-      "source": "/admin/reports",
-      "destination": "/index.html"
-    },
-    {
       "source": "/admin/profile",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/employee",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/employee/attendance",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/employee/leaves",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/employee/holidays",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/employee/announcements",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/employee/profile",
       "destination": "/index.html"
     }
   ],

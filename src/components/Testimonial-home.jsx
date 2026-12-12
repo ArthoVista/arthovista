@@ -48,8 +48,6 @@ const Testimonials = () => {
   }, [isAnimating]);
 
   const active = testimonials[activeIndex];
-  const next = testimonials[(activeIndex + 1) % testimonials.length];
-  const last = testimonials[(activeIndex + 2) % testimonials.length];
 
   if (!active) return null;
 
@@ -122,13 +120,13 @@ const Testimonials = () => {
             {/* ACTION BUTTONS */}
             <div className="flex flex-wrap items-center gap-3 mt-7">
               <a
-                href="tel:+919899902568"
+                href="tel:+919319013789"
                 className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-3 text-sm font-bold text-white hover:border-green-400 hover:text-green-400 transition-all"
               >
                 <Phone size={16} />
                 Let's Talk
                 <span className="hidden sm:inline text-slate-400 font-medium">
-                  +91 98999 02568
+                  +91 93190 13789
                 </span>
               </a>
 

@@ -15,6 +15,12 @@ const pageSchema = {
   description: SEO_PAGE.description,
   url: SEO_PAGE.canonical,
   inLanguage: "en-IN",
+  isPartOf: {
+    "@id": "https://www.arthovista.com/#website",
+  },
+  about: {
+    "@id": "https://www.arthovista.com/#organization",
+  },
   mainEntity: {
     "@type": "ItemList",
     itemListElement: [
@@ -68,7 +74,7 @@ const stats = [
   { value: "Startup", label: "Business support" },
 ];
 
-const schemes = [
+const allSchemes = [
   {
     code: "PMEGP",
     name: "Prime Minister's Employment Generation Programme",
@@ -433,6 +439,21 @@ const schemes = [
   },
 ];
 
+// AHIDF, CGSS, NAIFF and RKVY-RAFTAAR keep dedicated detail pages (see the
+// SEO structured data above) but are intentionally not surfaced as listing
+// cards; the listing only carries the programmes we actively advise on.
+const schemes = allSchemes.filter(
+  (s) => !["AHIDF", "CGSS", "NAIFF", "RKVY-RAFTAAR"].includes(s.code)
+);
+
+// Cards that expose an expandable in-card breakdown of subsidy terms.
+const EXPANDABLE_SCHEMES = new Set([
+  "PMEGP",
+  "CGTMSE",
+  "MUDRA LOAN",
+  "STAND-UP INDIA",
+]);
+
 export default function GovernmentSchemes() {
   useDocumentMetadata(SEO_PAGE.title, SEO_PAGE.description, {
     canonical: SEO_PAGE.canonical,
@@ -440,8 +461,8 @@ export default function GovernmentSchemes() {
     imageAlt: SEO_PAGE.imageAlt,
     heroImage: SEO_PAGE.heroImage,
   });
-  const [showAllSchemes, setShowAllSchemes] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
+  const [expandedSchemes, setExpandedSchemes] = useState([]);
 
   const { openConsultationModal } = useConsultation();
   const listedSchemes = schemes;
@@ -476,8 +497,8 @@ export default function GovernmentSchemes() {
               Check Scheme Eligibility <ArrowRight size={15} />
             </button>
 
-            <a href="tel:+919899902568" className="btn-outline-3d">
-              <PhoneCall size={15} /> +91 98999 02568
+            <a href="tel:+919319013789" className="btn-outline-3d">
+              <PhoneCall size={15} /> +91 93190 13789
             </a>
           </div>
         </div>
@@ -509,10 +530,9 @@ export default function GovernmentSchemes() {
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {listedSchemes
-              .slice(0, showAllSchemes ? listedSchemes.length : 6)
-              .map((s) => (
-                <article
+            {listedSchemes.map((s) => {
+                return (
+              <article
                   key={s.code}
                   className="flex min-h-[460px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md transition-all hover:border-slate-300 hover:shadow-lg"
                 >
@@ -590,6 +610,36 @@ export default function GovernmentSchemes() {
                       ))}
                     </ul>
 
+                    {EXPANDABLE_SCHEMES.has(s.code) && (
+                      <button
+                        type="button"
+                        aria-expanded={expandedSchemes.includes(s.code)}
+                        onClick={() =>
+                          setExpandedSchemes((prev) =>
+                            prev.includes(s.code)
+                              ? prev.filter((code) => code !== s.code)
+                              : [...prev, s.code]
+                          )
+                        }
+                        className="mb-4 w-full rounded-lg border border-slate-200 bg-slate-50 py-2 text-xs font-bold text-slate-700 transition-all hover:border-slate-300 hover:bg-slate-100"
+                      >
+                        View Full Details
+                      </button>
+                    )}
+
+                    {expandedSchemes.includes(s.code) && s.subsidyDetails && (
+                      <ul className="mb-4 space-y-1.5 rounded-lg border border-slate-200 bg-slate-50 p-3">
+                        {s.subsidyDetails.map((detail) => (
+                          <li
+                            key={detail}
+                            className="text-[12px] leading-snug font-medium text-slate-600"
+                          >
+                            {detail}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
                     <div className="mt-auto flex gap-2">
                       <button
                         type="button"
@@ -605,71 +655,17 @@ export default function GovernmentSchemes() {
                       </button>
                       <Link
                         to={s.detailPath}
-                        aria-label={`View ${s.code === "MUDRA LOAN" ? "Mudra" : s.code} scheme details`}
                         className="flex flex-1 items-center justify-center gap-1 rounded-lg border
                          border-slate-200 py-2.5 text-center text-xs font-bold text-slate-700 transition-all hover:bg-slate-50 hover:text-slate-900"
                       >
-                        Scheme details
+                        {s.code === "STARTUP INDIA" ? "View scheme details" : "Full Details"}
                         <ArrowRight size={12} aria-hidden="true" />
                       </Link>
                     </div>
                   </div>
                 </article>
-              ))}
-          </div>
-
-          {listedSchemes.length > 6 && (
-            <div className="mt-10 text-center">
-              <button
-                type="button"
-                onClick={() => setShowAllSchemes((prev) => !prev)}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3
-                 text-sm font-bold text-[#101E36] shadow-sm transition-all hover:border-[#101e40] hover:text-[#F65408]"
-              >
-                {showAllSchemes ? "Show Less Schemes" : "View More Schemes"}
-                <ArrowRight
-                  size={16}
-                  className={`transition-transform duration-300 ${showAllSchemes ? "-rotate-90" : "rotate-90"
-                    }`}
-                />
-              </button>
-            </div>
-          )}
-
-          {/* Crawlable Quick Links to All 11 Scheme Guides & Services */}
-          <div className="mt-14 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <h3 className="font-display text-lg font-bold text-slate-900">
-              Complete Directory of Government Scheme Guides
-            </h3>
-            <p className="mt-1 text-sm text-slate-600">
-              Explore eligibility, financial limits, documents, and FAQs for every scheme we cover.
-            </p>
-            <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-              {listedSchemes.map((s) => (
-                <Link
-                  key={s.detailPath}
-                  to={s.detailPath}
-                  className="inline-flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs font-bold text-slate-800 transition hover:border-emerald-500 hover:text-emerald-800 sm:text-sm"
-                >
-                  <span>{s.code} — {s.name}</span>
-                  <ArrowRight size={14} className="shrink-0 text-emerald-700" aria-hidden="true" />
-                </Link>
-              ))}
-            </div>
-            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-200 pt-4 text-xs font-semibold text-navy sm:text-sm">
-              <Link to="/loans" className="hover:text-orange-600 hover:underline underline-offset-4">
-                MSME &amp; Business Loan Options
-              </Link>
-              <Link to="/services" className="hover:text-orange-600 hover:underline underline-offset-4">
-                Udyam, DPR &amp; Registration Services
-              </Link>
-              <Link to="/blogs" className="hover:text-orange-600 hover:underline underline-offset-4">
-                Government Scheme &amp; Business Guides
-              </Link>
-              <Link to="/check-eligibility" className="hover:text-orange-600 hover:underline underline-offset-4">
-                Multi-Scheme Eligibility Checker
-              </Link>
-            </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -717,29 +713,6 @@ export default function GovernmentSchemes() {
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ====== CTA ====== */}
-      <section className="relative py-16 px-6 overflow-hidden border-t border-slate-200">
-        <div className="relative z-10 max-w-3xl mx-auto text-center">
-          <h2 className="font-display font-black text-slate-900" style={{ fontSize: "clamp(24px, 4vw, 40px)" }}>
-            Not Sure Which Scheme Fits Your Business?
-          </h2>
-          <p className="text-slate-600 mt-3 font-medium text-base max-w-xl mx-auto">
-            Connect with our team to discuss your business requirements and understand relevant scheme options and next steps.
-          </p>
-          <div className="flex flex-wrap gap-3 justify-center mt-7">
-            <Link to="/check-eligibility" className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#EA580C] to-[#F97316] px-7 py-3.5 text-sm font-bold text-white shadow-orange-glow hover:opacity-95 transition-all">
-              Check Your Eligibility <ArrowRight size={16} />
-            </Link>
-            <Link to="/contact" className="btn-primary-3d">
-              Talk to Our Team
-            </Link>
-            <a href="tel:+919899902568" className="btn-outline-3d bg-white text-black">
-              +91 98999 02568
-            </a>
           </div>
         </div>
       </section>

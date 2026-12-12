@@ -29,6 +29,7 @@ import {
 } from "../data/publicSeoPages";
 import SchemeGuideSection from "../components/SchemeGuideSection";
 import { schemeSeoGuides } from "../data/schemeSeoGuides";
+import { getSchemeContactFieldError as getFieldError } from "../utils/validation";
 
 const API_URL = "/api/contact";
 const SEO_PAGE = publicSeoPages.startupIndia;
@@ -121,26 +122,6 @@ const sectorOptions = [
 const inputClassName =
   "w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-[#172033] placeholder:text-slate-400 shadow-sm transition focus:border-[#060b18] focus:outline-none focus:ring-2 focus:ring-[#060b18]/20";
 
-function isValidIndianMobile(value) {
-  const compactNumber = value.trim().replace(/[\s()-]/g, "");
-  return /^(?:\+?91)?[6-9]\d{9}$/.test(compactNumber);
-}
-
-function getFieldError(field, value) {
-  if (field === "name" && !value.trim()) return "Enter your full name.";
-  if (field === "phone" && !isValidIndianMobile(value)) {
-    return "Enter a valid 10-digit Indian mobile number.";
-  }
-  if (
-    field === "email" &&
-    value.trim() &&
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
-  ) {
-    return "Enter a valid email address.";
-  }
-  return "";
-}
-
 function useCardTilt() {
   const cardRef = useRef(null);
   const frameRef = useRef(null);
@@ -216,24 +197,21 @@ function SectionHeading({ eyebrow, title, description, light = false }) {
   return (
     <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-14">
       <span
-        className={`text-xs font-extrabold uppercase tracking-[0.18em] ${
-          light ? "text-[#bbf7d0]" : "text-[#060b18]"
-        }`}
+        className={`text-xs font-extrabold uppercase tracking-[0.18em] ${light ? "text-[#bbf7d0]" : "text-[#060b18]"
+          }`}
       >
         {eyebrow}
       </span>
       <h2
-        className={`mt-3 font-display text-3xl font-black leading-tight sm:text-4xl ${
-          light ? "text-white" : "text-[#0d172e]"
-        }`}
+        className={`mt-3 font-display text-3xl font-black leading-tight sm:text-4xl ${light ? "text-white" : "text-[#0d172e]"
+          }`}
       >
         {title}
       </h2>
       {description && (
         <p
-          className={`mx-auto mt-4 max-w-2xl text-sm leading-7 sm:text-base ${
-            light ? "text-white/75" : "text-[#64748B]"
-          }`}
+          className={`mx-auto mt-4 max-w-2xl text-sm leading-7 sm:text-base ${light ? "text-white/75" : "text-[#64748B]"
+            }`}
         >
           {description}
         </p>
@@ -441,7 +419,7 @@ export default function StartupIndiaDetails() {
                   Check Your Eligibility
                   <ArrowRight size={17} aria-hidden="true" />
                 </a>
-    
+
               </div>
 
               <div className="mt-5 flex max-w-2xl flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-semibold text-white/85">
@@ -670,12 +648,28 @@ export default function StartupIndiaDetails() {
               return (
                 <article
                   key={question}
-                  className={`overflow-hidden rounded-2xl border bg-white shadow-sm transition ${
-                    isOpen
+                  className={`overflow-hidden rounded-2xl border bg-white shadow-sm transition ${isOpen
                       ? "border-[#22c55e]/50 ring-2 ring-[#22c55e]/15"
                       : "border-[#e2e8f0]"
-                  }`}
+                    }`}
                 >
+                  <button
+                    type="button"
+                    className="flex w-full items-center justify-between gap-4 p-5 text-left"
+                    aria-expanded={isOpen}
+                    aria-controls={answerId}
+                    onClick={() => setOpenFaq(isOpen ? -1 : index)}
+                  >
+                    <span className="text-sm font-bold text-[#0d172e] sm:text-base">
+                      {question}
+                    </span>
+                    <ChevronDown
+                      size={19}
+                      className={`shrink-0 text-[#060b18] transition-transform ${isOpen ? "rotate-180" : ""
+                        }`}
+                      aria-hidden="true"
+                    />
+                  </button>
                   <h3>
                     <button
                       type="button"
@@ -843,6 +837,7 @@ export default function StartupIndiaDetails() {
                       id="startup-name"
                       type="text"
                       autoComplete="organization"
+                      required
                       value={formData.startupName}
                       onChange={updateField("startupName")}
                       placeholder="Your startup name"

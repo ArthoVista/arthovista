@@ -3,7 +3,7 @@ import { createContext, useContext, useState, useEffect } from "react";
 const ConsultationContext = createContext({
   isOpen: false,
   presetService: "",
-  openConsultationModal: (service = "") => { },
+  openConsultationModal: () => { },
   closeConsultationModal: () => { },
 });
 
@@ -28,7 +28,7 @@ export function ConsultationProvider({ children }) {
 
       setPresetService("General Consultation");
       setIsOpen(true);
-    }, 12000);
+    }, 10000);
 
     return () => clearTimeout(timer);
   }, []);

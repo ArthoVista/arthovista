@@ -22,7 +22,7 @@ describe('Contact Page Component', () => {
 
     // Check inputs
     expect(screen.getByPlaceholderText('Ramesh Kumar')).toBeDefined();
-    expect(screen.getByPlaceholderText('98999 02568')).toBeDefined();
+    expect(screen.getByPlaceholderText('93190 13789')).toBeDefined();
     expect(screen.getByPlaceholderText('ramesh@example.com')).toBeDefined();
     expect(screen.getByRole('combobox')).toBeDefined();
     expect(screen.getByPlaceholderText(/Tell us what you need help with/i)).toBeDefined();
@@ -35,7 +35,7 @@ describe('Contact Page Component', () => {
     render(<Contact />);
 
     const nameInput = screen.getByPlaceholderText('Ramesh Kumar');
-    const phoneInput = screen.getByPlaceholderText('98999 02568');
+    const phoneInput = screen.getByPlaceholderText('93190 13789');
     const emailInput = screen.getByPlaceholderText('ramesh@example.com');
     const select = screen.getByRole('combobox');
     const messageInput = screen.getByPlaceholderText(/Tell us what you need help with/i);
@@ -63,7 +63,7 @@ describe('Contact Page Component', () => {
     render(<Contact />);
 
     fireEvent.change(screen.getByPlaceholderText('Ramesh Kumar'), { target: { value: 'Rohit Verma' } });
-    fireEvent.change(screen.getByPlaceholderText('98999 02568'), { target: { value: '9988776655' } });
+    fireEvent.change(screen.getByPlaceholderText('93190 13789'), { target: { value: '9988776655' } });
     fireEvent.change(screen.getByPlaceholderText('ramesh@example.com'), { target: { value: 'rohit@example.com' } });
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'Government Schemes' } });
     fireEvent.change(screen.getByPlaceholderText(/Tell us what you need help with/i), { target: { value: 'Interested in PMEGP' } });
@@ -109,7 +109,7 @@ describe('Contact Page Component', () => {
     render(<Contact />);
 
     fireEvent.change(screen.getByPlaceholderText('Ramesh Kumar'), { target: { value: 'Anita Roy' } });
-    fireEvent.change(screen.getByPlaceholderText('98999 02568'), { target: { value: '9123456780' } });
+    fireEvent.change(screen.getByPlaceholderText('93190 13789'), { target: { value: '9123456780' } });
 
     fireEvent.click(screen.getByRole('button', { name: /Send Message/i }));
 
@@ -133,7 +133,7 @@ describe('Contact Page Component', () => {
     render(<Contact />);
 
     fireEvent.change(screen.getByPlaceholderText('Ramesh Kumar'), { target: { value: 'Test User' } });
-    fireEvent.change(screen.getByPlaceholderText('98999 02568'), { target: { value: '123' } });
+    fireEvent.change(screen.getByPlaceholderText('93190 13789'), { target: { value: '123' } });
 
     fireEvent.click(screen.getByRole('button', { name: /Send Message/i }));
 
@@ -148,7 +148,7 @@ describe('Contact Page Component', () => {
     render(<Contact />);
 
     fireEvent.change(screen.getByPlaceholderText('Ramesh Kumar'), { target: { value: 'Test User' } });
-    fireEvent.change(screen.getByPlaceholderText('98999 02568'), { target: { value: '9899902568' } });
+    fireEvent.change(screen.getByPlaceholderText('93190 13789'), { target: { value: '9319013789' } });
 
     fireEvent.click(screen.getByRole('button', { name: /Send Message/i }));
 

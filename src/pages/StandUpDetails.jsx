@@ -26,6 +26,7 @@ import {
 } from "../data/publicSeoPages";
 import SchemeGuideSection from "../components/SchemeGuideSection";
 import { schemeSeoGuides } from "../data/schemeSeoGuides";
+import { isValidIndianMobile } from "../utils/validation";
 
 const API_URL = "/api/contact";
 const SEO_PAGE = publicSeoPages.standUp;
@@ -156,11 +157,6 @@ const inputClassName =
   "w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15";
 
 const pageSchema = createSchemeWebPageSchema(SEO_PAGE);
-
-function isValidIndianMobile(value) {
-  const compactNumber = value.trim().replace(/[\s()-]/g, "");
-  return /^(?:\+?91)?[6-9]\d{9}$/.test(compactNumber);
-}
 
 function getFieldError(field, value) {
   if (field === "phone" && !isValidIndianMobile(value)) {
@@ -317,30 +313,27 @@ function StandUpTimeline() {
             aria-hidden="true"
           >
             <span
-              className={`block h-full w-full origin-top bg-gradient-to-b from-green-200 via-green-200 to-green-200 transition-transform duration-1000 ease-out motion-reduce:scale-y-100 motion-reduce:scale-x-100 lg:origin-left ${
-                isVisible
-                  ? "scale-y-100 lg:scale-x-100"
-                  : "scale-y-0 lg:scale-y-100 lg:scale-x-0"
-              }`}
+              className={`block h-full w-full origin-top bg-gradient-to-b from-green-200 via-green-200 to-green-200 transition-transform duration-1000 ease-out motion-reduce:scale-y-100 motion-reduce:scale-x-100 lg:origin-left ${isVisible
+                ? "scale-y-100 lg:scale-x-100"
+                : "scale-y-0 lg:scale-y-100 lg:scale-x-0"
+                }`}
             />
           </span>
           <ol className="relative grid gap-6 lg:grid-cols-5 lg:gap-0">
             {processSteps.map(({ icon: Icon, title, description }, index) => (
               <li
                 key={title}
-                className={`group relative z-10 grid grid-cols-[64px_minmax(0,1fr)] items-center gap-4 transition-all duration-700 ease-out motion-reduce:translate-x-0 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none lg:flex lg:flex-col lg:items-center lg:gap-0 ${
-                  isVisible
-                    ? "translate-x-0 translate-y-0 opacity-100"
-                    : "translate-x-4 opacity-0 lg:translate-x-0 lg:translate-y-5"
-                }`}
+                className={`group relative z-10 grid grid-cols-[64px_minmax(0,1fr)] items-center gap-4 transition-all duration-700 ease-out motion-reduce:translate-x-0 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none lg:flex lg:flex-col lg:items-center lg:gap-0 ${isVisible
+                  ? "translate-x-0 translate-y-0 opacity-100"
+                  : "translate-x-4 opacity-0 lg:translate-x-0 lg:translate-y-5"
+                  }`}
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
                 <span
-                  className={`relative z-10 flex h-16 w-16 flex-col items-center justify-center rounded-full border border-white/70 bg-gradient-to-br from-white to-green-100 text-navy-mid transition-all duration-500 group-hover:scale-105 motion-reduce:transition-none lg:h-20 lg:w-20 ${
-                    isVisible
-                      ? "shadow-[0_0_0_8px_rgba(34,197,94,0.12),0_0_28px_rgba(34,197,94,0.24)]"
-                      : "shadow-lg shadow-navy/20"
-                  }`}
+                  className={`relative z-10 flex h-16 w-16 flex-col items-center justify-center rounded-full border border-white/70 bg-gradient-to-br from-white to-green-100 text-navy-mid transition-all duration-500 group-hover:scale-105 motion-reduce:transition-none lg:h-20 lg:w-20 ${isVisible
+                    ? "shadow-[0_0_0_8px_rgba(34,197,94,0.12),0_0_28px_rgba(34,197,94,0.24)]"
+                    : "shadow-lg shadow-navy/20"
+                    }`}
                   style={{ transitionDelay: `${index * 100}ms` }}
                   aria-hidden="true"
                 >
@@ -718,7 +711,7 @@ export default function StandUpDetails() {
               Eligibility
             </span>
             <h2 className="mt-2 font-display text-3xl font-black text-slate-900 sm:text-4xl">
-              Who Can <span className="text-orange-500">Apply ?</span> 
+              Who Can <span className="text-orange-500">Apply ?</span>
             </h2>
             <ul className="mt-6 space-y-3">
               {eligibility.map((item) => (
@@ -830,7 +823,7 @@ export default function StandUpDetails() {
                     Request a Callback
                   </h3>
                   <p className="text-xs text-slate-500">
-                    <span className="font-bold text-rose-600">*</span> Mobile
+                    <span className="font-bold text-rose-600">*</span> Mobile & Name
                     required · Other fields optional
                   </p>
                 </div>
@@ -876,11 +869,12 @@ export default function StandUpDetails() {
 
                   <div>
                     <label htmlFor="stand-up-name" className="mb-1.5 block text-sm font-bold text-slate-800">
-                      Full Name <span className="font-normal text-slate-500">(Optional)</span>
+                      Full Name <span className="text-rose-600">*</span>
                     </label>
                     <input
                       id="stand-up-name"
                       type="text"
+                      required
                       autoComplete="name"
                       value={formData.name}
                       onChange={updateField("name")}
@@ -1006,10 +1000,26 @@ export default function StandUpDetails() {
               return (
                 <div
                   key={question}
-                  className={`overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs transition-all duration-300 ${
-                    isOpen ? "ring-2 ring-green-500" : ""
-                  }`}
+                  className={`overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs transition-all duration-300 ${isOpen ? "ring-2 ring-green-500" : ""
+                    }`}
                 >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={answerId}
+                    className="flex w-full cursor-pointer items-center justify-between gap-3 p-5 text-left"
+                    onClick={() => setOpenFaq(isOpen ? -1 : index)}
+                  >
+                    <span className="text-sm font-bold text-slate-900 sm:text-base">
+                      {question}
+                    </span>
+                    <ChevronDown
+                      size={18}
+                      className={`shrink-0 text-navy-mid transition-transform duration-300 ${isOpen ? "rotate-180" : ""
+                        }`}
+                      aria-hidden="true"
+                    />
+                  </button>
                   <h3>
                     <button
                       type="button"
@@ -1033,9 +1043,8 @@ export default function StandUpDetails() {
                   <div
                     id={answerId}
                     aria-hidden={!isOpen}
-                    className={`overflow-hidden transition-all duration-300 ${
-                      isOpen ? "max-h-60 px-5 pb-5" : "max-h-0"
-                    }`}
+                    className={`overflow-hidden transition-all duration-300 ${isOpen ? "max-h-60 px-5 pb-5" : "max-h-0"
+                      }`}
                   >
                     <p className="text-xs font-medium leading-relaxed text-slate-600 sm:text-sm">
                       {answer}

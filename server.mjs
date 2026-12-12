@@ -6,6 +6,9 @@ import { resolve, relative, isAbsolute, dirname, extname, join } from "path";
 import { fileURLToPath } from "url";
 import handler from "./api/contact.js";
 import attendanceApp from "./server/server.js";
+import security from "./server/config/security.js";
+
+const { isOriginAllowed } = security;
 
 const expressApp = typeof attendanceApp === "function" ? attendanceApp : attendanceApp.default;
 
@@ -27,7 +30,7 @@ try {
     }
     console.log("✅ Loaded .env");
   }
-} catch (e) {
+} catch {
   // Ignore in production
 }
 
@@ -56,11 +59,6 @@ const knownAppRoutes = [
   /^\/resources\/(?:blogs|newsletter)\/?$/,
   /^\/blog\/[^/]+\/?$/,
   /^\/admin\/(?:blogs|newsletters|profile|eligibility)\/?$/,
-  // HRMS Attendance / Employee routes migrated to Task Tracker & Sales CRM:
-  // /^\/employee\/?$/,
-  // /^\/admin\/(?:employees|leaves|holidays|announcements|reports)\/?$/,
-  // /^\/admin\/employees\/enroll\/[^/]+\/?$/,
-  // /^\/employee\/(?:attendance|leaves|holidays|announcements|profile)\/?$/,
 ];
 
 function isKnownAppRoute(pathname) {
@@ -184,16 +182,26 @@ function createRes(res) {
 }
 
 const server = http.createServer(async (req, res) => {
-  // CORS configurations for API calls & static assets
+  // Express handles its own strict CORS allowlist (including preflight & credentials) for /api/* (except /api/contact) and /uploads
+  if ((req.url.startsWith("/api/") && !req.url.startsWith("/api/contact")) || req.url.startsWith("/uploads")) {
+    return expressApp(req, res);
+  }
+
+  // Enforce allowlist on /api/contact and static requests when an Origin header is supplied
   const origin = req.headers.origin;
   if (origin) {
+    if (!isOriginAllowed(origin)) {
+      res.writeHead(403, { "Content-Type": "application/json; charset=utf-8" });
+      res.end(JSON.stringify({ success: false, message: "Origin not allowed by CORS." }));
+      return;
+    }
     res.setHeader("Access-Control-Allow-Origin", origin);
-    res.setHeader("Access-Control-Allow-Credentials", "true");
+    res.setHeader("Vary", "Origin");
   } else {
     res.setHeader("Access-Control-Allow-Origin", "*");
   }
-  res.setHeader("Access-Control-Allow-Methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type,Authorization");
+  res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 
   if (req.method === "OPTIONS") {
     res.writeHead(204);
@@ -222,17 +230,12 @@ const server = http.createServer(async (req, res) => {
       if (raw === null) return;
       try {
         body = JSON.parse(raw);
-      } catch (e) {
+      } catch {
         body = {};
       }
     }
     await handler(createReq(req, body), createRes(res));
     return;
-  }
-
-  // 2. Attendance & Auth & All other API routes + Uploads
-  if (req.url.startsWith("/api/") || req.url.startsWith("/uploads")) {
-    return expressApp(req, res);
   }
 
   // 3. Static assets and client-side application routes
@@ -288,6 +291,10 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => {
-  console.log(`🚀 Production server running on http://localhost:${PORT}`);
-});
+if (process.env.NODE_ENV !== "test") {
+  server.listen(PORT, () => {
+    console.log(`🚀 Production server running on http://localhost:${PORT}`);
+  });
+}
+
+export { server };
