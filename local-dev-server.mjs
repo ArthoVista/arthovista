@@ -87,10 +87,6 @@ http.createServer(async (req, res) => {
     try { body = JSON.parse(raw); } catch { body = {}; }
   }
 
-  if (req.method === "POST" && body.source === "cgtmse-scheme-page") {
-    console.log("[CGTMSE enquiry received]");
-  }
-
   await handler(createReq(req, body), createRes(res));
 }).listen(PORT, () => {
   console.log(`🚀  Local API running on http://localhost:${PORT}/api/contact`);

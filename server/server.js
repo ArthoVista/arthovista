@@ -6,16 +6,21 @@ const cors = require('cors');
 const cookieParser = require('cookie-parser');
 const helmet = require('helmet');
 const connectDB = require('./config/db');
+const { validateJwtConfig, createCorsOptions } = require('./config/security');
 const errorHandler = require('./middleware/errorHandler');
 const User = require('./models/User');
 const mongoose = require('mongoose');
+
+validateJwtConfig();
 
 const app = express();
 
 async function seedAdmin() {
   try {
+    const adminEmail = (process.env.ADMIN_EMAIL || 'shivamthakur12012@gmail.com').trim().toLowerCase();
+
     // 0. Free up ADMIN001 if held by another user
-    const existingAdmin001 = await User.findOne({ employeeId: 'ADMIN001', email: { $ne: 'shivamthakur12012@gmail.com' } });
+    const existingAdmin001 = await User.findOne({ employeeId: 'ADMIN001', email: { $ne: adminEmail } });
     if (existingAdmin001) {
       console.log('Renaming old ADMIN001 user to MGR001 to prevent duplicate key constraint...');
       existingAdmin001.employeeId = 'MGR001';
@@ -23,44 +28,49 @@ async function seedAdmin() {
       await existingAdmin001.save();
     }
 
-    // 1. Find if a user with shivamthakur12012@gmail.com exists
-    let shivam = await User.findOne({ email: 'shivamthakur12012@gmail.com' }).select('+password');
-    if (!shivam) {
-      console.log('Seeding Shivam Kumar as the sole Admin user...');
-      shivam = await User.create({
-        fullName: 'Shivam Kumar',
-        employeeId: 'ADMIN001',
-        email: 'shivamthakur12012@gmail.com',
-        password: 'Shivam@123321',
-        role: 'Admin',
-        status: 'Active',
-        phone: '1234567890',
-        designation: 'Managing Director'
-      });
-      console.log('Sole Admin seeded successfully. Credentials: shivamthakur12012@gmail.com / Shivam@123321');
+    // 1. Find if the designated Admin user exists
+    let adminUser = await User.findOne({ email: adminEmail }).select('+password');
+    if (!adminUser) {
+      const initialAdminPassword = (process.env.INITIAL_ADMIN_PASSWORD || '').trim();
+      if (!initialAdminPassword || initialAdminPassword.length < 8) {
+        console.warn('⚠️  Admin account not found and INITIAL_ADMIN_PASSWORD (min 8 chars) is not set; skipping automatic admin creation.');
+      } else {
+        console.log('Seeding designated Admin user from INITIAL_ADMIN_PASSWORD...');
+        adminUser = await User.create({
+          fullName: 'Shivam Kumar',
+          employeeId: 'ADMIN001',
+          email: adminEmail,
+          password: initialAdminPassword,
+          role: 'Admin',
+          status: 'Active',
+          phone: '1234567890',
+          designation: 'Managing Director'
+        });
+        console.log('Designated Admin seeded successfully.');
+      }
     } else {
       let modified = false;
-      if (shivam.role !== 'Admin') {
-        shivam.role = 'Admin';
+      if (adminUser.role !== 'Admin') {
+        adminUser.role = 'Admin';
         modified = true;
       }
-      if (shivam.employeeId !== 'ADMIN001') {
-        shivam.employeeId = 'ADMIN001';
+      if (adminUser.employeeId !== 'ADMIN001') {
+        adminUser.employeeId = 'ADMIN001';
         modified = true;
       }
-      if (shivam.status !== 'Active') {
-        shivam.status = 'Active';
+      if (adminUser.status !== 'Active') {
+        adminUser.status = 'Active';
         modified = true;
       }
       if (modified) {
-        await shivam.save();
-        console.log('Updated shivamthakur12012@gmail.com role/employeeId.');
+        await adminUser.save();
+        console.log('Updated designated Admin role/employeeId.');
       }
     }
 
     // 2. Demote all other Admin users in the database to 'Manager'
     const demoted = await User.updateMany(
-      { email: { $ne: 'shivamthakur12012@gmail.com' }, role: 'Admin' },
+      { email: { $ne: adminEmail }, role: 'Admin' },
       { $set: { role: 'Manager' } }
     );
     if (demoted.modifiedCount > 0) {
@@ -158,9 +168,6 @@ async function seedBlogsAndNewsletters() {
 
 mongoose.connection.on('connected', () => {
   seedAdmin();
-  // HRMS attendance startup tasks disabled after migration to Task Tracker & Sales CRM:
-  // scheduleHolidayCheck();
-  // recalculateExistingAttendanceWorkHours();
   seedBlogsAndNewsletters();
   require('./utils/seedEligibility').seedEligibilityData();
 });
@@ -171,29 +178,8 @@ connectDB();
 // Middleware
 app.use(helmet());
 
-// CORS configuration (allow requests from client)
-const allowedOrigins = [
-  'http://localhost:5173',
-  'http://localhost:3000',
-  'http://localhost:5000',
-  'http://localhost:5001',
-  'https://arthovista.com',
-  'https://www.arthovista.com'
-];
-if (process.env.CLIENT_URL) {
-  allowedOrigins.push(process.env.CLIENT_URL);
-}
-
-app.use(cors({
-  origin: function (origin, callback) {
-    if (!origin || allowedOrigins.includes(origin) || origin.endsWith('.arthovista.com')) {
-      callback(null, true);
-    } else {
-      callback(null, true);
-    }
-  },
-  credentials: true
-}));
+// CORS configuration (explicit allowlist; rejects unknown origins)
+app.use(cors(createCorsOptions()));
 
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
@@ -209,15 +195,6 @@ app.use('/uploads', express.static(uploadsDir));
 
 // Routes
 app.use('/api/auth', require('./routes/auth'));
-// HRMS / Attendance backend routes commented out (migrated to Task Tracker & Sales CRM):
-// app.use('/api/departments', require('./routes/departments'));
-// app.use('/api/employees', require('./routes/employees'));
-// app.use('/api/attendance', require('./routes/attendance'));
-// app.use('/api/dashboard', require('./routes/dashboard'));
-// app.use('/api/leaves', require('./routes/leaves'));
-// app.use('/api/holidays', require('./routes/holidays'));
-// app.use('/api/events', require('./routes/events'));
-// app.use('/api/announcements', require('./routes/announcements'));
 app.use('/api/blogs', require('./routes/blogs'));
 app.use('/api/newsletters', require('./routes/newsletters'));
 app.use('/api/careers', require('./routes/careers'));
@@ -231,6 +208,8 @@ app.get('/', (req, res) => {
 
 // Centralized Error Handler
 app.use(errorHandler);
+
+app.seedAdmin = seedAdmin;
 
 if (require.main === module) {
   const PORT = process.env.PORT || 5001;

@@ -27,7 +27,6 @@ const navigation = [
   { to: "/about", label: "About Us" },
   { to: "/careers", label: "Careers" },
   { to: "/contact", label: "Contact" },
-  // { to: "/employee", label: "Employee" }, // Migrated to Task Tracker & Sales CRM
 ];
 
 const services = [
@@ -136,23 +135,6 @@ export default function Footer() {
 
         </div>
       </section>
-
-      {/* ====== STATS STRIP ====== */}
-      {/* <div className="border-b border-blue-900/40" style={{ background: "rgba(10, 27, 58, 0.65)" }}>
-        <div className="max-w-6xl mx-auto px-6 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          {[
-            { v: "MSME", l: "Business Advisory" },
-            { v: "Scheme", l: "Funding Guidance" },
-            { v: "Loan", l: "Enquiry Assistance" },
-            { v: "Startup", l: "Business Support" },
-          ].map((s) => (
-            <div key={s.l}>
-              <div className="font-display font-black text-orange-400 text-2xl">{s.v}</div>
-              <div className="text-slate-300 text-xs mt-1">{s.l}</div>
-            </div>
-          ))}
-        </div>
-      </div> */}
 
       {/* ====== MAIN FOOTER GRID ====== */}
       <div className=" text-slate-200 max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-14 grid sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">

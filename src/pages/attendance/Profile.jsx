@@ -7,14 +7,13 @@ import {
   Calendar,
   ShieldCheck,
   CheckCircle2,
-  Clock,
-  CalendarCheck2,
   Copy,
   Check,
   ArrowRight,
   AlertCircle,
   Fingerprint,
-  Loader2
+  Loader2,
+  BookOpen
 } from 'lucide-react';
 
 const Profile = () => {
@@ -22,33 +21,27 @@ const Profile = () => {
   const [profileData, setProfileData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [copiedField, setCopiedField] = useState('');
-  const [stats, setStats] = useState(null);
 
   useEffect(() => {
-    const loadProfileAndStats = async () => {
+    const loadProfile = async () => {
       try {
-        const [meRes, dashRes] = await Promise.allSettled([
-          api.get('/auth/me'),
-          api.get('/dashboard/employee')
-        ]);
-
-        if (meRes.status === 'fulfilled' && meRes.value.data.success) {
-          setProfileData(meRes.value.data.user);
+        const res = await api.get('/auth/me');
+        if (res.data?.success) {
+          setProfileData(res.data.user);
         } else if (user) {
           setProfileData(user);
         }
-
-        if (dashRes.status === 'fulfilled' && dashRes.value.data.success) {
-          setStats(dashRes.value.data.data);
-        }
       } catch (err) {
         console.error('Failed to load profile data:', err);
+        if (user) {
+          setProfileData(user);
+        }
       } finally {
         setLoading(false);
       }
     };
 
-    loadProfileAndStats();
+    loadProfile();
   }, [user]);
 
   const handleCopy = (text, fieldName) => {
@@ -185,40 +178,22 @@ const Profile = () => {
 
           {/* Quick Action Buttons */}
           <div className="flex flex-col gap-2 shrink-0 w-full md:w-auto">
-            {currentUser?.role === 'Admin' || currentUser?.email?.toLowerCase() === 'shivamthakur12012@gmail.com' ? (
+            {(currentUser?.role === 'Admin' || currentUser?.role === 'Manager' || currentUser?.email?.toLowerCase() === 'shivamthakur12012@gmail.com') && (
               <>
                 <Link
-                  to="/admin"
+                  to="/admin/blogs"
                   className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-gradient-to-r from-primary-500 to-indigo-600 hover:from-primary-600 hover:to-indigo-700 text-white font-bold text-xs rounded-xl shadow-lg transition-all active:scale-[0.98]"
                 >
-                  <ShieldCheck className="w-4 h-4" />
-                  Admin Dashboard
+                  <BookOpen className="w-4 h-4" />
+                  Blog Studio
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
-                  to="/admin/employees"
+                  to="/admin/eligibility"
                   className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-white/15 text-white font-semibold text-xs rounded-xl border border-white/10 transition-colors"
                 >
-                  <Building2 className="w-4 h-4 text-purple-300" />
-                  Manage Employees
-                </Link>
-              </>
-            ) : (
-              <>
-                <Link
-                  to="/employee/attendance"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-gradient-to-r from-primary-500 to-indigo-600 hover:from-primary-600 hover:to-indigo-700 text-white font-bold text-xs rounded-xl shadow-lg transition-all active:scale-[0.98]"
-                >
-                  <Clock className="w-4 h-4" />
-                  Mark Attendance
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-                <Link
-                  to="/employee/leaves"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-white/15 text-white font-semibold text-xs rounded-xl border border-white/10 transition-colors"
-                >
-                  <CalendarCheck2 className="w-4 h-4 text-purple-300" />
-                  Request Leave
+                  <CheckCircle2 className="w-4 h-4 text-purple-300" />
+                  Eligibility Checker
                 </Link>
               </>
             )}
@@ -431,8 +406,8 @@ const Profile = () => {
             </div>
           </div>
 
-          {/* Quick Month Attendance Snapshot or Admin Status */}
-          {currentUser?.role === 'Admin' || currentUser?.email?.toLowerCase() === 'shivamthakur12012@gmail.com' ? (
+          {/* Admin Status */}
+          {(currentUser?.role === 'Admin' || currentUser?.role === 'Manager' || currentUser?.email?.toLowerCase() === 'shivamthakur12012@gmail.com') && (
             <div className="bg-gradient-to-tr from-primary-600 to-indigo-700 rounded-3xl p-6 text-white shadow-lg space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full">
@@ -444,42 +419,12 @@ const Profile = () => {
               </div>
 
               <p className="text-xs text-primary-100">
-                Full administrative authority over attendance management, employee roster, broadcasts, and system logs.
+                Full administrative authority over blog studio, gazette newsletters, and eligibility assessments.
               </p>
 
               <div className="pt-2 border-t border-white/10 flex items-center justify-between text-xs">
                 <span className="text-primary-200 font-medium">System Role:</span>
-                <strong className="text-white font-mono font-bold">Root Admin</strong>
-              </div>
-            </div>
-          ) : stats && (
-            <div className="bg-gradient-to-tr from-primary-600 to-indigo-700 rounded-3xl p-6 text-white shadow-lg space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full">
-                  Monthly Performance
-                </span>
-                <span className="text-2xl font-black">
-                  {stats.attendancePercentage}%
-                </span>
-              </div>
-
-              <p className="text-xs text-primary-100">
-                Overall monthly attendance rate calculated across official working days.
-              </p>
-
-              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center">
-                <div className="p-2 rounded-xl bg-white/10">
-                  <p className="text-[9px] uppercase tracking-wider text-primary-200 font-bold">Present</p>
-                  <p className="text-sm font-bold mt-0.5">{stats.stats?.presentDays || 0}d</p>
-                </div>
-                <div className="p-2 rounded-xl bg-white/10">
-                  <p className="text-[9px] uppercase tracking-wider text-primary-200 font-bold">Late</p>
-                  <p className="text-sm font-bold mt-0.5">{stats.stats?.lateDays || 0}</p>
-                </div>
-                <div className="p-2 rounded-xl bg-white/10">
-                  <p className="text-[9px] uppercase tracking-wider text-primary-200 font-bold">Leaves</p>
-                  <p className="text-sm font-bold mt-0.5">{stats.stats?.leaveDays || 0}d</p>
-                </div>
+                <strong className="text-white font-mono font-bold">{currentUser?.role || 'Admin'}</strong>
               </div>
             </div>
           )}

@@ -2,6 +2,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { BrowserRouter } from 'react-router-dom';
 import Home from './Home';
+import ConsultationModal from '../components/ConsultationModal';
 import { ConsultationProvider } from '../context/ConsultationContext';
 
 const renderHome = () => {
@@ -9,6 +10,7 @@ const renderHome = () => {
     <ConsultationProvider>
       <BrowserRouter>
         <Home />
+        <ConsultationModal />
       </BrowserRouter>
     </ConsultationProvider>
   );
@@ -16,40 +18,31 @@ const renderHome = () => {
 
 describe('Homepage Integration Tests', () => {
   beforeEach(() => {
+    sessionStorage.clear();
     vi.clearAllMocks();
   });
 
-  it('renders hero title, consultation buttons, and the boy & girl animation in hero', () => {
+  it('renders hero title, primary actions, and advisor conversation in hero', () => {
     renderHome();
 
-    // Verify Hero Headings
-    expect(screen.getByText(/Accelerate Your/i)).toBeDefined();
-    expect(screen.getByText(/Business Growth/i)).toBeDefined();
+    expect(screen.getByText(/The right guidance/i)).toBeDefined();
+    expect(screen.getByText(/for your next/i)).toBeDefined();
+    expect(screen.getByText(/business move/i)).toBeDefined();
 
-    // Verify Free Consultation Buttons
-    const consultationButtons = screen.getAllByRole('button', { name: /Free Consultation/i });
-    expect(consultationButtons.length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByRole('button', { name: /Book a Consultation/i })).toBeDefined();
+    expect(screen.getByRole('link', { name: /View Our Achievements/i })).toBeDefined();
 
-    // Verify Animated Marketing Conversation is rendered in Hero
-    const conversationContainer = screen.getByTestId('marketing-conversation-container');
-    expect(conversationContainer).toBeDefined();
-
-    // Verify Characters exist within the container
-    const boyImg = screen.getByAltText('Aman - MSME Funding Consultant');
-    const girlImg = screen.getByAltText('Priya - Growth & Subsidy Specialist');
-    expect(conversationContainer.contains(boyImg)).toBe(true);
-    expect(conversationContainer.contains(girlImg)).toBe(true);
+    expect(screen.getByAltText('Aman, business consultant')).toBeDefined();
+    expect(screen.getByAltText('Priya, business advisor')).toBeDefined();
   });
 
-  it('allows user to interact with the consultation CTAs while character animation runs', () => {
+  it('opens consultation modal when clicking Book a Consultation', () => {
     renderHome();
 
-    // Verify the character animation container remains intact and responsive
-    expect(screen.getByTestId('marketing-conversation-container')).toBeDefined();
+    const consultBtn = screen.getByRole('button', { name: /Book a Consultation/i });
+    fireEvent.click(consultBtn);
 
-    // Verify CTA button triggers
-    const freeConsultBtn = screen.getAllByRole('button', { name: /Free Consultation/i })[0];
-    expect(freeConsultBtn).toBeDefined();
-    fireEvent.click(freeConsultBtn);
+    expect(screen.getByRole('dialog')).toBeDefined();
+    expect(screen.getByText(/Let's Discuss Your/i)).toBeDefined();
   });
 });

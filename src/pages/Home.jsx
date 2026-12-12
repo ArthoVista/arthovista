@@ -12,7 +12,6 @@ import { homeBlogSummaries } from "../data/homeBlogSummaries";
 import MarketingConversation from "../components/MarketingConversation";
 import Testimonials from "../components/Testimonial-home";
 import Achievements from "../components/Achievement";
-// import { StatCard } from "../components/home-stats";
 import ScrollReveal from "../components/ScrollReveal";
 
 /*  DATA  */
@@ -174,12 +173,6 @@ const quickLinks = [
     color: "bg-green-50 text-green-600",
   },
 ];
-
-// const testimonials = [
-//   { quote: "ArthoVista helped us secure MSME funding through PMEGP scheme. Their team was very professional and guided us at every step.", name: "Ramesh Patel", role: "Founder, Digital Fresh", rating: 5 },
-//   { quote: "Their expertise in company registration and compliance saved us months of effort. Highly recommended for every entrepreneur.", name: "Priya Mehta", role: "Co-Founder, TechBridge", rating: 5 },
-//   { quote: "Got our NGO registered and 80G certification done within weeks. Their team was very responsive and knowledgeable.", name: "Amit Sharma", role: "Trustee, Asha Foundation", rating: 5 },
-// ];
 
 /*  COUNTER HOOK  */
 function useCountUp(target, duration = 2000) {
@@ -1085,87 +1078,6 @@ export default function Home() {
       <Testimonials />
       {/* Success Stories */}
       <Achievements />
-
-      {/* ====== CTA BANNER ====== */}
-      {/* <section className="relative py-20 px-6 overflow-hidden border-t border-slate-200/80 bg-[#F5F3EB]">
-
-        {/* Subtle background accents 
-      <div className="absolute top-0 left-1/4 w-72 h-72 rounded-full bg-emerald-100/40 blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-72 h-72 rounded-full bg-orange-100/40 blur-[100px] pointer-events-none" />
-
-      <div className="relative z-10 max-w-3xl mx-auto text-center">
-
-        <div className="eyebrow text-emerald-700">
-          Get Started Today
-        </div>
-
-        <h2 className="font-display font-black text-[#142D4E] text-[30px] sm:text-4xl lg:text-[46px] leading-tight tracking-tight mt-3">
-          Ready to{" "}
-          <span className="bg-gradient-to-r from-[#E85D16] via-[#F58A35] to-[#C94B13] bg-clip-text text-transparent">
-            Grow Your Business?
-          </span>
-        </h2>
-
-        <p className="text-slate-600 font-medium text-base sm:text-lg mt-5 max-w-xl mx-auto leading-relaxed">
-          Join 500+ businesses that chose ArthoVista as their trusted growth partner.
-        </p>
-
-        <div className="flex flex-wrap gap-4 justify-center mt-9">
-
-          <Link
-            to="/check-eligibility"
-            className="inline-flex items-center justify-center gap-2.5 rounded-xl px-7 py-3.5
-        bg-gradient-to-r from-[#EA580C] to-[#F97316]
-        text-white font-bold text-sm sm:text-base
-        shadow-[0_7px_20px_rgba(234,88,12,0.25)]
-        hover:opacity-95 hover:-translate-y-0.5
-        transition-all duration-300"
-          >
-            Check Your Eligibility
-            <ArrowRight size={16} />
-          </Link>
-
-          <button
-            onClick={() => openConsultationModal("General Business Consultation")}
-            className="inline-flex items-center justify-center gap-2.5 rounded-xl px-7 py-3.5
-        bg-gradient-to-r from-[#159B68] to-[#087A52] text-white font-bold text-sm sm:text-base
-        border border-emerald-700/20
-        shadow-[0_7px_20px_rgba(16,145,98,0.20)]
-        hover:from-[#19AD77] hover:to-[#0A8B5E]
-        hover:shadow-[0_10px_26px_rgba(16,145,98,0.28)]
-        hover:-translate-y-0.5
-        transition-all duration-300 cursor-pointer"
-          >
-            <Phone size={16} />
-            Book Free Consultation
-            <ArrowRight size={16} />
-          </button>
-
-          <a href="tel:+919319013789"
-            className="inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5
-        bg-white text-[#142D4E] font-bold text-sm sm:text-base border border-slate-300
-        shadow-[0_4px_14px_rgba(20,45,78,0.07)] hover:border-[#142D4E]/40 hover:bg-slate-50
-        hover:shadow-[0_7px_18px_rgba(20,45,78,0.12)] hover:-translate-y-0.5
-        transition-all duration-300"
-          >
-            <Phone size={15} />
-            +91 93190 13789
-          </a>
-
-        </div>
-
-        <p className="text-slate-500 font-medium text-xs sm:text-sm mt-7">
-          <span className="text-amber-500 tracking-wider">★★★★★</span>
-          <span className="mx-2">·</span>
-          Rated 5.0
-          <span className="mx-2">·</span>
-          No hidden fees
-          <span className="mx-2">·</span>
-          Callback in 24 hours
-        </p>
-
-      </div>
-    </section> */}
 
       {/* ====== SEGMENT DETAIL MODAL ====== */}
       {

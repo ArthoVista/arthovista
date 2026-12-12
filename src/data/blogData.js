@@ -1,19 +1,6 @@
 // src/data/blogData.js
 // Comprehensive SEO knowledge base & blog articles for ArthoVista
 
-export const categories = [
-  "All",
-  "Government Schemes",
-  "Business Finance",
-  "Business Registration",
-  "Legal & IP Protection",
-  "Certifications & Compliance",
-  "Startup Funding",
-  "Secured Loans",
-  "Personal & Education Loans",
-  "Digital Marketing & Growth",
-];
-
 export const blogPosts = [
   {
     id: 1,

@@ -293,7 +293,6 @@ export default function Services() {
 
   const openBlockDetail = (block) => {
     setSelectedDetail(block);
-    setShowGuideDetails(true);
   };
 
   const openItemDetail = (block, item) => {
@@ -304,7 +303,6 @@ export default function Services() {
       longDesc: `${item.d} As part of our ${block.title} practice, ArthoVista provides end-to-end documentation, regulatory portal filing, and government liaison.`,
       guideSlug: item.guideSlug || block.guideSlug
     });
-    setShowGuideDetails(true);
   };
 
   const handleCategoryClick = (id) => {
@@ -331,9 +329,6 @@ export default function Services() {
       <section
         className="relative py-12 lg:py-16 px-6 border-b border-slate-200 overflow-hidden"
       >
-        {/* White Overlay */}
-        {/* <div className="absolute inset-0 bg-white/80 pointer-events-none" /> */}
-
         <div className="relative z-10 max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8 items-center">
             {/* LEFT: Hero Content */}

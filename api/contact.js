@@ -3,6 +3,9 @@
 // Each card/scheme/service stores submissions in its own MongoDB collection.
 
 import { MongoClient } from "mongodb";
+import security from "../server/config/security.js";
+
+const { isOriginAllowed } = security;
 
 let cachedClient = null;
 
@@ -22,9 +25,17 @@ async function getClient() {
 }
 
 export default async function handler(req, res) {
-  // CORS headers
-  res.setHeader("Access-Control-Allow-Credentials", "true");
-  res.setHeader("Access-Control-Allow-Origin", "*");
+  // CORS headers aligned with allowlist (no wildcard + credentials combination)
+  const origin = req.headers?.origin;
+  if (origin) {
+    if (!isOriginAllowed(origin)) {
+      return res.status(403).json({ success: false, message: "Origin not allowed by CORS." });
+    }
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+  } else {
+    res.setHeader("Access-Control-Allow-Origin", "*");
+  }
   res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 
@@ -67,10 +78,8 @@ export default async function handler(req, res) {
 
     const result = await collection.insertOne(doc);
 
-    console.log(`📨 New lead saved to collection: "${collectionName}" | ${name} (${phone}) — ${service || "General"}`);
-
     // Automatically sync lead to Google Sheets (non-blocking)
-    const sheetsWebhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL || 'https://script.google.com/macros/s/AKfycbz-fOkpo4YYk3cq4Sa7XjleocgtGn4GoFyasDLnX4aq0jvXxLY1xqZWRWIfG4vZheAX/exec';
+    const sheetsWebhookUrl = (process.env.GOOGLE_SHEETS_WEBHOOK_URL || '').trim();
     if (sheetsWebhookUrl) {
       fetch(sheetsWebhookUrl, {
         method: 'POST',
