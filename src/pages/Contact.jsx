@@ -142,12 +142,12 @@ export default function Contact() {
 
           <p className="text-slate-600 mt-4 max-w-xl mx-auto font-normal leading-relaxed">
             Our experts are ready to help you take your business to the next
-            level. Free consultation, no commitment.
+            level. Dedicated consultation, tailored guidance.
           </p>
 
           <p className="text-sm text-slate-500 mt-3 flex items-center justify-center gap-2 font-medium">
             <Clock size={14} className="text-[#16835D]" />
-            Mon-Sat, 9:30 AM - 6:00 PM IST · Free Consultation
+            Mon-Sat, 9:30 AM - 6:00 PM IST · Consultation
           </p>
         </div>
       </section>

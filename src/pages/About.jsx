@@ -68,7 +68,7 @@ export default function About() {
               onClick={() => openConsultationModal("About Us Strategy Call")}
               className="btn-primary-3d cursor-pointer"
             >
-              <Phone size={15} /> Free Consultation
+              <Phone size={15} /> Book a Consultation
             </button>
             <Link to="/services" className="btn-outline-3d">
               <Eye size={15} /> View Services
@@ -391,14 +391,14 @@ export default function About() {
                 Let's Grow Together
               </h3>
               <p className="text-white/95 mt-3 max-w-lg mx-auto text-base font-medium">
-                Join 500+ businesses that chose ArthoVista as their growth partner. Book a free consultation today.
+                Join 500+ businesses that chose ArthoVista as their growth partner. Book a consultation today.
               </p>
               <div className="flex flex-wrap gap-3 justify-center mt-7">
                 <button
                   onClick={() => openConsultationModal("About Us Consultation")}
                   className="bg-white text-teal-900 font-bold px-8 py-3.5 rounded-xl hover:bg-slate-100 transition-all inline-flex items-center gap-2 shadow-md cursor-pointer"
                 >
-                  <Phone size={15} /> Book Free Consultation
+                  <Phone size={15} /> Book a Consultation
                 </button>
                 <Link to="/services" className="bg-white/20 hover:bg-white/30 text-white font-bold px-7 py-3.5 rounded-xl transition-all border border-white/30">
                   <Eye size={15} /> View Services

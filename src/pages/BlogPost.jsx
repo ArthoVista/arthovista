@@ -564,7 +564,7 @@ export default function BlogPost() {
                   className="mt-4 w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs shadow-md transition-all cursor-pointer flex items-center justify-center gap-1.5"
                 >
                   <Sparkles size={14} className="text-amber-300" />
-                  <span>Free Consultation</span>
+                  <span>Book a Consultation</span>
                 </button>
               </div>
 

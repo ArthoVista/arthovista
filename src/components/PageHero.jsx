@@ -6,7 +6,7 @@ export default function PageHero({
   title,
   subtitle,
   eyebrow = "MSME & Startup Advisory",
-  primaryLabel = "Free Consultation",
+  primaryLabel = "Book a Consultation",
   secondaryLabel,
   secondaryTo,
 }) {

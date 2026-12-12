@@ -185,7 +185,7 @@ const loans = [
 ];
 
 const steps = [
-  { num: "01", t: "Free Consultation", d: "Experts assess your needs and suggest the best loan type." },
+  { num: "01", t: "Consultation", d: "Experts assess your needs and suggest the best loan type." },
   { num: "02", t: "Document Check", d: "We review and fix document issues before submission." },
   { num: "03", t: "Application Filing", d: "We prepare and file the application for approval." },
   { num: "04", t: "Track & Follow Up", d: "We track, respond to queries, and keep you updated." },

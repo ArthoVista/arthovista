@@ -271,43 +271,42 @@ export default function Home() {
         <div className="absolute top-0 right-0 w-[45%] h-full pointer-events-none" />
         <div className="absolute top-20 left-[-100px] w-64 h-64 rounded-full border border-[#173D32]/[0.06] pointer-events-none" />
         {/* Smooth bottom fade into white Stats section (no border seam) */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 sm:h-36 bg-gradient-to-t from-white via-white/85 to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 sm:h-28 bg-gradient-to-t from-white via-white/85 to-transparent z-10" />
         <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] items-center 
-          gap-8 sm:gap-10 lg:gap-8 pt-8 sm:pt-12 lg:pt-14 pb-12 sm:pb-14 lg:pb-16">
+          gap-6 sm:gap-8 lg:gap-8 pt-3 sm:pt-5.5 lg:pt-4 pb-10 sm:pb-11 lg:pb-12">
             {/* LEFT CONTENT */}
             <div className="relative z-20 w-full max-w-xl mx-auto lg:max-w-2xl lg:mx-0">
 
               {/* Eyebrow */}
-              <div className="inline-flex items-center gap-2 mb-5 sm:mb-7">
+              <div className="inline-flex items-center gap-2 mb-1 sm:mb-2.5">
                 <span className="w-7 sm:w-8 h-[2px] bg-[#E96A32]" />
                 <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.22em] font-bold text-[#64816E]">
-                  Business Advisory · Across India
+                  Registration · Certification · Funding
                 </span>
               </div>
 
               {/* Main heading */}
-              <h1 className="font-display font-bold text-[#173D32] leading-[1.08] tracking-[-0.035em] sm:tracking-[-0.045em]"
-                style={{ fontSize: "clamp(32px, 4.8vw, 66px)" }}>
-                The right guidance
+              <h1 className="font-display font-bold text-[#173D32] leading-[1.06] tracking-[-0.035em] sm:tracking-[-0.045em]"
+                style={{ fontSize: "clamp(30px, 4vw, 60px)" }}>
+                MSME Loans &
                 <br />
-                for your next
                 <span className="block highlight">
-                  business move
+                  Business Advisory
                 </span>
               </h1>
 
               {/* Description Card */}
-              <div className="mt-5 sm:mt-6 w-full max-w-[530px] rounded-2xl shadow-[0_6px_20px_rgba(23,61,50,0.9)] border border-[#D8E1D7] border-l-4 border-l-[#E96A32] bg-[#FAF9F5]/85 backdrop-blur-md px-4 py-3.5 sm:px-5 sm:py-4 shadow-[0_8px_24px_rgba(23,61,50,0.06)]">
-                <p className="text-sm sm:text-base lg:text-[17px] text-[#3E5247]  font-medium leading-[1.75] sm:leading-[1.8]">
+              {/* <div className="mt-4 sm:mt-5 w-full max-w-[530px] rounded-2xl border border-[#D8E1D7] border-l-4 border-l-[#E96A32] bg-[#FAF9F5]/85 backdrop-blur-md px-4 py-3 sm:px-5 sm:py-3.5 shadow-[0_8px_24px_rgba(23,61,50,0.06)]">
+                <p className="text-sm sm:text-base lg:text-[16px] text-[#3E5247] font-medium leading-[1.65] sm:leading-[1.7]">
                   From business registrations and certifications to funding
                   opportunities and growth solutions, we help businesses move
                   forward with clarity and confidence.
                 </p>
-              </div>
+              </div> */}
 
               {/* Audience tags */}
-              <div className="flex flex-wrap gap-2 mt-5 sm:mt-6">
+              <div className="flex flex-wrap gap-2 mt-3.5 sm:mt-4">
                 {[
                   "Startups & MSMEs",
                   "Corporates",
@@ -323,11 +322,11 @@ export default function Home() {
               </div>
 
               {/* CTAs */}
-              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 mt-6 sm:mt-8">
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 mt-5 sm:mt-6">
 
                 <button
                   onClick={() => openConsultationModal("General Consultation")}
-                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#173D32] hover:bg-[#245443] text-white font-semibold text-sm px-6 py-3.5 sm:py-4 rounded-full transition-all duration-300 shadow-[0_8px_22px_rgba(23,61,50,0.16)] hover:shadow-[0_12px_28px_rgba(23,61,50,0.23)] cursor-pointer"
+                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#173D32] hover:bg-[#245443] text-white font-semibold text-sm px-6 py-3 sm:py-3.5 rounded-full transition-all duration-300 shadow-[0_8px_22px_rgba(23,61,50,0.16)] hover:shadow-[0_12px_28px_rgba(23,61,50,0.23)] cursor-pointer"
                 >
                   <span>Book a Consultation</span>
                   <ArrowRight
@@ -338,7 +337,7 @@ export default function Home() {
 
                 <a
                   href="#achievements"
-                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-4 rounded-full bg-white/95 hover:bg-white text-[#173D32] hover:text-[#E96A32] font-semibold text-sm border border-[#173D32]/20 hover:border-[#E96A32] shadow-sm transition-all duration-300"
+                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 sm:py-3.5 rounded-full bg-white/95 hover:bg-white text-[#173D32] hover:text-[#E96A32] font-semibold text-sm border border-[#173D32]/20 hover:border-[#E96A32] shadow-sm transition-all duration-300"
                 >
                   <span>View Our Achievements</span>
                   <ArrowRight
@@ -350,7 +349,7 @@ export default function Home() {
               </div>
 
               {/* Trust / service reassurance */}
-              <div className="mt-7 sm:mt-8 max-w-[490px] rounded-2xl bg-white/92 backdrop-blur-md border border-[#D8E1D7] px-4 py-3 shadow-[0_6px_20px_rgba(23,61,50,0.9)]">
+              <div className="mt-5 sm:mt-6 max-w-[490px] rounded-2xl bg-white/92 backdrop-blur-md border border-[#D8E1D7] px-4 py-2.5 shadow-[0_6px_20px_rgba(23,61,50,0.9)]">
 
                 <div className="flex items-center gap-3">
                   <div className="flex -space-x-2 shrink-0">
@@ -722,7 +721,7 @@ export default function Home() {
               transition-all duration-300
               hover:bg-[#D85B29] hover:shadow-xl cursor-pointer"
                 >
-                  Book Free Consultation
+                  Book a Consultation
                   <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                 </button>
 
@@ -1137,7 +1136,7 @@ export default function Home() {
         transition-all duration-300 cursor-pointer"
           >
             <Phone size={16} />
-            Book Free Consultation
+            Book a Consultation
             <ArrowRight size={16} />
           </button>
 

@@ -642,7 +642,7 @@ export default function Resources() {
               className="btn-3d inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-teal-900 font-bold px-7 py-3 rounded-xl shadow-lg text-sm transition-all cursor-pointer"
             >
               <Sparkles size={16} className="text-amber-500" />
-              <span>Book Free 1-on-1 Consultation</span>
+              <span>Book a Consultation</span>
             </button>
           </div>
         </div>

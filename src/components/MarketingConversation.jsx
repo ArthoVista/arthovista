@@ -66,8 +66,8 @@ export default function MarketingConversation({ className = "" }) {
     >
       {/* CONVERSATION SPEECH BUBBLES (dedicated flow row so bubbles never overlap faces) */}
       <div className="relative z-30 grid grid-cols-2 gap-2.5 sm:gap-4 items-end
-       min-h-[108px] sm:min-h-[126px] mb-1 sm:mb-2
-       translate-y-12 sm:translate-y-26 lg:translate-y-28">
+       min-h-[92px] sm:min-h-[106px] mb-1 sm:mb-2
+       translate-y-18 sm:translate-y-10 lg:translate-y-17">
         {/* AMAN QUESTION BUBBLE */}
         <div
           className={`transition-all duration-500 ${stage === "question"
@@ -110,7 +110,7 @@ export default function MarketingConversation({ className = "" }) {
 
       {/* MAIN CONSULTANT STAGE (taller framing + soft ground shadows + smooth bottom white/beige overlay) */}
       <div
-        className="relative w-full h-[370px] sm:h-[360px] md:h-[400px] lg:h-[450px] xl:h-[490px] bg-transparent"
+        className="relative w-full h-[315px] sm:h-[306px] md:h-[340px] lg:h-[382px] xl:h-[416px] bg-transparent"
       >
         {/* Soft ambient floor shadow grounding both advisors */}
         <div className="pointer-events-none absolute bottom-0 left-[8%] right-[8%] h-8 rounded-full bg-[#173D32]/20 blur-xl z-0" />

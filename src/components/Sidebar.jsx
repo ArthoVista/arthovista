@@ -42,7 +42,7 @@ export default function Sidebar() {
             className="inline-flex items-center gap-1.5 bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs font-bold py-2 px-3.5 rounded-lg shadow-md hover:scale-105 transition-all"
             onClick={closeSidebar}
           >
-            <PhoneCall size={13} /> Free Consult
+            <PhoneCall size={13} /> Book a Consultation
           </Link>
           <button
             className={`hamburger ${open ? "open" : ""}`}

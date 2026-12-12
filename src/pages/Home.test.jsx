@@ -26,8 +26,8 @@ describe('Homepage Integration Tests', () => {
     expect(screen.getByText(/Accelerate Your/i)).toBeDefined();
     expect(screen.getByText(/Business Growth/i)).toBeDefined();
 
-    // Verify Free Consultation Buttons
-    const consultationButtons = screen.getAllByRole('button', { name: /Free Consultation/i });
+    // Verify Consultation Buttons
+    const consultationButtons = screen.getAllByRole('button', { name: /Book a Consultation/i });
     expect(consultationButtons.length).toBeGreaterThanOrEqual(1);
 
     // Verify Animated Marketing Conversation is rendered in Hero
@@ -48,8 +48,8 @@ describe('Homepage Integration Tests', () => {
     expect(screen.getByTestId('marketing-conversation-container')).toBeDefined();
 
     // Verify CTA button triggers
-    const freeConsultBtn = screen.getAllByRole('button', { name: /Free Consultation/i })[0];
-    expect(freeConsultBtn).toBeDefined();
-    fireEvent.click(freeConsultBtn);
+    const consultBtn = screen.getAllByRole('button', { name: /Book a Consultation/i })[0];
+    expect(consultBtn).toBeDefined();
+    fireEvent.click(consultBtn);
   });
 });

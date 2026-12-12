@@ -4,8 +4,8 @@ import { useConsultation } from "../context/ConsultationContext";
 
 export default function CtaBanner({
   title = "Ready to Grow Your Business?",
-  subtitle = "Book a free consultation with our experts. Get a tailored roadmap for your business growth.",
-  primaryLabel = "Get Free Consultation",
+  subtitle = "Book a consultation with our experts. Get a tailored roadmap for your business growth.",
+  primaryLabel = "Book a Consultation",
   primaryTo = "/contact",
   showPhone = true,
 }) {

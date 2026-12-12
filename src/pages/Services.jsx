@@ -362,7 +362,7 @@ export default function Services() {
                   }
                   className="btn-primary-3d cursor-pointer"
                 >
-                  Free Consultation <ArrowRight size={15} />
+                  Book a Consultation <ArrowRight size={15} />
                 </button>
 
                 <a href="tel:+919319013789" className="btn-outline-3d">
@@ -601,7 +601,7 @@ export default function Services() {
             </h2>
 
             <p className="text-slate-600 max-w-2xl mx-auto font-medium text-sm sm:text-base mt-5 leading-relaxed">
-              Every business has different needs. Our experts help you identify the right services, government schemes, and growth opportunities in a free 30-minute consultation.
+              Every business has different needs. Our experts help you identify the right services, government schemes, and growth opportunities in a 30-minute consultation.
             </p>
           </div>
 
@@ -897,7 +897,7 @@ export default function Services() {
                   }}
                   className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-green-500 via-blue-500 to-green-500 hover:opacity-95 text-white text-xs font-bold shadow-md transition cursor-pointer flex items-center justify-center gap-1.5 flex-1 sm:flex-none"
                 >
-                  <span>Book Free Consultation</span> <ArrowRight size={14} />
+                  <span>Book a Consultation</span> <ArrowRight size={14} />
                 </button>
               </div>
             </div>

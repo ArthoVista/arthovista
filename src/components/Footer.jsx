@@ -95,7 +95,7 @@ export default function Footer() {
         transition-all duration-300 cursor-pointer"
             >
               <Phone size={16} />
-              Book Free Consultation
+              Book a Consultation
               <ArrowRight size={16} />
             </button>
 

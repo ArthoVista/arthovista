@@ -846,7 +846,7 @@ export default function PmFmeDetails() {
                     </>
                   ) : (
                     <>
-                      Request a Free Consultation
+                      Book a Consultation
                       <ArrowRight size={17} aria-hidden="true" />
                     </>
                   )}
