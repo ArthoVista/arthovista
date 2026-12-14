@@ -1,16 +1,14 @@
 import { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import { useConsultation } from "../context/ConsultationContext";
 import {
   Building2, ShieldCheck, HandCoins, Banknote, Laptop2,
   ClipboardCheck, Scale, ArrowRight, PhoneCall, CheckCircle,
-  X, Loader2, Sparkles, Clock, FileText, BookOpen, Layers, CheckCircle2, ChevronDown, MapPin, TrendingUp, Landmark
+  X, Sparkles, Clock, FileText, BookOpen, Layers, CheckCircle2, ChevronDown, MapPin, TrendingUp, Landmark
 } from "lucide-react";
 import { blogSummaries as blogPosts } from "../data/blogSummaries";
 import Map from "../components/stateWiseData/map";
-
-const API_URL = "/api/contact";
 
 const serviceFaqs = [
   {
@@ -270,7 +268,6 @@ export default function Services() {
   const [active, setActive] = useState("registration");
   const [selectedDetail, setSelectedDetail] = useState(null);
   const [openFaq, setOpenFaq] = useState(0);
-  const [showGuideDetails, setShowGuideDetails] = useState(true);
   const { openConsultationModal } = useConsultation();
   const location = useLocation();
 
@@ -296,7 +293,6 @@ export default function Services() {
 
   const openBlockDetail = (block) => {
     setSelectedDetail(block);
-    setShowGuideDetails(true);
   };
 
   const openItemDetail = (block, item) => {
@@ -307,7 +303,6 @@ export default function Services() {
       longDesc: `${item.d} As part of our ${block.title} practice, ArthoVista provides end-to-end documentation, regulatory portal filing, and government liaison.`,
       guideSlug: item.guideSlug || block.guideSlug
     });
-    setShowGuideDetails(true);
   };
 
   const handleCategoryClick = (id) => {
@@ -334,9 +329,6 @@ export default function Services() {
       <section
         className="relative py-12 lg:py-16 px-6 border-b border-slate-200 overflow-hidden"
       >
-        {/* White Overlay */}
-        {/* <div className="absolute inset-0 bg-white/80 pointer-events-none" /> */}
-
         <div className="relative z-10 max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8 items-center">
             {/* LEFT: Hero Content */}

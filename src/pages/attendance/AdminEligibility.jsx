@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { api } from "../../context/AuthContext";
 import {
   BarChart3, Layers, Users, Plus, Search, Edit3, Trash2, Eye,
-  X, CheckCircle2, Loader2, RefreshCw, ExternalLink
+  X, Loader2
 } from "lucide-react";
 import {
   BUSINESS_SECTORS,
@@ -226,7 +226,7 @@ export default function AdminEligibility() {
     try {
       await api.delete(`/admin/eligibility/schemes/${id}`);
       await loadSchemes();
-    } catch (err) {
+    } catch {
       alert("Failed to archive scheme.");
     }
   };
@@ -235,7 +235,7 @@ export default function AdminEligibility() {
     try {
       await api.patch(`/admin/eligibility/leads/${leadId}`, patch);
       await loadLeads();
-    } catch (err) {
+    } catch {
       alert("Failed to update lead.");
     }
   };
@@ -244,7 +244,7 @@ export default function AdminEligibility() {
     try {
       const { data } = await api.get(`/admin/eligibility/leads/${leadId}`);
       if (data.success) setLeadDetail(data);
-    } catch (err) {
+    } catch {
       alert("Failed to load assessment details.");
     }
   };

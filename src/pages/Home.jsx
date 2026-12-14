@@ -12,7 +12,6 @@ import { homeBlogSummaries } from "../data/homeBlogSummaries";
 import MarketingConversation from "../components/MarketingConversation";
 import Testimonials from "../components/Testimonial-home";
 import Achievements from "../components/Achievement";
-// import { StatCard } from "../components/home-stats";
 import ScrollReveal from "../components/ScrollReveal";
 
 /*  DATA  */
@@ -176,10 +175,8 @@ const quickLinks = [
 ];
 
 /*  SHARED STYLES  */
-const sectionHeading =
-  "font-display text-3xl sm:text-4xl lg:text-[45px] font-black leading-tight tracking-tight";
-const eyebrow =
-  "inline-flex items-center gap-2 text-[#C65A2E] text-xs sm:text-sm font-bold tracking-[0.18em] uppercase mb-3 sm:mb-4";
+const sectionHeading = "font-display text-3xl sm:text-4xl lg:text-[45px] font-black leading-tight tracking-tight";
+const eyebrow = "inline-flex items-center gap-2 text-[#C65A2E] text-xs sm:text-sm font-bold tracking-[0.18em] uppercase mb-3 sm:mb-4";
 
 /*  COUNTER HOOK  */
 function useCountUp(target, duration = 2000) {
@@ -597,10 +594,10 @@ export default function Home() {
             </ScrollReveal>
           </div>
         </div>
-      </section>
+      </section >
 
       {/* ====== WHY ARTHOVISTA SECTION ====== */}
-      <section className="py-12 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+      < section className="py-12 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto" >
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           <div className="text-center lg:text-left">
             <div className={eyebrow}>Why Choose Us</div>
@@ -707,10 +704,10 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
+      </section >
 
       {/* ====== RESOURCES SECTION (BLOGS & NEWSLETTER) ====== */}
-      <section
+      < section
         id="resources"
         className="py-12 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto border-t border-slate-200"
       >
@@ -905,169 +902,171 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
+      </section >
 
       {/*  TESTIMONIALS (hidden on phones to shorten the page)  */}
-      <div className="hidden sm:block">
+      < div className="hidden sm:block" >
         <Testimonials />
-      </div>
+      </div >
       {/* Success Stories */}
-      <Achievements />
+      < Achievements />
 
       {/*  SEGMENT DETAIL MODAL  */}
       {/*  SEGMENT DETAIL MODAL: phone = bottom sheet, tablet/desktop = centred ====== */}
-      {selectedSegment && (
-        <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-6 bg-[#0B172B]/80 backdrop-blur-sm animate-fade-in"
-          onClick={() => setSelectedSegment(null)}
-        >
+      {
+        selectedSegment && (
           <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="segment-title"
-            className="relative flex flex-col w-full max-w-2xl lg:max-w-5xl max-h-[92dvh] sm:max-h-[88dvh] overflow-hidden bg-[#F5F3EB] rounded-t-3xl sm:rounded-3xl shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-6 bg-[#0B172B]/80 backdrop-blur-sm animate-fade-in"
+            onClick={() => setSelectedSegment(null)}
           >
-            {/* Header (stays visible while scrolling) */}
             <div
-              className="relative shrink-0 p-4 pr-14 sm:p-6 sm:pr-16"
-              style={{ background: "linear-gradient(135deg, #101E36 0%, #142B4D 55%, #1D4774 100%)" }}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="segment-title"
+              className="relative flex flex-col w-full max-w-2xl lg:max-w-5xl max-h-[92dvh] sm:max-h-[88dvh] overflow-hidden bg-[#F5F3EB] rounded-t-3xl sm:rounded-3xl shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
             >
-              <button
-                type="button"
-                onClick={() => setSelectedSegment(null)}
-                className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition cursor-pointer"
-                aria-label="Close"
+              {/* Header (stays visible while scrolling) */}
+              <div
+                className="relative shrink-0 p-4 pr-14 sm:p-6 sm:pr-16"
+                style={{ background: "linear-gradient(135deg, #101E36 0%, #142B4D 55%, #1D4774 100%)" }}
               >
-                <X size={18} />
-              </button>
-
-              <div className="flex items-center gap-3 sm:gap-4">
-                <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-[#E96A32] text-white flex items-center justify-center shrink-0">
-                  <selectedSegment.icon size={24} />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#F2A16F]">
-                    {selectedSegment.badge}
-                  </p>
-                  <h3 id="segment-title" className="font-display font-black text-xl sm:text-3xl text-white leading-tight">
-                    {selectedSegment.title}
-                  </h3>
-                  <p className="text-blue-100/80 text-xs sm:text-sm font-medium mt-0.5">
-                    {selectedSegment.subtitle}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Scrollable body: one column on phone/tablet, two on desktop */}
-            <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain custom-scrollbar p-4 sm:p-6">
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-5">
-                {selectedSegment.description}
-              </p>
-
-              <div className="grid lg:grid-cols-[1.7fr_1fr] gap-5 items-start">
-                {/* Services */}
-                <div>
-                  <h4 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C65A2E] mb-3">
-                    <Layers size={14} /> Included Services
-                  </h4>
-                  <div className="grid sm:grid-cols-2 gap-2.5 sm:gap-3">
-                    {selectedSegment.detailedServices.map((srv) => (
-                      <div
-                        key={srv.name}
-                        className="p-3.5 rounded-xl bg-white border border-slate-200 hover:border-[#E96A32]/40 transition-colors"
-                      >
-                        <p className="flex items-start gap-2 font-bold text-[#142D4E] text-sm leading-snug">
-                          <CheckCircle size={15} className="text-[#E96A32] mt-0.5 shrink-0" />
-                          <span>{srv.name}</span>
-                        </p>
-                        <p className="text-xs text-slate-600 mt-1.5 ml-[23px] leading-relaxed">
-                          {srv.desc}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Side panel */}
-                <div className="space-y-4">
-                  <div className="p-4 rounded-xl bg-white border border-slate-200 border-l-4 border-l-[#E96A32]">
-                    <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C65A2E] mb-1.5">
-                      <Clock size={14} /> Turnaround
-                    </p>
-                    <p className="text-sm font-bold text-[#142D4E]">
-                      {selectedSegment.timeline}
-                    </p>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-white border border-slate-200">
-                    <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C65A2E] mb-2.5">
-                      <FileText size={14} /> Key Deliverables
-                    </p>
-                    <ul className="space-y-2">
-                      {selectedSegment.deliverables.map((del) => (
-                        <li key={del} className="flex items-start gap-2 text-xs font-medium text-slate-700">
-                          <CheckCircle2 size={14} className="text-[#1D4774] shrink-0" />
-                          <span>{del}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {selectedSegment.relatedGuides && (
-                    <div className="p-4 rounded-xl bg-white border border-slate-200">
-                      <h4 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C65A2E] mb-1">
-                        <BookOpen size={14} /> Related Guides
-                      </h4>
-                      <div className="divide-y divide-slate-100">
-                        {selectedSegment.relatedGuides.map((guide) => (
-                          <Link
-                            key={guide.slug}
-                            to={`/blog/${guide.slug}`}
-                            onClick={() => setSelectedSegment(null)}
-                            className="group flex items-center justify-between gap-3 py-2.5 text-xs font-bold text-[#142D4E] hover:text-[#C65A2E] transition-colors"
-                          >
-                            <span>{guide.title}</span>
-                            <ArrowRight size={13} className="shrink-0 group-hover:translate-x-1 transition-transform" />
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* Footer (stays visible) */}
-            <div className="shrink-0 flex items-center justify-between gap-3 bg-white border-t border-slate-200 p-3 sm:px-6 sm:py-4">
-              <p className="hidden sm:block text-xs text-slate-600 font-medium">
-                Need tailored consultation for <span className="text-[#142D4E] font-bold">{selectedSegment.title}</span>?
-              </p>
-              <div className="flex gap-2 w-full sm:w-auto shrink-0">
                 <button
                   type="button"
                   onClick={() => setSelectedSegment(null)}
-                  className="px-4 py-3 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-bold transition cursor-pointer"
+                  className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition cursor-pointer"
+                  aria-label="Close"
                 >
-                  Close
+                  <X size={18} />
                 </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const segTitle = `${selectedSegment.title} Leads`;
-                    setSelectedSegment(null);
-                    openConsultationModal(segTitle);
-                  }}
-                  className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#E96A32] hover:bg-[#D85B29] text-white text-xs font-bold shadow-md transition cursor-pointer"
-                >
-                  Book a Strategy Call <ArrowRight size={14} />
-                </button>
+
+                <div className="flex items-center gap-3 sm:gap-4">
+                  <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-[#E96A32] text-white flex items-center justify-center shrink-0">
+                    <selectedSegment.icon size={24} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#F2A16F]">
+                      {selectedSegment.badge}
+                    </p>
+                    <h3 id="segment-title" className="font-display font-black text-xl sm:text-3xl text-white leading-tight">
+                      {selectedSegment.title}
+                    </h3>
+                    <p className="text-blue-100/80 text-xs sm:text-sm font-medium mt-0.5">
+                      {selectedSegment.subtitle}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Scrollable body: one column on phone/tablet, two on desktop */}
+              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain custom-scrollbar p-4 sm:p-6">
+                <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-5">
+                  {selectedSegment.description}
+                </p>
+
+                <div className="grid lg:grid-cols-[1.7fr_1fr] gap-5 items-start">
+                  {/* Services */}
+                  <div>
+                    <h4 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C65A2E] mb-3">
+                      <Layers size={14} /> Included Services
+                    </h4>
+                    <div className="grid sm:grid-cols-2 gap-2.5 sm:gap-3">
+                      {selectedSegment.detailedServices.map((srv) => (
+                        <div
+                          key={srv.name}
+                          className="p-3.5 rounded-xl bg-white border border-slate-200 hover:border-[#E96A32]/40 transition-colors"
+                        >
+                          <p className="flex items-start gap-2 font-bold text-[#142D4E] text-sm leading-snug">
+                            <CheckCircle size={15} className="text-[#E96A32] mt-0.5 shrink-0" />
+                            <span>{srv.name}</span>
+                          </p>
+                          <p className="text-xs text-slate-600 mt-1.5 ml-[23px] leading-relaxed">
+                            {srv.desc}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Side panel */}
+                  <div className="space-y-4">
+                    <div className="p-4 rounded-xl bg-white border border-slate-200 border-l-4 border-l-[#E96A32]">
+                      <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C65A2E] mb-1.5">
+                        <Clock size={14} /> Turnaround
+                      </p>
+                      <p className="text-sm font-bold text-[#142D4E]">
+                        {selectedSegment.timeline}
+                      </p>
+                    </div>
+
+                    <div className="p-4 rounded-xl bg-white border border-slate-200">
+                      <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C65A2E] mb-2.5">
+                        <FileText size={14} /> Key Deliverables
+                      </p>
+                      <ul className="space-y-2">
+                        {selectedSegment.deliverables.map((del) => (
+                          <li key={del} className="flex items-start gap-2 text-xs font-medium text-slate-700">
+                            <CheckCircle2 size={14} className="text-[#1D4774] shrink-0" />
+                            <span>{del}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {selectedSegment.relatedGuides && (
+                      <div className="p-4 rounded-xl bg-white border border-slate-200">
+                        <h4 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C65A2E] mb-1">
+                          <BookOpen size={14} /> Related Guides
+                        </h4>
+                        <div className="divide-y divide-slate-100">
+                          {selectedSegment.relatedGuides.map((guide) => (
+                            <Link
+                              key={guide.slug}
+                              to={`/blog/${guide.slug}`}
+                              onClick={() => setSelectedSegment(null)}
+                              className="group flex items-center justify-between gap-3 py-2.5 text-xs font-bold text-[#142D4E] hover:text-[#C65A2E] transition-colors"
+                            >
+                              <span>{guide.title}</span>
+                              <ArrowRight size={13} className="shrink-0 group-hover:translate-x-1 transition-transform" />
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Footer (stays visible) */}
+              <div className="shrink-0 flex items-center justify-between gap-3 bg-white border-t border-slate-200 p-3 sm:px-6 sm:py-4">
+                <p className="hidden sm:block text-xs text-slate-600 font-medium">
+                  Need tailored consultation for <span className="text-[#142D4E] font-bold">{selectedSegment.title}</span>?
+                </p>
+                <div className="flex gap-2 w-full sm:w-auto shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedSegment(null)}
+                    className="px-4 py-3 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-bold transition cursor-pointer"
+                  >
+                    Close
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const segTitle = `${selectedSegment.title} Leads`;
+                      setSelectedSegment(null);
+                      openConsultationModal(segTitle);
+                    }}
+                    className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#E96A32] hover:bg-[#D85B29] text-white text-xs font-bold shadow-md transition cursor-pointer"
+                  >
+                    Book a Strategy Call <ArrowRight size={14} />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      )}
-    </div>
+        )
+      }
+    </div >
   );
 }

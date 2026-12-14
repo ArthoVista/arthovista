@@ -1,6 +1,6 @@
 // src/pages/PrivacyPolicy.jsx
 import { Link } from "react-router-dom";
-import { Shield, Lock, FileText, Mail, Phone, MapPin, ArrowLeft } from "lucide-react";
+import { Shield, Lock, Mail, Phone, MapPin, ArrowLeft } from "lucide-react";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import { legalData } from "../data/legalData";
 

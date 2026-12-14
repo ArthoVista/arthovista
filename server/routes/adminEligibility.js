@@ -398,7 +398,7 @@ router.get('/consultants', async (req, res) => {
   try {
     const consultants = await Consultant.find({ active: true }).sort({ name: 1 }).lean();
     res.json({ success: true, consultants });
-  } catch (err) {
+  } catch {
     res.status(500).json({ success: false, message: 'Failed to load consultants.' });
   }
 });

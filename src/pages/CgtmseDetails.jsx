@@ -23,6 +23,7 @@ import {
 } from "../data/publicSeoPages";
 import SchemeGuideSection from "../components/SchemeGuideSection";
 import { schemeSeoGuides } from "../data/schemeSeoGuides";
+import { isValidIndianMobile } from "../utils/validation";
 
 const API_URL = "/api/contact";
 const SEO_PAGE = publicSeoPages.cgtmse;
@@ -108,11 +109,6 @@ const faqs = [
 
 const inputClassName =
   "w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 shadow-2xs transition focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15";
-
-function isValidIndianMobile(value) {
-  const compactNumber = value.trim().replace(/[\s()-]/g, "");
-  return /^(?:\+?91)?[6-9]\d{9}$/.test(compactNumber);
-}
 
 function HowItWorksTimeline() {
   const timelineRef = useRef(null);

@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import axios from "axios";
 import {
   Clock, Calendar, ArrowLeft, ArrowRight, Share2,
@@ -13,7 +13,6 @@ import { useConsultation } from "../context/ConsultationContext";
 
 export default function BlogPost() {
   const { slug } = useParams();
-  const navigate = useNavigate();
   const { openConsultationModal } = useConsultation();
 
   const [activeToc, setActiveToc] = useState("");

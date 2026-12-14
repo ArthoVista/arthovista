@@ -9,6 +9,9 @@ try {
 }
 
 const connectDB = async () => {
+  if (process.env.NODE_ENV === 'test') {
+    return;
+  }
   if (mongoose.connection.readyState >= 1) {
     return;
   }

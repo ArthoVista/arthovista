@@ -1,22 +1,6 @@
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import MarketingConversation from './MarketingConversation';
-import { ConsultationProvider } from '../context/ConsultationContext';
-
-const mockOpenModal = vi.fn();
-
-vi.mock('../context/ConsultationContext', async () => {
-  const actual = await vi.importActual('../context/ConsultationContext');
-  return {
-    ...actual,
-    useConsultation: () => ({
-      openConsultationModal: mockOpenModal,
-      isModalOpen: false,
-      closeConsultationModal: vi.fn(),
-      defaultService: 'General',
-    }),
-  };
-});
 
 describe('MarketingConversation Unit Tests', () => {
   beforeEach(() => {
@@ -28,15 +12,11 @@ describe('MarketingConversation Unit Tests', () => {
     vi.useRealTimers();
   });
 
-  it('renders both 3D character avatars with correct sources and alt attributes', () => {
-    render(
-      <ConsultationProvider>
-        <MarketingConversation />
-      </ConsultationProvider>
-    );
+  it('renders both advisor avatars with current alt text and webp sources', () => {
+    render(<MarketingConversation />);
 
-    const boyImg = screen.getByAltText('Aman - MSME Funding Consultant');
-    const girlImg = screen.getByAltText('Priya - Growth & Subsidy Specialist');
+    const boyImg = screen.getByAltText('Aman, business consultant');
+    const girlImg = screen.getByAltText('Priya, business advisor');
 
     expect(boyImg).toBeDefined();
     expect(girlImg).toBeDefined();
@@ -44,84 +24,44 @@ describe('MarketingConversation Unit Tests', () => {
     expect(girlImg.getAttribute('src')).toBe('/marketing-girl.webp');
   });
 
-  it('generates text incrementally via typewriter animation and triggers girl answer on answer time', () => {
-    render(
-      <ConsultationProvider>
-        <MarketingConversation />
-      </ConsultationProvider>
-    );
+  it('displays initial question and advances through answer and next topic timers', () => {
+    render(<MarketingConversation />);
 
-    expect(screen.getByText(/Aman/i)).toBeDefined();
+    expect(screen.getByText(/Aman · Consultant/i)).toBeDefined();
+    expect(screen.getByText(/Which government schemes can support my business\?/i)).toBeDefined();
+    expect(screen.getByText('Government Schemes')).toBeDefined();
+    expect(screen.getByText('1/4')).toBeDefined();
 
-    // Step through Boy's typewriter animation tick-by-tick
-    for (let i = 0; i < 35; i++) {
-      act(() => {
-        vi.advanceTimersByTime(40);
-      });
-    }
-
-    // Boy's question should be fully written
-    expect(screen.getByText(/Looking for Business Funding\?/i)).toBeDefined();
-
-    // Advance through the pause between boy and girl
+    // Advance past QUESTION_TIME (3800ms) to reveal Priya's answer stage
     act(() => {
-      vi.advanceTimersByTime(1000);
+      vi.advanceTimersByTime(3800);
     });
 
-    // Step through Girl's typewriter response generation
-    for (let i = 0; i < 55; i++) {
-      act(() => {
-        vi.advanceTimersByTime(35);
-      });
-    }
+    expect(screen.getByText(/Priya · Business Advisor/i)).toBeDefined();
+    expect(
+      screen.getByText(/We'll help you explore relevant schemes, eligibility criteria and funding opportunities\./i)
+    ).toBeDefined();
 
-    expect(screen.getByText(/Priya/i)).toBeDefined();
-    expect(screen.getByText(/Let's help grow your business/i)).toBeDefined();
+    // Advance past ANSWER_TIME (4800ms) to cycle to second conversation
+    act(() => {
+      vi.advanceTimersByTime(4800);
+    });
+
+    expect(screen.getByText(/Can I get funding without heavy collateral\?/i)).toBeDefined();
+    expect(screen.getByText('Funding Guidance')).toBeDefined();
+    expect(screen.getByText('2/4')).toBeDefined();
   });
 
-  it('triggers consultation modal when clicking the action CTA button', () => {
-    render(
-      <ConsultationProvider>
-        <MarketingConversation />
-      </ConsultationProvider>
-    );
+  it('advances to the next conversation when clicking the Next conversation button', () => {
+    render(<MarketingConversation />);
 
-    // Fast-forward through boy typing, pause, and girl typing to the HOLD phase
-    for (let i = 0; i < 100; i++) {
-      act(() => {
-        vi.advanceTimersByTime(50);
-      });
-    }
+    expect(screen.getByText('1/4')).toBeDefined();
 
-    const ctaBtn = screen.getByRole('button', { name: /Check Eligibility/i });
-    expect(ctaBtn).toBeDefined();
+    const nextButton = screen.getByRole('button', { name: /Next conversation/i });
+    fireEvent.click(nextButton);
 
-    fireEvent.click(ctaBtn);
-    expect(mockOpenModal).toHaveBeenCalledTimes(1);
-    expect(mockOpenModal).toHaveBeenCalledWith(
-      expect.stringContaining('Hero Advisor Lead')
-    );
-  });
-
-  it('respects prefers-reduced-motion by displaying complete text without animation delay', () => {
-    window.matchMedia = vi.fn().mockImplementation((query) => ({
-      matches: query.includes('prefers-reduced-motion'),
-      media: query,
-      onchange: null,
-      addListener: vi.fn(),
-      removeListener: vi.fn(),
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-      dispatchEvent: vi.fn(),
-    }));
-
-    render(
-      <ConsultationProvider>
-        <MarketingConversation />
-      </ConsultationProvider>
-    );
-
-    expect(screen.getByText(/Looking for Business Funding\?/i)).toBeDefined();
-    expect(screen.getByText(/Let's help grow your business/i)).toBeDefined();
+    expect(screen.getByText(/Can I get funding without heavy collateral\?/i)).toBeDefined();
+    expect(screen.getByText('Funding Guidance')).toBeDefined();
+    expect(screen.getByText('2/4')).toBeDefined();
   });
 });

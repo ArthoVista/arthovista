@@ -3,19 +3,12 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import Logo from '../Logo';
 import {
-  LayoutDashboard,
-  Users,
-  Calendar,
-  FileText,
   LogOut,
   Menu,
   X,
   Sun,
   Moon,
   Bell,
-  Megaphone,
-  Briefcase,
-  UserCheck,
   ArrowLeft,
   User,
   BookOpen,
@@ -46,27 +39,13 @@ const Layout = ({ children }) => {
     navigate('/login');
   };
 
-  // Sidebar navigation configuration based on role (HRMS Attendance items migrated to Task Tracker & CRM)
+  // Sidebar navigation configuration based on role
   const navigation = (user?.role === 'Admin' || user?.role === 'Manager') ? [
-    // { name: 'Admin Dashboard', href: '/admin', icon: LayoutDashboard },
-    // { name: 'Employees', href: '/admin/employees', icon: Users },
-    // { name: 'Leaves Board', href: '/admin/leaves', icon: Briefcase },
-    // { name: 'Holidays & Events', href: '/admin/holidays', icon: Calendar },
-    // { name: 'Broadcasts', href: '/admin/announcements', icon: Megaphone },
     { name: 'Blog Studio', href: '/admin/blogs', icon: BookOpen },
     { name: 'Gazette Studio', href: '/admin/newsletters', icon: Mail },
     { name: 'Eligibility Checker', href: '/admin/eligibility', icon: CheckCircle2 },
-    // { name: 'Reports & Logs', href: '/admin/reports', icon: FileText },
     { name: 'My Profile', href: '/admin/profile', icon: User },
-  ] : [
-    // Employee HRMS routes migrated to Task Tracker & Sales CRM:
-    // { name: 'Dashboard', href: '/employee', icon: LayoutDashboard },
-    // { name: 'Mark Attendance', href: '/employee/attendance', icon: UserCheck },
-    // { name: 'My Leaves', href: '/employee/leaves', icon: Briefcase },
-    // { name: 'Holidays & Events', href: '/employee/holidays', icon: Calendar },
-    // { name: 'Announcements', href: '/employee/announcements', icon: Megaphone },
-    // { name: 'My Profile', href: '/employee/profile', icon: User },
-  ];
+  ] : [];
 
   return (
     <div className="flex h-screen bg-[#f8fafc] dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans relative overflow-hidden transition-colors duration-200">

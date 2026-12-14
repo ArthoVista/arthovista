@@ -63,6 +63,8 @@ describe('Server & Routing Integration Tests', () => {
   let server;
 
   before(async () => {
+    process.env.JWT_SECRET = process.env.JWT_SECRET || 'test_only_access_secret_key_12345';
+    process.env.JWT_REFRESH_SECRET = process.env.JWT_REFRESH_SECRET || 'test_only_refresh_secret_key_67890';
     const serverModule = await import('../../server.mjs');
     server = serverModule.server;
   });
@@ -71,7 +73,7 @@ describe('Server & Routing Integration Tests', () => {
     try {
       const mongoose = (await import('mongoose')).default;
       await mongoose.disconnect();
-    } catch (_) {}
+    } catch {}
   });
 
   test('Vite production build dist directory exists', () => {
@@ -93,8 +95,49 @@ describe('Server & Routing Integration Tests', () => {
 
   test('OPTIONS /api/contact responds with CORS headers', async () => {
     const res = await dispatchRequest(server, { method: 'OPTIONS', url: '/api/contact' });
-    assert.equal(res.statusCode, 200);
+    assert.equal(res.statusCode, 204);
     assert.equal(res.headers['access-control-allow-origin'], '*');
+    assert.equal(res.headers['access-control-allow-credentials'], undefined);
+  });
+
+  test('OPTIONS /api/contact allows allowlisted origin without credentials and rejects unknown origin', async () => {
+    const allowedRes = await dispatchRequest(server, {
+      method: 'OPTIONS',
+      url: '/api/contact',
+      headers: { origin: 'https://www.arthovista.com' },
+    });
+    assert.equal(allowedRes.statusCode, 204);
+    assert.equal(allowedRes.headers['access-control-allow-origin'], 'https://www.arthovista.com');
+    assert.equal(allowedRes.headers['access-control-allow-credentials'], undefined);
+
+    const blockedRes = await dispatchRequest(server, {
+      method: 'OPTIONS',
+      url: '/api/contact',
+      headers: { origin: 'https://evil.example.com' },
+    });
+    assert.equal(blockedRes.statusCode, 403);
+    assert.equal(blockedRes.headers['access-control-allow-origin'], undefined);
+    assert.equal(blockedRes.headers['access-control-allow-credentials'], undefined);
+  });
+
+  test('OPTIONS /api/blogs enforces Express CORS allowlist rather than reflecting arbitrary origins', async () => {
+    const allowedRes = await dispatchRequest(server, {
+      method: 'OPTIONS',
+      url: '/api/blogs',
+      headers: { origin: 'https://www.arthovista.com' },
+    });
+    assert.equal(allowedRes.statusCode, 204);
+    assert.equal(allowedRes.headers['access-control-allow-origin'], 'https://www.arthovista.com');
+    assert.equal(allowedRes.headers['access-control-allow-credentials'], 'true');
+
+    const blockedRes = await dispatchRequest(server, {
+      method: 'OPTIONS',
+      url: '/api/blogs',
+      headers: { origin: 'https://evil.example.com' },
+    });
+    assert.equal(blockedRes.statusCode, 403);
+    assert.equal(blockedRes.headers['access-control-allow-origin'], undefined);
+    assert.equal(blockedRes.headers['access-control-allow-credentials'], undefined);
   });
 
   test('GET nonexistent static file with extension returns 404 File Not Found', async () => {

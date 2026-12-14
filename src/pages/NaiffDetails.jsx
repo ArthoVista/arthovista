@@ -27,31 +27,12 @@ import {
 } from "../data/publicSeoPages";
 import SchemeGuideSection from "../components/SchemeGuideSection";
 import { schemeSeoGuides } from "../data/schemeSeoGuides";
+import { getSchemeContactFieldError as getFieldError } from "../utils/validation";
 
 const API_URL = "/api/contact";
 const SEO_PAGE = publicSeoPages.naiff;
 const inputClassName =
   "w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm transition focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15";
-
-function isValidIndianMobile(value) {
-  const compactNumber = value.trim().replace(/[\s()-]/g, "");
-  return /^(?:\+?91)?[6-9]\d{9}$/.test(compactNumber);
-}
-
-function getFieldError(field, value) {
-  if (field === "name" && !value.trim()) return "Enter your full name.";
-  if (field === "phone" && !isValidIndianMobile(value)) {
-    return "Enter a valid 10-digit Indian mobile number.";
-  }
-  if (
-    field === "email" &&
-    value.trim() &&
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
-  ) {
-    return "Enter a valid email address.";
-  }
-  return "";
-}
 
 function useCardTilt() {
   const cardRef = useRef(null);
@@ -212,9 +193,9 @@ const faqs = [
       "NAIFF refers to the National Agriculture Infrastructure Financing Facility, implemented on the Government of India portal as the Agriculture Infrastructure Fund (AIF). It supports viable post-harvest management infrastructure and community farming assets through participating lenders.",
   },
   {
-    question: "How does the 3% interest subvention work under NAIFF?",
+    question: "How does the 3% interest subvention work?",
     answer:
-      "Eligible AIF loans receive an interest subvention of 3% per annum on up to ₹2 crore per project at one distinct LGD location, for a maximum of 7 years (including a 6-month to 2-year moratorium), subject to lender and scheme terms.",
+      "Eligible AIF loans receive an interest subvention of 3% per annum on up to ₹2 crore per project at one distinct LGD location, for a maximum of seven years, subject to current scheme conditions (including a 6-month to 2-year moratorium) and lender appraisal.",
   },
   {
     question: "Is CGTMSE credit guarantee available for NAIFF loans?",
@@ -412,9 +393,9 @@ export default function NaiffDetails() {
                 Agriculture Infrastructure Financing Facility
               </span>
               <h1 className="mt-5 max-w-2xl font-display text-[clamp(2.3rem,5vw,4.1rem)] font-black leading-[1.06] tracking-tight text-white">
-                Build{" "}
+                Build Better{" "}
                 <span className="text-orange-500">Agriculture Infrastructure</span>{" "}
-                with NAIFF Scheme
+                with NAIFF
               </h1>
               <p className="mt-5 max-w-xl text-sm leading-7 text-white/80 sm:text-base sm:leading-8">
                 Explore financing support for eligible post-harvest management

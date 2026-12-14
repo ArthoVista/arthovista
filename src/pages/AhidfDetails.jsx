@@ -26,33 +26,12 @@ import {
 } from "../data/publicSeoPages";
 import SchemeGuideSection from "../components/SchemeGuideSection";
 import { schemeSeoGuides } from "../data/schemeSeoGuides";
+import { getSchemeContactFieldError as getFieldError } from "../utils/validation";
 
 const API_URL = "/api/contact";
 const SEO_PAGE = publicSeoPages.ahidf;
 const inputClassName =
   "w-full rounded-xl border border-[#cbd5e1] bg-white px-4 py-3 text-sm text-[#1e293b] placeholder:text-[#64748b] shadow-sm transition focus:border-[#060b18] focus:outline-none focus:ring-2 focus:ring-[#060b18]/15";
-
-function isValidIndianMobile(value) {
-  const compactNumber = value.trim().replace(/[\s()-]/g, "");
-  return /^(?:\+?91)?[6-9]\d{9}$/.test(compactNumber);
-}
-
-function getFieldError(field, value) {
-  if (field === "name" && !value.trim()) {
-    return "Enter your full name.";
-  }
-  if (field === "phone" && !isValidIndianMobile(value)) {
-    return "Enter a valid 10-digit Indian mobile number.";
-  }
-  if (
-    field === "email" &&
-    value.trim() &&
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
-  ) {
-    return "Enter a valid email address.";
-  }
-  return "";
-}
 
 function useCardTilt() {
   const cardRef = useRef(null);
@@ -192,7 +171,7 @@ const faqs = [
   {
     question: "Can AHIDF finance up to 90% of project cost?",
     answer:
-      "AHIDF guidelines provide for term loans of up to 90% of estimated or actual eligible project cost for Micro and Small Enterprises (10% margin contribution), up to 85% for Medium Enterprises, and up to 75% for other categories, subject to lender appraisal.",
+      "AHIDF guidelines provide for term loans of up to 90% of estimated or actual eligible project cost for Micro and Small Enterprises (10% margin contribution), up to 85% for Medium Enterprises, and up to 75% for other categories. The final loan amount depends on scheme conditions, applicant category and lender appraisal.",
   },
   {
     question: "What interest subvention is available under AHIDF?",
@@ -408,8 +387,8 @@ export default function AhidfDetails() {
                 Animal Husbandry Infrastructure Development Fund
               </span>
               <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.3rem,5.5vw,4.35rem)] font-black leading-[1.04] tracking-tight text-white">
-                AHIDF Scheme: Build{" "}
-                <span className="highlight">Animal Husbandry Infrastructure</span>
+                Build the Future of{" "}
+                <span className="highlight">Animal Husbandry</span> with AHIDF
               </h1>
               <p className="mt-5 max-w-2xl text-sm leading-7 text-white/85 sm:text-base sm:leading-8">
                 Explore AHIDF financing for eligible dairy, meat, animal feed

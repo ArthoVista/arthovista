@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import axios from "axios";
 import {
   Search, BookOpen, Clock, Calendar, ArrowRight,
-  Sparkles, Filter, ShieldCheck, Tag, CheckCircle2, TrendingUp
+  Sparkles, Filter, ShieldCheck, Tag, CheckCircle2
 } from "lucide-react";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import { blogSummaries as blogPosts, categories } from "../data/blogSummaries";
@@ -33,7 +33,7 @@ export default function Blogs() {
           setAllBlogs([...apiBlogs, ...nonDuplicateStatic]);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
     return () => {
       isMounted = false;
     };
@@ -128,11 +128,10 @@ export default function Blogs() {
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer border ${
-                    isSelected
+                  className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer border ${isSelected
                       ? "bg-[#16835D] text-white border-[#16835D] shadow-md shadow-[#16835D]/15"
                       : "bg-white text-slate-700 border-slate-200 hover:border-[#B9D9C8] hover:bg-[#F5F3EB] hover:text-[#16835D] shadow-sm"
-                  }`}
+                    }`}
                 >
                   {cat}
                 </button>

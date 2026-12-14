@@ -1,7 +1,7 @@
 import { useState } from "react";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import useFormTracking from "../hooks/useFormTracking";
-import { Phone, MessageCircle, Mail, MapPin,Send,Building2,HandCoins, Landmark,  Clock, PhoneCall, CheckCircle, ArrowRight, Star,
+import { Phone, Mail, MapPin,Send,Building2,HandCoins, Landmark,  Clock, PhoneCall, CheckCircle, ArrowRight, Star,
 } from "lucide-react";
 
 const stats = [

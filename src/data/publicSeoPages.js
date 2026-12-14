@@ -1,4 +1,6 @@
 const siteUrl = "https://www.arthovista.com";
+const canonicalOrganizationId = "https://www.arthovista.com/#organization";
+const canonicalWebsiteId = "https://www.arthovista.com/#website";
 
 export const publicSeoPages = {
   schemes: {
@@ -144,10 +146,10 @@ export function createSchemeWebPageSchema(seoPage) {
     url: seoPage.canonical,
     inLanguage: "en-IN",
     isPartOf: {
-      "@id": `${siteUrl}/#website`,
+      "@id": canonicalWebsiteId,
     },
     about: {
-      "@id": `${siteUrl}/#organization`,
+      "@id": canonicalOrganizationId,
     },
     primaryImageOfPage: {
       "@type": "ImageObject",

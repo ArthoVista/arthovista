@@ -29,6 +29,7 @@ import {
 } from "../data/publicSeoPages";
 import SchemeGuideSection from "../components/SchemeGuideSection";
 import { schemeSeoGuides } from "../data/schemeSeoGuides";
+import { getSchemeContactFieldError as getFieldError } from "../utils/validation";
 
 const API_URL = "/api/contact";
 const SEO_PAGE = publicSeoPages.startupIndia;
@@ -120,26 +121,6 @@ const sectorOptions = [
 
 const inputClassName =
   "w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-[#172033] placeholder:text-slate-400 shadow-sm transition focus:border-[#060b18] focus:outline-none focus:ring-2 focus:ring-[#060b18]/20";
-
-function isValidIndianMobile(value) {
-  const compactNumber = value.trim().replace(/[\s()-]/g, "");
-  return /^(?:\+?91)?[6-9]\d{9}$/.test(compactNumber);
-}
-
-function getFieldError(field, value) {
-  if (field === "name" && !value.trim()) return "Enter your full name.";
-  if (field === "phone" && !isValidIndianMobile(value)) {
-    return "Enter a valid 10-digit Indian mobile number.";
-  }
-  if (
-    field === "email" &&
-    value.trim() &&
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
-  ) {
-    return "Enter a valid email address.";
-  }
-  return "";
-}
 
 function useCardTilt() {
   const cardRef = useRef(null);
@@ -383,16 +364,6 @@ export default function StartupIndiaDetails() {
       <script type="application/ld+json">
         {JSON.stringify(createPageStructuredData(pageSchema, faqs))}
       </script>
-
-      <section
-        className="relative isolate overflow-hidden border-b border-white/10 bg-[#0d172e] bg-cover bg-center bg-no-repeat px-6 pt-6 pb-12 text-white sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20"
-        style={{
-          backgroundImage:
-            "linear-gradient(120deg, rgba(10, 10, 10, 0.63), rgba(35, 35, 38, 0.45), rgba(55, 55, 58, 0.25)), url('/startup_bg.webp')",
-          backgroundPosition: "center",
-          backgroundSize: "cover",
-        }}
-      >
 
       <section className="relative isolate overflow-hidden border-b border-white/10 bg-[#0d172e] px-6 pt-6 pb-12 text-white sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20">
         <img

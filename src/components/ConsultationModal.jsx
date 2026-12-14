@@ -7,7 +7,6 @@ import {
   PhoneCall,
   ArrowRight,
   Loader2,
-  MessageCircle,
   ShieldCheck,
 } from "lucide-react";
 import { useConsultation } from "../context/ConsultationContext";

@@ -273,13 +273,6 @@
     font-weight: 850;
 }
 
-.impact-note {
-    display: block;
-    margin-top: 12px;
-    color: #82917e;
-    font-size: 9px;
-}
-
 /* TABLET */
 @media (max-width: 900px) {
     .india-map-container {
