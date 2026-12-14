@@ -67,7 +67,7 @@ function buildEligibilityWebhookPayload({ lead, assessment, report, results, eve
   };
 }
 
-async function pushEligibilityLeadToCrm({ lead, assessment, report, results, eventType = 'lead_submitted', eventIdOverride = '', timeoutMs = 8000 }) {
+async function pushEligibilityLeadToCrm({ lead, assessment, report, results, eventType = 'lead_submitted', eventIdOverride = '', timeoutMs = 5000 }) {
   const { url, secret, organizationId } = getCrmWebhookConfig();
   if (!url) {
     return { skipped: true, reason: 'CRM_WEBHOOK_URL not configured' };
@@ -114,11 +114,13 @@ async function pushEligibilityLeadToCrm({ lead, assessment, report, results, eve
 }
 
 /**
- * Fire-and-forget wrapper for request handlers so user responses are never blocked.
+ * Non-fatal wrapper that returns a resolved promise so serverless handlers can await
+ * completion before returning the HTTP response without ever failing the user request.
  */
 function syncEligibilityLeadToCrm(params) {
-  pushEligibilityLeadToCrm(params).catch((err) => {
+  return pushEligibilityLeadToCrm(params).catch((err) => {
     console.warn('⚠️  CRM eligibility sync failed (non-fatal):', err.message);
+    return { ok: false, error: err.message };
   });
 }
 

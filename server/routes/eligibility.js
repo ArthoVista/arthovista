@@ -450,7 +450,7 @@ router.post('/lead-submit', leadLimiter, async (req, res) => {
       };
       memoryStore.reports.set(reportId, memReport);
 
-      syncEligibilityLeadToCrm({
+      await syncEligibilityLeadToCrm({
         lead: memLead,
         assessment: memAssessment,
         report: memReport,
@@ -541,7 +541,7 @@ router.post('/lead-submit', leadLimiter, async (req, res) => {
       .sort({ matchScore: -1 })
       .lean();
 
-    syncEligibilityLeadToCrm({
+    await syncEligibilityLeadToCrm({
       lead,
       assessment,
       report,
@@ -598,7 +598,7 @@ router.post('/consultation-request', leadLimiter, async (req, res) => {
       ]);
 
       if (updatedLead) {
-        syncEligibilityLeadToCrm({
+        await syncEligibilityLeadToCrm({
           lead: updatedLead,
           assessment,
           report,

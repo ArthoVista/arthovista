@@ -175,6 +175,14 @@ mongoose.connection.on('connected', () => {
 // Connect to Database (with auto-retry on failure)
 connectDB();
 
+// Ensure MongoDB connection is ready before API handlers run (critical for serverless cold starts)
+app.use('/api', async (req, res, next) => {
+  if (process.env.NODE_ENV !== 'test' && mongoose.connection.readyState !== 1) {
+    await connectDB();
+  }
+  next();
+});
+
 // Middleware
 app.use(helmet());
 
