@@ -215,14 +215,14 @@ export default function Navbar() {
           <Logo variant="light" size="md" className="shrink-0" />
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <button
+            {/* <button
               type="button"
               onClick={() => handleConsultation("Mobile Quick Consult")}
               className="px-2.5 sm:px-3.5 py-2 rounded-full bg-[#0961C8] text-white text-[11px] sm:text-xs font-bold shadow-sm flex items-center gap-1 sm:gap-1.5 cursor-pointer transition-colors hover:bg-[#083F9B] whitespace-nowrap"
             >
               <Sparkles size={12} className="text-white shrink-0" />
               <span>Book a Consultation</span>
-            </button>
+            </button> */}
 
             <button
               type="button"
@@ -340,7 +340,7 @@ export default function Navbar() {
               <Phone size={16} className="text-[#0961C8]" />
               +91 93190 13789
             </a>
-            <button
+            {/* <button
               type="button"
               onClick={() => {
                 setOpen(false);
@@ -350,7 +350,7 @@ export default function Navbar() {
             >
               <Sparkles size={15} className="text-white" />
               Book a Consultation
-            </button>
+            </button> */}
           </div>
         </div>
       )}

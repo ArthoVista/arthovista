@@ -4,8 +4,7 @@ import { ArrowRight } from "lucide-react";
 const conversations = [
   {
     question: "Which government schemes can support my business?",
-    answer:
-      "We'll help you explore relevant schemes, eligibility criteria and funding opportunities.",
+    answer: "We'll help you explore relevant schemes, eligibility criteria and funding opportunities.",
     topic: "Government Schemes",
   },
   {
@@ -67,7 +66,7 @@ export default function MarketingConversation({ className = "" }) {
       {/* CONVERSATION SPEECH BUBBLES (dedicated flow row so bubbles never overlap faces) */}
       <div className="relative z-30 grid grid-cols-2 gap-2.5 sm:gap-4 items-end
        min-h-[92px] sm:min-h-[106px] mb-1 sm:mb-2
-       translate-y-18 sm:translate-y-10 lg:translate-y-17">
+       translate-y-15 sm:translate-y-18 lg:translate-y-17">
         {/* AMAN QUESTION BUBBLE */}
         <div
           className={`transition-all duration-500 ${stage === "question"
