@@ -15,6 +15,12 @@ const pageSchema = {
   description: SEO_PAGE.description,
   url: SEO_PAGE.canonical,
   inLanguage: "en-IN",
+  isPartOf: {
+    "@id": "https://www.arthovista.com/#website",
+  },
+  about: {
+    "@id": "https://www.arthovista.com/#organization",
+  },
   mainEntity: {
     "@type": "ItemList",
     itemListElement: [

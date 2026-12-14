@@ -7,6 +7,7 @@ const rateLimit = require('express-rate-limit');
 const User = require('../models/User');
 const Department = require('../models/Department');
 const { protect } = require('../middleware/auth');
+const { getJwtSecret, getJwtRefreshSecret } = require('../config/security');
 const sendEmail = require('../utils/email');
 
 // Rate limiter for login: 10 attempts per 15 minutes per IP
@@ -34,13 +35,13 @@ const otpLimiter = rateLimit({
 });
 
 const generateAccessToken = (userId) => {
-  return jwt.sign({ id: userId }, process.env.JWT_SECRET || 'arthovista_secure_jwt_secret_key_2026', {
+  return jwt.sign({ id: userId }, getJwtSecret(), {
     expiresIn: process.env.JWT_EXPIRES_IN || '1d'
   });
 };
 
 const generateRefreshToken = (userId) => {
-  return jwt.sign({ id: userId }, process.env.JWT_REFRESH_SECRET || 'arthovista_secure_jwt_refresh_secret_key_2026', {
+  return jwt.sign({ id: userId }, getJwtRefreshSecret(), {
     expiresIn: process.env.JWT_REFRESH_EXPIRES_IN || '7d'
   });
 };
@@ -156,7 +157,7 @@ router.post('/refresh', async (req, res) => {
   }
 
   try {
-    const decoded = jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET);
+    const decoded = jwt.verify(refreshToken, getJwtRefreshSecret());
 
     const user = await User.findById(decoded.id);
     if (!user) {

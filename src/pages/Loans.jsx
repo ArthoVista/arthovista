@@ -4,7 +4,6 @@ import {
   ChevronDown, PhoneCall, ArrowRight, CheckCircle,
   X, Loader2, Sparkles, FileText, CheckCircle2, AlertCircle, Layers
 } from "lucide-react";
-// import { Marquee } from "@/registry/magicui/marquee";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import { useConsultation } from "../context/ConsultationContext";
 import useFormTracking from "../hooks/useFormTracking";
@@ -569,44 +568,6 @@ export default function Loans() {
           </div>
         </div>
       </section>
-
-      {/* ====== BOTTOM CTA ====== */}
-      {/* 
-      <section className="relative py-16 px-6 border-t border-slate-200 bg-[#F5F3EB] overflow-hidden">
-        <div className="max-w-3xl mx-auto text-center relative z-10">
-
-          <div className="eyebrow">Expert Guidance</div>
-
-          <h2
-            className="font-display font-black text-[#101E36] mt-2"
-            style={{ fontSize: "clamp(24px, 4vw, 40px)" }}
-          >
-            Not Sure Which Loan{" "}
-            <span className="highlight">Suits You Best?</span>
-          </h2>
-
-          <p className="text-slate-600 mt-3 max-w-lg mx-auto text-base font-medium leading-relaxed">
-            Our loan experts will evaluate your profile and recommend the best
-            product with the highest approval chance — completely free.
-          </p>
-
-          <div className="flex flex-wrap gap-3 justify-center mt-8">
-            <button
-              onClick={() => openConsultationModal("Business & MSME Loan Leads")}
-              className="btn-primary-3d"
-            >
-              Get Free Loan Assessment <ArrowRight size={15} />
-            </button>
-
-            <a href="tel:+919319013789" className="btn-outline-3d">
-              <PhoneCall size={15} /> +91 93190 13789
-            </a>
-          </div>
-
-          <p className="text-slate-500 font-semibold text-xs mt-5">400+ businesses funded · No hidden fees</p>
-
-        </div>
-      </section> */}
 
       {/* ====== DEDICATED INDIVIDUAL LOAN MODAL & CUSTOM FORM ====== */}
       {selectedLoan && (

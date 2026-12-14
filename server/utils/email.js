@@ -61,10 +61,7 @@ const sendEmail = async (options) => {
   const pass = process.env.SMTP_PASS;
 
   if (!user || user === 'your_smtp_username' || !pass || pass === 'your_smtp_password') {
-    console.log(`[Development Mode Email Dispatch - Mocked (SMTP credentials missing in .env)]`);
-    console.log(`To: ${toAddresses.join(', ')}`);
-    console.log(`Subject: ${options.subject}`);
-    console.log(`Body: ${options.text}`);
+    console.log('[Development Mode] Email dispatch skipped (SMTP credentials missing in .env).');
     return { success: true, mocked: true };
   }
 
@@ -78,9 +75,7 @@ const sendEmail = async (options) => {
       auth: {
         user: user,
         pass: pass
-      },
-      debug: true,
-      logger: true
+      }
     });
 
     // If multiple addresses, use BCC to protect privacy

@@ -149,10 +149,6 @@ export default function MarketingConversation({ className = "" }) {
           </div>
         </div>
 
-        {/* SOFT WHITE BOTTOM OVERLAYS FOR SEAMLESS BLENDING INTO STATS SECTION */}
-        {/* <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[32%] z-20 bg-gradient-to-t from-white via-white/85 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[16%] z-20 bg-gradient-to-t from-white via-white/95 to-transparent" /> */}
-
         {/* CONVERSATION INDICATOR */}
         <div className="absolute z-40 bottom-3 right-2 sm:bottom-4 sm:right-3 flex items-center gap-1.5 sm:gap-2 bg-white/95 backdrop-blur-md border border-[#DCE6DC] rounded-full px-2.5 sm:px-3 py-1.5 sm:py-2 shadow-[0_5px_18px_rgba(23,61,50,0.8)]">
           <span className="text-[10px] sm:text-[11px] font-semibold text-[#64816E] whitespace-nowrap">

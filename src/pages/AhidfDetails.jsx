@@ -26,33 +26,12 @@ import {
 } from "../data/publicSeoPages";
 import SchemeGuideSection from "../components/SchemeGuideSection";
 import { schemeSeoGuides } from "../data/schemeSeoGuides";
+import { getSchemeContactFieldError as getFieldError } from "../utils/validation";
 
 const API_URL = "/api/contact";
 const SEO_PAGE = publicSeoPages.ahidf;
 const inputClassName =
   "w-full rounded-xl border border-[#cbd5e1] bg-white px-4 py-3 text-sm text-[#1e293b] placeholder:text-[#64748b] shadow-sm transition focus:border-[#060b18] focus:outline-none focus:ring-2 focus:ring-[#060b18]/15";
-
-function isValidIndianMobile(value) {
-  const compactNumber = value.trim().replace(/[\s()-]/g, "");
-  return /^(?:\+?91)?[6-9]\d{9}$/.test(compactNumber);
-}
-
-function getFieldError(field, value) {
-  if (field === "name" && !value.trim()) {
-    return "Enter your full name.";
-  }
-  if (field === "phone" && !isValidIndianMobile(value)) {
-    return "Enter a valid 10-digit Indian mobile number.";
-  }
-  if (
-    field === "email" &&
-    value.trim() &&
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
-  ) {
-    return "Enter a valid email address.";
-  }
-  return "";
-}
 
 function useCardTilt() {
   const cardRef = useRef(null);

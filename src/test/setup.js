@@ -4,17 +4,19 @@ import '@testing-library/jest-dom/vitest';
 
 // Automatically cleanup after each test
 afterEach(() => {
-  cleanup();
-  window.dataLayer = [];
+  if (typeof window !== 'undefined') {
+    cleanup();
+    window.dataLayer = [];
+  }
 });
 
 // Polyfill window.scrollTo if missing in jsdom
-if (!window.scrollTo) {
+if (typeof window !== 'undefined' && !window.scrollTo) {
   window.scrollTo = () => {};
 }
 
 // Polyfill window.matchMedia if missing in jsdom
-if (!window.matchMedia) {
+if (typeof window !== 'undefined' && !window.matchMedia) {
   window.matchMedia = (query) => ({
     matches: false,
     media: query,
@@ -37,5 +39,7 @@ if (typeof global.IntersectionObserver === 'undefined') {
     unobserve() {}
     disconnect() {}
   };
-  window.IntersectionObserver = global.IntersectionObserver;
+  if (typeof window !== 'undefined') {
+    window.IntersectionObserver = global.IntersectionObserver;
+  }
 }
