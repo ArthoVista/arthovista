@@ -33,7 +33,7 @@ export default function Blogs() {
           setAllBlogs([...apiBlogs, ...nonDuplicateStatic]);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
     return () => {
       isMounted = false;
     };
@@ -128,11 +128,10 @@ export default function Blogs() {
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer border ${
-                    isSelected
+                  className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer border ${isSelected
                       ? "bg-[#16835D] text-white border-[#16835D] shadow-md shadow-[#16835D]/15"
                       : "bg-white text-slate-700 border-slate-200 hover:border-[#B9D9C8] hover:bg-[#F5F3EB] hover:text-[#16835D] shadow-sm"
-                  }`}
+                    }`}
                 >
                   {cat}
                 </button>
@@ -331,6 +330,27 @@ export default function Blogs() {
           </div>
         )}
       </section>
+
+      {/* ====== BOTTOM CTA BANNER ====== */}
+      {/* <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-20 relative z-10">
+        <div className="rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden border border-white/20 bg-gradient-to-r from-green-500 via-blue-500 to-green-500 text-white shadow-xl">
+          <h3 className="font-display font-black text-2xl sm:text-3xl md:text-4xl text-white">
+            Need Personalized Assistance for Your Business?
+          </h3>
+          <p className="text-white/90 text-sm sm:text-base mt-3 max-w-xl mx-auto font-medium">
+            Our empanelled team of financial and legal advisors assists you from DPR structuring to bank sanctions and statutory licensing.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-4">
+            <button
+              onClick={() => openConsultationModal("Knowledge Hub Banner")}
+              className="btn-3d inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-slate-900 font-bold px-7 py-3.5 rounded-xl shadow-lg text-sm transition-all cursor-pointer"
+            >
+              <Sparkles size={16} className="text-amber-500" />
+              <span>Book a Consultation</span>
+            </button>
+          </div>
+        </div>
+      </div> */}
     </div>
   );
 }

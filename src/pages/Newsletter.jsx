@@ -708,7 +708,7 @@ export default function Newsletter() {
               className="inline-flex items-center gap-2 bg-[#16835D] hover:bg-[#116B4B] text-white font-bold px-7 py-3 rounded-xl shadow-md text-sm transition-colors cursor-pointer"
             >
               <Sparkles size={16} className="text-[#E8B77F]" />
-              <span>Book Free 1-on-1 Consultation</span>
+              <span>Book a Consultation</span>
             </button>
           </div>
         </div>

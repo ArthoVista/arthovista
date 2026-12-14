@@ -90,7 +90,7 @@ export default function Navbar() {
       <div className="w-full mx-auto">
 
         {/* ── DESKTOP NAVBAR ── */}
-        <div className="hidden lg:grid grid-cols-[250px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)]">
+        <div className="hidden lg:grid grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)]">
 
           {/* Logo — spans both rows */}
           <div className="row-span-2 flex items-center justify-start bg-white py-3 pr-4 pl-6">
@@ -123,11 +123,11 @@ export default function Navbar() {
               <span className="h-4 w-px bg-white/30" />
               <button
                 type="button"
-                onClick={() => handleConsultation("Navbar Free Consultation")}
+                onClick={() => handleConsultation("Navbar Consultation")}
                 className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-[#083F9B] shadow-sm transition-all duration-200 hover:bg-[#F1F7FD] hover:shadow-md cursor-pointer"
               >
                 <Sparkles size={13} className="text-[#F65408]" />
-                Free Consultation
+                Book a Consultation
               </button>
             </div>
           </div>
@@ -149,8 +149,8 @@ export default function Navbar() {
                       onClick={() => setDropdownOpen((prev) => !prev)}
                       aria-expanded={dropdownOpen}
                       className={`inline-flex items-center gap-1 px-3 py-2 rounded-lg text-[14px] font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer ${isResourceActive
-                          ? "text-[#0961C8] bg-[#F1F7FD]"
-                          : "text-[#52647A] hover:text-[#0961C8] hover:bg-[#F7F9FC]"
+                        ? "text-[#0961C8] bg-[#F1F7FD]"
+                        : "text-[#52647A] hover:text-[#0961C8] hover:bg-[#F7F9FC]"
                         }`}
                     >
                       {item.label}
@@ -170,8 +170,8 @@ export default function Navbar() {
                                 to={subItem.to}
                                 onClick={() => setDropdownOpen(false)}
                                 className={`px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-colors ${isSubActive
-                                    ? "bg-[#F1F7FD] text-[#0961C8]"
-                                    : "text-[#52647A] hover:text-[#083F9B] hover:bg-[#F7F9FC]"
+                                  ? "bg-[#F1F7FD] text-[#0961C8]"
+                                  : "text-[#52647A] hover:text-[#083F9B] hover:bg-[#F7F9FC]"
                                   }`}
                               >
                                 {subItem.label}
@@ -221,7 +221,7 @@ export default function Navbar() {
               className="px-2.5 sm:px-3.5 py-2 rounded-full bg-[#0961C8] text-white text-[11px] sm:text-xs font-bold shadow-sm flex items-center gap-1 sm:gap-1.5 cursor-pointer transition-colors hover:bg-[#083F9B] whitespace-nowrap"
             >
               <Sparkles size={12} className="text-white shrink-0" />
-              <span>Free Consult</span>
+              <span>Book a Consultation</span>
             </button>
 
             <button
@@ -282,8 +282,8 @@ export default function Navbar() {
                             to={subItem.to}
                             onClick={() => setOpen(false)}
                             className={`block px-3 py-2.5 rounded-lg text-xs font-semibold transition-all ${isSubActive
-                                ? "bg-[#F1F7FD] text-[#0961C8]"
-                                : "text-[#52647A] hover:bg-[#F7F9FC]"
+                              ? "bg-[#F1F7FD] text-[#0961C8]"
+                              : "text-[#52647A] hover:bg-[#F7F9FC]"
                               }`}
                           >
                             {subItem.label}
@@ -349,7 +349,7 @@ export default function Navbar() {
               className="w-full py-3 rounded-xl bg-[#0961C8] hover:bg-[#083F9B] text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <Sparkles size={15} className="text-white" />
-              Book Free Consultation
+              Book a Consultation
             </button>
           </div>
         </div>

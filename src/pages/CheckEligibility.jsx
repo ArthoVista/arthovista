@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import {
-  ArrowRight, CheckCircle2, Sparkles
+  ArrowRight, CheckCircle2, ChevronDown, Sparkles
 } from "lucide-react";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import { FUNDING_CATEGORIES } from "../data/eligibilityOptions";
@@ -12,6 +12,37 @@ const TRUST_INDICATORS = [
   "Multiple Funding Categories",
   "Free Initial Assessment",
   "Expert Consultation Available",
+];
+
+const FAQS = [
+  {
+    q: "Is the eligibility check free?",
+    a: "Yes. The initial assessment is free, and you can download your eligibility report as a PDF after viewing your results.",
+  },
+  {
+    q: "What details do I need to fill in?",
+    a: "Your business or applicant name, sector and state are required. You can also tell us your entity type, business stage, funding requirement and the type of support you want. No Aadhaar, PAN or bank details are needed.",
+  },
+  {
+    q: "Why do you ask for my name and mobile number?",
+    a: "They are needed to unlock your scheme matches and report. By giving your consent, you agree that Artho Vista may contact you about your eligibility and consultancy services.",
+  },
+  {
+    q: "Does \"Likely Eligible\" mean my application will be approved?",
+    a: "No. The results are preliminary matches based on the information you provide. Final approval depends on the scheme authority, bank or investor, and on verification of your documents.",
+  },
+  {
+    q: "What do the result statuses mean?",
+    a: "\"Likely Eligible\" means your details match the main criteria. \"Potentially Eligible\" means some conditions still need to be met or confirmed. \"Verification Required\" means more information or documents are needed before we can say.",
+  },
+  {
+    q: "Do I need Udyam or DPIIT registration to use the checker?",
+    a: "No. These fields are optional. Some schemes may require them when you apply, so adding them helps make your matches more accurate.",
+  },
+  {
+    q: "Can I look for more than one type of support?",
+    a: "Yes. You can select several support types, such as loans, grants and subsidies. If you are unsure, choose the \"not sure\" option.",
+  },
 ];
 
 export default function CheckEligibility() {
@@ -140,11 +171,11 @@ export default function CheckEligibility() {
                     </ul>
                   </div>
 
-                  {cat.importantNote && (
+                  {/* {cat.importantNote && (
                     <div className="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 leading-relaxed">
                       <strong>Note:</strong> {cat.importantNote}
                     </div>
-                  )}
+                  )} */}
                 </div>
 
                 <button
@@ -160,7 +191,43 @@ export default function CheckEligibility() {
           })}
         </div>
       </section>
-      
+
+      {/* SECTION C: FAQ */}
+      <section aria-labelledby="faq-heading" className="pb-16 sm:pb-20 px-4 sm:px-6 max-w-3xl mx-auto">
+        <div className="text-center mb-8 sm:mb-10">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#C65A2E]">
+            FAQ
+          </span>
+          <h2 id="faq-heading" className="font-display font-black text-2xl sm:text-4xl text-[#091E42] mt-2">
+            Frequently Asked Questions
+          </h2>
+          <p className="text-sm sm:text-base text-[#52647A] mt-3">
+            Quick answers about the eligibility check and your results.
+          </p>
+        </div>
+
+        <div className="space-y-3">
+          {FAQS.map((faq) => (
+            <details
+              key={faq.q}
+              className="group bg-white rounded-2xl border border-[#E8EDF4] open:border-[#E96A32]/40 open:shadow-md transition-all"
+            >
+              <summary className="flex items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl cursor-pointer list-none [&::-webkit-details-marker]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E96A32]">
+                <span className="font-display font-bold text-sm sm:text-base text-[#091E42]">
+                  {faq.q}
+                </span>
+                <span className="w-8 h-8 shrink-0 rounded-full bg-[#F5F3EB] text-[#091E42] flex items-center justify-center transition-all group-open:rotate-180 group-open:bg-[#091E42] group-open:text-white">
+                  <ChevronDown size={16} />
+                </span>
+              </summary>
+              <p className="px-4 sm:px-5 pb-4 sm:pb-5 text-sm text-[#52647A] leading-relaxed">
+                {faq.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+
     </div>
   );
 }
