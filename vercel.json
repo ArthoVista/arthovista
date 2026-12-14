@@ -1,5 +1,17 @@
 {
   "version": 2,
+  "redirects": [
+    {
+      "source": "/government-schemes",
+      "destination": "/scheme",
+      "permanent": true
+    },
+    {
+      "source": "/government-schemes/:slug",
+      "destination": "/scheme/:slug",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/contact",
@@ -10,52 +22,52 @@
       "destination": "/api/app.js"
     },
     {
-      "source": "/government-schemes",
-      "destination": "/government-schemes/index.html"
+      "source": "/scheme",
+      "destination": "/scheme/index.html"
     },
     {
-      "source": "/government-schemes/cgtmse",
-      "destination": "/government-schemes/cgtmse/index.html"
+      "source": "/scheme/cgtmse",
+      "destination": "/scheme/cgtmse/index.html"
     },
     {
-      "source": "/government-schemes/pmegp",
-      "destination": "/government-schemes/pmegp/index.html"
+      "source": "/scheme/pmegp",
+      "destination": "/scheme/pmegp/index.html"
     },
     {
-      "source": "/government-schemes/mudra",
-      "destination": "/government-schemes/mudra/index.html"
+      "source": "/scheme/mudra",
+      "destination": "/scheme/mudra/index.html"
     },
     {
-      "source": "/government-schemes/stand-up",
-      "destination": "/government-schemes/stand-up/index.html"
+      "source": "/scheme/stand-up",
+      "destination": "/scheme/stand-up/index.html"
     },
     {
-      "source": "/government-schemes/startup-india",
-      "destination": "/government-schemes/startup-india/index.html"
+      "source": "/scheme/startup-india",
+      "destination": "/scheme/startup-india/index.html"
     },
     {
-      "source": "/government-schemes/pm-fme",
-      "destination": "/government-schemes/pm-fme/index.html"
+      "source": "/scheme/pm-fme",
+      "destination": "/scheme/pm-fme/index.html"
     },
     {
-      "source": "/government-schemes/ahidf",
-      "destination": "/government-schemes/ahidf/index.html"
+      "source": "/scheme/ahidf",
+      "destination": "/scheme/ahidf/index.html"
     },
     {
-      "source": "/government-schemes/birac",
-      "destination": "/government-schemes/birac/index.html"
+      "source": "/scheme/birac",
+      "destination": "/scheme/birac/index.html"
     },
     {
-      "source": "/government-schemes/rkvy-raftaar",
-      "destination": "/government-schemes/rkvy-raftaar/index.html"
+      "source": "/scheme/rkvy-raftaar",
+      "destination": "/scheme/rkvy-raftaar/index.html"
     },
     {
-      "source": "/government-schemes/naiff",
-      "destination": "/government-schemes/naiff/index.html"
+      "source": "/scheme/naiff",
+      "destination": "/scheme/naiff/index.html"
     },
     {
-      "source": "/government-schemes/cgss",
-      "destination": "/government-schemes/cgss/index.html"
+      "source": "/scheme/cgss",
+      "destination": "/scheme/cgss/index.html"
     },
     {
       "source": "/services",
@@ -161,7 +173,7 @@
       ]
     },
     {
-      "source": "/(.*\\.webp)",
+      "source": "/(.*\\.(?:png|jpg|jpeg|webp|svg|ico|woff2))",
       "headers": [
         {
           "key": "Cache-Control",

@@ -9,6 +9,7 @@ const {
   uploadResumeToDrive,
   deleteDriveFile,
 } = require('../services/googleDriveService');
+const { verifyMobileReachability } = require('../services/twilioService');
 
 const router = express.Router();
 
@@ -78,6 +79,14 @@ router.post(
         return res.status(400).json({
           success: false,
           message: 'Please provide a valid email address.',
+        });
+      }
+
+      const mobileCheck = await verifyMobileReachability(phone);
+      if (!mobileCheck.ok) {
+        return res.status(mobileCheck.statusCode || 400).json({
+          success: false,
+          message: mobileCheck.message,
         });
       }
 

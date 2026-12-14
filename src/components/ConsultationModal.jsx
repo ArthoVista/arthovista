@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from "react";
+import { setEnquirySuccessParam } from "../utils/enquirySuccessUrl";
 import {
   X,
   CheckCircle,
@@ -11,6 +12,8 @@ import {
 } from "lucide-react";
 import { useConsultation } from "../context/ConsultationContext";
 import useFormTracking from "../hooks/useFormTracking";
+import { useMobileVerification, isValidIndianMobile } from "../hooks/useMobileVerification";
+import { MobileVerifyIcon, MobileVerifyMessage } from "./MobileVerifyStatus";
 
 export default function ConsultationModal() {
   const { isOpen, presetService, closeConsultationModal } =
@@ -25,6 +28,12 @@ export default function ConsultationModal() {
 
   const [status, setStatus] = useState("idle");
   const [errMsg, setErrMsg] = useState("");
+  const {
+    verifyStatus,
+    verifyMessage,
+    verifyMobile,
+    resetVerification,
+  } = useMobileVerification();
   const { trackFieldInteraction, trackFormSubmit, resetFormTracking } =
     useFormTracking({
       formId: "global_consultation_modal",
@@ -44,6 +53,7 @@ export default function ConsultationModal() {
 
       setStatus("idle");
       setErrMsg("");
+      resetVerification();
       resetFormTracking();
       document.body.style.overflow = "hidden";
     } else {
@@ -53,7 +63,7 @@ export default function ConsultationModal() {
     return () => {
       document.body.style.overflow = "";
     };
-  }, [isOpen, presetService, resetFormTracking]);
+  }, [isOpen, presetService, resetFormTracking, resetVerification]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -70,6 +80,21 @@ export default function ConsultationModal() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!isValidIndianMobile(form.phone)) {
+      setStatus("error");
+      setErrMsg("Please enter a valid 10-digit Indian mobile number.");
+      return;
+    }
+    if (verifyStatus === "checking") {
+      setStatus("error");
+      setErrMsg("Please wait while we verify your mobile number.");
+      return;
+    }
+    if (verifyStatus === "failed") {
+      setStatus("error");
+      setErrMsg(verifyMessage || "Your mobile number could not be verified. Please use an active Indian number.");
+      return;
+    }
     setStatus("loading");
     setErrMsg("");
 
@@ -90,6 +115,7 @@ export default function ConsultationModal() {
 
       if (data.success) {
         setStatus("success");
+        setEnquirySuccessParam();
         trackFormSubmit(form.service || presetService || "General Consultation");
       } else {
         setErrMsg(
@@ -211,16 +237,28 @@ export default function ConsultationModal() {
                   <label className={labelClass}>
                     Phone Number <span className="text-[#E87532]">*</span>
                   </label>
-                  <input
-                    type="tel"
-                    placeholder="+91 98765 43210"
-                    required
-                    value={form.phone}
-                    onChange={(e) =>
-                      setForm({ ...form, phone: e.target.value })
-                    }
-                    className={inputClass}
-                  />
+                  <div className="relative">
+                    <input
+                      type="tel"
+                      placeholder="+91 98765 43210"
+                      required
+                      value={form.phone}
+                      onChange={(e) => {
+                        setForm({ ...form, phone: e.target.value });
+                        if (verifyStatus !== "idle") resetVerification();
+                      }}
+                      onBlur={() => verifyMobile(form.phone)}
+                      className={`${inputClass} pr-10 ${
+                        verifyStatus === "verified"
+                          ? "!border-emerald-400 bg-emerald-50/40"
+                          : verifyStatus === "failed"
+                          ? "!border-red-400 bg-red-50/30"
+                          : ""
+                      }`}
+                    />
+                    <MobileVerifyIcon status={verifyStatus} />
+                  </div>
+                  <MobileVerifyMessage status={verifyStatus} message={verifyMessage} />
                 </div>
 
                 <div>

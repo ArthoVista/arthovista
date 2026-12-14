@@ -18,15 +18,18 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
+import { setEnquirySuccessParam, clearEnquirySuccessParam } from "../utils/enquirySuccessUrl";
 import useFormTracking from "../hooks/useFormTracking";
 import {
   createPageStructuredData,
   createSchemeWebPageSchema,
   publicSeoPages,
 } from "../data/publicSeoPages";
-import SchemeGuideSection from "../components/SchemeGuideSection";
-import { schemeSeoGuides } from "../data/schemeSeoGuides";
+// import SchemeGuideSection from "../components/SchemeGuideSection";
+// import { schemeSeoGuides } from "../data/schemeSeoGuides";
 import { isValidIndianMobile } from "../utils/validation";
+import { useMobileVerification } from "../hooks/useMobileVerification";
+import { MobileVerifyIcon, MobileVerifyMessage } from "../components/MobileVerifyStatus";
 
 const API_URL = "/api/contact";
 const SEO_PAGE = publicSeoPages.standUp;
@@ -394,6 +397,12 @@ export default function StandUpDetails() {
   const [errors, setErrors] = useState({ phone: "", email: "" });
   const [status, setStatus] = useState("idle");
   const [feedback, setFeedback] = useState("");
+  const {
+    verifyStatus,
+    verifyMessage,
+    verifyMobile,
+    resetVerification,
+  } = useMobileVerification();
   const [openFaq, setOpenFaq] = useState(-1);
   const [isOverviewVisible, setIsOverviewVisible] = useState(false);
   const [isEnquiryVisible, setIsEnquiryVisible] = useState(false);
@@ -438,6 +447,7 @@ export default function StandUpDetails() {
     const value = event.target.value;
     trackFieldInteraction(field, value);
     setFormData((current) => ({ ...current, [field]: value }));
+    if (field === "phone" && verifyStatus !== "idle") resetVerification();
     if (field === "phone" || field === "email") {
       setErrors((current) => ({ ...current, [field]: getFieldError(field, value) }));
     }
@@ -464,6 +474,16 @@ export default function StandUpDetails() {
     if (Object.values(nextErrors).some(Boolean)) {
       setStatus("error");
       setFeedback("Please review the highlighted fields.");
+      return;
+    }
+    if (verifyStatus === "checking") {
+      setStatus("error");
+      setFeedback("Please wait while we verify your mobile number.");
+      return;
+    }
+    if (verifyStatus === "failed") {
+      setStatus("error");
+      setFeedback(verifyMessage || "Your mobile number could not be verified. Please use an active Indian number.");
       return;
     }
 
@@ -497,6 +517,7 @@ export default function StandUpDetails() {
       }
 
       setStatus("success");
+      setEnquirySuccessParam();
       setFeedback(data.message || "Your enquiry was received.");
       trackFormSubmit();
       resetFormTracking();
@@ -509,6 +530,7 @@ export default function StandUpDetails() {
         loanRequirement: "",
       });
       setErrors({ phone: "", email: "" });
+      resetVerification();
     } catch (error) {
       setStatus("error");
       setFeedback(
@@ -554,7 +576,7 @@ export default function StandUpDetails() {
         </div>
         <div className="relative mx-auto max-w-6xl">
           <Link
-            to="/government-schemes"
+            to="/scheme"
             className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-white transition hover:text-navy"
           >
             <ArrowLeft size={16} aria-hidden="true" />
@@ -765,7 +787,7 @@ export default function StandUpDetails() {
 
       <StandUpTimeline />
 
-      <SchemeGuideSection guide={schemeSeoGuides.standUp} />
+      {/* <SchemeGuideSection guide={schemeSeoGuides.standUp} /> */}
 
       <section id="enquiry" className="scroll-mt-24 px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
@@ -810,6 +832,7 @@ export default function StandUpDetails() {
                   onClick={() => {
                     setStatus("idle");
                     setFeedback("");
+                    clearEnquirySuccessParam();
                   }}
                   className="mt-5 text-sm font-bold text-navy underline underline-offset-4"
                 >
@@ -843,20 +866,32 @@ export default function StandUpDetails() {
                     <label htmlFor="stand-up-phone" className="mb-1.5 block text-sm font-bold text-slate-800">
                       Mobile Number <span className="text-rose-600">*</span>
                     </label>
-                    <input
-                      id="stand-up-phone"
-                      type="tel"
-                      inputMode="tel"
-                      autoComplete="tel"
-                      required
-                      value={formData.phone}
-                      onChange={updateField("phone")}
-                      onBlur={() => validateField("phone")}
-                      placeholder="+91 98765 43210"
-                      aria-invalid={Boolean(errors.phone)}
-                      aria-describedby="stand-up-phone-help stand-up-phone-error"
-                      className={inputClassName}
-                    />
+                    <div className="relative">
+                      <input
+                        id="stand-up-phone"
+                        type="tel"
+                        inputMode="tel"
+                        autoComplete="tel"
+                        required
+                        value={formData.phone}
+                        onChange={updateField("phone")}
+                        onBlur={() => {
+                          validateField("phone");
+                          verifyMobile(formData.phone);
+                        }}
+                        placeholder="+91 98765 43210"
+                        aria-invalid={Boolean(errors.phone)}
+                        aria-describedby="stand-up-phone-help stand-up-phone-error"
+                        className={`${inputClassName} pr-10 ${verifyStatus === "verified"
+                          ? "!border-emerald-400 bg-emerald-50/30"
+                          : verifyStatus === "failed"
+                            ? "!border-red-400 bg-red-50/30"
+                            : ""
+                          }`}
+                      />
+                      <MobileVerifyIcon status={verifyStatus} />
+                    </div>
+                    <MobileVerifyMessage status={verifyStatus} message={verifyMessage} />
                     <p id="stand-up-phone-help" className="mt-1.5 text-xs text-slate-500">
                       Enter a 10-digit Indian mobile number; +91 is optional.
                     </p>
@@ -1033,9 +1068,8 @@ export default function StandUpDetails() {
                       </span>
                       <ChevronDown
                         size={18}
-                        className={`shrink-0 text-navy-mid transition-transform duration-300 ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
+                        className={`shrink-0 text-navy-mid transition-transform duration-300 ${isOpen ? "rotate-180" : ""
+                          }`}
                         aria-hidden="true"
                       />
                     </button>
@@ -1056,7 +1090,7 @@ export default function StandUpDetails() {
           </div>
           <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 text-center">
             <Link
-              to="/government-schemes"
+              to="/scheme"
               className="text-sm font-bold text-navy transition hover:text-navy"
             >
               Explore other schemes

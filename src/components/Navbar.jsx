@@ -2,28 +2,53 @@ import { useState, useEffect, useRef } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import {
   Menu, X, ChevronDown, ChevronRight, Phone, Sparkles,
-  Home, Briefcase, Landmark, PiggyBank, Info, BookOpen, CheckCircle2,
+  Briefcase, Landmark, PiggyBank, Info, BookOpen, CheckCircle2,
 } from "lucide-react";
 
 import { useConsultation } from "../context/ConsultationContext";
 import Logo from "./Logo";
 
+const schemeItems = [
+  { to: "/scheme", label: "All Schemes", isFeatured: true },
+  { to: "/scheme/cgtmse", label: "CGTMSE Scheme" },
+  { to: "/scheme/pmegp", label: "PMEGP Scheme" },
+  { to: "/scheme/mudra", label: "MUDRA Loan (PMMY)" },
+  { to: "/scheme/stand-up", label: "Stand-Up India" },
+  { to: "/scheme/startup-india", label: "Startup India Seed Fund" },
+  { to: "/scheme/pm-fme", label: "PM-FME Scheme" },
+  { to: "/scheme/ahidf", label: "AHIDF Scheme" },
+  { to: "/scheme/birac", label: "BIRAC BIG Grant" },
+  { to: "/scheme/rkvy-raftaar", label: "RKVY-RAFTAAR" },
+  { to: "/scheme/naiff", label: "NAIFF Scheme" },
+  { to: "/scheme/cgss", label: "CGSS Guarantee" },
+  { to: "/loans", label: "Loans", isEndLink: true },
+];
+
 const navLinks = [
-  { to: "/", label: "Home", icon: Home },
+  // { to: "/", label: "Home", icon: Home },
   { to: "/services", label: "Services", icon: Briefcase },
-  { to: "/government-schemes", label: "Govt. Schemes", icon: Landmark },
-  { to: "/loans", label: "Loans", icon: PiggyBank },
   {
+    id: "schemes",
+    isDropdown: true,
+    to: "/scheme",
+    label: "Schemes",
+    icon: Landmark,
+    items: schemeItems,
+  },
+  // { to: "/loans", label: "Loans", icon: PiggyBank },
+  {
+    id: "resources",
     isDropdown: true,
     label: "Resources",
     icon: BookOpen,
     items: [
       { to: "/blogs", label: "Blogs" },
       { to: "/newsletter", label: "Newsletter" },
+      { to: "/careers", label: "Careers" },
     ],
   },
   { to: "/about", label: "About Us", icon: Info },
-  { to: "/careers", label: "Careers", icon: Briefcase },
+  // { to: "/careers", label: "Careers", icon: Briefcase },
   { to: "/contact", label: "Contact", icon: Phone },
   { to: "/check-eligibility", label: "Check Eligibility", icon: CheckCircle2, isHighlight: true },
 ];
@@ -31,11 +56,15 @@ const navLinks = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [mobileResourcesOpen, setMobileResourcesOpen] = useState(true);
+  const [openDropdown, setOpenDropdown] = useState(null);
+  const [mobileAccordion, setMobileAccordion] = useState({
+    resources: true,
+    schemes: false,
+  });
 
-  const dropdownRef = useRef(null);
+  const navRef = useRef(null);
   const timeoutRef = useRef(null);
+  const keepDrawerOpenRef = useRef(false);
 
   const { pathname } = useLocation();
   const { openConsultationModal } = useConsultation();
@@ -44,7 +73,12 @@ export default function Navbar() {
     pathname.startsWith("/blog") ||
     pathname === "/newsletter" ||
     pathname === "/resources" ||
-    pathname === "/blogs";
+    pathname === "/blogs" ||
+    pathname === "/careers";
+
+  const isSchemeActive =
+    pathname.startsWith("/scheme") ||
+    pathname === "/loans";
 
   // Scroll shadow
   useEffect(() => {
@@ -55,29 +89,60 @@ export default function Navbar() {
 
   // Close menus after route change
   useEffect(() => {
-    setOpen(false);
-    setDropdownOpen(false);
+    // Keep the mobile drawer open when a Schemes/Resources heading opened the page
+    if (keepDrawerOpenRef.current) keepDrawerOpenRef.current = false;
+    else setOpen(false);
+    setOpenDropdown(null);
   }, [pathname]);
 
-  // Close desktop dropdown when clicking outside
+  // Close desktop dropdown when clicking outside or pressing Escape
   useEffect(() => {
     const handleClickOutside = (e) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-        setDropdownOpen(false);
+      if (navRef.current && !navRef.current.contains(e.target)) {
+        setOpenDropdown(null);
+      }
+    };
+    const handleEscape = (e) => {
+      if (e.key === "Escape") {
+        setOpenDropdown(null);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
   }, []);
 
-  // Desktop dropdown hover handlers
-  const handleMouseEnter = () => {
+  // Desktop hover handlers (Schemes & Resources dropdowns)
+  const handleDropdownEnter = (id) => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    setDropdownOpen(true);
+    setOpenDropdown(id);
   };
 
-  const handleMouseLeave = () => {
-    timeoutRef.current = setTimeout(() => setDropdownOpen(false), 180);
+  const handleDropdownLeave = (id) => {
+    timeoutRef.current = setTimeout(() => {
+      setOpenDropdown((current) => (current === id ? null : current));
+    }, 180);
+  };
+
+  const toggleMobileSection = (id) => {
+    setMobileAccordion((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  // Mobile heading tap: open its page and expand its list
+  const handleMobileHeading = ({ id, to }) => {
+    keepDrawerOpenRef.current = pathname !== to;
+    setMobileAccordion((prev) => ({ ...prev, [id]: true }));
+  };
+
+  const isSubItemActive = (to) => {
+    if (to === "/blogs") {
+      return pathname.startsWith("/blog") || pathname === "/blogs";
+    }
+    return pathname === to;
   };
 
   const handleConsultation = (source) => openConsultationModal(source);
@@ -133,44 +198,116 @@ export default function Navbar() {
           </div>
 
           {/* Main desktop navigation */}
-          <nav className="flex items-center justify-end gap-1 min-h-[67px] bg-white pl-3 pr-5">
+          <nav
+            ref={navRef}
+            className="flex items-center justify-end gap-1 min-h-[67px] bg-white pl-3 pr-5"
+          >
             {navLinks.map((item) => {
               if (item.isDropdown) {
+                const isThisOpen = openDropdown === item.id;
+                const isTriggerActive =
+                  item.id === "schemes" ? isSchemeActive : isResourceActive;
+
+                const Trigger = item.to ? Link : "button";
+
                 return (
                   <div
                     key={item.label}
-                    ref={dropdownRef}
                     className="relative"
-                    onMouseEnter={handleMouseEnter}
-                    onMouseLeave={handleMouseLeave}
+                    onMouseEnter={() => handleDropdownEnter(item.id)}
+                    onMouseLeave={() => handleDropdownLeave(item.id)}
+                    onFocus={() => handleDropdownEnter(item.id)}
                   >
-                    <button
-                      type="button"
-                      onClick={() => setDropdownOpen((prev) => !prev)}
-                      aria-expanded={dropdownOpen}
-                      className={`inline-flex items-center gap-1 px-3 py-2 rounded-lg text-[14px] font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer ${isResourceActive
-                        ? "text-[#0961C8] bg-[#F1F7FD]"
+                    <Trigger
+                      {...(item.to ? { to: item.to } : { type: "button", onClick: () => setOpenDropdown(item.id) })}
+                      aria-expanded={isThisOpen}
+                      className={`inline-flex items-center gap-1 px-3 py-2 rounded-lg text-[14px] font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer ${isTriggerActive || isThisOpen
+                        ? "text-[#F65408]"
                         : "text-[#52647A] hover:text-[#0961C8] hover:bg-[#F7F9FC]"
                         }`}
                     >
-                      {item.label}
-                    </button>
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        size={14}
+                        className={`transition-transform duration-200 ${isThisOpen ? "rotate-180" : ""}`}
+                      />
+                    </Trigger>
 
-                    {dropdownOpen && (
-                      <div className="absolute top-full left-0 pt-2 min-w-[170px] z-50">
-                        <div className="bg-white rounded-xl shadow-xl border border-[#E8EDF4] p-1.5 flex flex-col gap-1">
+                    {isThisOpen && item.id === "schemes" && (
+                      <div className="absolute top-full left-0 pt-2 w-[430px] z-50">
+                        <div className="bg-white rounded-xl shadow-xl border border-[#E8EDF4] p-2 grid grid-cols-2 gap-1">
                           {item.items.map((subItem) => {
-                            const isSubActive =
-                              (subItem.to === "/blogs" &&
-                                (pathname.startsWith("/blog") || pathname === "/blogs")) ||
-                              pathname === subItem.to;
+                            const isSubActive = isSubItemActive(subItem.to);
+                            if (subItem.isFeatured) {
+                              return (
+                                <Link
+                                  key={subItem.to}
+                                  to={subItem.to}
+                                  onClick={() => setOpenDropdown(null)}
+                                  className={`col-span-2 flex items-center justify-between px-3.5 py-2.5 rounded-lg text-xs font-bold border-b border-[#E8EDF4] mb-1 transition-colors ${isSubActive
+                                    ? "text-[#F65408]"
+                                    : "text-[#101E36] hover:text-[#083F9B] hover:bg-[#F7F9FC]"
+                                    }`}
+                                >
+                                  <span className="inline-flex items-center gap-2">
+                                    <Landmark size={14} className="text-[#0961C8]" />
+                                    {subItem.label}
+                                  </span>
+                                  <ChevronRight size={14} className="text-[#718096]" />
+                                </Link>
+                              );
+                            }
+
+                            if (subItem.isEndLink) {
+                              return (
+                                <Link
+                                  key={subItem.to}
+                                  to={subItem.to}
+                                  onClick={() => setOpenDropdown(null)}
+                                  className={`col-span-2 flex items-center justify-between px-3.5 py-2.5 mt-1 pt-2.5 border-t border-[#E8EDF4] rounded-lg text-xs font-bold transition-colors ${isSubActive
+                                    ? "text-[#F65408]"
+                                    : "text-[#101E36] hover:text-[#083F9B] hover:bg-[#F7F9FC]"
+                                    }`}
+                                >
+                                  <span className="inline-flex items-center gap-2">
+                                    <PiggyBank size={14} className="text-[#F65408]" />
+                                    {subItem.label}
+                                  </span>
+                                  <ChevronRight size={14} className="text-[#718096]" />
+                                </Link>
+                              );
+                            }
+
                             return (
                               <Link
                                 key={subItem.to}
                                 to={subItem.to}
-                                onClick={() => setDropdownOpen(false)}
+                                onClick={() => setOpenDropdown(null)}
+                                className={`px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${isSubActive
+                                  ? "text-[#F65408]"
+                                  : "text-[#52647A] hover:text-[#083F9B] hover:bg-[#F7F9FC]"
+                                  }`}
+                              >
+                                {subItem.label}
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {isThisOpen && item.id === "resources" && (
+                      <div className="absolute top-full left-0 pt-2 min-w-[175px] z-50">
+                        <div className="bg-white rounded-xl shadow-xl border border-[#E8EDF4] p-1.5 flex flex-col gap-1">
+                          {item.items.map((subItem) => {
+                            const isSubActive = isSubItemActive(subItem.to);
+                            return (
+                              <Link
+                                key={subItem.to}
+                                to={subItem.to}
+                                onClick={() => setOpenDropdown(null)}
                                 className={`px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-colors ${isSubActive
-                                  ? "bg-[#F1F7FD] text-[#0961C8]"
+                                  ? "text-[#F65408]"
                                   : "text-[#52647A] hover:text-[#083F9B] hover:bg-[#F7F9FC]"
                                   }`}
                               >
@@ -192,12 +329,9 @@ export default function Navbar() {
                   end={item.to === "/"}
                   className={({ isActive }) =>
                     item.isHighlight
-                      ? `ml-1.5 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[13px] font-bold whitespace-nowrap transition-all duration-200 ${isActive
-                        ? "bg-[#091E42] text-white shadow-sm"
-                        : "bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white shadow-sm hover:opacity-95"
-                      }`
+                      ? `ml-1.5 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[13px] font-bold whitespace-nowrap transition-all duration-200 bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white shadow-sm hover:opacity-95`
                       : `px-3 py-2 rounded-lg text-[14px] font-semibold whitespace-nowrap transition-all duration-200 ${isActive
-                        ? "text-[#0961C8] bg-[#F1F7FD]"
+                        ? "text-[#F65408]"
                         : "text-[#52647A] hover:text-[#FF991C] hover:bg-[#F7F9FC]"
                       }`
                   }
@@ -245,45 +379,78 @@ export default function Navbar() {
           </p>
 
           {navLinks.map((item) => {
-            // Resources accordion
+            // Dropdown accordions (Govt. Schemes & Resources)
             if (item.isDropdown) {
+              const Icon = item.icon;
+              const isSectionOpen = !!mobileAccordion[item.id];
+              const isSectionActive =
+                item.id === "schemes" ? isSchemeActive : isResourceActive;
+
               return (
                 <div
                   key={item.label}
                   className="rounded-xl border border-[#E8EDF4] overflow-hidden bg-[#F7F9FC]"
                 >
-                  <button
-                    type="button"
-                    onClick={() => setMobileResourcesOpen((prev) => !prev)}
-                    className={`w-full flex items-center justify-between px-4 py-3.5 text-sm font-semibold transition-all ${isResourceActive ? "bg-[#F1F7FD] text-[#0961C8]" : "text-[#52647A]"
-                      }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <BookOpen size={17} className="text-[#0961C8]" />
-                      <span>{item.label}</span>
-                    </div>
-                    <ChevronDown
-                      size={16}
-                      className={`transition-transform duration-200 ${mobileResourcesOpen ? "rotate-180 text-[#0961C8]" : "text-[#718096]"
+                  {item.to ? (
+                    <div
+                      className={`flex items-stretch text-sm font-semibold transition-all ${isSectionActive ? "text-[#F65408]" : "text-[#52647A]"
                         }`}
-                    />
-                  </button>
+                    >
+                      <Link
+                        to={item.to}
+                        onClick={() => handleMobileHeading(item)}
+                        className="flex-1 flex items-center gap-3 pl-4 py-3.5"
+                      >
+                        <Icon size={17} className={isSectionActive ? "text-[#F65408]" : "text-[#0961C8]"} />
+                        <span>{item.label}</span>
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => toggleMobileSection(item.id)}
+                        aria-expanded={isSectionOpen}
+                        aria-label={`Toggle ${item.label} menu`}
+                        className="px-4 cursor-pointer"
+                      >
+                        <ChevronDown
+                          size={16}
+                          className={`transition-transform duration-200 ${isSectionOpen ? "rotate-180 text-[#0961C8]" : "text-[#718096]"
+                            }`}
+                        />
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => toggleMobileSection(item.id)}
+                      aria-expanded={isSectionOpen}
+                      className={`w-full flex items-center justify-between px-4 py-3.5 text-sm font-semibold transition-all cursor-pointer ${isSectionActive ? "text-[#F65408]" : "text-[#52647A]"
+                        }`}
+                    >
+                      <span className="flex items-center gap-3">
+                        <Icon size={17} className={isSectionActive ? "text-[#F65408]" : "text-[#0961C8]"} />
+                        <span>{item.label}</span>
+                      </span>
+                      <ChevronDown
+                        size={16}
+                        className={`transition-transform duration-200 ${isSectionOpen ? "rotate-180 text-[#0961C8]" : "text-[#718096]"
+                          }`}
+                      />
+                    </button>
+                  )}
 
-                  {mobileResourcesOpen && (
+                  {isSectionOpen && (
                     <div className="bg-white border-t border-[#E8EDF4] px-3 py-2 space-y-1">
                       {item.items.map((subItem) => {
-                        const isSubActive =
-                          (subItem.to === "/blogs" &&
-                            (pathname.startsWith("/blog") || pathname === "/blogs")) ||
-                          pathname === subItem.to;
+                        const isSubActive = isSubItemActive(subItem.to);
                         return (
                           <Link
                             key={subItem.to}
                             to={subItem.to}
                             onClick={() => setOpen(false)}
-                            className={`block px-3 py-2.5 rounded-lg text-xs font-semibold transition-all ${isSubActive
-                              ? "bg-[#F1F7FD] text-[#0961C8]"
-                              : "text-[#52647A] hover:bg-[#F7F9FC]"
+                            className={`block px-3 py-2.5 rounded-lg text-xs transition-all ${subItem.isFeatured || subItem.isEndLink ? "font-bold" : "font-semibold"
+                              } ${subItem.isEndLink ? "border-t border-[#E8EDF4] mt-1 pt-2.5" : ""} ${isSubActive
+                                ? "text-[#F65408]"
+                                : "text-[#52647A] hover:bg-[#F7F9FC]"
                               }`}
                           >
                             {subItem.label}
@@ -306,12 +473,9 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
                   item.isHighlight
-                    ? `flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-bold transition-all ${isActive
-                      ? "bg-[#091E42] text-white"
-                      : "bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white shadow-sm"
-                    }`
+                    ? `flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-bold transition-all bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white shadow-sm`
                     : `flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-semibold transition-all ${isActive
-                      ? "bg-[#F1F7FD] text-[#0961C8]"
+                      ? "text-[#F65408]"
                       : "text-[#52647A] hover:bg-[#F7F9FC]"
                     }`
                 }
@@ -319,7 +483,7 @@ export default function Navbar() {
                 <div className="flex items-center gap-3">
                   <Icon
                     size={17}
-                    className={item.isHighlight ? "text-white" : "text-[#718096]"}
+                    className={item.isHighlight ? "text-white" : pathname === item.to ? "text-[#F65408]" : "text-[#718096]"}
                   />
                   <span>{item.label}</span>
                 </div>

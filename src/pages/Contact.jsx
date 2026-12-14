@@ -1,6 +1,9 @@
 import { useState } from "react";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
+import { setEnquirySuccessParam } from "../utils/enquirySuccessUrl";
 import useFormTracking from "../hooks/useFormTracking";
+import { useMobileVerification } from "../hooks/useMobileVerification";
+import { MobileVerifyIcon, MobileVerifyMessage } from "../components/MobileVerifyStatus";
 import { Phone, Mail, MapPin,Send,Building2,HandCoins, Landmark,  Clock, PhoneCall, CheckCircle, ArrowRight, Star,
 } from "lucide-react";
 
@@ -83,6 +86,12 @@ export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const {
+    verifyStatus,
+    verifyMessage,
+    verifyMobile,
+    resetVerification,
+  } = useMobileVerification();
   const { trackFieldInteraction, trackFormSubmit, resetFormTracking } =
     useFormTracking({
       formId: "contact_page_form",
@@ -92,6 +101,14 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (verifyStatus === "checking") {
+      setError("Please wait while we verify your mobile number.");
+      return;
+    }
+    if (verifyStatus === "failed") {
+      setError(verifyMessage || "Your mobile number could not be verified. Please use an active Indian number.");
+      return;
+    }
     setLoading(true);
     setError("");
 
@@ -111,6 +128,7 @@ export default function Contact() {
       }
 
       setSubmitted(true);
+      setEnquirySuccessParam();
       trackFormSubmit(formData.service || "General Consultation");
 
       if (
@@ -124,6 +142,7 @@ export default function Contact() {
         });
       }
       setFormData({name: "",phone: "",email: "",service: "",message: "",});
+      resetVerification();
       resetFormTracking();
       setTimeout(() => setSubmitted(false), 6000);
     } catch (err) {
@@ -434,11 +453,24 @@ export default function Contact() {
                             Phone Number *
                           </label>
 
-                          <input type="tel" placeholder="93190 13789"required value={formData.phone}
-                            className="w-full px-4 py-3 rounded-xl bg-white text-slate-900 placeholder-slate-400 border border-slate-300 text-sm font-medium focus:outline-none focus:border-[#16835D] focus:ring-2 focus:ring-[#16835D]/10 transition-all shadow-2xs"
-                            onChange={(e) =>setFormData({...formData,phone: e.target.value,})
-                            }
-                          />
+                          <div className="relative">
+                            <input type="tel" placeholder="93190 13789"required value={formData.phone}
+                              className={`w-full px-4 pr-10 py-3 rounded-xl bg-white text-slate-900 placeholder-slate-400 border text-sm font-medium focus:outline-none focus:ring-2 transition-all shadow-2xs ${
+                                verifyStatus === "verified"
+                                  ? "border-emerald-400 focus:border-emerald-500 focus:ring-emerald-500/15 bg-emerald-50/30"
+                                  : verifyStatus === "failed"
+                                  ? "border-red-400 focus:border-red-500 focus:ring-red-500/15 bg-red-50/30"
+                                  : "border-slate-300 focus:border-[#16835D] focus:ring-[#16835D]/10"
+                              }`}
+                              onChange={(e) => {
+                                setFormData({...formData,phone: e.target.value,});
+                                if (verifyStatus !== "idle") resetVerification();
+                              }}
+                              onBlur={() => verifyMobile(formData.phone)}
+                            />
+                            <MobileVerifyIcon status={verifyStatus} />
+                          </div>
+                          <MobileVerifyMessage status={verifyStatus} message={verifyMessage} />
                         </div>
                       </div>
 

@@ -4,8 +4,10 @@
 
 import { MongoClient } from "mongodb";
 import security from "../server/config/security.js";
+import twilioService from "../server/services/twilioService.js";
 
 const { isOriginAllowed } = security;
+const { verifyMobileReachability } = twilioService;
 
 let cachedClient = null;
 
@@ -55,6 +57,14 @@ export default async function handler(req, res) {
 
   if (!name || !phone) {
     return res.status(400).json({ success: false, message: "Name and phone are required." });
+  }
+
+  const mobileCheck = await verifyMobileReachability(phone);
+  if (!mobileCheck.ok) {
+    return res.status(mobileCheck.statusCode || 400).json({
+      success: false,
+      message: mobileCheck.message,
+    });
   }
 
   try {

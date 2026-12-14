@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
+import { setEnquirySuccessParam, clearEnquirySuccessParam } from "../utils/enquirySuccessUrl";
 import { useConsultation } from "../context/ConsultationContext";
 import {
   Building2, Rocket, HeartHandshake, FileCheck2, Landmark,
@@ -10,9 +11,10 @@ import {
 } from "lucide-react";
 import { homeBlogSummaries } from "../data/homeBlogSummaries";
 import MarketingConversation from "../components/MarketingConversation";
-import Testimonials from "../components/Testimonial-home";
-import Achievements from "../components/Achievement";
 import ScrollReveal from "../components/ScrollReveal";
+
+const Testimonials = lazy(() => import("../components/Testimonial-home"));
+const Achievements = lazy(() => import("../components/Achievement"));
 
 /*  DATA  */
 const stats = [
@@ -26,7 +28,7 @@ const segments = [
   {
     id: "corporates",
     icon: Building2,
-    image: "https://images.pexels.com/photos/26834970/pexels-photo-26834970.jpeg",
+    image: "https://images.pexels.com/photos/26834970/pexels-photo-26834970.jpeg?auto=compress&cs=tinysrgb&w=700",
     title: "For Corporates",
     subtitle: "1000+ Employees / ₹250Cr+ Turnover",
     color: "from-blue-600 to-blue-800",
@@ -63,7 +65,7 @@ const segments = [
   {
     id: "startups",
     icon: Rocket,
-    image: "/startup.png",
+    image: "/startup-card.jpg",
     title: "For Startups & MSMEs",
     subtitle: "Ideation to Growth Stage",
     color: "from-orange-500 to-orange-700",
@@ -101,7 +103,7 @@ const segments = [
   {
     id: "ngos",
     icon: HeartHandshake,
-    image: "https://images.pexels.com/photos/461049/pexels-photo-461049.jpeg",
+    image: "https://images.pexels.com/photos/461049/pexels-photo-461049.jpeg?auto=compress&cs=tinysrgb&w=700",
     title: "For NGOs / Trusts",
     subtitle: "Charitable, SHGs, Trusts",
     color: "from-purple-600 to-purple-800",
@@ -148,7 +150,7 @@ const quickLinks = [
     icon: Landmark,
     title: "Government Loan Schemes",
     desc: "Explore MSME, PMEGP, Mudra and other funding opportunities.",
-    to: "/government-schemes",
+    to: "/scheme",
     color: "bg-orange-50 text-orange-600",
   },
   {
@@ -259,8 +261,18 @@ export default function Home() {
       {/*  HERO SECTION  */}
       <section className="relative overflow-hidden">
 
-        {/* Background image */}
-        <div className="absolute inset-0 bg-[url('/Artho-Hero-Buildings.webp')] bg-cover bg-center" />
+        {/* Background image (real <img> with fetchPriority=high for faster LCP) */}
+        <img
+          src="/Artho-Hero-Buildings.webp"
+          alt=""
+          aria-hidden="true"
+          width="1600"
+          height="900"
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+        />
         {/* Soft translucent overlay for legibility on smaller screens */}
         <div className="absolute inset-0 bg-[#F5F3EB]/60 lg:bg-transparent pointer-events-none" />
         <div className="absolute top-20 left-[-100px] w-64 h-64 rounded-full border border-[#142D4E]/[0.06] pointer-events-none" />
@@ -442,6 +454,10 @@ export default function Home() {
                     <img
                       src={s.image}
                       alt={s.title}
+                      width="700"
+                      height="467"
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#101E36]/90 via-[#101E36]/20 to-transparent" />
@@ -843,7 +859,10 @@ export default function Home() {
                     Welcome aboard! Check your inbox for the latest edition and your MSME Subsidy Kit.
                   </p>
                   <button
-                    onClick={() => setHomeNewsletterStatus("idle")}
+                    onClick={() => {
+                      setHomeNewsletterStatus("idle");
+                      clearEnquirySuccessParam();
+                    }}
                     className="text-xs font-bold text-[#FFB36B] hover:text-white hover:underline pt-2 cursor-pointer transition-colors"
                   >
                     Subscribe another email
@@ -857,6 +876,7 @@ export default function Home() {
                     setHomeNewsletterStatus("submitting");
                     setTimeout(() => {
                       setHomeNewsletterStatus("success");
+                      setEnquirySuccessParam();
                       setHomeNewsletterEmail("");
                     }, 800);
                   }}
@@ -905,11 +925,15 @@ export default function Home() {
       </section >
 
       {/*  TESTIMONIALS (hidden on phones to shorten the page)  */}
-      < div className="hidden sm:block" >
-        <Testimonials />
-      </div >
+      <div className="hidden sm:block">
+        <Suspense fallback={<div className="min-h-[420px] bg-[#101E36]" aria-hidden="true" />}>
+          <Testimonials />
+        </Suspense>
+      </div>
       {/* Success Stories */}
-      < Achievements />
+      <Suspense fallback={<div className="min-h-[560px] bg-[#F5F3EB]" aria-hidden="true" />}>
+        <Achievements />
+      </Suspense>
 
       {/*  SEGMENT DETAIL MODAL  */}
       {/*  SEGMENT DETAIL MODAL: phone = bottom sheet, tablet/desktop = centred ====== */}

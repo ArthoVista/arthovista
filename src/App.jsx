@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, Navigate, useParams } from "react-router-dom";
 import { useEffect, Suspense, lazy } from "react";
 
 // Context Providers
@@ -12,8 +12,8 @@ import ConsultationModal from "./components/ConsultationModal";
 import StarfieldBackground from "./components/StarfieldBackground";
 import AnalyticsTracker from "./components/AnalyticsTracker";
 
-// Main Site Pages
-const Home = lazy(() => import("./pages/Home"));
+// Main Site Pages (Home eager-loaded to eliminate landing-route Suspense CLS & LCP waterfall)
+import Home from "./pages/Home";
 const CheckEligibility = lazy(() => import("./pages/CheckEligibility"));
 const Services = lazy(() => import("./pages/Services"));
 const GovernmentSchemes = lazy(() => import("./pages/GovernmentSchemes"));
@@ -43,10 +43,15 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 const AttendanceRoutes = lazy(() => import("./components/attendance/AttendanceRoutes"));
 
 const PageLoader = () => (
-  <div className="flex flex-col items-center justify-center min-h-[50vh] bg-transparent">
+  <div className="flex flex-col items-center justify-center min-h-[100dvh] bg-transparent">
     <div className="w-10 h-10 border-4 border-indigo-500/20 border-t-indigo-500 rounded-full animate-spin"></div>
   </div>
 );
+
+function LegacySchemeRedirect() {
+  const { slug } = useParams();
+  return <Navigate to={`/scheme/${slug}`} replace />;
+}
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -91,18 +96,20 @@ function MainLayoutWrapper({ prerenderPage = null }) {
               <Route path="/" element={<Home />} />
               <Route path="/check-eligibility" element={<CheckEligibility />} />
               <Route path="/services" element={<Services />} />
-              <Route path="/government-schemes" element={<GovernmentSchemes />} />
-              <Route path="/government-schemes/cgtmse" element={<CgtmseDetails />} />
-              <Route path="/government-schemes/pmegp" element={<PmegpDetails />} />
-              <Route path="/government-schemes/mudra" element={<MudraDetails />} />
-              <Route path="/government-schemes/stand-up" element={<StandUpDetails />} />
-              <Route path="/government-schemes/startup-india" element={<StartupIndiaDetails />} />
-              <Route path="/government-schemes/pm-fme" element={<PmFmeDetails />} />
-              <Route path="/government-schemes/ahidf" element={<AhidfDetails />} />
-              <Route path="/government-schemes/birac" element={<BiracDetails />} />
-              <Route path="/government-schemes/rkvy-raftaar" element={<RkvyRaftaarDetails />} />
-              <Route path="/government-schemes/naiff" element={<NaiffDetails />} />
-              <Route path="/government-schemes/cgss" element={<CgssDetails />} />
+              <Route path="/scheme" element={<GovernmentSchemes />} />
+              <Route path="/scheme/cgtmse" element={<CgtmseDetails />} />
+              <Route path="/scheme/pmegp" element={<PmegpDetails />} />
+              <Route path="/scheme/mudra" element={<MudraDetails />} />
+              <Route path="/scheme/stand-up" element={<StandUpDetails />} />
+              <Route path="/scheme/startup-india" element={<StartupIndiaDetails />} />
+              <Route path="/scheme/pm-fme" element={<PmFmeDetails />} />
+              <Route path="/scheme/ahidf" element={<AhidfDetails />} />
+              <Route path="/scheme/birac" element={<BiracDetails />} />
+              <Route path="/scheme/rkvy-raftaar" element={<RkvyRaftaarDetails />} />
+              <Route path="/scheme/naiff" element={<NaiffDetails />} />
+              <Route path="/scheme/cgss" element={<CgssDetails />} />
+              <Route path="/government-schemes" element={<Navigate to="/scheme" replace />} />
+              <Route path="/government-schemes/:slug" element={<LegacySchemeRedirect />} />
               <Route path="/loans" element={<Loans />} />
               <Route path="/blogs" element={<Blogs />} />
               <Route path="/blog/:slug" element={<BlogPost />} />

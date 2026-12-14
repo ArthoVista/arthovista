@@ -1,5 +1,6 @@
 import { useState, useMemo, useRef } from "react";
 import { Link } from "react-router-dom";
+import { setEnquirySuccessParam } from "../../utils/enquirySuccessUrl";
 import {
   CheckCircle2, AlertTriangle, XCircle, HelpCircle, ExternalLink,
   FileText, Download, PhoneCall, Loader2, RotateCcw, Sparkles, ChevronDown,
@@ -220,6 +221,7 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
       }
       setUnlockedReport(data);
       setPhase("unlocked");
+      setEnquirySuccessParam();
     } catch (err) {
       setGateError(err.message || "Unable to submit details. Please try again.");
     } finally {
@@ -236,6 +238,9 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
         body: JSON.stringify({ assessmentId }),
       });
       const data = await res.json();
+      if (data.success) {
+        setEnquirySuccessParam();
+      }
       setConsultationMsg(data.success ? data.message : "Consultation request noted. You can also call +91 93190 13789.");
     } catch {
       setConsultationMsg("Consultation request noted. You can also call +91 93190 13789.");
