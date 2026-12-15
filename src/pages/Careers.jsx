@@ -3,7 +3,10 @@ import {
   ArrowDown, Briefcase, CheckCircle2, Clock, FileText, GraduationCap, Lightbulb, Loader2, Mail, MapPin, Upload, Users, X,
 } from "lucide-react";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
+import { setEnquirySuccessParam, clearEnquirySuccessParam } from "../utils/enquirySuccessUrl";
 import { careerJobs, experienceLevels } from "../utils/careerJobs";
+import { useMobileVerification, isValidIndianMobile } from "../hooks/useMobileVerification";
+import { MobileVerifyIcon, MobileVerifyMessage } from "../components/MobileVerifyStatus";
 
 const whyJoinPillars = [
   {
@@ -43,6 +46,12 @@ export default function Careers() {
   const [resumeFile, setResumeFile] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitResult, setSubmitResult] = useState(null);
+  const {
+    verifyStatus,
+    verifyMessage,
+    verifyMobile,
+    resetVerification,
+  } = useMobileVerification();
   const [errorMsg, setErrorMsg] = useState("");
 
   const formSectionRef = useRef(null);
@@ -102,6 +111,19 @@ export default function Careers() {
     setErrorMsg("");
     setSubmitResult(null);
 
+    if (!isValidIndianMobile(form.phone)) {
+      setErrorMsg("Please enter a valid 10-digit Indian mobile number.");
+      return;
+    }
+    if (verifyStatus === "checking") {
+      setErrorMsg("Please wait while we verify your mobile number.");
+      return;
+    }
+    if (verifyStatus === "failed") {
+      setErrorMsg(verifyMessage || "Your mobile number could not be verified. Please use an active Indian number.");
+      return;
+    }
+
     if (!resumeFile) {
       setErrorMsg("Please attach your resume (PDF preferred) before submitting.");
       return;
@@ -134,6 +156,7 @@ export default function Careers() {
         return;
       }
 
+      setEnquirySuccessParam();
       setSubmitResult({
         message: data.message,
         resumeStored: Boolean(data.resumeStored),
@@ -141,6 +164,7 @@ export default function Careers() {
         appliedPosition: form.position,
       });
       setForm(initialFormState);
+      resetVerification();
       clearResumeFile();
     } catch {
       setErrorMsg(
@@ -293,7 +317,7 @@ export default function Careers() {
                 </p>
               )}
               <div className="mt-6">
-                <button type="button" onClick={() => setSubmitResult(null)}
+                <button type="button" onClick={() => { setSubmitResult(null); clearEnquirySuccessParam(); }}
                   className="px-5 py-2.5 rounded-xl bg-[#087F32] hover:bg-[#066829] text-white text-sm font-bold transition-colors cursor-pointer">
                   Submit Another Application
                 </button>
@@ -325,8 +349,29 @@ export default function Careers() {
                   <label htmlFor="career-phone" className="block text-xs font-bold text-[#101E36] mb-1.5">
                     Phone Number *
                   </label>
-                  <input id="career-phone" type="tel" required value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="+91 98765 43210"
-                    className="w-full px-4 py-3 rounded-xl bg-white border border-[#E8EDF4] text-sm text-[#101E36] placeholder:text-slate-400 focus:outline-none focus:border-[#087F32] focus:ring-1 focus:ring-[#087F32]" />
+                  <div className="relative">
+                    <input
+                      id="career-phone"
+                      type="tel"
+                      required
+                      value={form.phone}
+                      onChange={(e) => {
+                        setForm({ ...form, phone: e.target.value });
+                        if (verifyStatus !== "idle") resetVerification();
+                      }}
+                      onBlur={() => verifyMobile(form.phone)}
+                      placeholder="+91 98765 43210"
+                      className={`w-full px-4 pr-10 py-3 rounded-xl bg-white border text-sm text-[#101E36] placeholder:text-slate-400 focus:outline-none focus:ring-1 ${
+                        verifyStatus === "verified"
+                          ? "border-emerald-400 focus:border-emerald-500 focus:ring-emerald-500 bg-emerald-50/30"
+                          : verifyStatus === "failed"
+                          ? "border-red-400 focus:border-red-500 focus:ring-red-500 bg-red-50/30"
+                          : "border-[#E8EDF4] focus:border-[#087F32] focus:ring-[#087F32]"
+                      }`}
+                    />
+                    <MobileVerifyIcon status={verifyStatus} />
+                  </div>
+                  <MobileVerifyMessage status={verifyStatus} message={verifyMessage} />
                 </div>
 
                 <div>

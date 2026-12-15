@@ -18,15 +18,18 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
+import { setEnquirySuccessParam, clearEnquirySuccessParam } from "../utils/enquirySuccessUrl";
 import useFormTracking from "../hooks/useFormTracking";
 import {
   createPageStructuredData,
   createSchemeWebPageSchema,
   publicSeoPages,
 } from "../data/publicSeoPages";
-import SchemeGuideSection from "../components/SchemeGuideSection";
-import { schemeSeoGuides } from "../data/schemeSeoGuides";
+// import SchemeGuideSection from "../components/SchemeGuideSection";
+// import { schemeSeoGuides } from "../data/schemeSeoGuides";
 import { getSchemeContactFieldError as getFieldError } from "../utils/validation";
+import { useMobileVerification } from "../hooks/useMobileVerification";
+import { MobileVerifyIcon, MobileVerifyMessage } from "../components/MobileVerifyStatus";
 
 const SEO_PAGE = publicSeoPages.birac;
 const API_URL = "/api/contact";
@@ -256,6 +259,12 @@ export default function BiracDetails() {
   const [status, setStatus] = useState("idle");
   const [feedback, setFeedback] = useState("");
   const submitLockRef = useRef(false);
+  const {
+    verifyStatus,
+    verifyMessage,
+    verifyMobile,
+    resetVerification,
+  } = useMobileVerification();
   const { trackFieldInteraction, trackFormSubmit, resetFormTracking } =
     useFormTracking({
       formId: "birac_enquiry_form",
@@ -304,6 +313,7 @@ export default function BiracDetails() {
     const value = event.target.value;
     trackFieldInteraction(field, value);
     setFormData((current) => ({ ...current, [field]: value }));
+    if (field === "phone" && verifyStatus !== "idle") resetVerification();
     if (field === "name" || field === "phone" || field === "email") {
       setErrors((current) =>
         current[field] ? { ...current, [field]: getFieldError(field, value) } : current
@@ -335,6 +345,16 @@ export default function BiracDetails() {
     if (Object.values(nextErrors).some(Boolean)) {
       setStatus("error");
       setFeedback("Please review the highlighted fields.");
+      return;
+    }
+    if (verifyStatus === "checking") {
+      setStatus("error");
+      setFeedback("Please wait while we verify your mobile number.");
+      return;
+    }
+    if (verifyStatus === "failed") {
+      setStatus("error");
+      setFeedback(verifyMessage || "Your mobile number could not be verified. Please use an active Indian number.");
       return;
     }
 
@@ -373,6 +393,7 @@ export default function BiracDetails() {
       }
 
       setStatus("success");
+      setEnquirySuccessParam();
       setFeedback(data.message || "Your enquiry was received.");
       trackFormSubmit();
       resetFormTracking();
@@ -387,6 +408,7 @@ export default function BiracDetails() {
         projectDescription: "",
       });
       setErrors({ name: "", phone: "", email: "" });
+      resetVerification();
     } catch (error) {
       setStatus("error");
       setFeedback(
@@ -433,7 +455,7 @@ export default function BiracDetails() {
         />
         <div className="relative mx-auto max-w-6xl">
           <Link
-            to="/government-schemes"
+            to="/scheme"
             className="mb-9 inline-flex items-center gap-2 text-sm font-semibold text-white/75 transition hover:text-white"
           >
             <ArrowLeft size={16} aria-hidden="true" />
@@ -665,7 +687,7 @@ export default function BiracDetails() {
         </div>
       </section>
 
-      <SchemeGuideSection guide={schemeSeoGuides.birac} />
+      {/* <SchemeGuideSection guide={schemeSeoGuides.birac} /> */}
 
       <section className="bg-[#F5F3EB] px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl">
@@ -788,6 +810,7 @@ export default function BiracDetails() {
                   onClick={() => {
                     setStatus("idle");
                     setFeedback("");
+                    clearEnquirySuccessParam();
                   }}
                   className="mt-5 text-sm font-bold text-emerald-800 underline underline-offset-4"
                 >
@@ -860,22 +883,34 @@ export default function BiracDetails() {
                     >
                       Mobile Number <span className="text-rose-600">*</span>
                     </label>
-                    <input
-                      id="birac-phone"
-                      type="tel"
-                      inputMode="tel"
-                      autoComplete="tel"
-                      required
-                      value={formData.phone}
-                      onChange={updateField("phone")}
-                      onBlur={() => validateField("phone")}
-                      placeholder="+91 98765 43210"
-                      aria-invalid={Boolean(errors.phone)}
-                      aria-describedby={
-                        errors.phone ? "birac-phone-error" : undefined
-                      }
-                      className={inputClassName}
-                    />
+                    <div className="relative">
+                      <input
+                        id="birac-phone"
+                        type="tel"
+                        inputMode="tel"
+                        autoComplete="tel"
+                        required
+                        value={formData.phone}
+                        onChange={updateField("phone")}
+                        onBlur={() => {
+                          validateField("phone");
+                          verifyMobile(formData.phone);
+                        }}
+                        placeholder="+91 98765 43210"
+                        aria-invalid={Boolean(errors.phone)}
+                        aria-describedby={
+                          errors.phone ? "birac-phone-error" : undefined
+                        }
+                        className={`${inputClassName} pr-10 ${verifyStatus === "verified"
+                            ? "!border-emerald-400 bg-emerald-50/30"
+                            : verifyStatus === "failed"
+                              ? "!border-red-400 bg-red-50/30"
+                              : ""
+                          }`}
+                      />
+                      <MobileVerifyIcon status={verifyStatus} />
+                    </div>
+                    <MobileVerifyMessage status={verifyStatus} message={verifyMessage} />
                     {errors.phone && (
                       <p
                         id="birac-phone-error"

@@ -2,16 +2,31 @@
 <html lang="en-IN">
 
 <head>
-  <!-- Google Tag Manager -->
+  <!-- Google Tag Manager (deferred off critical render path; dataLayer queued immediately) -->
   <script>
-    (function (w, d, s, l, i) {
-      w[l] = w[l] || []; w[l].push({
-        'gtm.start':
-          new Date().getTime(), event: 'gtm.js'
-      }); var f = d.getElementsByTagName(s)[0],
-        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
-          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-    })(window, document, 'script', 'dataLayer', 'GTM-TKCLTRNL');
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    (function (w, d) {
+      var loaded = false;
+      function loadGtm() {
+        if (loaded) return;
+        loaded = true;
+        var s = d.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TKCLTRNL';
+        d.head.appendChild(s);
+      }
+      ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
+        w.addEventListener(ev, loadGtm, { once: true, passive: true });
+      });
+      w.addEventListener('load', function () {
+        if ('requestIdleCallback' in w) {
+          w.requestIdleCallback(loadGtm, { timeout: 2200 });
+        } else {
+          w.setTimeout(loadGtm, 1800);
+        }
+      }, { once: true });
+    })(window, document);
   </script>
   <!-- End Google Tag Manager -->
 
@@ -25,10 +40,14 @@
   <!-- Mobile -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Fonts -->
+  <!-- Preload Homepage LCP Image -->
+  <link rel="preload" as="image" href="/Artho-Hero-Buildings.webp" fetchpriority="high" />
+
+  <!-- Fonts (non-render-blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Mukta:wght@500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Mukta:wght@600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Mukta:wght@600;700&display=swap" /></noscript>
 
   <!-- Default SEO -->
   <title>MSME &amp; Startup Business Support | ArthoVista</title>

@@ -23,7 +23,7 @@ const validRoutes = new Set([
   "/",
   "/about",
   "/services",
-  "/government-schemes",
+  "/scheme",
   "/check-eligibility",
   "/loans",
   "/blogs",
@@ -33,7 +33,7 @@ const validRoutes = new Set([
   "/privacy-policy",
   "/terms-of-service",
   "/employee",
-  ...targetSchemes.map((s) => `/government-schemes/${s.slug}`),
+  ...targetSchemes.map((s) => `/scheme/${s.slug}`),
 ]);
 
 function extractSingle(html, regex) {
@@ -71,7 +71,7 @@ const seenCanonicals = new Map();
 const summary = [];
 
 // 1. Validate all 11 target scheme pages + listing page
-for (const route of ["/government-schemes", ...targetSchemes.map((s) => `/government-schemes/${s.slug}`)]) {
+for (const route of ["/scheme", ...targetSchemes.map((s) => `/scheme/${s.slug}`)]) {
   const htmlPath = resolve(dist, `.${route}`, "index.html");
   if (!(await fileExists(htmlPath))) {
     errors.push(`Missing prerendered file: ${htmlPath}`);
@@ -127,7 +127,7 @@ for (const route of ["/government-schemes", ...targetSchemes.map((s) => `/govern
   }
 
   // Check preload image on scheme detail pages
-  const schemeMeta = targetSchemes.find((s) => `/government-schemes/${s.slug}` === route);
+  const schemeMeta = targetSchemes.find((s) => `/scheme/${s.slug}` === route);
   if (schemeMeta) {
     const preloadHref = extractSingle(html, /<link\b(?=[^>]*\brel\s*=\s*["']preload["'])(?=[^>]*\bas\s*=\s*["']image["'])[^>]*\bhref\s*=\s*["']([^"']*)["'][^>]*>/i);
     if (!preloadHref) {
@@ -218,7 +218,7 @@ for (const route of ["/government-schemes", ...targetSchemes.map((s) => `/govern
     }
   }
 
-  const schemeLinksCount = new Set(hrefs.filter((h) => h.startsWith("/government-schemes/") && h !== route)).size;
+  const schemeLinksCount = new Set(hrefs.filter((h) => h.startsWith("/scheme/") && h !== route)).size;
   if (schemeMeta && schemeLinksCount < 4) {
     warnings.push(`${route}: Only ${schemeLinksCount} cross-links to other schemes`);
   }
@@ -258,7 +258,7 @@ if (!(await fileExists(sitemapPath))) {
   const sitemapXml = await readFile(sitemapPath, "utf8");
   const locs = [...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
   for (const s of targetSchemes) {
-    const expected = `https://www.arthovista.com/government-schemes/${s.slug}`;
+    const expected = `https://www.arthovista.com/scheme/${s.slug}`;
     if (!locs.includes(expected)) {
       errors.push(`sitemap.xml: Missing target URL ${expected}`);
     }
@@ -289,8 +289,8 @@ if (!(await fileExists(robotsPath))) {
   if (!robotsTxt.includes("Sitemap: https://www.arthovista.com/sitemap.xml")) {
     errors.push("robots.txt: Missing Sitemap directive");
   }
-  if (/Disallow:\s*\/government-schemes/i.test(robotsTxt)) {
-    errors.push("robots.txt: Must not block /government-schemes");
+  if (/Disallow:\s*\/scheme/i.test(robotsTxt)) {
+    errors.push("robots.txt: Must not block /scheme");
   }
 }
 

@@ -19,15 +19,18 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
+import { setEnquirySuccessParam, clearEnquirySuccessParam } from "../utils/enquirySuccessUrl";
 import useFormTracking from "../hooks/useFormTracking";
 import {
   createPageStructuredData,
   createSchemeWebPageSchema,
   publicSeoPages,
 } from "../data/publicSeoPages";
-import SchemeGuideSection from "../components/SchemeGuideSection";
-import { schemeSeoGuides } from "../data/schemeSeoGuides";
+// import SchemeGuideSection from "../components/SchemeGuideSection";
+// import { schemeSeoGuides } from "../data/schemeSeoGuides";
 import { getSchemeContactFieldError as getFieldError } from "../utils/validation";
+import { useMobileVerification } from "../hooks/useMobileVerification";
+import { MobileVerifyIcon, MobileVerifyMessage } from "../components/MobileVerifyStatus";
 
 const API_URL = "/api/contact";
 const SEO_PAGE = publicSeoPages.naiff;
@@ -239,6 +242,12 @@ export default function NaiffDetails() {
   const [status, setStatus] = useState("idle");
   const [feedback, setFeedback] = useState("");
   const submitLockRef = useRef(false);
+  const {
+    verifyStatus,
+    verifyMessage,
+    verifyMobile,
+    resetVerification,
+  } = useMobileVerification();
   const heroTilt = useCardTilt();
   const { trackFieldInteraction, trackFormSubmit, resetFormTracking } =
     useFormTracking({
@@ -258,6 +267,7 @@ export default function NaiffDetails() {
     const value = event.target.value;
     trackFieldInteraction(field, value);
     setFormData((current) => ({ ...current, [field]: value }));
+    if (field === "phone" && verifyStatus !== "idle") resetVerification();
     setErrors((current) =>
       current[field]
         ? { ...current, [field]: getFieldError(field, value) }
@@ -289,6 +299,16 @@ export default function NaiffDetails() {
     if (Object.values(nextErrors).some(Boolean)) {
       setStatus("error");
       setFeedback("Please review the highlighted fields.");
+      return;
+    }
+    if (verifyStatus === "checking") {
+      setStatus("error");
+      setFeedback("Please wait while we verify your mobile number.");
+      return;
+    }
+    if (verifyStatus === "failed") {
+      setStatus("error");
+      setFeedback(verifyMessage || "Your mobile number could not be verified. Please use an active Indian number.");
       return;
     }
 
@@ -326,11 +346,13 @@ export default function NaiffDetails() {
       }
 
       setStatus("success");
+      setEnquirySuccessParam();
       setFeedback(data.message || "Your enquiry was received.");
       trackFormSubmit();
       resetFormTracking();
       setFormData(initialFormData);
       setErrors({ name: "", phone: "", email: "" });
+      resetVerification();
     } catch (error) {
       setStatus("error");
       setFeedback(
@@ -379,7 +401,7 @@ export default function NaiffDetails() {
         <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full border border-white/10" aria-hidden="true" />
         <div className="relative mx-auto max-w-6xl">
           <Link
-            to="/government-schemes"
+            to="/scheme"
             className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-white transition hover:text-white"
           >
             <ArrowLeft size={16} aria-hidden="true" />
@@ -549,7 +571,7 @@ export default function NaiffDetails() {
               </article>
             ))}
           </div>
-          
+
         </div>
       </section>
 
@@ -592,7 +614,7 @@ export default function NaiffDetails() {
         </div>
       </section>
 
-      <SchemeGuideSection guide={schemeSeoGuides.naiff} />
+      {/* <SchemeGuideSection guide={schemeSeoGuides.naiff} /> */}
 
       <section className="px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl">
@@ -621,18 +643,16 @@ export default function NaiffDetails() {
                       {question}
                       <ChevronDown
                         size={18}
-                        className={`shrink-0 text-green-700 transition-transform ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
+                        className={`shrink-0 text-green-700 transition-transform ${isOpen ? "rotate-180" : ""
+                          }`}
                         aria-hidden="true"
                       />
                     </button>
                   </h3>
                   <div
                     id={answerId}
-                    className={`grid transition-[grid-template-rows] duration-300 ${
-                      isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                    }`}
+                    className={`grid transition-[grid-template-rows] duration-300 ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                      }`}
                   >
                     <div className="overflow-hidden">
                       <p className="px-5 pb-5 text-sm leading-relaxed text-slate-600">
@@ -682,6 +702,7 @@ export default function NaiffDetails() {
                   onClick={() => {
                     setStatus("idle");
                     setFeedback("");
+                    clearEnquirySuccessParam();
                   }}
                   className="mt-5 text-sm font-bold text-navy underline underline-offset-4"
                 >
@@ -715,20 +736,32 @@ export default function NaiffDetails() {
                     <label htmlFor="naiff-phone" className="mb-1.5 block text-sm font-bold text-slate-800">
                       Mobile Number <span className="text-rose-600">*</span>
                     </label>
-                    <input
-                      id="naiff-phone"
-                      type="tel"
-                      inputMode="tel"
-                      autoComplete="tel"
-                      required
-                      value={formData.phone}
-                      onChange={updateField("phone")}
-                      onBlur={() => validateField("phone")}
-                      placeholder="+91 98765 43210"
-                      aria-invalid={Boolean(errors.phone)}
-                      aria-describedby="naiff-phone-help naiff-phone-error"
-                      className={inputClassName}
-                    />
+                    <div className="relative">
+                      <input
+                        id="naiff-phone"
+                        type="tel"
+                        inputMode="tel"
+                        autoComplete="tel"
+                        required
+                        value={formData.phone}
+                        onChange={updateField("phone")}
+                        onBlur={() => {
+                          validateField("phone");
+                          verifyMobile(formData.phone);
+                        }}
+                        placeholder="+91 98765 43210"
+                        aria-invalid={Boolean(errors.phone)}
+                        aria-describedby="naiff-phone-help naiff-phone-error"
+                        className={`${inputClassName} pr-10 ${verifyStatus === "verified"
+                            ? "!border-emerald-400 bg-emerald-50/30"
+                            : verifyStatus === "failed"
+                              ? "!border-red-400 bg-red-50/30"
+                              : ""
+                          }`}
+                      />
+                      <MobileVerifyIcon status={verifyStatus} />
+                    </div>
+                    <MobileVerifyMessage status={verifyStatus} message={verifyMessage} />
                     <p id="naiff-phone-help" className="mt-1.5 text-xs text-slate-500">
                       Enter a 10-digit Indian mobile number; +91 is optional.
                     </p>
@@ -889,7 +922,7 @@ export default function NaiffDetails() {
           </div>
         </div>
       </section>
-      
+
     </div>
   );
 }

@@ -19,6 +19,7 @@ import {
   Download,
 } from "lucide-react";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
+import { setEnquirySuccessParam, clearEnquirySuccessParam } from "../utils/enquirySuccessUrl";
 import { useConsultation } from "../context/ConsultationContext";
 
 // Initial Newsletter Gazette Editions Archive fallback
@@ -161,10 +162,12 @@ export default function Newsletter() {
       });
 
       setNewsletterStatus("success");
+      setEnquirySuccessParam();
       setNewsletterEmail("");
       setNewsletterName("");
     } catch {
       setNewsletterStatus("success");
+      setEnquirySuccessParam();
       setNewsletterEmail("");
       setNewsletterName("");
     }
@@ -274,7 +277,10 @@ export default function Newsletter() {
                   </p>
 
                   <button
-                    onClick={() => setNewsletterStatus("idle")}
+                    onClick={() => {
+                      setNewsletterStatus("idle");
+                      clearEnquirySuccessParam();
+                    }}
                     className="mt-3 text-xs font-bold text-[#16835D] hover:underline cursor-pointer"
                   >
                     Subscribe with another email

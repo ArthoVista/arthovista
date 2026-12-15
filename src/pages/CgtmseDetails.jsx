@@ -15,15 +15,18 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
+import { setEnquirySuccessParam, clearEnquirySuccessParam } from "../utils/enquirySuccessUrl";
 import useFormTracking from "../hooks/useFormTracking";
 import {
   createPageStructuredData,
   createSchemeWebPageSchema,
   publicSeoPages,
 } from "../data/publicSeoPages";
-import SchemeGuideSection from "../components/SchemeGuideSection";
-import { schemeSeoGuides } from "../data/schemeSeoGuides";
+// import SchemeGuideSection from "../components/SchemeGuideSection";
+// import { schemeSeoGuides } from "../data/schemeSeoGuides";
 import { isValidIndianMobile } from "../utils/validation";
+import { useMobileVerification } from "../hooks/useMobileVerification";
+import { MobileVerifyIcon, MobileVerifyMessage } from "../components/MobileVerifyStatus";
 
 const API_URL = "/api/contact";
 const SEO_PAGE = publicSeoPages.cgtmse;
@@ -253,6 +256,12 @@ export default function CgtmseDetails() {
   });
   const [status, setStatus] = useState("idle");
   const [feedback, setFeedback] = useState("");
+  const {
+    verifyStatus,
+    verifyMessage,
+    verifyMobile,
+    resetVerification,
+  } = useMobileVerification();
   const [openFaq, setOpenFaq] = useState(0);
   const [isEnquiryVisible, setIsEnquiryVisible] = useState(false);
   const fundingCardRef = useRef(null);
@@ -340,6 +349,7 @@ export default function CgtmseDetails() {
     const value = event.target.value;
     trackFieldInteraction(field, value);
     setFormData((current) => ({ ...current, [field]: value }));
+    if (field === "phone" && verifyStatus !== "idle") resetVerification();
   };
 
   const handleSubmit = async (event) => {
@@ -349,6 +359,16 @@ export default function CgtmseDetails() {
     if (!isValidIndianMobile(formData.phone)) {
       setStatus("error");
       setFeedback("Enter a valid 10-digit Indian mobile number, optionally with +91.");
+      return;
+    }
+    if (verifyStatus === "checking") {
+      setStatus("error");
+      setFeedback("Please wait while we verify your mobile number.");
+      return;
+    }
+    if (verifyStatus === "failed") {
+      setStatus("error");
+      setFeedback(verifyMessage || "Your mobile number could not be verified. Please use an active Indian number.");
       return;
     }
 
@@ -387,6 +407,7 @@ export default function CgtmseDetails() {
       }
 
       setStatus("success");
+      setEnquirySuccessParam();
       setFeedback(data.message || "Your enquiry was received.");
       trackFormSubmit();
       resetFormTracking();
@@ -399,6 +420,7 @@ export default function CgtmseDetails() {
         businessType: "",
         message: "",
       });
+      resetVerification();
     } catch (error) {
       setStatus("error");
       setFeedback(
@@ -439,7 +461,7 @@ export default function CgtmseDetails() {
         </div>
         <div className="relative mx-auto max-w-6xl">
           <Link
-            to="/government-schemes"
+            to="/scheme"
             className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-white transition hover:text-navy"
           >
             <ArrowLeft size={16} aria-hidden="true" />
@@ -605,7 +627,7 @@ export default function CgtmseDetails() {
 
       <HowItWorksTimeline />
 
-      <SchemeGuideSection guide={schemeSeoGuides.cgtmse} />
+      {/* <SchemeGuideSection guide={schemeSeoGuides.cgtmse} /> */}
 
       <section id="enquiry" className="scroll-mt-24 px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
@@ -639,6 +661,7 @@ export default function CgtmseDetails() {
                   onClick={() => {
                     setStatus("idle");
                     setFeedback("");
+                    clearEnquirySuccessParam();
                   }}
                   className="mt-5 text-sm font-bold text-navy underline underline-offset-4"
                 >
@@ -679,18 +702,28 @@ export default function CgtmseDetails() {
                     >
                       Mobile Number <span className="text-rose-600">*</span>
                     </label>
-                    <input
-                      id="cgtmse-phone"
-                      type="tel"
-                      inputMode="tel"
-                      autoComplete="tel"
-                      required
-                      value={formData.phone}
-                      onChange={updateField("phone")}
-                      placeholder="+91 98765 43210"
-                      aria-describedby="cgtmse-phone-help"
-                      className={inputClassName}
-                    />
+                    <div className="relative">
+                      <input
+                        id="cgtmse-phone"
+                        type="tel"
+                        inputMode="tel"
+                        autoComplete="tel"
+                        required
+                        value={formData.phone}
+                        onChange={updateField("phone")}
+                        onBlur={() => verifyMobile(formData.phone)}
+                        placeholder="+91 98765 43210"
+                        aria-describedby="cgtmse-phone-help"
+                        className={`${inputClassName} pr-10 ${verifyStatus === "verified"
+                            ? "!border-emerald-400 bg-emerald-50/30"
+                            : verifyStatus === "failed"
+                              ? "!border-red-400 bg-red-50/30"
+                              : ""
+                          }`}
+                      />
+                      <MobileVerifyIcon status={verifyStatus} />
+                    </div>
+                    <MobileVerifyMessage status={verifyStatus} message={verifyMessage} />
                     <p id="cgtmse-phone-help" className="mt-1.5 text-xs text-slate-500">
                       Enter a 10-digit Indian mobile number; +91 is optional.
                     </p>
@@ -705,7 +738,7 @@ export default function CgtmseDetails() {
                       type="text"
                       autoComplete="name"
                       required
-                      pattern=".*\\S.*"
+                      // pattern=".*\\S.*"
                       title="Enter your full name."
                       value={formData.name}
                       onChange={updateField("name")}
@@ -874,7 +907,7 @@ export default function CgtmseDetails() {
           </div>
           <div className="mt-8 text-center">
             <Link
-              to="/government-schemes"
+              to="/scheme"
               className="inline-flex items-center gap-2 text-sm font-bold text-navy transition hover:text-navy"
             >
               <ArrowLeft size={15} aria-hidden="true" />

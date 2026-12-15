@@ -9,7 +9,7 @@ import Logo from "./Logo";
 const navItems = [
   { to: "/", label: "Home", icon: Home },
   { to: "/services", label: "Services", icon: Briefcase },
-  { to: "/government-schemes", label: "Govt. Schemes", icon: Landmark },
+  { to: "/scheme", label: "Govt. Schemes", icon: Landmark },
   { to: "/loans", label: "Loan", icon: PiggyBank },
   { to: "/about", label: "About Us", icon: Info },
   { to: "/contact", label: "Contact", icon: Phone },

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import { useConsultation } from "../context/ConsultationContext";
@@ -237,6 +237,7 @@ const blocks = [
     ],
   },
 ];
+
 const blockImages = {
   registration:
     "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85",
@@ -253,12 +254,46 @@ const blockImages = {
   legal:
     "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=85",
 };
+
 const stats = [
   { value: "1000+", label: "Businesses Served" },
   { value: "98%", label: "Success Rate" },
   { value: "72 hrs", label: "Avg Turnaround" },
   { value: "7 Yrs", label: "Expert Experience" },
 ];
+
+// Slides its content in from whichever side of the screen it is entering
+function SlideCard({ id, children }) {
+  const ref = useRef(null);
+  const [position, setPosition] = useState("below");
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setPosition("shown");
+        else setPosition(entry.boundingClientRect.top > 0 ? "below" : "above");
+      },
+      { rootMargin: "-80px 0px" }
+    );
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  const styles = {
+    below: "opacity-0 translate-y-10 md:translate-y-32",
+    above: "opacity-0 -translate-y-10 md:-translate-y-32",
+    shown: "opacity-100 translate-y-0",
+  };
+
+  // The outer div never moves, so detection and tab scrolling stay accurate
+  return (
+    <div ref={ref} id={id} className="scroll-mt-28">
+      <div className={`transition-all duration-700 ease-out motion-reduce:transition-none ${styles[position]}`}>
+        {children}
+      </div>
+    </div>
+  );
+}
 
 export default function Services() {
   useDocumentMetadata(
@@ -286,6 +321,56 @@ export default function Services() {
       }
     }
   }, [location.hash]);
+
+  // Parallax: layers marked with data-parallax move at a different speed from the page
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const layers = document.querySelectorAll("[data-parallax]");
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const vh = window.innerHeight;
+
+      layers.forEach((layer) => {
+        const box = layer.parentElement.getBoundingClientRect();
+        if (box.bottom < 0 || box.top > vh) return; // skip off-screen cards
+
+        // 0 when the panel enters from the bottom, 1 when it leaves at the top
+        const progress = (vh - box.top) / (vh + box.height);
+        const distance = Number(layer.dataset.parallax);
+        layer.style.transform = `translate3d(0, ${(progress - 0.5) * distance}px, 0)`;
+      });
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    // capture: true also catches scrolling inside a wrapper element
+    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll, { capture: true });
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  // Close the popup with Escape and stop the page scrolling behind it
+  useEffect(() => {
+    if (!selectedDetail) return;
+    const onKey = (e) => e.key === "Escape" && setSelectedDetail(null);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [selectedDetail]);
 
   const openModal = (service) => {
     openConsultationModal(service);
@@ -327,17 +412,17 @@ export default function Services() {
 
       {/*  HERO  */}
       <section
-        className="relative py-12 lg:py-16 px-6 border-b border-slate-200 overflow-hidden"
+        className="relative py-10 lg:py-16 px-4 sm:px-6 border-b border-slate-200 overflow-hidden"
       >
         <div className="relative z-10 max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8 items-center">
             {/* LEFT: Hero Content */}
-            <div className="text-center lg:text-left">
+            <div className="min-w-0 text-center lg:text-left">
               <div className="eyebrow">Our Expertise</div>
 
               <h1
                 className="font-display font-black text-slate-900 mt-2"
-                style={{ fontSize: "clamp(32px, 5vw, 56px)" }}
+                style={{ fontSize: "clamp(30px, 5vw, 56px)" }}
               >
                 Our <span className="highlight">Services</span>
               </h1>
@@ -347,24 +432,24 @@ export default function Services() {
                 entrepreneurial journey with ArthoVista.
               </p>
 
-              <div className="flex flex-wrap gap-3 justify-center lg:justify-start mt-8">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 justify-center lg:justify-start mt-8">
                 <button
                   onClick={() =>
                     openConsultationModal("General Consultation Leads")
                   }
-                  className="btn-primary-3d cursor-pointer"
+                  className="btn-primary-3d justify-center cursor-pointer"
                 >
                   Book a Consultation <ArrowRight size={15} />
                 </button>
 
-                <a href="tel:+919319013789" className="btn-outline-3d">
+                <a href="tel:+919319013789" className="btn-outline-3d justify-center">
                   <PhoneCall size={15} /> +91 93190 13789
                 </a>
               </div>
             </div>
 
             {/* RIGHT: Interactive India Map */}
-            <div className="w-full flex items-center justify-center">
+            <div className="min-w-0 w-full flex items-center justify-center overflow-hidden">
               <div className="w-full max-w-[550px]">
                 <Map />
               </div>
@@ -376,7 +461,7 @@ export default function Services() {
 
       {/*  STATS BAR  */}
       <section className="stats-section">
-        <div className="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 divide-x divide-slate-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-4 md:divide-x divide-slate-200">
           {stats.map((s) => (
             <div key={s.label} className="stat-card">
               <div className="stat-value">{s.value}</div>
@@ -387,15 +472,15 @@ export default function Services() {
       </section>
 
       {/*  CATEGORY TABS  */}
-      <section className="py-10 px-6 border-b border-slate-200 bg-[#F5F3EB]">
+      <section className="py-8 sm:py-10 px-4 sm:px-6 border-b border-slate-200 bg-[#F5F3EB]">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8">
             <h2 className="section-title">Explore <span className="highlight">All Services</span></h2>
           </div>
-          <div className="flex flex-wrap gap-2 justify-center">
+          <div className="flex gap-2 overflow-x-auto snap-x -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:pb-0 md:flex-wrap md:justify-center">
             {categories.map((c) => (
               <button key={c.id} onClick={() => handleCategoryClick(c.id)}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 cursor-pointer ${active === c.id
+                className={`shrink-0 snap-start whitespace-nowrap flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 cursor-pointer ${active === c.id
                   ? "bg-teal-600 text-white shadow-md shadow-teal-500/25"
                   : "bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 shadow-xs"
                   }`}
@@ -409,134 +494,131 @@ export default function Services() {
       </section>
 
       {/*  SERVICE BLOCKS  */}
-      <section className="py-16 px-6">
-        <div className="max-w-6xl mx-auto space-y-10">
-          {blocks.map((b, index) => (
-            <div
-              key={b.id}
-              id={b.id}
-              style={{
-                top: `${140 + index * 12}px`,
-                zIndex: index + 1,
-              }}
-              className={`sticky scroll-mt-36 bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-[0_16px_40px_rgba(15,23,42,0.15)] transition-[box-shadow,border-color] duration-500 ease-out ${active === b.id
-                ? "ring-2 ring-[#F65408] ring-offset-2 ring-offset-slate-100 shadow-[0_24px_60px_rgba(15,23,42,0.22)]"
-                : "hover:shadow-[0_24px_55px_rgba(15,23,42,0.22)]"
-                }`}
-            >
-              <div className="grid md:grid-cols-[260px_1fr] lg:grid-cols-[300px_1fr]">
+      <section className="py-10 sm:py-16 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto space-y-6 sm:space-y-10">
+          {blocks.map((b) => (
+            <SlideCard key={b.id} id={b.id}>
+              <div
+                className={`bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-[0_16px_40px_rgba(15,23,42,0.15)] transition-[box-shadow,border-color] duration-500 ease-out ${active === b.id
+                  ? "ring-2 ring-[#F65408] ring-offset-2 ring-offset-slate-100 shadow-[0_24px_60px_rgba(15,23,42,0.22)]"
+                  : "hover:shadow-[0_24px_55px_rgba(15,23,42,0.22)]"
+                  }`}
+              >
+                <div className="grid md:grid-cols-[260px_1fr] lg:grid-cols-[300px_1fr]">
 
-                {/* Left Image Panel */}
-                <div className="relative min-h-[320px] p-6 sm:p-8 flex flex-col justify-between overflow-hidden bg-[#101E36]">
+                  {/* Left Image Panel */}
+                  <div className="relative min-w-0 min-h-[260px] md:min-h-[320px] p-5 sm:p-8 flex flex-col justify-between overflow-hidden bg-[#101E36]">
 
-                  <img
-                    src={blockImages[b.id]}
-                    alt={`${b.title} services`}
-                    loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover"
-                  />
+                    <img
+                      src={blockImages[b.id]}
+                      alt={`${b.title} services`}
+                      loading="lazy"
+                      data-parallax="240"
+                      className="absolute left-0 -top-32 w-full h-[calc(100%+16rem)] max-w-none object-cover will-change-transform"
+                    />
 
-                  <div className="absolute inset-0 bg-gradient-to-br from-[#080F1E]/95 via-[#101E36]/80 to-[#101E36]/65" />
-                  <div className="absolute -right-12 -top-12 w-40 h-40 rounded-full border border-white/10" />
-                  <div className="absolute -right-7 -top-7 w-28 h-28 rounded-full border border-white/10" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#080F1E]/85 via-[#101E36]/55 to-[#101E36]/35" />
+                    <div data-parallax="-80" className="absolute -right-12 -top-12 w-40 h-40 rounded-full border border-white/10" />
+                    <div data-parallax="-120" className="absolute -right-7 -top-7 w-28 h-28 rounded-full border border-white/10" />
 
-                  <div className="relative z-10">
-                    <div className="flex items-center justify-between mb-6">
-                      <div className="w-12 h-12 rounded-xl bg-white/15 border border-white/20 backdrop-blur-md flex 
-                      items-center justify-center">
-                        <b.icon size={23} className="text-white" />
-                      </div>
-
-                      <span className="text-white/60 font-display font-bold text-sm tracking-widest">
-                        {b.num} / 07
-                      </span>
-                    </div>
-
-                    <h3 className="font-display font-bold text-white text-2xl leading-tight">
-                      {b.title}
-                    </h3>
-
-                    <p className="text-white/85 text-sm mt-3 leading-relaxed font-medium max-w-sm">
-                      {b.desc}
-                    </p>
-                  </div>
-
-                  <div className="relative z-10 flex flex-wrap gap-2 mt-8">
-                    <button
-                      onClick={() => openBlockDetail(b)}
-                      className="bg-white text-[#101E36] text-xs font-bold px-4 py-2.5 rounded-lg hover:bg-orange-50 transition-colors duration-300 cursor-pointer shadow-md"
-                    >
-                      Full Details
-                    </button>
-
-                    <button onClick={() => openModal(`${b.title} Leads`)}
-                      className="bg-[#F65408] text-white text-xs font-bold px-4 py-2.5 rounded-lg hover:bg-[#C94308] transition-colors duration-300 cursor-pointer shadow-md"
-                    > Get Started →
-                    </button>
-                  </div>
-                </div>
-
-                {/* Right Content Panel */}
-                <div className="p-6 sm:p-8 bg-white flex flex-col justify-center">
-                  <div className="flex items-center justify-between gap-3 mb-5">
-                    <div>
-                      <span className="text-[11px] uppercase tracking-widest font-bold text-[#C94308]">
-                        Explore Services
-                      </span>
-
-                      <h4 className="text-lg font-bold text-[#101E36] mt-1">
-                        What We Offer
-                      </h4>
-                    </div>
-
-                    <span className="text-xs font-semibold text-slate-400">
-                      {b.items.length} Services
-                    </span>
-                  </div>
-
-                  <div className="grid sm:grid-cols-2 gap-3">
-                    {b.items.map((item) => (
-                      <div
-                        key={item.t}
-                        className="border border-slate-200 bg-slate-50/70 rounded-xl p-4 hover:border-[#F65408]/50 hover:bg-white hover:shadow-[0_8px_22px_rgba(15,23,42,0.08)] transition-[background-color,border-color,box-shadow] duration-300 ease-out group cursor-pointer"
-                        onClick={() => openItemDetail(b, item)}
-                      >
-                        <div className="flex items-start gap-3">
-                          <div className="w-7 h-7 shrink-0 rounded-lg bg-[#075B29]/10 flex items-center justify-center group-hover:bg-[#F65408]/10 transition-colors duration-300">
-                            <CheckCircle
-                              size={15}
-                              className="text-[#075B29] group-hover:text-[#F65408] transition-colors duration-300"
-                            />
-                          </div>
-
-                          <div className="min-w-0">
-                            <p className="font-bold text-[#101E36] text-sm leading-snug group-hover:text-[#C94308] transition-colors duration-300">
-                              {item.t}
-                            </p>
-
-                            <p className="text-[13px] font-medium text-slate-600 mt-2 leading-relaxed">
-                              {item.d}
-                            </p>
-
-                            <span className="inline-flex items-center gap-1 mt-3 text-xs font-bold text-[#C94308] group-hover:gap-2 transition-all duration-300">
-                              View Details
-                              <ArrowRight size={13} />
-                            </span>
-                          </div>
+                    <div className="relative z-10">
+                      <div className="flex items-center justify-between mb-6">
+                        <div className="w-12 h-12 rounded-xl bg-white/15 border border-white/20 backdrop-blur-md flex items-center justify-center">
+                          <b.icon size={23} className="text-white" />
                         </div>
+
+                        <span className="text-white/60 font-display font-bold text-sm tracking-widest">
+                          {b.num} / 07
+                        </span>
                       </div>
-                    ))}
+
+                      <h3 className="font-display font-bold text-white text-2xl leading-tight">
+                        {b.title}
+                      </h3>
+
+                      <p className="text-white/85 text-sm mt-3 leading-relaxed font-medium max-w-sm">
+                        {b.desc}
+                      </p>
+                    </div>
+
+                    <div className="relative z-10 flex flex-wrap gap-2 mt-8">
+                      <button
+                        onClick={() => openBlockDetail(b)}
+                        className="bg-white text-[#101E36] text-xs font-bold px-4 py-2.5 rounded-lg hover:bg-orange-50 transition-colors duration-300 cursor-pointer shadow-md"
+                      >
+                        Full Details
+                      </button>
+
+                      <button onClick={() => openModal(`${b.title} Leads`)}
+                        className="bg-[#F65408] text-white text-xs font-bold px-4 py-2.5 rounded-lg hover:bg-[#C94308] transition-colors duration-300 cursor-pointer shadow-md"
+                      > Get Started →
+                      </button>
+                    </div>
                   </div>
 
+                  {/* Right Content Panel */}
+                  <div className="min-w-0 p-4 sm:p-6 lg:p-8 bg-white flex flex-col justify-center">
+                    <div className="flex items-center justify-between gap-3 mb-5">
+                      <div>
+                        <span className="text-[11px] uppercase tracking-widest font-bold text-[#C94308]">
+                          Explore Services
+                        </span>
+
+                        <h4 className="text-lg font-bold text-[#101E36] mt-1">
+                          What We Offer
+                        </h4>
+                      </div>
+
+                      <span className="text-xs font-semibold text-slate-500 shrink-0">
+                        {b.items.length} Services
+                      </span>
+                    </div>
+
+                    <div className="grid sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-3">
+                      {b.items.map((item) => (
+                        <button
+                          type="button"
+                          key={item.t}
+                          className="w-full text-left border border-slate-200 bg-slate-50/70 rounded-xl p-4 hover:border-[#F65408]/50 hover:bg-white hover:shadow-[0_8px_22px_rgba(15,23,42,0.08)] transition-[background-color,border-color,box-shadow] duration-300 ease-out group cursor-pointer"
+                          onClick={() => openItemDetail(b, item)}
+                        >
+                          <div className="flex items-start gap-3">
+                            <div className="w-7 h-7 shrink-0 rounded-lg bg-[#075B29]/10 flex items-center justify-center group-hover:bg-[#F65408]/10 transition-colors duration-300">
+                              <CheckCircle
+                                size={15}
+                                className="text-[#075B29] group-hover:text-[#F65408] transition-colors duration-300"
+                              />
+                            </div>
+
+                            <div className="min-w-0">
+                              <span className="block font-bold text-[#101E36] text-sm leading-snug group-hover:text-[#C94308] transition-colors duration-300">
+                                {item.t}
+                              </span>
+
+                              <span className="block text-[13px] font-medium text-slate-600 mt-2 leading-relaxed">
+                                {item.d}
+                              </span>
+
+                              <span className="inline-flex items-center gap-1 mt-3 text-xs font-bold text-[#C94308] group-hover:gap-2 transition-all duration-300">
+                                View Details
+                                <ArrowRight size={13} />
+                              </span>
+                            </div>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+
+                  </div>
                 </div>
               </div>
-            </div>
+            </SlideCard>
           ))}
         </div>
       </section>
 
       {/* ====== FAQ SECTION ====== */}
-      <section className="py-16 px-6 border-t border-slate-200">
+      <section className="py-12 sm:py-16 px-4 sm:px-6 border-t border-slate-200">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-10">
             <div className="eyebrow">Got Questions?</div>
@@ -552,7 +634,7 @@ export default function Services() {
                   }`}
               >
                 <button
-                  className="w-full text-left p-5 flex items-center justify-between gap-3 cursor-pointer"
+                  className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer"
                   onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
                 >
                   <span className="font-bold text-slate-900 text-sm sm:text-base">{f.q}</span>
@@ -563,7 +645,7 @@ export default function Services() {
                   />
                 </button>
                 <div
-                  className={`overflow-hidden transition-all duration-300 ${openFaq === idx ? "max-h-60 pb-5 px-5" : "max-h-0"
+                  className={`overflow-hidden transition-all duration-300 ${openFaq === idx ? "max-h-96 pb-4 px-4 sm:pb-5 sm:px-5" : "max-h-0"
                     }`}
                 >
                   <p className="text-slate-600 text-xs sm:text-sm font-medium leading-relaxed">{f.a}</p>
@@ -575,7 +657,7 @@ export default function Services() {
       </section>
 
       {/* ====== JOURNEY CTA ====== */}
-      <section className="relative py-20 px-5 sm:px-6 border-t border-slate-200 bg-gradient-to-br from-[#F8FAFC] via-white to-[#F1F7F4] overflow-hidden">
+      <section className="relative py-12 sm:py-20 px-4 sm:px-6 border-t border-slate-200 bg-gradient-to-br from-[#F8FAFC] via-white to-[#F1F7F4] overflow-hidden">
 
         {/* Subtle background accents */}
         <div className="absolute -top-20 left-0 w-72 h-72 bg-emerald-100/40 rounded-full blur-3xl pointer-events-none" />
@@ -716,162 +798,170 @@ export default function Services() {
       {/* ====== SERVICE DETAIL MODAL ====== */}
       {selectedDetail && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md animate-fade-in"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-slate-950/70 backdrop-blur-md animate-fade-in"
           onClick={() => setSelectedDetail(null)}
         >
           <div
-            className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-white border border-slate-200 rounded-3xl shadow-2xl custom-scrollbar"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="service-detail-title"
+            className="relative flex flex-col w-full max-w-4xl max-h-[92dvh] overflow-hidden bg-white border border-slate-200 rounded-t-3xl sm:rounded-3xl shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Header */}
-            <div className={`bg-gradient-to-r ${selectedDetail.color} p-6 sm:p-8 relative`}>
-              <button
-                onClick={() => setSelectedDetail(null)}
-                className="absolute top-5 right-5 p-2 rounded-full bg-black/20 hover:bg-black/40 text-white transition cursor-pointer"
-                title="Close"
-              >
-                <X size={18} />
-              </button>
+            {/* Close button stays visible while the content scrolls */}
+            <button
+              type="button"
+              onClick={() => setSelectedDetail(null)}
+              className="absolute top-3 right-3 sm:top-5 sm:right-5 z-10 p-2 rounded-full bg-black/30 hover:bg-black/50 text-white transition cursor-pointer"
+              aria-label="Close"
+            >
+              <X size={18} />
+            </button>
 
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wider mb-3">
-                <Sparkles size={12} /> Official Service Practice
+            <div className="min-h-0 overflow-y-auto overscroll-contain custom-scrollbar">
+              {/* Header */}
+              <div className={`bg-gradient-to-r ${selectedDetail.color} p-5 pr-14 sm:p-8 sm:pr-16 relative`}>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wider mb-3">
+                  <Sparkles size={12} /> Official Service Practice
+                </div>
+
+                <div className="flex items-start sm:items-center gap-3 sm:gap-4">
+                  <div className="hidden sm:flex w-14 h-14 rounded-2xl bg-white/20 items-center justify-center text-white shrink-0 shadow-xs">
+                    <selectedDetail.icon size={28} />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 id="service-detail-title" className="font-display font-black text-xl sm:text-3xl text-white">
+                      {selectedDetail.title}
+                    </h3>
+                    <p className="text-white font-semibold text-xs sm:text-sm mt-1">
+                      {selectedDetail.desc}
+                    </p>
+                  </div>
+                </div>
               </div>
 
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-white shrink-0 shadow-xs">
-                  <selectedDetail.icon size={28} />
-                </div>
+              {/* Content Body */}
+              <div className="p-4 sm:p-8 space-y-6 bg-white">
+                {/* Domain Overview */}
                 <div>
-                  <h3 className="font-display font-black text-2xl sm:text-3xl text-white">
-                    {selectedDetail.title}
-                  </h3>
-                  <p className="text-white font-semibold text-xs sm:text-sm mt-1">
-                    {selectedDetail.desc}
+                  <h4 className="text-xs font-bold uppercase text-teal-700 tracking-wider mb-2 flex items-center gap-1.5">
+                    <Layers size={14} /> Scope & Advisory Overview
+                  </h4>
+                  <p className="text-slate-700 text-sm sm:text-base leading-relaxed bg-[#F5F3EB] p-4 rounded-xl border border-slate-200 font-normal">
+                    {selectedDetail.longDesc || selectedDetail.desc}
                   </p>
                 </div>
-              </div>
-            </div>
 
-            {/* Content Body */}
-            <div className="p-6 sm:p-8 space-y-6 bg-white">
-              {/* Domain Overview */}
-              <div>
-                <h4 className="text-xs font-bold uppercase text-teal-700 tracking-wider mb-2 flex items-center gap-1.5">
-                  <Layers size={14} /> Scope & Advisory Overview
-                </h4>
-                <p className="text-slate-700 text-sm sm:text-base leading-relaxed bg-[#F5F3EB] p-4 rounded-xl border border-slate-200 font-normal">
-                  {selectedDetail.longDesc || selectedDetail.desc}
-                </p>
-              </div>
-
-              {/* Sub-Services List */}
-              {selectedDetail.items && (
-                <div>
-                  <h4 className="text-xs font-bold uppercase text-teal-700 tracking-wider mb-3 flex items-center gap-1.5">
-                    <CheckCircle2 size={14} /> Included Sub-Services & Coverage
-                  </h4>
-                  <div className="grid sm:grid-cols-2 gap-3">
-                    {selectedDetail.items.map((it) => (
-                      <div
-                        key={it.t}
-                        className={`p-3.5 rounded-xl border transition-all ${selectedDetail.activeItem?.t === it.t
-                          ? "bg-teal-50 border-teal-500 ring-1 ring-teal-500"
-                          : "bg-[#F5F3EB] border-slate-200"
-                          }`}
-                      >
-                        <p className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                          <CheckCircle size={14} className="text-teal-600 shrink-0" />
-                          <span>{it.t}</span>
-                        </p>
-                        <p className="text-xs text-slate-600 mt-1.5 ml-5 leading-relaxed font-normal">
-                          {it.d}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Deliverables & Documents */}
-              <div className="grid sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
-                {selectedDetail.deliverables && (
-                  <div className="p-4 rounded-xl bg-[#F5F3EB] border border-slate-200">
-                    <p className="text-xs font-bold uppercase text-amber-700 tracking-wider mb-2 flex items-center gap-1.5">
-                      <FileText size={13} /> Official Deliverables
-                    </p>
-                    <ul className="space-y-1.5">
-                      {selectedDetail.deliverables.map((del) => (
-                        <li key={del} className="text-xs text-slate-700 flex items-start gap-1.5 font-medium">
-                          <span className="w-1.5 h-1.5 rounded-full bg-teal-600 mt-1.5 shrink-0" />
-                          <span>{del}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {selectedDetail.documents && (
-                  <div className="p-4 rounded-xl bg-[#F5F3EB] border border-slate-200">
-                    <p className="text-xs font-bold uppercase text-amber-700 tracking-wider mb-2 flex items-center gap-1.5">
-                      <Clock size={13} /> Documents & Turnaround
-                    </p>
-                    <p className="text-xs font-bold text-teal-700 mb-2">
-                      Timeline: {selectedDetail.timeline || "3–7 Business Days"}
-                    </p>
-                    <ul className="space-y-1.5">
-                      {selectedDetail.documents.map((doc) => (
-                        <li key={doc} className="text-xs text-slate-700 flex items-start gap-1.5 font-medium">
-                          <span className="w-1.5 h-1.5 rounded-full bg-amber-600 mt-1.5 shrink-0" />
-                          <span>{doc}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-
-              {/* IN-DEPTH DISTRIBUTED KNOWLEDGE GUIDE (From Knowledge Hub) */}
-              {matchedGuide && (
-                <div className="pt-4 border-t border-slate-200">
-                  <div className="p-5 rounded-2xl bg-[#F5F3EB] border border-slate-200 space-y-4">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <BookOpen size={16} className="text-teal-700" />
-                        <h4 className="text-sm font-bold text-slate-900">
-                          In-Depth Regulatory Handbook & Statutory Guidelines
-                        </h4>
-                      </div>
-                      <span className="text-xs font-bold text-teal-700 bg-teal-100/60 px-2.5 py-1 rounded-full border border-teal-200">
-                        {matchedGuide.readTime}
-                      </span>
-                    </div>
-
-                    <p className="text-xs text-slate-600 leading-relaxed font-normal">
-                      {matchedGuide.excerpt}
-                    </p>
-
-                    {matchedGuide.tableOfContents && (
-                      <div>
-                        <p className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                          Key Coverage Topics:
-                        </p>
-                        <div className="flex flex-wrap gap-1.5">
-                          {matchedGuide.tableOfContents.slice(0, 6).map((toc) => (
-                            <span key={toc.id} className="text-[11px] px-2.5 py-1 rounded-lg bg-white text-slate-700 border border-slate-200 font-medium">
-                              {toc.label}
-                            </span>
-                          ))}
+                {/* Sub-Services List */}
+                {selectedDetail.items && (
+                  <div>
+                    <h4 className="text-xs font-bold uppercase text-teal-700 tracking-wider mb-3 flex items-center gap-1.5">
+                      <CheckCircle2 size={14} /> Included Sub-Services & Coverage
+                    </h4>
+                    <div className="grid sm:grid-cols-2 gap-3">
+                      {selectedDetail.items.map((it) => (
+                        <div
+                          key={it.t}
+                          className={`p-3.5 rounded-xl border transition-all ${selectedDetail.activeItem?.t === it.t
+                            ? "bg-teal-50 border-teal-500 ring-1 ring-teal-500"
+                            : "bg-[#F5F3EB] border-slate-200"
+                            }`}
+                        >
+                          <p className="font-bold text-slate-900 text-sm flex items-center gap-2">
+                            <CheckCircle size={14} className="text-teal-600 shrink-0" />
+                            <span>{it.t}</span>
+                          </p>
+                          <p className="text-xs text-slate-600 mt-1.5 ml-5 leading-relaxed font-normal">
+                            {it.d}
+                          </p>
                         </div>
-                      </div>
-                    )}
+                      ))}
+                    </div>
                   </div>
+                )}
+
+                {/* Deliverables & Documents */}
+                <div className="grid sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
+                  {selectedDetail.deliverables && (
+                    <div className="p-4 rounded-xl bg-[#F5F3EB] border border-slate-200">
+                      <p className="text-xs font-bold uppercase text-amber-700 tracking-wider mb-2 flex items-center gap-1.5">
+                        <FileText size={13} /> Official Deliverables
+                      </p>
+                      <ul className="space-y-1.5">
+                        {selectedDetail.deliverables.map((del) => (
+                          <li key={del} className="text-xs text-slate-700 flex items-start gap-1.5 font-medium">
+                            <span className="w-1.5 h-1.5 rounded-full bg-teal-600 mt-1.5 shrink-0" />
+                            <span>{del}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {selectedDetail.documents && (
+                    <div className="p-4 rounded-xl bg-[#F5F3EB] border border-slate-200">
+                      <p className="text-xs font-bold uppercase text-amber-700 tracking-wider mb-2 flex items-center gap-1.5">
+                        <Clock size={13} /> Documents & Turnaround
+                      </p>
+                      <p className="text-xs font-bold text-teal-700 mb-2">
+                        Timeline: {selectedDetail.timeline || "3–7 Business Days"}
+                      </p>
+                      <ul className="space-y-1.5">
+                        {selectedDetail.documents.map((doc) => (
+                          <li key={doc} className="text-xs text-slate-700 flex items-start gap-1.5 font-medium">
+                            <span className="w-1.5 h-1.5 rounded-full bg-amber-600 mt-1.5 shrink-0" />
+                            <span>{doc}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
-              )}
+
+                {/* IN-DEPTH DISTRIBUTED KNOWLEDGE GUIDE (From Knowledge Hub) */}
+                {matchedGuide && (
+                  <div className="pt-4 border-t border-slate-200">
+                    <div className="p-5 rounded-2xl bg-[#F5F3EB] border border-slate-200 space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <BookOpen size={16} className="text-teal-700" />
+                          <h4 className="text-sm font-bold text-slate-900">
+                            In-Depth Regulatory Handbook & Statutory Guidelines
+                          </h4>
+                        </div>
+                        <span className="text-xs font-bold whitespace-nowrap text-teal-700 bg-teal-100/60 px-2.5 py-1 rounded-full border border-teal-200">
+                          {matchedGuide.readTime}
+                        </span>
+                      </div>
+
+                      <p className="text-xs text-slate-600 leading-relaxed font-normal">
+                        {matchedGuide.excerpt}
+                      </p>
+
+                      {matchedGuide.tableOfContents && (
+                        <div>
+                          <p className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                            Key Coverage Topics:
+                          </p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {matchedGuide.tableOfContents.slice(0, 6).map((toc) => (
+                              <span key={toc.id} className="text-[11px] px-2.5 py-1 rounded-lg bg-white text-slate-700 border border-slate-200 font-medium">
+                                {toc.label}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+
             </div>
 
             {/* Footer Actions */}
-            <div className="p-6 bg-[#F5F3EB] border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <p className="text-xs text-slate-600 text-center sm:text-left font-medium">
+            <div className="shrink-0 p-3 sm:p-6 bg-[#F5F3EB] border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <p className="hidden sm:block text-xs text-slate-600 text-left font-medium">
                 Speak directly with an ArthoVista advisor for <span className="text-slate-900 font-bold">{selectedDetail.title}</span>.
               </p>
               <div className="flex gap-2 w-full sm:w-auto">
@@ -887,7 +977,7 @@ export default function Services() {
                     setSelectedDetail(null);
                     openConsultationModal(title);
                   }}
-                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-green-500 via-blue-500 to-green-500 hover:opacity-95 text-white text-xs font-bold shadow-md transition cursor-pointer flex items-center justify-center gap-1.5 flex-1 sm:flex-none"
+                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#159B68] to-[#087A52] hover:opacity-95 whitespace-nowrap text-white text-xs font-bold shadow-md transition cursor-pointer flex items-center justify-center gap-1.5 flex-1 sm:flex-none"
                 >
                   <span>Book a Consultation</span> <ArrowRight size={14} />
                 </button>

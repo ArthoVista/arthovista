@@ -5,8 +5,11 @@ import {
   X, Loader2, Sparkles, FileText, CheckCircle2, AlertCircle, Layers
 } from "lucide-react";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
+import { setEnquirySuccessParam, clearEnquirySuccessParam } from "../utils/enquirySuccessUrl";
 import { useConsultation } from "../context/ConsultationContext";
 import useFormTracking from "../hooks/useFormTracking";
+import { useMobileVerification, isValidIndianMobile } from "../hooks/useMobileVerification";
+import { MobileVerifyIcon, MobileVerifyMessage } from "../components/MobileVerifyStatus";
 import axisLogo from "../assets/banks/Axis.png";
 import iciciLogo from "../assets/banks/ICICI.png";
 import hdfcLogo from "../assets/banks/HDFC.png";
@@ -243,6 +246,12 @@ export default function Loans() {
   });
   const [formStatus, setFormStatus] = useState("idle"); // idle | loading | success | error
   const [formMsg, setFormMsg] = useState("");
+  const {
+    verifyStatus,
+    verifyMessage,
+    verifyMobile,
+    resetVerification,
+  } = useMobileVerification();
 
   const { openConsultationModal } = useConsultation();
   const { trackFieldInteraction, trackFormSubmit, resetFormTracking } =
@@ -256,7 +265,9 @@ export default function Loans() {
   const handleApplyClick = (loan) => {
     setSelectedLoan(loan);
     setFormStatus("idle");
+    clearEnquirySuccessParam();
     setFormMsg("");
+    resetVerification();
     resetFormTracking();
   };
 
@@ -265,6 +276,21 @@ export default function Loans() {
     if (!formData.name || !formData.phone) {
       setFormStatus("error");
       setFormMsg("Please enter your full name and phone number.");
+      return;
+    }
+    if (!isValidIndianMobile(formData.phone)) {
+      setFormStatus("error");
+      setFormMsg("Please enter a valid 10-digit Indian mobile number.");
+      return;
+    }
+    if (verifyStatus === "checking") {
+      setFormStatus("error");
+      setFormMsg("Please wait while we verify your mobile number.");
+      return;
+    }
+    if (verifyStatus === "failed") {
+      setFormStatus("error");
+      setFormMsg(verifyMessage || "Your mobile number could not be verified. Please use an active Indian number.");
       return;
     }
     setFormStatus("loading");
@@ -299,6 +325,7 @@ export default function Loans() {
       });
       if (res.ok) {
         setFormStatus("success");
+        setEnquirySuccessParam();
         setFormMsg(`Your application for ${selectedLoan?.title} has been received! Our specialized loan desk will verify your profile and contact you within 24 hours.`);
         trackFormSubmit(selectedLoan ? `${selectedLoan.title} Leads` : "Business & MSME Loan Leads");
       } else {
@@ -694,6 +721,7 @@ export default function Loans() {
                       <button
                         onClick={() => {
                           setFormStatus("idle");
+                          clearEnquirySuccessParam();
                           setFormMsg("");
                           resetFormTracking();
                         }}
@@ -741,14 +769,28 @@ export default function Loans() {
                           <label className="block text-sm font-semibold text-[#26364D] mb-1.5">
                             Mobile Number *
                           </label>
-                          <input
-                            type="tel"
-                            required
-                            value={formData.phone}
-                            onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                            placeholder="e.g. 9876543210"
-                            className="w-full px-3.5 py-3 rounded-lg bg-white border border-slate-300 text-[#101E36] text-sm placeholder:text-slate-400 focus:outline-none focus:border-[#16835D] focus:ring-2 focus:ring-[#16835D]/10 font-medium"
-                          />
+                          <div className="relative">
+                            <input
+                              type="tel"
+                              required
+                              value={formData.phone}
+                              onChange={(e) => {
+                                setFormData({ ...formData, phone: e.target.value });
+                                if (verifyStatus !== "idle") resetVerification();
+                              }}
+                              onBlur={() => verifyMobile(formData.phone)}
+                              placeholder="e.g. 9876543210"
+                              className={`w-full px-3.5 pr-10 py-3 rounded-lg bg-white border text-[#101E36] text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 font-medium ${
+                                verifyStatus === "verified"
+                                  ? "border-emerald-400 focus:border-emerald-500 focus:ring-emerald-500/15 bg-emerald-50/30"
+                                  : verifyStatus === "failed"
+                                  ? "border-red-400 focus:border-red-500 focus:ring-red-500/15 bg-red-50/30"
+                                  : "border-slate-300 focus:border-[#16835D] focus:ring-[#16835D]/10"
+                              }`}
+                            />
+                            <MobileVerifyIcon status={verifyStatus} />
+                          </div>
+                          <MobileVerifyMessage status={verifyStatus} message={verifyMessage} />
                         </div>
                         <div>
                           <label className="block text-sm font-semibold text-[#26364D] mb-1.5">

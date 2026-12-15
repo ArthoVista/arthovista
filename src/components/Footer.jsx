@@ -19,7 +19,7 @@ const YT_PATH = "M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.2 5 12 5 12 5s-4.2 0
 const navigation = [
   { to: "/", label: "Home" },
   { to: "/services", label: "Services" },
-  { to: "/government-schemes", label: "Government Schemes" },
+  { to: "/scheme", label: "Government Schemes" },
   { to: "/check-eligibility", label: "Check Eligibility" },
   { to: "/loans", label: "Loans" },
   { to: "/blogs", label: "Blogs" },
@@ -40,17 +40,17 @@ const services = [
 ];
 
 const schemes = [
-  { label: "PMEGP Scheme", to: "/government-schemes/pmegp" },
-  { label: "CGTMSE Credit Guarantee", to: "/government-schemes/cgtmse" },
-  { label: "Mudra Loan (PMMY)", to: "/government-schemes/mudra" },
-  { label: "Stand-Up India Scheme", to: "/government-schemes/stand-up" },
-  { label: "Startup India Seed Fund", to: "/government-schemes/startup-india" },
-  { label: "PM-FME Food Subsidy", to: "/government-schemes/pm-fme" },
-  { label: "AHIDF Infrastructure Fund", to: "/government-schemes/ahidf" },
-  { label: "BIRAC BIG Grant", to: "/government-schemes/birac" },
-  { label: "NAIFF / Agri Infra Fund", to: "/government-schemes/naiff" },
-  { label: "CGSS Startup Guarantee", to: "/government-schemes/cgss" },
-  { label: "RKVY-RAFTAAR Agri Grant", to: "/government-schemes/rkvy-raftaar" },
+  { label: "PMEGP Scheme", to: "/scheme/pmegp" },
+  { label: "CGTMSE Credit Guarantee", to: "/scheme/cgtmse" },
+  { label: "Mudra Loan (PMMY)", to: "/scheme/mudra" },
+  { label: "Stand-Up India Scheme", to: "/scheme/stand-up" },
+  { label: "Startup India Seed Fund", to: "/scheme/startup-india" },
+  { label: "PM-FME Food Subsidy", to: "/scheme/pm-fme" },
+  { label: "AHIDF Infrastructure Fund", to: "/scheme/ahidf" },
+  { label: "BIRAC BIG Grant", to: "/scheme/birac" },
+  { label: "NAIFF / Agri Infra Fund", to: "/scheme/naiff" },
+  { label: "CGSS Startup Guarantee", to: "/scheme/cgss" },
+  { label: "RKVY-RAFTAAR Agri Grant", to: "/scheme/rkvy-raftaar" },
 ];
 
 export default function Footer() {
@@ -123,7 +123,7 @@ export default function Footer() {
 
           </div>
 
-          <p className="text-slate-500 font-medium text-xs sm:text-sm mt-7">
+          <p className="text-slate-600 font-medium text-xs sm:text-sm mt-7">
             <span className="text-amber-500 tracking-wider">★★★★★</span>
             <span className="mx-2">·</span>
             Rated 5.0
@@ -147,17 +147,23 @@ export default function Footer() {
             India's trusted MSME & startup support platform. End-to-end business support from registration and certifications to government funding and digital growth.
           </p>
           <div className="flex gap-3 mb-5">
-            {[FB_PATH, TW_PATH, LI_PATH, YT_PATH].map((path, i) => (
+            {[
+              { path: FB_PATH, label: "ArthoVista on Facebook" },
+              { path: TW_PATH, label: "ArthoVista on X" },
+              { path: LI_PATH, label: "ArthoVista on LinkedIn" },
+              { path: YT_PATH, label: "ArthoVista on YouTube" },
+            ].map((item) => (
               <a
-                key={i}
+                key={item.label}
                 href="#"
+                aria-label={item.label}
                 className="w-9 h-9 rounded-lg bg-blue-950/60 border border-blue-800/40 flex items-center justify-center text-slate-300 hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-all"
               >
-                <SocialIcon path={path} />
+                <SocialIcon path={item.path} />
               </a>
             ))}
           </div>
-          <div className="flex items-center gap-2 text-xs text-slate-400">
+          <div className="flex items-center gap-2 text-xs text-slate-300">
             <Shield size={12} className="text-emerald-400" />
             KVIC Empanelled · MSME Certified
           </div>
@@ -165,7 +171,7 @@ export default function Footer() {
 
         {/* Navigation */}
         <div>
-          <h4 className="font-semibold text-orange-400 text-xs uppercase tracking-widest mb-5">Quick Links</h4>
+          <h3 className="font-semibold text-orange-400 text-xs uppercase tracking-widest mb-5">Quick Links</h3>
           <ul className="space-y-3">
             {navigation.map((n) => (
               <li key={n.to}>
@@ -183,7 +189,7 @@ export default function Footer() {
 
         {/* Services */}
         <div>
-          <h4 className="font-semibold text-orange-400 text-xs uppercase tracking-widest mb-5">Our Services</h4>
+          <h3 className="font-semibold text-orange-400 text-xs uppercase tracking-widest mb-5">Our Services</h3>
           <ul className="space-y-3">
             {services.map((s) => (
               <li key={s.to}>
@@ -201,7 +207,7 @@ export default function Footer() {
 
         {/* Contact */}
         <div>
-          <h4 className="font-semibold text-orange-400 text-xs uppercase tracking-widest mb-5">Contact Us</h4>
+          <h3 className="font-semibold text-orange-400 text-xs uppercase tracking-widest mb-5">Contact Us</h3>
           <ul className="space-y-4 text-sm text-slate-300">
             <li className="flex gap-3">
               <MapPin size={16} className="shrink-0 mt-0.5 text-orange-500" />

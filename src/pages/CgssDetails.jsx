@@ -17,15 +17,18 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
+import { setEnquirySuccessParam, clearEnquirySuccessParam } from "../utils/enquirySuccessUrl";
 import useFormTracking from "../hooks/useFormTracking";
 import {
   createPageStructuredData,
   createSchemeWebPageSchema,
   publicSeoPages,
 } from "../data/publicSeoPages";
-import SchemeGuideSection from "../components/SchemeGuideSection";
-import { schemeSeoGuides } from "../data/schemeSeoGuides";
+// import SchemeGuideSection from "../components/SchemeGuideSection";
+// import { schemeSeoGuides } from "../data/schemeSeoGuides";
 import { getSchemeContactFieldError as getFieldError } from "../utils/validation";
+import { useMobileVerification } from "../hooks/useMobileVerification";
+import { MobileVerifyIcon, MobileVerifyMessage } from "../components/MobileVerifyStatus";
 
 const API_URL = "/api/contact";
 const SEO_PAGE = publicSeoPages.cgss;
@@ -225,6 +228,12 @@ export default function CgssDetails() {
   const [openFaq, setOpenFaq] = useState(0);
   const [isEnquiryVisible, setIsEnquiryVisible] = useState(false);
   const submitLockRef = useRef(false);
+  const {
+    verifyStatus,
+    verifyMessage,
+    verifyMobile,
+    resetVerification,
+  } = useMobileVerification();
   const heroTilt = useCardTilt();
   const { trackFieldInteraction, trackFormSubmit, resetFormTracking } =
     useFormTracking({
@@ -274,6 +283,7 @@ export default function CgssDetails() {
     const value = event.target.value;
     trackFieldInteraction(field, value);
     setFormData((current) => ({ ...current, [field]: value }));
+    if (field === "phone" && verifyStatus !== "idle") resetVerification();
     setErrors((current) =>
       current[field]
         ? { ...current, [field]: getFieldError(field, value) }
@@ -305,6 +315,16 @@ export default function CgssDetails() {
     if (Object.values(nextErrors).some(Boolean)) {
       setStatus("error");
       setFeedback("Please review the highlighted fields.");
+      return;
+    }
+    if (verifyStatus === "checking") {
+      setStatus("error");
+      setFeedback("Please wait while we verify your mobile number.");
+      return;
+    }
+    if (verifyStatus === "failed") {
+      setStatus("error");
+      setFeedback(verifyMessage || "Your mobile number could not be verified. Please use an active Indian number.");
       return;
     }
 
@@ -341,11 +361,13 @@ export default function CgssDetails() {
       }
 
       setStatus("success");
+      setEnquirySuccessParam();
       setFeedback(data.message || "Your enquiry was received.");
       trackFormSubmit();
       resetFormTracking();
       setFormData(initialFormData);
       setErrors({ name: "", phone: "", email: "" });
+      resetVerification();
     } catch (error) {
       setStatus("error");
       setFeedback(
@@ -393,7 +415,7 @@ export default function CgssDetails() {
         />
         <div className="relative mx-auto max-w-6xl">
           <Link
-            to="/government-schemes"
+            to="/scheme"
             className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-white transition hover:text-white"
           >
             <ArrowLeft size={16} aria-hidden="true" />
@@ -606,7 +628,7 @@ export default function CgssDetails() {
         </div>
       </section>
 
-      <SchemeGuideSection guide={schemeSeoGuides.cgss} />
+      {/* <SchemeGuideSection guide={schemeSeoGuides.cgss} /> */}
 
       <section className="px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl">
@@ -695,6 +717,7 @@ export default function CgssDetails() {
                   onClick={() => {
                     setStatus("idle");
                     setFeedback("");
+                    clearEnquirySuccessParam();
                   }}
                   className="mt-5 text-sm font-bold text-navy underline underline-offset-4"
                 >
@@ -728,20 +751,33 @@ export default function CgssDetails() {
                     <label htmlFor="cgss-phone" className="mb-1.5 block text-sm font-bold text-slate-800">
                       Mobile Number <span className="text-rose-600">*</span>
                     </label>
-                    <input
-                      id="cgss-phone"
-                      type="tel"
-                      inputMode="tel"
-                      autoComplete="tel"
-                      required
-                      value={formData.phone}
-                      onChange={updateField("phone")}
-                      onBlur={() => validateField("phone")}
-                      placeholder="+91 98765 43210"
-                      aria-invalid={Boolean(errors.phone)}
-                      aria-describedby="cgss-phone-help cgss-phone-error"
-                      className={inputClassName}
-                    />
+                    <div className="relative">
+                      <input
+                        id="cgss-phone"
+                        type="tel"
+                        inputMode="tel"
+                        autoComplete="tel"
+                        required
+                        value={formData.phone}
+                        onChange={updateField("phone")}
+                        onBlur={() => {
+                          validateField("phone");
+                          verifyMobile(formData.phone);
+                        }}
+                        placeholder="+91 98765 43210"
+                        aria-invalid={Boolean(errors.phone)}
+                        aria-describedby="cgss-phone-help cgss-phone-error"
+                        className={`${inputClassName} pr-10 ${
+                          verifyStatus === "verified"
+                            ? "!border-emerald-400 bg-emerald-50/30"
+                            : verifyStatus === "failed"
+                            ? "!border-red-400 bg-red-50/30"
+                            : ""
+                        }`}
+                      />
+                      <MobileVerifyIcon status={verifyStatus} />
+                    </div>
+                    <MobileVerifyMessage status={verifyStatus} message={verifyMessage} />
                     <p id="cgss-phone-help" className="mt-1.5 text-xs text-slate-500">
                       Enter a 10-digit Indian mobile number; +91 is optional.
                     </p>

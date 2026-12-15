@@ -14,15 +14,18 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
+import { setEnquirySuccessParam, clearEnquirySuccessParam } from "../utils/enquirySuccessUrl";
 import useFormTracking from "../hooks/useFormTracking";
 import {
   createPageStructuredData,
   createSchemeWebPageSchema,
   publicSeoPages,
 } from "../data/publicSeoPages";
-import SchemeGuideSection from "../components/SchemeGuideSection";
-import { schemeSeoGuides } from "../data/schemeSeoGuides";
+// import SchemeGuideSection from "../components/SchemeGuideSection";
+// import { schemeSeoGuides } from "../data/schemeSeoGuides";
 import { isValidIndianMobile } from "../utils/validation";
+import { useMobileVerification } from "../hooks/useMobileVerification";
+import { MobileVerifyIcon, MobileVerifyMessage } from "../components/MobileVerifyStatus";
 
 const API_URL = "/api/contact";
 const SEO_PAGE = publicSeoPages.pmFme;
@@ -131,24 +134,21 @@ function SectionHeading({ eyebrow, title, description, light = false }) {
   return (
     <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
       <span
-        className={`text-xs font-extrabold uppercase tracking-[0.18em] ${
-          light ? "text-[#ea580c]" : "text-[#060b18]"
-        }`}
+        className={`text-xs font-extrabold uppercase tracking-[0.18em] ${light ? "text-[#ea580c]" : "text-[#060b18]"
+          }`}
       >
         {eyebrow}
       </span>
       <h2
-        className={`mt-3 font-display text-3xl font-black leading-tight sm:text-4xl ${
-          light ? "text-white" : "text-[#1e293b]"
-        }`}
+        className={`mt-3 font-display text-3xl font-black leading-tight sm:text-4xl ${light ? "text-white" : "text-[#1e293b]"
+          }`}
       >
         {title}
       </h2>
       {description && (
         <p
-          className={`mx-auto mt-4 max-w-2xl text-sm leading-7 sm:text-base ${
-            light ? "text-white/75" : "text-[#64748b]"
-          }`}
+          className={`mx-auto mt-4 max-w-2xl text-sm leading-7 sm:text-base ${light ? "text-white/75" : "text-[#64748b]"
+            }`}
         >
           {description}
         </p>
@@ -265,6 +265,12 @@ export default function PmFmeDetails() {
   const [status, setStatus] = useState("idle");
   const [feedback, setFeedback] = useState("");
   const [isEnquiryVisible, setIsEnquiryVisible] = useState(false);
+  const {
+    verifyStatus,
+    verifyMessage,
+    verifyMobile,
+    resetVerification,
+  } = useMobileVerification();
 
   useEffect(() => {
     const enquirySection = document.getElementById("enquiry");
@@ -281,6 +287,7 @@ export default function PmFmeDetails() {
     const value = event.target.value;
     trackFieldInteraction(field, value);
     setFormData((current) => ({ ...current, [field]: value }));
+    if (field === "phone" && verifyStatus !== "idle") resetVerification();
     setErrors((current) => ({
       ...current,
       [field]: getFieldError(field, value),
@@ -309,6 +316,16 @@ export default function PmFmeDetails() {
     if (Object.values(nextErrors).some(Boolean)) {
       setStatus("error");
       setFeedback("Please review the highlighted fields.");
+      return;
+    }
+    if (verifyStatus === "checking") {
+      setStatus("error");
+      setFeedback("Please wait while we verify your mobile number.");
+      return;
+    }
+    if (verifyStatus === "failed") {
+      setStatus("error");
+      setFeedback(verifyMessage || "Your mobile number could not be verified. Please use an active Indian number.");
       return;
     }
 
@@ -345,6 +362,7 @@ export default function PmFmeDetails() {
       }
 
       setStatus("success");
+      setEnquirySuccessParam();
       setFeedback(data.message || "Your enquiry was received.");
       trackFormSubmit();
       resetFormTracking();
@@ -356,6 +374,7 @@ export default function PmFmeDetails() {
         businessType: "",
         businessDescription: "",
       });
+      resetVerification();
       setErrors({
         name: "",
         phone: "",
@@ -363,6 +382,7 @@ export default function PmFmeDetails() {
         businessType: "",
         businessDescription: "",
       });
+      resetVerification();
     } catch (error) {
       setStatus("error");
       setFeedback(
@@ -399,10 +419,10 @@ export default function PmFmeDetails() {
           }}
           aria-hidden="true"
         />
-        
+
         <div className="relative mx-auto max-w-6xl">
           <Link
-            to="/government-schemes"
+            to="/scheme"
             className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-white transition hover:text-white"
           >
             <ArrowLeft size={16} aria-hidden="true" />
@@ -602,7 +622,7 @@ export default function PmFmeDetails() {
         </div>
       </section>
 
-      <SchemeGuideSection guide={schemeSeoGuides.pmFme} />
+      {/* <SchemeGuideSection guide={schemeSeoGuides.pmFme} /> */}
 
       <section className="bg-[#F5F3EB] px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl">
@@ -618,11 +638,10 @@ export default function PmFmeDetails() {
               return (
                 <article
                   key={question}
-                  className={`overflow-hidden rounded-2xl border bg-white shadow-sm transition ${
-                    isOpen
-                      ? "border-[#060b18]/40 ring-2 ring-[#060b18]/10"
-                      : "border-[#e2e8f0]"
-                  }`}
+                  className={`overflow-hidden rounded-2xl border bg-white shadow-sm transition ${isOpen
+                    ? "border-[#060b18]/40 ring-2 ring-[#060b18]/10"
+                    : "border-[#e2e8f0]"
+                    }`}
                 >
                   <h3>
                     <button
@@ -637,9 +656,8 @@ export default function PmFmeDetails() {
                       </span>
                       <ChevronDown
                         size={19}
-                        className={`shrink-0 text-[#060b18] transition-transform ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
+                        className={`shrink-0 text-[#060b18] transition-transform ${isOpen ? "rotate-180" : ""
+                          }`}
                         aria-hidden="true"
                       />
                     </button>
@@ -704,6 +722,7 @@ export default function PmFmeDetails() {
                   onClick={() => {
                     setStatus("idle");
                     setFeedback("");
+                    clearEnquirySuccessParam();
                   }}
                   className="mt-5 text-sm font-bold text-[#060b18] underline underline-offset-4"
                 >
@@ -743,19 +762,30 @@ export default function PmFmeDetails() {
                     <label htmlFor="pmfme-phone" className="mb-1.5 block text-sm font-bold text-[#1e293b]">
                       Mobile Number <span className="text-rose-600">*</span>
                     </label>
-                    <input
-                      id="pmfme-phone"
-                      type="tel"
-                      inputMode="tel"
-                      autoComplete="tel"
-                      required
-                      value={formData.phone}
-                      onChange={updateField("phone")}
-                      aria-invalid={Boolean(errors.phone)}
-                      aria-describedby={errors.phone ? "pmfme-phone-error" : undefined}
-                      placeholder="+91 98765 43210"
-                      className={inputClassName}
-                    />
+                    <div className="relative">
+                      <input
+                        id="pmfme-phone"
+                        type="tel"
+                        inputMode="tel"
+                        autoComplete="tel"
+                        required
+                        value={formData.phone}
+                        onChange={updateField("phone")}
+                        onBlur={() => verifyMobile(formData.phone)}
+                        aria-invalid={Boolean(errors.phone)}
+                        aria-describedby={errors.phone ? "pmfme-phone-error" : undefined}
+                        placeholder="+91 98765 43210"
+                        className={`${inputClassName} pr-10 ${
+                          verifyStatus === "verified"
+                            ? "!border-emerald-400 bg-emerald-50/30"
+                            : verifyStatus === "failed"
+                            ? "!border-red-400 bg-red-50/30"
+                            : ""
+                        }`}
+                      />
+                      <MobileVerifyIcon status={verifyStatus} />
+                    </div>
+                    <MobileVerifyMessage status={verifyStatus} message={verifyMessage} />
                     {errors.phone && <p id="pmfme-phone-error" className="mt-1 text-xs text-rose-700" role="alert">{errors.phone}</p>}
                   </div>
                   <div>
