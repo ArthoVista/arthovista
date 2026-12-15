@@ -6,6 +6,25 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    // gtag shim so Google Ads snippets (gtag('event', ...)) queue into dataLayer
+    // even before/without the standalone gtag.js library being loaded.
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    // Google Ads conversion snippet for the CGTMSE landing page enquiry form.
+    // Called when an enquiry is successfully submitted and saved.
+    window.gtag_report_conversion = function (url) {
+      var callback = function () {
+        if (typeof url !== 'undefined') {
+          window.location = url;
+        }
+      };
+      window.gtag('event', 'conversion', {
+        'send_to': 'AW-18626862539/sxk9COXTlswdEMu7_bFF',
+        'value': 1.0,
+        'currency': 'INR',
+        'event_callback': callback
+      });
+      return false;
+    };
     (function (w, d) {
       var loaded = false;
       function loadGtm() {
