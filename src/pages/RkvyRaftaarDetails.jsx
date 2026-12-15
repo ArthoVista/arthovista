@@ -17,15 +17,18 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
+import { setEnquirySuccessParam, clearEnquirySuccessParam } from "../utils/enquirySuccessUrl";
 import useFormTracking from "../hooks/useFormTracking";
 import {
   createPageStructuredData,
   createSchemeWebPageSchema,
   publicSeoPages,
 } from "../data/publicSeoPages";
-import SchemeGuideSection from "../components/SchemeGuideSection";
-import { schemeSeoGuides } from "../data/schemeSeoGuides";
+// import SchemeGuideSection from "../components/SchemeGuideSection";
+// import { schemeSeoGuides } from "../data/schemeSeoGuides";
 import { getSchemeContactFieldError as getFieldError } from "../utils/validation";
+import { useMobileVerification } from "../hooks/useMobileVerification";
+import { MobileVerifyIcon, MobileVerifyMessage } from "../components/MobileVerifyStatus";
 
 const SEO_PAGE = publicSeoPages.rkvyRaftaar;
 const API_URL = "/api/contact";
@@ -234,6 +237,12 @@ export default function RkvyRaftaarDetails() {
   const [status, setStatus] = useState("idle");
   const [feedback, setFeedback] = useState("");
   const submitLockRef = useRef(false);
+  const {
+    verifyStatus,
+    verifyMessage,
+    verifyMobile,
+    resetVerification,
+  } = useMobileVerification();
   const { trackFieldInteraction, trackFormSubmit, resetFormTracking } =
     useFormTracking({
       formId: "rkvy_raftaar_enquiry_form",
@@ -282,6 +291,7 @@ export default function RkvyRaftaarDetails() {
     const value = event.target.value;
     trackFieldInteraction(field, value);
     setFormData((current) => ({ ...current, [field]: value }));
+    if (field === "phone" && verifyStatus !== "idle") resetVerification();
     if (field === "name" || field === "phone" || field === "email") {
       setErrors((current) =>
         current[field] ? { ...current, [field]: getFieldError(field, value) } : current
@@ -313,6 +323,16 @@ export default function RkvyRaftaarDetails() {
     if (Object.values(nextErrors).some(Boolean)) {
       setStatus("error");
       setFeedback("Please review the highlighted fields.");
+      return;
+    }
+    if (verifyStatus === "checking") {
+      setStatus("error");
+      setFeedback("Please wait while we verify your mobile number.");
+      return;
+    }
+    if (verifyStatus === "failed") {
+      setStatus("error");
+      setFeedback(verifyMessage || "Your mobile number could not be verified. Please use an active Indian number.");
       return;
     }
 
@@ -351,6 +371,7 @@ export default function RkvyRaftaarDetails() {
       }
 
       setStatus("success");
+      setEnquirySuccessParam();
       setFeedback(data.message || "Your enquiry was received.");
       trackFormSubmit();
       resetFormTracking();
@@ -365,6 +386,7 @@ export default function RkvyRaftaarDetails() {
         projectDescription: "",
       });
       setErrors({ name: "", phone: "", email: "" });
+      resetVerification();
     } catch (error) {
       setStatus("error");
       setFeedback(
@@ -411,7 +433,7 @@ export default function RkvyRaftaarDetails() {
         />
         <div className="relative mx-auto max-w-6xl">
           <Link
-            to="/government-schemes"
+            to="/scheme"
             className="mb-9 inline-flex items-center gap-2 text-sm font-semibold text-white/75 transition hover:text-white"
           >
             <ArrowLeft size={16} aria-hidden="true" />
@@ -661,7 +683,7 @@ export default function RkvyRaftaarDetails() {
         </div>
       </section>
 
-      <SchemeGuideSection guide={schemeSeoGuides.rkvyRaftaar} />
+      {/* <SchemeGuideSection guide={schemeSeoGuides.rkvyRaftaar} /> */}
 
       <section className="bg-[#F5F3EB] px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl">
@@ -685,8 +707,8 @@ export default function RkvyRaftaarDetails() {
                 <article
                   key={question}
                   className={`overflow-hidden rounded-xl border bg-white shadow-sm transition ${isOpen
-                      ? "border-lime-400 ring-2 ring-lime-500/15"
-                      : "border-slate-200"
+                    ? "border-lime-400 ring-2 ring-lime-500/15"
+                    : "border-slate-200"
                     }`}
                 >
                   <h3>
@@ -702,9 +724,8 @@ export default function RkvyRaftaarDetails() {
                       </span>
                       <ChevronDown
                         size={18}
-                        className={`shrink-0 text-emerald-700 transition-transform ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
+                        className={`shrink-0 text-emerald-700 transition-transform ${isOpen ? "rotate-180" : ""
+                          }`}
                         aria-hidden="true"
                       />
                     </button>
@@ -785,6 +806,7 @@ export default function RkvyRaftaarDetails() {
                   onClick={() => {
                     setStatus("idle");
                     setFeedback("");
+                    clearEnquirySuccessParam();
                   }}
                   className="mt-5 text-sm font-bold text-emerald-800 underline underline-offset-4"
                 >
@@ -855,20 +877,32 @@ export default function RkvyRaftaarDetails() {
                     >
                       Mobile Number <span className="text-rose-600">*</span>
                     </label>
-                    <input
-                      id="rkvy-phone"
-                      type="tel"
-                      inputMode="tel"
-                      autoComplete="tel"
-                      required
-                      value={formData.phone}
-                      onChange={updateField("phone")}
-                      onBlur={() => validateField("phone")}
-                      placeholder="+91 98765 43210"
-                      aria-invalid={Boolean(errors.phone)}
-                      aria-describedby={errors.phone ? "rkvy-phone-error" : undefined}
-                      className={inputClassName}
-                    />
+                    <div className="relative">
+                      <input
+                        id="rkvy-phone"
+                        type="tel"
+                        inputMode="tel"
+                        autoComplete="tel"
+                        required
+                        value={formData.phone}
+                        onChange={updateField("phone")}
+                        onBlur={() => {
+                          validateField("phone");
+                          verifyMobile(formData.phone);
+                        }}
+                        placeholder="+91 98765 43210"
+                        aria-invalid={Boolean(errors.phone)}
+                        aria-describedby={errors.phone ? "rkvy-phone-error" : undefined}
+                        className={`${inputClassName} pr-10 ${verifyStatus === "verified"
+                          ? "!border-emerald-400 bg-emerald-50/30"
+                          : verifyStatus === "failed"
+                            ? "!border-red-400 bg-red-50/30"
+                            : ""
+                          }`}
+                      />
+                      <MobileVerifyIcon status={verifyStatus} />
+                    </div>
+                    <MobileVerifyMessage status={verifyStatus} message={verifyMessage} />
                     {errors.phone && (
                       <p
                         id="rkvy-phone-error"

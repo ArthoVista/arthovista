@@ -7,6 +7,7 @@ import {
   FileText, TrendingUp, Users, Check, AlertCircle, MessageSquare
 } from "lucide-react";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
+import { setEnquirySuccessParam, clearEnquirySuccessParam } from "../utils/enquirySuccessUrl";
 import { blogSummaries as blogPosts, categories } from "../data/blogSummaries";
 import { useConsultation } from "../context/ConsultationContext";
 
@@ -114,6 +115,7 @@ export default function Resources() {
     setNewsletterStatus("submitting");
     setTimeout(() => {
       setNewsletterStatus("success");
+      setEnquirySuccessParam();
       setNewsletterEmail("");
       setNewsletterName("");
     }, 900);
@@ -398,7 +400,10 @@ export default function Resources() {
                     Thank you for subscribing! We've sent your welcome edition and the <strong className="text-slate-900">2026 MSME Subsidy Checklist PDF</strong> to your email.
                   </p>
                   <button
-                    onClick={() => setNewsletterStatus("idle")}
+                    onClick={() => {
+                      setNewsletterStatus("idle");
+                      clearEnquirySuccessParam();
+                    }}
                     className="mt-3 text-xs font-bold text-teal-700 hover:underline cursor-pointer"
                   >
                     Subscribe with another email

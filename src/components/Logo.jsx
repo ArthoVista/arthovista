@@ -65,10 +65,11 @@ const Logo = ({
     <div className={`flex items-center ${currentSize.gap} group select-none ${className}`}>
       {/* Official AV Emblem Icon */}
       <img
-        src="/logo-emblem.png"
+        src={size === 'xl' ? '/logo-emblem.png' : '/logo-emblem-sm.png'}
         alt="ArthoVista"
-        width="524"
-        height="457"
+        width={size === 'xl' ? 524 : 192}
+        height={size === 'xl' ? 457 : 168}
+        decoding="async"
         className={`${currentSize.icon} object-contain shrink-0 transition-transform duration-300 group-hover:scale-105 filter drop-shadow-xs`}
         onError={(e) => {
           // Fallback to logo-icon.png if needed

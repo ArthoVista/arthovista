@@ -21,15 +21,18 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
+import { setEnquirySuccessParam, clearEnquirySuccessParam } from "../utils/enquirySuccessUrl";
 import useFormTracking from "../hooks/useFormTracking";
 import {
   createPageStructuredData,
   createSchemeWebPageSchema,
   publicSeoPages,
 } from "../data/publicSeoPages";
-import SchemeGuideSection from "../components/SchemeGuideSection";
-import { schemeSeoGuides } from "../data/schemeSeoGuides";
+// import SchemeGuideSection from "../components/SchemeGuideSection";
+// import { schemeSeoGuides } from "../data/schemeSeoGuides";
 import { getSchemeContactFieldError as getFieldError } from "../utils/validation";
+import { useMobileVerification } from "../hooks/useMobileVerification";
+import { MobileVerifyIcon, MobileVerifyMessage } from "../components/MobileVerifyStatus";
 
 const API_URL = "/api/contact";
 const SEO_PAGE = publicSeoPages.startupIndia;
@@ -252,6 +255,12 @@ export default function StartupIndiaDetails() {
   const [openFaq, setOpenFaq] = useState(-1);
   const [isEnquiryVisible, setIsEnquiryVisible] = useState(false);
   const submitLockRef = useRef(false);
+  const {
+    verifyStatus,
+    verifyMessage,
+    verifyMobile,
+    resetVerification,
+  } = useMobileVerification();
   const { trackFieldInteraction, trackFormSubmit, resetFormTracking } =
     useFormTracking({
       formId: "startup_india_enquiry_form",
@@ -275,6 +284,7 @@ export default function StartupIndiaDetails() {
       field === "consent" ? event.target.checked : event.target.value;
     trackFieldInteraction(field, value);
     setFormData((current) => ({ ...current, [field]: value }));
+    if (field === "phone" && verifyStatus !== "idle") resetVerification();
     if (field === "name" || field === "phone" || field === "email") {
       setErrors((current) => ({
         ...current,
@@ -300,6 +310,16 @@ export default function StartupIndiaDetails() {
     };
     setErrors(nextErrors);
     if (Object.values(nextErrors).some(Boolean)) return;
+    if (verifyStatus === "checking") {
+      setStatus("error");
+      setFeedback("Please wait while we verify your mobile number.");
+      return;
+    }
+    if (verifyStatus === "failed") {
+      setStatus("error");
+      setFeedback(verifyMessage || "Your mobile number could not be verified. Please use an active Indian number.");
+      return;
+    }
 
     submitLockRef.current = true;
     setStatus("loading");
@@ -333,6 +353,7 @@ export default function StartupIndiaDetails() {
       }
 
       setStatus("success");
+      setEnquirySuccessParam();
       setFeedback(data.message || "Your enquiry was received.");
       trackFormSubmit();
       resetFormTracking();
@@ -347,6 +368,7 @@ export default function StartupIndiaDetails() {
         consent: false,
       });
       setErrors({ name: "", phone: "", email: "", consent: "" });
+      resetVerification();
     } catch (error) {
       setStatus("error");
       setFeedback(
@@ -383,10 +405,10 @@ export default function StartupIndiaDetails() {
           }}
           aria-hidden="true"
         />
-        
+
         <div className="relative mx-auto max-w-6xl">
           <Link
-            to="/government-schemes"
+            to="/scheme"
             className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-white/75 transition hover:text-white"
           >
             <ArrowLeft size={16} aria-hidden="true" />
@@ -632,7 +654,7 @@ export default function StartupIndiaDetails() {
         </div>
       </section>
 
-      <SchemeGuideSection guide={schemeSeoGuides.startupIndia} />
+      {/* <SchemeGuideSection guide={schemeSeoGuides.startupIndia} /> */}
 
       <section className="bg-[#F5F3EB] px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl">
@@ -649,8 +671,8 @@ export default function StartupIndiaDetails() {
                 <article
                   key={question}
                   className={`overflow-hidden rounded-2xl border bg-white shadow-sm transition ${isOpen
-                      ? "border-[#22c55e]/50 ring-2 ring-[#22c55e]/15"
-                      : "border-[#e2e8f0]"
+                    ? "border-[#22c55e]/50 ring-2 ring-[#22c55e]/15"
+                    : "border-[#e2e8f0]"
                     }`}
                 >
                   <button
@@ -683,9 +705,8 @@ export default function StartupIndiaDetails() {
                       </span>
                       <ChevronDown
                         size={19}
-                        className={`shrink-0 text-[#060b18] transition-transform ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
+                        className={`shrink-0 text-[#060b18] transition-transform ${isOpen ? "rotate-180" : ""
+                          }`}
                         aria-hidden="true"
                       />
                     </button>
@@ -757,6 +778,7 @@ export default function StartupIndiaDetails() {
                   onClick={() => {
                     setStatus("idle");
                     setFeedback("");
+                    clearEnquirySuccessParam();
                   }}
                   className="mt-5 text-sm font-bold text-[#060b18] underline underline-offset-4"
                 >
@@ -796,19 +818,29 @@ export default function StartupIndiaDetails() {
                     <label htmlFor="startup-mobile" className="mb-1.5 block text-sm font-bold text-[#172033]">
                       Mobile Number <span className="text-rose-600">*</span>
                     </label>
-                    <input
-                      id="startup-mobile"
-                      type="tel"
-                      inputMode="tel"
-                      autoComplete="tel"
-                      required
-                      value={formData.phone}
-                      onChange={updateField("phone")}
-                      placeholder="+91 98765 43210"
-                      aria-invalid={Boolean(errors.phone)}
-                      aria-describedby="startup-mobile-help startup-mobile-error"
-                      className={inputClassName}
-                    />
+                    <div className="relative">
+                      <input
+                        id="startup-mobile"
+                        type="tel"
+                        inputMode="tel"
+                        autoComplete="tel"
+                        required
+                        value={formData.phone}
+                        onChange={updateField("phone")}
+                        onBlur={() => verifyMobile(formData.phone)}
+                        placeholder="+91 98765 43210"
+                        aria-invalid={Boolean(errors.phone)}
+                        aria-describedby="startup-mobile-help startup-mobile-error"
+                        className={`${inputClassName} pr-10 ${verifyStatus === "verified"
+                          ? "!border-emerald-400 bg-emerald-50/30"
+                          : verifyStatus === "failed"
+                            ? "!border-red-400 bg-red-50/30"
+                            : ""
+                          }`}
+                      />
+                      <MobileVerifyIcon status={verifyStatus} />
+                    </div>
+                    <MobileVerifyMessage status={verifyStatus} message={verifyMessage} />
                     <p id="startup-mobile-help" className="mt-1 text-xs text-[#64748B]">10-digit Indian number; +91 is optional.</p>
                     {errors.phone && <p id="startup-mobile-error" className="mt-1 text-xs text-rose-700" role="alert">{errors.phone}</p>}
                   </div>

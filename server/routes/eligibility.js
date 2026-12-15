@@ -15,6 +15,10 @@ const { evaluateAllSchemes } = require('../utils/eligibilityEngine');
 const { generateEligibilityReportPDF } = require('../utils/pdfReportGenerator');
 const { SEED_SCHEMES } = require('../utils/seedEligibility');
 const { syncEligibilityLeadToCrm } = require('../services/crmSyncService');
+const {
+  normalizeIndianMobile,
+  verifyMobileReachability,
+} = require('../services/twilioService');
 
 const memoryStore = {
   assessments: new Map(),
@@ -57,42 +61,10 @@ function sanitizeNumber(val) {
   return Math.round(num);
 }
 
-function normalizeIndianMobile(raw) {
-  if (!raw) return null;
-  const digits = String(raw).replace(/\D/g, '');
-  let tenDigits = '';
-  if (digits.length === 10) {
-    tenDigits = digits;
-  } else if (digits.length === 12 && digits.startsWith('91')) {
-    tenDigits = digits.slice(2);
-  } else if (digits.length === 11 && digits.startsWith('0')) {
-    tenDigits = digits.slice(1);
-  } else {
-    return null;
-  }
-  if (!/^[6-9]\d{9}$/.test(tenDigits)) {
-    return null;
-  }
-  return `+91${tenDigits}`;
-}
-
 function generateId(prefix) {
   const rand = crypto.randomBytes(3).toString('hex').toUpperCase();
   const yr = new Date().getFullYear();
   return `${prefix}-${yr}-${rand}`;
-}
-
-// ── Twilio Line Status Check (Lookup v2) ──
-let twilioClient = null;
-if (process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN) {
-  try {
-    twilioClient = require('twilio')(process.env.TWILIO_ACCOUNT_SID, process.env.TWILIO_AUTH_TOKEN);
-    console.log('✅  Twilio Lookup client initialized for mobile verification.');
-  } catch (err) {
-    console.warn('⚠️  Twilio SDK failed to initialize:', err.message);
-  }
-} else {
-  console.warn('⚠️  TWILIO_ACCOUNT_SID / TWILIO_AUTH_TOKEN not set — mobile verification disabled.');
 }
 
 // POST /api/eligibility/verify-mobile
@@ -108,57 +80,28 @@ const verifyMobileLimiter = rateLimit({
 router.post('/verify-mobile', verifyMobileLimiter, async (req, res) => {
   try {
     const { mobileNumber } = req.body || {};
+    const result = await verifyMobileReachability(mobileNumber);
 
-    // Normalize to +91XXXXXXXXXX
-    const normalized = normalizeIndianMobile(mobileNumber);
-    if (!normalized) {
-      return res.status(400).json({
-        success: false,
-        message: 'Invalid mobile number format. Please enter a valid 10-digit Indian mobile number.',
-      });
-    }
-
-    // Check if Twilio is available
-    if (!twilioClient) {
-      // Graceful degradation — allow any normalized number if Twilio not configured
-      return res.json({
-        success: true,
-        verified: true,
-        reachable: true,
-        message: 'Mobile verification is currently unavailable. Number accepted.',
-        mobileNumber: normalized,
-      });
-    }
-
-    // Call Twilio Lookup v2 with line_status field
-    const lookup = await twilioClient.lookups.v2
-      .phoneNumbers(normalized)
-      .fetch({ fields: 'line_status' });
-
-    const lineStatus = lookup.lineStatus?.status;
-
-    // Accept only 'reachable'. Reject: 'unreachable', 'disconnected', 'unknown', null
-    const isReachable = lineStatus === 'reachable';
-
-    if (!isReachable) {
-      return res.status(400).json({
+    if (!result.ok) {
+      return res.status(result.statusCode || 400).json({
         success: false,
         reachable: false,
-        lineStatus,
-        message: `This number is not currently reachable (status: ${lineStatus || 'unknown'}). Please use an active Indian mobile number.`,
-        mobileNumber: normalized,
+        lineStatus: result.lineStatus,
+        message: result.message,
+        mobileNumber: result.mobileNumber,
       });
     }
 
     return res.json({
       success: true,
-      reachable: true,
-      lineStatus,
-      mobileNumber: normalized,
+      verified: result.verified,
+      reachable: result.reachable,
+      lineStatus: result.lineStatus,
+      message: result.message,
+      mobileNumber: result.mobileNumber,
     });
   } catch (err) {
-    console.error('Twilio Lookup error:', err.message);
-    // Degrade gracefully on Twilio errors — don't block the user
+    console.error('Verify mobile error:', err.message);
     const normalized = normalizeIndianMobile(req.body?.mobileNumber);
     if (normalized) {
       return res.json({

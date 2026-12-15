@@ -62,10 +62,10 @@ export const schemeSeoGuides = {
       url: "https://www.kviconline.gov.in/pmegpeportal/pmegphome/index.jsp",
     },
     relatedSchemes: [
-      { label: "CGTMSE Collateral-Free Credit Guarantee", to: "/government-schemes/cgtmse" },
-      { label: "MUDRA Loan (PMMY) for Micro Businesses", to: "/government-schemes/mudra" },
-      { label: "PM-FME Food Processing Subsidy", to: "/government-schemes/pm-fme" },
-      { label: "Stand-Up India Scheme for Women & SC/ST", to: "/government-schemes/stand-up" },
+      { label: "CGTMSE Collateral-Free Credit Guarantee", to: "/scheme/cgtmse" },
+      { label: "MUDRA Loan (PMMY) for Micro Businesses", to: "/scheme/mudra" },
+      { label: "PM-FME Food Processing Subsidy", to: "/scheme/pm-fme" },
+      { label: "Stand-Up India Scheme for Women & SC/ST", to: "/scheme/stand-up" },
     ],
     relatedResources: [
       { label: "PMEGP Loan Scheme Complete Guide (Blog)", to: "/blog/pmegp-loan-scheme" },
@@ -137,10 +137,10 @@ export const schemeSeoGuides = {
       url: "https://www.cgtmse.in/",
     },
     relatedSchemes: [
-      { label: "PMEGP Scheme & Margin Money Subsidy", to: "/government-schemes/pmegp" },
-      { label: "MUDRA Loan (PMMY) up to ₹20 Lakh", to: "/government-schemes/mudra" },
-      { label: "CGSS Credit Guarantee for Startups", to: "/government-schemes/cgss" },
-      { label: "Stand-Up India Greenfield Business Loans", to: "/government-schemes/stand-up" },
+      { label: "PMEGP Scheme & Margin Money Subsidy", to: "/scheme/pmegp" },
+      { label: "MUDRA Loan (PMMY) up to ₹20 Lakh", to: "/scheme/mudra" },
+      { label: "CGSS Credit Guarantee for Startups", to: "/scheme/cgss" },
+      { label: "Stand-Up India Greenfield Business Loans", to: "/scheme/stand-up" },
     ],
     relatedResources: [
       { label: "CGTMSE Loan Scheme Detailed Guide (Blog)", to: "/blog/cgtmse-loan-scheme" },
@@ -211,10 +211,10 @@ export const schemeSeoGuides = {
       url: "https://www.mudra.org.in/",
     },
     relatedSchemes: [
-      { label: "CGTMSE Credit Guarantee up to ₹10 Crore", to: "/government-schemes/cgtmse" },
-      { label: "PMEGP Scheme & Margin Money Subsidy", to: "/government-schemes/pmegp" },
-      { label: "Stand-Up India Scheme for SC/ST & Women", to: "/government-schemes/stand-up" },
-      { label: "PM-FME Food Processing Subsidy", to: "/government-schemes/pm-fme" },
+      { label: "CGTMSE Credit Guarantee up to ₹10 Crore", to: "/scheme/cgtmse" },
+      { label: "PMEGP Scheme & Margin Money Subsidy", to: "/scheme/pmegp" },
+      { label: "Stand-Up India Scheme for SC/ST & Women", to: "/scheme/stand-up" },
+      { label: "PM-FME Food Processing Subsidy", to: "/scheme/pm-fme" },
     ],
     relatedResources: [
       { label: "Business Loan Eligibility & Options in India", to: "/blog/business-loan-india" },
@@ -285,10 +285,10 @@ export const schemeSeoGuides = {
       url: "https://www.standupmitra.in/",
     },
     relatedSchemes: [
-      { label: "PMEGP Scheme & Margin Money Subsidy", to: "/government-schemes/pmegp" },
-      { label: "CGTMSE Collateral-Free Credit Guarantee", to: "/government-schemes/cgtmse" },
-      { label: "MUDRA Loan (PMMY) up to ₹20 Lakh", to: "/government-schemes/mudra" },
-      { label: "PM-FME Food Processing Subsidy", to: "/government-schemes/pm-fme" },
+      { label: "PMEGP Scheme & Margin Money Subsidy", to: "/scheme/pmegp" },
+      { label: "CGTMSE Collateral-Free Credit Guarantee", to: "/scheme/cgtmse" },
+      { label: "MUDRA Loan (PMMY) up to ₹20 Lakh", to: "/scheme/mudra" },
+      { label: "PM-FME Food Processing Subsidy", to: "/scheme/pm-fme" },
     ],
     relatedResources: [
       { label: "Stand-Up India Scheme Guide (Blog)", to: "/blog/stand-up-india-scheme-2026" },
@@ -358,10 +358,10 @@ export const schemeSeoGuides = {
       url: "https://seedfund.startupindia.gov.in/",
     },
     relatedSchemes: [
-      { label: "CGSS Credit Guarantee for DPIIT Startups", to: "/government-schemes/cgss" },
-      { label: "BIRAC BIG Grant for Biotech Startups", to: "/government-schemes/birac" },
-      { label: "RKVY-RAFTAAR Agri-Startup Grant", to: "/government-schemes/rkvy-raftaar" },
-      { label: "CGTMSE Collateral-Free MSME Credit", to: "/government-schemes/cgtmse" },
+      { label: "CGSS Credit Guarantee for DPIIT Startups", to: "/scheme/cgss" },
+      { label: "BIRAC BIG Grant for Biotech Startups", to: "/scheme/birac" },
+      { label: "RKVY-RAFTAAR Agri-Startup Grant", to: "/scheme/rkvy-raftaar" },
+      { label: "CGTMSE Collateral-Free MSME Credit", to: "/scheme/cgtmse" },
     ],
     relatedResources: [
       { label: "Startup India Registration & Benefits Guide", to: "/blog/startup-india-registration-benefits" },
@@ -432,10 +432,10 @@ export const schemeSeoGuides = {
       url: "https://pmfme.mofpi.gov.in/",
     },
     relatedSchemes: [
-      { label: "PMEGP Scheme & 15%–35% Subsidy", to: "/government-schemes/pmegp" },
-      { label: "NAIFF / Agri Infra Fund (3% Subvention)", to: "/government-schemes/naiff" },
-      { label: "AHIDF Dairy & Feed Infrastructure Fund", to: "/government-schemes/ahidf" },
-      { label: "CGTMSE Collateral-Free MSME Loans", to: "/government-schemes/cgtmse" },
+      { label: "PMEGP Scheme & 15%–35% Subsidy", to: "/scheme/pmegp" },
+      { label: "NAIFF / Agri Infra Fund (3% Subvention)", to: "/scheme/naiff" },
+      { label: "AHIDF Dairy & Feed Infrastructure Fund", to: "/scheme/ahidf" },
+      { label: "CGTMSE Collateral-Free MSME Loans", to: "/scheme/cgtmse" },
     ],
     relatedResources: [
       { label: "PM-FME Scheme 2026 Detailed Guide (Blog)", to: "/blog/pmfme-scheme-2026" },
@@ -504,10 +504,10 @@ export const schemeSeoGuides = {
       url: "https://dahd.gov.in/ahidf",
     },
     relatedSchemes: [
-      { label: "NAIFF / Agriculture Infrastructure Fund", to: "/government-schemes/naiff" },
-      { label: "PM-FME Food Processing Subsidy", to: "/government-schemes/pm-fme" },
-      { label: "CGTMSE Credit Guarantee up to ₹10 Crore", to: "/government-schemes/cgtmse" },
-      { label: "RKVY-RAFTAAR Agri-Startup Grant", to: "/government-schemes/rkvy-raftaar" },
+      { label: "NAIFF / Agriculture Infrastructure Fund", to: "/scheme/naiff" },
+      { label: "PM-FME Food Processing Subsidy", to: "/scheme/pm-fme" },
+      { label: "CGTMSE Credit Guarantee up to ₹10 Crore", to: "/scheme/cgtmse" },
+      { label: "RKVY-RAFTAAR Agri-Startup Grant", to: "/scheme/rkvy-raftaar" },
     ],
     relatedResources: [
       { label: "Machinery & Equipment Financing Guide", to: "/blog/machinery-loan-india" },
@@ -576,10 +576,10 @@ export const schemeSeoGuides = {
       url: "https://birac.nic.in/desc_new.php?id=275",
     },
     relatedSchemes: [
-      { label: "Startup India Seed Fund Scheme (SISFS)", to: "/government-schemes/startup-india" },
-      { label: "CGSS Credit Guarantee for Startups", to: "/government-schemes/cgss" },
-      { label: "RKVY-RAFTAAR Agri-Startup Grant", to: "/government-schemes/rkvy-raftaar" },
-      { label: "CGTMSE Credit Guarantee for MSMEs", to: "/government-schemes/cgtmse" },
+      { label: "Startup India Seed Fund Scheme (SISFS)", to: "/scheme/startup-india" },
+      { label: "CGSS Credit Guarantee for Startups", to: "/scheme/cgss" },
+      { label: "RKVY-RAFTAAR Agri-Startup Grant", to: "/scheme/rkvy-raftaar" },
+      { label: "CGTMSE Credit Guarantee for MSMEs", to: "/scheme/cgtmse" },
     ],
     relatedResources: [
       { label: "Patent Registration Process in India (Blog)", to: "/blog/patent-filing-process-india" },
@@ -648,10 +648,10 @@ export const schemeSeoGuides = {
       url: "https://agriinfra.dac.gov.in/",
     },
     relatedSchemes: [
-      { label: "AHIDF Animal Husbandry Infrastructure Fund", to: "/government-schemes/ahidf" },
-      { label: "PM-FME Food Processing Subsidy", to: "/government-schemes/pm-fme" },
-      { label: "RKVY-RAFTAAR Agri-Startup Grant", to: "/government-schemes/rkvy-raftaar" },
-      { label: "CGTMSE Credit Guarantee up to ₹10 Crore", to: "/government-schemes/cgtmse" },
+      { label: "AHIDF Animal Husbandry Infrastructure Fund", to: "/scheme/ahidf" },
+      { label: "PM-FME Food Processing Subsidy", to: "/scheme/pm-fme" },
+      { label: "RKVY-RAFTAAR Agri-Startup Grant", to: "/scheme/rkvy-raftaar" },
+      { label: "CGTMSE Credit Guarantee up to ₹10 Crore", to: "/scheme/cgtmse" },
     ],
     relatedResources: [
       { label: "Project & Business Loan Options", to: "/loans" },
@@ -721,10 +721,10 @@ export const schemeSeoGuides = {
       url: "https://www.ncgtc.in/en/product-details/CGSS/Credit-Guarantee-Scheme-for-Startups-(CGSS)",
     },
     relatedSchemes: [
-      { label: "Startup India Seed Fund Scheme (SISFS)", to: "/government-schemes/startup-india" },
-      { label: "CGTMSE Credit Guarantee for MSMEs", to: "/government-schemes/cgtmse" },
-      { label: "BIRAC BIG Grant for Biotech Innovation", to: "/government-schemes/birac" },
-      { label: "MUDRA Loan (PMMY) for Small Businesses", to: "/government-schemes/mudra" },
+      { label: "Startup India Seed Fund Scheme (SISFS)", to: "/scheme/startup-india" },
+      { label: "CGTMSE Credit Guarantee for MSMEs", to: "/scheme/cgtmse" },
+      { label: "BIRAC BIG Grant for Biotech Innovation", to: "/scheme/birac" },
+      { label: "MUDRA Loan (PMMY) for Small Businesses", to: "/scheme/mudra" },
     ],
     relatedResources: [
       { label: "Startup India Registration & Tax Benefits", to: "/blog/startup-india-registration-benefits" },
@@ -793,10 +793,10 @@ export const schemeSeoGuides = {
       url: "https://agristartup.gov.in/rkvyBrief.aspx",
     },
     relatedSchemes: [
-      { label: "NAIFF / Agriculture Infrastructure Fund", to: "/government-schemes/naiff" },
-      { label: "PM-FME Food Processing Subsidy", to: "/government-schemes/pm-fme" },
-      { label: "Startup India Seed Fund Scheme (SISFS)", to: "/government-schemes/startup-india" },
-      { label: "BIRAC BIG Grant for Biotech & Agri-Biotech", to: "/government-schemes/birac" },
+      { label: "NAIFF / Agriculture Infrastructure Fund", to: "/scheme/naiff" },
+      { label: "PM-FME Food Processing Subsidy", to: "/scheme/pm-fme" },
+      { label: "Startup India Seed Fund Scheme (SISFS)", to: "/scheme/startup-india" },
+      { label: "BIRAC BIG Grant for Biotech & Agri-Biotech", to: "/scheme/birac" },
     ],
     relatedResources: [
       { label: "Startup India Registration & DPIIT Guide", to: "/blog/startup-india-registration-benefits" },

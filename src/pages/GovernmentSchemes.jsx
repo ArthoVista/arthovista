@@ -106,7 +106,7 @@ const allSchemes = [
     guideSlug: "pmegp-loan-scheme",
     color: "from-blue-600 to-indigo-800",
     features: ["Eligible subsidy support", "Bank-linked financing", "New enterprises", "Rural and urban projects"],
-    detailPath: "/government-schemes/pmegp",
+    detailPath: "/scheme/pmegp",
   },
   {
     code: "CGTMSE",
@@ -139,7 +139,7 @@ const allSchemes = [
     guideSlug: "cgtmse-loan-scheme",
     color: "from-indigo-600 to-purple-800",
     features: ["Collateral-free support", "Credit guarantee", "Lender assessment", "MSME credit"],
-    detailPath: "/government-schemes/cgtmse",
+    detailPath: "/scheme/cgtmse",
   },
   {
     code: "MUDRA LOAN",
@@ -172,7 +172,7 @@ const allSchemes = [
     guideSlug: "business-loan-india",
     color: "from-emerald-600 to-teal-800",
     features: ["Shishu, Kishore and Tarun", "Tarun Plus option", "Collateral-free loans", "Lender-set terms"],
-    detailPath: "/government-schemes/mudra",
+    detailPath: "/scheme/mudra",
   },
   {
     code: "STAND-UP INDIA",
@@ -205,7 +205,7 @@ const allSchemes = [
     guideSlug: "stand-up-india-scheme-2026",
     color: "from-amber-600 to-amber-800",
     features: ["SC/ST and women entrepreneurs", "Greenfield enterprises", "Bank-linked loan", "Lender assessment"],
-    detailPath: "/government-schemes/stand-up",
+    detailPath: "/scheme/stand-up",
   },
   {
     code: "STARTUP INDIA",
@@ -238,7 +238,7 @@ const allSchemes = [
     guideSlug: "venture-capital-fund-india",
     color: "from-sky-600 to-blue-800",
     features: ["DPIIT recognition", "Incubator-led funding", "Grant and debt options", "Selection-based support"],
-    detailPath: "/government-schemes/startup-india",
+    detailPath: "/scheme/startup-india",
   },
   {
     code: "PM-FME",
@@ -271,7 +271,7 @@ const allSchemes = [
     guideSlug: "pmfme-scheme-2026",
     color: "from-[#174B35] to-[#28734D]",
     features: ["35% credit-linked subsidy", "Food-sector guidance", "SHG and group support", "Common infrastructure"],
-    detailPath: "/government-schemes/pm-fme",
+    detailPath: "/scheme/pm-fme",
   },
   {
     code: "BIRAC BIG",
@@ -285,7 +285,7 @@ const allSchemes = [
     color: "from-emerald-700 to-teal-900",
     features: ["Grant-in-aid support", "Proof-of-concept focus", "Milestone-based release", "Call-based applications"],
     guideSlug: "birac-big-grant",
-    detailPath: "/government-schemes/birac",
+    detailPath: "/scheme/birac",
   },
   {
     code: "NAIFF",
@@ -321,7 +321,7 @@ const allSchemes = [
       "Financing convergence"
     ],
     guideSlug: "naiff-agriculture-infrastructure",
-    detailPath: "/government-schemes/naiff",
+    detailPath: "/scheme/naiff",
   },
   {
     code: "CGSS",
@@ -357,7 +357,7 @@ const allSchemes = [
       "Access to institutional debt"
     ],
     guideSlug: "credit-guarantee-scheme-startups",
-    detailPath: "/government-schemes/cgss",
+    detailPath: "/scheme/cgss",
   },
   {
     code: "AHIDF",
@@ -393,7 +393,7 @@ const allSchemes = [
       "Project-based loan support"
     ],
     guideSlug: "ahidf-scheme",
-    detailPath: "/government-schemes/ahidf"
+    detailPath: "/scheme/ahidf"
   },
   {
     code: "RKVY-RAFTAAR",
@@ -435,16 +435,12 @@ const allSchemes = [
     ],
 
     guideSlug: "rkvy-raftaar-scheme",
-    detailPath: "/government-schemes/rkvy-raftaar",
+    detailPath: "/scheme/rkvy-raftaar",
   },
 ];
 
-// AHIDF, CGSS, NAIFF and RKVY-RAFTAAR keep dedicated detail pages (see the
-// SEO structured data above) but are intentionally not surfaced as listing
-// cards; the listing only carries the programmes we actively advise on.
-const schemes = allSchemes.filter(
-  (s) => !["AHIDF", "CGSS", "NAIFF", "RKVY-RAFTAAR"].includes(s.code)
-);
+// Number of cards shown before "View More Schemes" is clicked.
+const INITIAL_SCHEME_COUNT = 6;
 
 // Cards that expose an expandable in-card breakdown of subsidy terms.
 const EXPANDABLE_SCHEMES = new Set([
@@ -465,7 +461,8 @@ export default function GovernmentSchemes() {
   const [expandedSchemes, setExpandedSchemes] = useState([]);
 
   const { openConsultationModal } = useConsultation();
-  const listedSchemes = schemes;
+  const [showAll, setShowAll] = useState(false);
+  const hiddenCount = allSchemes.length - INITIAL_SCHEME_COUNT;
 
   return (
     <div>
@@ -529,12 +526,12 @@ export default function GovernmentSchemes() {
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {listedSchemes.map((s) => {
-                return (
-              <article
+          <div id="scheme-grid" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {allSchemes.map((s, index) => {
+              return (
+                <article
                   key={s.code}
-                  className="flex min-h-[460px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md transition-all hover:border-slate-300 hover:shadow-lg"
+                  className={`${!showAll && index >= INITIAL_SCHEME_COUNT ? "hidden" : "flex"} min-h-[460px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md transition-all hover:border-slate-300 hover:shadow-lg`}
                 >
                   <div className="relative h-56 shrink-0 overflow-hidden">
                     <div className={`absolute inset-0 bg-gradient-to-br ${s.color || "from-slate-800 to-slate-950"}`}
@@ -667,6 +664,25 @@ export default function GovernmentSchemes() {
               );
             })}
           </div>
+
+          {hiddenCount > 0 && (
+            <div className="mt-10 text-center">
+              <button
+                type="button"
+                aria-expanded={showAll}
+                aria-controls="scheme-grid"
+                onClick={() => setShowAll((prev) => !prev)}
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-[#142D4E] shadow-sm transition-all hover:border-emerald-400 hover:shadow-md cursor-pointer"
+              >
+                {showAll ? "Show Fewer Schemes" : `View More Schemes (${hiddenCount})`}
+                <ChevronDown
+                  size={16}
+                  aria-hidden="true"
+                  className={`transition-transform duration-300 ${showAll ? "rotate-180" : ""}`}
+                />
+              </button>
+            </div>
+          )}
         </div>
       </section>
 

@@ -1,15 +1,15 @@
 const SCHEME_NAMES = {
-  "/government-schemes/pmegp": "PMEGP Scheme",
-  "/government-schemes/cgtmse": "CGTMSE Scheme",
-  "/government-schemes/ahidf": "AHIDF Scheme",
-  "/government-schemes/mudra": "Mudra Loan (PMMY)",
-  "/government-schemes/startup-india": "Startup India Seed Fund (SISFS)",
-  "/government-schemes/stand-up": "Stand-Up India Scheme",
-  "/government-schemes/pm-fme": "PM-FME Scheme",
-  "/government-schemes/birac": "BIRAC BIG Grant",
-  "/government-schemes/naiff": "NAIFF / Agri Infra Fund",
-  "/government-schemes/cgss": "CGSS Scheme",
-  "/government-schemes/rkvy-raftaar": "RKVY-RAFTAAR Scheme",
+  "/scheme/pmegp": "PMEGP Scheme",
+  "/scheme/cgtmse": "CGTMSE Scheme",
+  "/scheme/ahidf": "AHIDF Scheme",
+  "/scheme/mudra": "Mudra Loan (PMMY)",
+  "/scheme/startup-india": "Startup India Seed Fund (SISFS)",
+  "/scheme/stand-up": "Stand-Up India Scheme",
+  "/scheme/pm-fme": "PM-FME Scheme",
+  "/scheme/birac": "BIRAC BIG Grant",
+  "/scheme/naiff": "NAIFF / Agri Infra Fund",
+  "/scheme/cgss": "CGSS Scheme",
+  "/scheme/rkvy-raftaar": "RKVY-RAFTAAR Scheme",
 };
 
 export function getSchemeNameForPath(pathname) {

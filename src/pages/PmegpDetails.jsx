@@ -14,15 +14,18 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
+import { setEnquirySuccessParam, clearEnquirySuccessParam } from "../utils/enquirySuccessUrl";
 import useFormTracking from "../hooks/useFormTracking";
 import {
   createPageStructuredData,
   createSchemeWebPageSchema,
   publicSeoPages,
 } from "../data/publicSeoPages";
-import SchemeGuideSection from "../components/SchemeGuideSection";
-import { schemeSeoGuides } from "../data/schemeSeoGuides";
+// import SchemeGuideSection from "../components/SchemeGuideSection";
+// import { schemeSeoGuides } from "../data/schemeSeoGuides";
 import { getSchemeContactFieldError as getFieldError } from "../utils/validation";
+import { useMobileVerification } from "../hooks/useMobileVerification";
+import { MobileVerifyIcon, MobileVerifyMessage } from "../components/MobileVerifyStatus";
 
 const API_URL = "/api/contact";
 const SEO_PAGE = publicSeoPages.pmegp;
@@ -196,19 +199,17 @@ function ProcessStepCard({ step, index, isVisible }) {
       onPointerEnter={tilt.onPointerEnter}
       onPointerMove={tilt.onPointerMove}
       onPointerLeave={tilt.onPointerLeave}
-      className={`group relative z-10 grid grid-cols-[64px_minmax(0,1fr)] items-center gap-4 transition-all duration-700 ease-out motion-reduce:translate-x-0 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none [perspective:1200px] lg:flex lg:flex-col lg:items-center lg:gap-0 ${
-        isVisible
-          ? "translate-x-0 translate-y-0 opacity-100"
-          : "translate-x-4 opacity-0 lg:translate-x-0 lg:translate-y-5"
-      }`}
+      className={`group relative z-10 grid grid-cols-[64px_minmax(0,1fr)] items-center gap-4 transition-all duration-700 ease-out motion-reduce:translate-x-0 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none [perspective:1200px] lg:flex lg:flex-col lg:items-center lg:gap-0 ${isVisible
+        ? "translate-x-0 translate-y-0 opacity-100"
+        : "translate-x-4 opacity-0 lg:translate-x-0 lg:translate-y-5"
+        }`}
       style={{ transitionDelay: `${index * 150}ms` }}
     >
       <span
-        className={`relative z-10 flex h-16 w-16 flex-col items-center justify-center rounded-full border border-white/70 bg-gradient-to-br from-white to-green-100 text-navy-mid transition-all duration-500 group-hover:scale-105 motion-reduce:transition-none lg:h-20 lg:w-20 ${
-          isVisible
-            ? "shadow-[0_0_0_8px_rgba(34,197,94,0.12),0_0_28px_rgba(34,197,94,0.24)]"
-            : "shadow-lg shadow-navy/20"
-        }`}
+        className={`relative z-10 flex h-16 w-16 flex-col items-center justify-center rounded-full border border-white/70 bg-gradient-to-br from-white to-green-100 text-navy-mid transition-all duration-500 group-hover:scale-105 motion-reduce:transition-none lg:h-20 lg:w-20 ${isVisible
+          ? "shadow-[0_0_0_8px_rgba(34,197,94,0.12),0_0_28px_rgba(34,197,94,0.24)]"
+          : "shadow-lg shadow-navy/20"
+          }`}
         style={{ transitionDelay: `${index * 150}ms` }}
         aria-hidden="true"
       >
@@ -308,11 +309,10 @@ function PmegpTimeline() {
             aria-hidden="true"
           >
             <span
-              className={`block h-full w-full origin-top bg-gradient-to-b from-green-200 via-emerald-200 to-green-200 transition-transform duration-1000 ease-out motion-reduce:scale-y-100 motion-reduce:scale-x-100 lg:origin-left ${
-                isVisible
-                  ? "scale-y-100 lg:scale-x-100"
-                  : "scale-y-0 lg:scale-y-100 lg:scale-x-0"
-              }`}
+              className={`block h-full w-full origin-top bg-gradient-to-b from-green-200 via-emerald-200 to-green-200 transition-transform duration-1000 ease-out motion-reduce:scale-y-100 motion-reduce:scale-x-100 lg:origin-left ${isVisible
+                ? "scale-y-100 lg:scale-x-100"
+                : "scale-y-0 lg:scale-y-100 lg:scale-x-0"
+                }`}
             />
           </span>
 
@@ -342,6 +342,12 @@ export default function PmegpDetails() {
 
   const heroTilt = useCardTilt();
   const submitLockRef = useRef(false);
+  const {
+    verifyStatus,
+    verifyMessage,
+    verifyMobile,
+    resetVerification,
+  } = useMobileVerification();
   const { trackFieldInteraction, trackFormSubmit, resetFormTracking } =
     useFormTracking({
       formId: "pmegp_enquiry_form",
@@ -379,6 +385,7 @@ export default function PmegpDetails() {
     const value = event.target.value;
     trackFieldInteraction(field, value);
     setFormData((current) => ({ ...current, [field]: value }));
+    if (field === "phone" && verifyStatus !== "idle") resetVerification();
     setErrors((current) =>
       current[field] ? { ...current, [field]: getFieldError(field, value) } : current
     );
@@ -408,6 +415,16 @@ export default function PmegpDetails() {
     if (Object.values(nextErrors).some(Boolean)) {
       setStatus("error");
       setFeedback("Please review the highlighted fields.");
+      return;
+    }
+    if (verifyStatus === "checking") {
+      setStatus("error");
+      setFeedback("Please wait while we verify your mobile number.");
+      return;
+    }
+    if (verifyStatus === "failed") {
+      setStatus("error");
+      setFeedback(verifyMessage || "Your mobile number could not be verified. Please use an active Indian number.");
       return;
     }
 
@@ -443,6 +460,7 @@ export default function PmegpDetails() {
       }
 
       setStatus("success");
+      setEnquirySuccessParam();
       setFeedback(data.message || "Your enquiry was received.");
       trackFormSubmit();
       resetFormTracking();
@@ -457,6 +475,7 @@ export default function PmegpDetails() {
         businessIdea: "",
       });
       setErrors({ name: "", phone: "", email: "" });
+      resetVerification();
     } catch (error) {
       setStatus("error");
       setFeedback(
@@ -499,7 +518,7 @@ export default function PmegpDetails() {
         </div>
         <div className="relative mx-auto max-w-6xl">
           <Link
-            to="/government-schemes"
+            to="/scheme"
             className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-white transition hover:text-navy"
           >
             <ArrowLeft size={16} aria-hidden="true" />
@@ -635,7 +654,7 @@ export default function PmegpDetails() {
 
       <PmegpTimeline />
 
-      <SchemeGuideSection guide={schemeSeoGuides.pmegp} />
+      {/* <SchemeGuideSection guide={schemeSeoGuides.pmegp} /> */}
 
       <section id="enquiry" className="scroll-mt-24 px-6 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
@@ -646,7 +665,7 @@ export default function PmegpDetails() {
               Share your details and our team will help you understand the scheme
               and its application process.
             </p>
-           
+
           </div>
 
           <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-900/5 sm:p-8">
@@ -670,6 +689,7 @@ export default function PmegpDetails() {
                   onClick={() => {
                     setStatus("idle");
                     setFeedback("");
+                    clearEnquirySuccessParam();
                   }}
                   className="mt-5 text-sm font-bold text-navy underline underline-offset-4"
                 >
@@ -703,20 +723,32 @@ export default function PmegpDetails() {
                     <label htmlFor="pmegp-phone" className="mb-1.5 block text-sm font-bold text-slate-800">
                       Mobile Number <span className="text-rose-600">*</span>
                     </label>
-                    <input
-                      id="pmegp-phone"
-                      type="tel"
-                      inputMode="tel"
-                      autoComplete="tel"
-                      required
-                      value={formData.phone}
-                      onChange={updateField("phone")}
-                      onBlur={() => validateField("phone")}
-                      placeholder="+91 98765 43210"
-                      aria-invalid={Boolean(errors.phone)}
-                      aria-describedby="pmegp-phone-help pmegp-phone-error"
-                      className={inputClassName}
-                    />
+                    <div className="relative">
+                      <input
+                        id="pmegp-phone"
+                        type="tel"
+                        inputMode="tel"
+                        autoComplete="tel"
+                        required
+                        value={formData.phone}
+                        onChange={updateField("phone")}
+                        onBlur={() => {
+                          validateField("phone");
+                          verifyMobile(formData.phone);
+                        }}
+                        placeholder="+91 98765 43210"
+                        aria-invalid={Boolean(errors.phone)}
+                        aria-describedby="pmegp-phone-help pmegp-phone-error"
+                        className={`${inputClassName} pr-10 ${verifyStatus === "verified"
+                            ? "!border-emerald-400 bg-emerald-50/30"
+                            : verifyStatus === "failed"
+                              ? "!border-red-400 bg-red-50/30"
+                              : ""
+                          }`}
+                      />
+                      <MobileVerifyIcon status={verifyStatus} />
+                    </div>
+                    <MobileVerifyMessage status={verifyStatus} message={verifyMessage} />
                     <p id="pmegp-phone-help" className="mt-1.5 text-xs text-slate-500">
                       Enter a 10-digit Indian mobile number; +91 is optional.
                     </p>
@@ -899,9 +931,8 @@ export default function PmegpDetails() {
               return (
                 <div
                   key={faq.q}
-                  className={`overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs transition-all duration-300 ${
-                    isOpen ? "ring-2 ring-green-500" : ""
-                  }`}
+                  className={`overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs transition-all duration-300 ${isOpen ? "ring-2 ring-green-500" : ""
+                    }`}
                 >
                   <h3>
                     <button
@@ -916,9 +947,8 @@ export default function PmegpDetails() {
                       </span>
                       <ChevronDown
                         size={18}
-                        className={`shrink-0 text-navy-mid transition-transform duration-300 ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
+                        className={`shrink-0 text-navy-mid transition-transform duration-300 ${isOpen ? "rotate-180" : ""
+                          }`}
                         aria-hidden="true"
                       />
                     </button>
@@ -926,9 +956,8 @@ export default function PmegpDetails() {
                   <div
                     id={answerId}
                     aria-hidden={!isOpen}
-                    className={`overflow-hidden transition-all duration-300 ${
-                      isOpen ? "max-h-60 px-5 pb-5" : "max-h-0"
-                    }`}
+                    className={`overflow-hidden transition-all duration-300 ${isOpen ? "max-h-60 px-5 pb-5" : "max-h-0"
+                      }`}
                   >
                     <p className="text-xs font-medium leading-relaxed text-slate-600 sm:text-sm">
                       {faq.a}

@@ -65,8 +65,8 @@ export default function MarketingConversation({ className = "" }) {
     >
       {/* CONVERSATION SPEECH BUBBLES (dedicated flow row so bubbles never overlap faces) */}
       <div className="relative z-30 grid grid-cols-2 gap-2.5 sm:gap-4 items-end
-       min-h-[92px] sm:min-h-[106px] mb-1 sm:mb-2
-       translate-y-15 sm:translate-y-18 lg:translate-y-17">
+       min-h-[95px] sm:min-h-[106px] mb-1 sm:mb-2
+       translate-y-15 sm:translate-y-20 lg:translate-y-20">
         {/* AMAN QUESTION BUBBLE */}
         <div
           className={`transition-all duration-500 ${stage === "question"
@@ -129,9 +129,11 @@ export default function MarketingConversation({ className = "" }) {
             <img
               src="/marketing-boy.webp"
               alt="Aman, business consultant"
+              width="326"
+              height="419"
               draggable={false}
               loading="eager"
-              fetchPriority="high"
+              decoding="async"
               className="w-full h-full object-contain object-bottom select-none drop-shadow-[0_16px_26px_rgba(23,61,50,0.16)]"
             />
           </div>
@@ -141,8 +143,11 @@ export default function MarketingConversation({ className = "" }) {
             <img
               src="/marketing-girl.webp"
               alt="Priya, business advisor"
+              width="326"
+              height="419"
               draggable={false}
               loading="eager"
+              decoding="async"
               className="w-full h-full object-contain object-bottom select-none drop-shadow-[0_16px_26px_rgba(23,61,50,0.16)]"
             />
           </div>
