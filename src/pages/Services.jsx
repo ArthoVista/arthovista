@@ -1,14 +1,15 @@
-import { useState, useEffect, useRef } from "react";
-import { useLocation } from "react-router-dom";
+import { useState, useEffect, useRef, lazy, Suspense } from "react";
+import { useLocation, Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import { useConsultation } from "../context/ConsultationContext";
 import {
   Building2, ShieldCheck, HandCoins, Banknote, Laptop2,
   ClipboardCheck, Scale, ArrowRight, PhoneCall, CheckCircle,
-  X, Sparkles, Clock, FileText, BookOpen, Layers, CheckCircle2, ChevronDown, MapPin, TrendingUp, Landmark
+  X, Sparkles, Clock, FileText, BookOpen, Layers, CheckCircle2, ChevronDown, MapPin, TrendingUp, Landmark,
+  Users, BadgeCheck, Timer, Award
 } from "lucide-react";
-import { blogSummaries as blogPosts } from "../data/blogSummaries";
-import Map from "../components/stateWiseData/map";
+// Loaded on demand so the heavy map code does not block the first paint of the page
+const Map = lazy(() => import("../components/stateWiseData/map"));
 
 const serviceFaqs = [
   {
@@ -238,29 +239,96 @@ const blocks = [
   },
 ];
 
+// Unsplash photo ids; sized per screen below (smaller files = faster page)
+const unsplash = (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`;
+
 const blockImages = {
-  registration:
-    "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85",
-  certifications:
-    "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=85",
-  grants:
-    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85",
-  finance:
-    "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=85",
-  digital:
-    "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85",
-  compliance:
-    "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=85",
-  legal:
-    "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=85",
+  registration: "photo-1497366754035-f200968a6e72",
+  certifications: "photo-1450101499163-c8848c66ca85",
+  grants: "photo-1460925895917-afdab827c52f",
+  finance: "photo-1554224155-6726b3ff858f",
+  digital: "photo-1498050108023-c5249f4df085",
+  compliance: "photo-1554224155-6726b3ff858f",
+  legal: "photo-1589829545856-d10d557cf95f",
 };
 
-const stats = [
-  { value: "1000+", label: "Businesses Served" },
-  { value: "98%", label: "Success Rate" },
-  { value: "72 hrs", label: "Avg Turnaround" },
-  { value: "7 Yrs", label: "Expert Experience" },
+// Hero background carousel
+// Use ~1600px wide .webp files for best speed.
+const heroImages = [
+  "/startup.png", // slide 1 link
+  "", // slide 2 link
+  "", // slide 3 link
 ];
+
+function HeroCarousel() {
+  const slides = heroImages.filter(Boolean);
+  const [index, setIndex] = useState(0);
+  const seen = useRef(new Set([0]));
+
+  useEffect(() => {
+    if (slides.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timer;
+    const start = () => {
+      timer = setInterval(() => setIndex((i) => (i + 1) % slides.length), 5000);
+    };
+    const onVisibility = () => {
+      clearInterval(timer);
+      if (!document.hidden) start(); // pause while the tab is hidden
+    };
+    start();
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [slides.length]);
+
+  if (!slides.length) return null;
+
+  // Only the current and next slide are downloaded, the rest wait their turn
+  seen.current.add(index);
+  seen.current.add((index + 1) % slides.length);
+
+  return (
+    <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
+      {slides.map((src, i) =>
+        seen.current.has(i) ? (
+          <img
+            key={src}
+            src={src}
+            alt=""
+            decoding="async"
+            loading={i === 0 ? "eager" : "lazy"}
+            fetchPriority={i === 0 ? "high" : "low"}
+            className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${i === index ? "opacity-100" : "opacity-0"}`}
+          />
+        ) : null
+      )}
+      {/*  soft beige overlay*/}
+      <div className="absolute inset-0 bg-black/20" />
+    </div>
+  );
+}
+
+const stats = [
+  { value: "1000+", label: "Businesses Served", icon: Users, tone: "text-emerald-700 bg-emerald-50 border-emerald-100" },
+  { value: "98%", label: "Success Rate", icon: BadgeCheck, tone: "text-blue-700 bg-blue-50 border-blue-100" },
+  { value: "72 hrs", label: "Avg Turnaround", icon: Timer, tone: "text-orange-700 bg-orange-50 border-orange-100" },
+  { value: "7 Yrs", label: "Expert Experience", icon: Award, tone: "text-violet-700 bg-violet-50 border-violet-100" },
+];
+
+// Items that have a scheme landing page link there; everything else still opens the popup
+const schemeRoutes = {
+  "PMEGP Grant": "/scheme/pmegp",
+  "PMFME 35% Subsidy": "/scheme/pm-fme",
+  "CGTMSE Guarantee": "/scheme/cgtmse",
+  "Mudra Loan": "/scheme/mudra",
+  "Stand-Up India": "/scheme/stand-up",
+  "Startup India": "/scheme/startup-india",
+};
+const itemRoute = (item) => schemeRoutes[item.t];
+const blockRoute = (block) => (block.id === "grants" ? "/scheme" : null);
 
 // Slides its content in from whichever side of the screen it is entering
 function SlideCard({ id, children }) {
@@ -270,8 +338,10 @@ function SlideCard({ id, children }) {
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) setPosition("shown");
-        else setPosition(entry.boundingClientRect.top > 0 ? "below" : "above");
+        if (entry.isIntersecting) {
+          setPosition("shown");
+          observer.disconnect(); // animate once, then stay visible
+        } else setPosition(entry.boundingClientRect.top > 0 ? "below" : "above");
       },
       { rootMargin: "-80px 0px" }
     );
@@ -302,6 +372,7 @@ export default function Services() {
   );
   const [active, setActive] = useState("registration");
   const [selectedDetail, setSelectedDetail] = useState(null);
+  const [expanded, setExpanded] = useState({});
   const [openFaq, setOpenFaq] = useState(0);
   const { openConsultationModal } = useConsultation();
   const location = useLocation();
@@ -322,10 +393,28 @@ export default function Services() {
     }
   }, [location.hash]);
 
-  // Parallax: layers marked with data-parallax move at a different speed from the page
+  // Speed up the photo downloads by opening the connection early
+  useEffect(() => {
+    const link = document.createElement("link");
+    link.rel = "preconnect";
+    link.href = "https://images.unsplash.com";
+    document.head.appendChild(link);
+    return () => link.remove();
+  }, []);
+
+  // Guide data is only needed by the popup, so it is fetched when the first popup opens
+  const [blogPosts, setBlogPosts] = useState([]);
+  useEffect(() => {
+    if (!selectedDetail || blogPosts.length) return;
+    import("../data/blogSummaries").then((m) => setBlogPosts(m.blogSummaries));
+  }, [selectedDetail, blogPosts.length]);
+
+  // Parallax (desktop only, and only for panels that are on screen)
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(max-width: 767px)").matches) return;
     const layers = document.querySelectorAll("[data-parallax]");
+    const visible = new Set();
     let frame = 0;
 
     const update = () => {
@@ -333,8 +422,9 @@ export default function Services() {
       const vh = window.innerHeight;
 
       layers.forEach((layer) => {
-        const box = layer.parentElement.getBoundingClientRect();
-        if (box.bottom < 0 || box.top > vh) return; // skip off-screen cards
+        const panel = layer.parentElement;
+        if (!visible.has(panel)) return; // skip off-screen cards
+        const box = panel.getBoundingClientRect();
 
         // 0 when the panel enters from the bottom, 1 when it leaves at the top
         const progress = (vh - box.top) / (vh + box.height);
@@ -347,12 +437,17 @@ export default function Services() {
       if (!frame) frame = requestAnimationFrame(update);
     };
 
-    update();
-    // capture: true also catches scrolling inside a wrapper element
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+      onScroll();
+    });
+    new Set([...layers].map((l) => l.parentElement)).forEach((p) => observer.observe(p));
+
     window.addEventListener("scroll", onScroll, { passive: true, capture: true });
     window.addEventListener("resize", onScroll);
 
     return () => {
+      observer.disconnect();
       window.removeEventListener("scroll", onScroll, { capture: true });
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);
@@ -412,10 +507,11 @@ export default function Services() {
 
       {/*  HERO  */}
       <section
-        className="relative py-10 lg:py-16 px-4 sm:px-6 border-b border-slate-200 overflow-hidden"
+        className="relative py-6 lg:py-11 px-4 sm:px-6 border-b border-slate-200 overflow-hidden"
       >
+        <HeroCarousel />
         <div className="relative z-10 max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center">
             {/* LEFT: Hero Content */}
             <div className="min-w-0 text-center lg:text-left">
               <div className="eyebrow">Our Expertise</div>
@@ -427,12 +523,12 @@ export default function Services() {
                 Our <span className="highlight">Services</span>
               </h1>
 
-              <p className="text-slate-600 mt-4 max-w-xl mx-auto lg:mx-0 text-base font-normal leading-relaxed">
+              <p className="text-slate-600 mt-3 max-w-xl mx-auto lg:mx-0 text-base font-normal leading-relaxed">
                 Comprehensive end-to-end business support for every stage of your
                 entrepreneurial journey with ArthoVista.
               </p>
 
-              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 justify-center lg:justify-start mt-8">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 justify-center lg:justify-start mt-6">
                 <button
                   onClick={() =>
                     openConsultationModal("General Consultation Leads")
@@ -448,10 +544,25 @@ export default function Services() {
               </div>
             </div>
 
-            {/* RIGHT: Interactive India Map */}
-            <div className="min-w-0 w-full flex items-center justify-center overflow-hidden">
-              <div className="w-full max-w-[550px]">
-                <Map />
+            {/* RIGHT: Interactive India Map (sits directly on the hero, no box around it) */}
+            <div className="min-w-0 w-full flex items-center justify-center">
+              <div className="relative w-full max-w-[340px] sm:max-w-[420px] lg:max-w-none">
+                <div className="absolute top-0 left-0 z-10 inline-flex items-center gap-2 rounded-full bg-white/90 border border-slate-200 px-3 py-1.5 shadow-sm text-[11px] font-bold text-[#142D4E]">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60 animate-ping" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
+                  </span>
+                  <span>
+                    <span className="hidden sm:inline">Hover</span>
+                    <span className="sm:hidden">Tap</span> a state to see schemes
+                  </span>
+                </div>
+
+                <Suspense
+                  fallback={<div className="aspect-[4/5] w-full max-w-[420px] mx-auto rounded-2xl bg-slate-100/70 animate-pulse" />}
+                >
+                  <Map />
+                </Suspense>
               </div>
             </div>
 
@@ -461,11 +572,19 @@ export default function Services() {
 
       {/*  STATS BAR  */}
       <section className="stats-section">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-4 md:divide-x divide-slate-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {stats.map((s) => (
-            <div key={s.label} className="stat-card">
-              <div className="stat-value">{s.value}</div>
-              <div className="stat-label">{s.label}</div>
+            <div
+              key={s.label}
+              className="flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-left gap-2 sm:gap-4 bg-white border border-slate-200 rounded-2xl px-3 py-4 sm:px-5 sm:py-5 shadow-[0_4px_18px_rgba(15,23,42,0.05)] md:hover:-translate-y-1 md:hover:shadow-[0_12px_28px_rgba(15,23,42,0.10)] transition-all duration-300"
+            >
+              <div className={`w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl border flex items-center justify-center ${s.tone}`}>
+                <s.icon size={22} />
+              </div>
+              <div className="min-w-0">
+                <div className="font-display font-black text-[#142D4E] text-2xl sm:text-3xl leading-none">{s.value}</div>
+                <div className="text-slate-600 text-xs sm:text-sm font-semibold mt-1">{s.label}</div>
+              </div>
             </div>
           ))}
         </div>
@@ -477,18 +596,21 @@ export default function Services() {
           <div className="text-center mb-8">
             <h2 className="section-title">Explore <span className="highlight">All Services</span></h2>
           </div>
-          <div className="flex gap-2 overflow-x-auto snap-x -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:pb-0 md:flex-wrap md:justify-center">
-            {categories.map((c) => (
-              <button key={c.id} onClick={() => handleCategoryClick(c.id)}
-                className={`shrink-0 snap-start whitespace-nowrap flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 cursor-pointer ${active === c.id
-                  ? "bg-teal-600 text-white shadow-md shadow-teal-500/25"
-                  : "bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 shadow-xs"
-                  }`}
-              >
-                <c.icon size={15} />
-                {c.label}
-              </button>
-            ))}
+          <div className="relative">
+            <div className="pointer-events-none absolute right-0 top-0 bottom-2 w-10 bg-gradient-to-l from-[#F5F3EB] to-transparent z-10 md:hidden" />
+            <div className="flex gap-2 overflow-x-auto snap-x scroll-px-4 -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:pb-0 md:flex-wrap md:justify-center">
+              {categories.map((c) => (
+                <button key={c.id} onClick={() => handleCategoryClick(c.id)}
+                  className={`shrink-0 snap-start whitespace-nowrap flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 cursor-pointer ${active === c.id
+                    ? "bg-teal-600 text-white shadow-md shadow-teal-500/25"
+                    : "bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 shadow-xs"
+                    }`}
+                >
+                  <c.icon size={15} />
+                  {c.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -510,11 +632,15 @@ export default function Services() {
                   <div className="relative min-w-0 min-h-[260px] md:min-h-[320px] p-5 sm:p-8 flex flex-col justify-between overflow-hidden bg-[#101E36]">
 
                     <img
-                      src={blockImages[b.id]}
+                      src={unsplash(blockImages[b.id], 800)}
+                      srcSet={`${unsplash(blockImages[b.id], 480)} 480w, ${unsplash(blockImages[b.id], 800)} 800w`}
+                      sizes="(min-width: 768px) 300px, 100vw"
                       alt={`${b.title} services`}
                       loading="lazy"
+                      decoding="async"
+                      fetchPriority="low"
                       data-parallax="240"
-                      className="absolute left-0 -top-32 w-full h-[calc(100%+16rem)] max-w-none object-cover will-change-transform"
+                      className="absolute left-0 top-0 h-full md:-top-32 md:h-[calc(100%+16rem)] w-full max-w-none object-cover will-change-transform"
                     />
 
                     <div className="absolute inset-0 bg-gradient-to-t from-[#080F1E]/85 via-[#101E36]/55 to-[#101E36]/35" />
@@ -542,15 +668,24 @@ export default function Services() {
                     </div>
 
                     <div className="relative z-10 flex flex-wrap gap-2 mt-8">
-                      <button
-                        onClick={() => openBlockDetail(b)}
-                        className="bg-white text-[#101E36] text-xs font-bold px-4 py-2.5 rounded-lg hover:bg-orange-50 transition-colors duration-300 cursor-pointer shadow-md"
-                      >
-                        Full Details
-                      </button>
+                      {blockRoute(b) ? (
+                        <Link
+                          to={blockRoute(b)}
+                          className="bg-white text-[#101E36] text-xs font-bold px-4 py-3 sm:py-2.5 rounded-lg hover:bg-orange-50 transition-colors duration-300 cursor-pointer shadow-md"
+                        >
+                          Full Details
+                        </Link>
+                      ) : (
+                        <button
+                          onClick={() => openBlockDetail(b)}
+                          className="bg-white text-[#101E36] text-xs font-bold px-4 py-3 sm:py-2.5 rounded-lg hover:bg-orange-50 transition-colors duration-300 cursor-pointer shadow-md"
+                        >
+                          Full Details
+                        </button>
+                      )}
 
                       <button onClick={() => openModal(`${b.title} Leads`)}
-                        className="bg-[#F65408] text-white text-xs font-bold px-4 py-2.5 rounded-lg hover:bg-[#C94308] transition-colors duration-300 cursor-pointer shadow-md"
+                        className="bg-[#F65408] text-white text-xs font-bold px-4 py-3 sm:py-2.5 rounded-lg hover:bg-[#C94308] transition-colors duration-300 cursor-pointer shadow-md"
                       > Get Started →
                       </button>
                     </div>
@@ -575,39 +710,57 @@ export default function Services() {
                     </div>
 
                     <div className="grid sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-3">
-                      {b.items.map((item) => (
-                        <button
-                          type="button"
-                          key={item.t}
-                          className="w-full text-left border border-slate-200 bg-slate-50/70 rounded-xl p-4 hover:border-[#F65408]/50 hover:bg-white hover:shadow-[0_8px_22px_rgba(15,23,42,0.08)] transition-[background-color,border-color,box-shadow] duration-300 ease-out group cursor-pointer"
-                          onClick={() => openItemDetail(b, item)}
-                        >
-                          <div className="flex items-start gap-3">
-                            <div className="w-7 h-7 shrink-0 rounded-lg bg-[#075B29]/10 flex items-center justify-center group-hover:bg-[#F65408]/10 transition-colors duration-300">
-                              <CheckCircle
-                                size={15}
-                                className="text-[#075B29] group-hover:text-[#F65408] transition-colors duration-300"
-                              />
+                      {b.items.map((item, i) => {
+                        const route = itemRoute(item);
+                        const cardClass = `${i >= 2 && !expanded[b.id] ? "hidden sm:block" : "block"} w-full text-left border border-slate-200 bg-slate-50/70 rounded-xl p-4 hover:border-[#F65408]/50 hover:bg-white hover:shadow-[0_8px_22px_rgba(15,23,42,0.08)] transition-[background-color,border-color,box-shadow] duration-300 ease-out group cursor-pointer`;
+                        const content = (
+                          <>
+                            <div className="flex items-start gap-3">
+                              <div className="w-7 h-7 shrink-0 rounded-lg bg-[#075B29]/10 flex items-center justify-center group-hover:bg-[#F65408]/10 transition-colors duration-300">
+                                <CheckCircle
+                                  size={15}
+                                  className="text-[#075B29] group-hover:text-[#F65408] transition-colors duration-300"
+                                />
+                              </div>
+
+                              <div className="min-w-0">
+                                <span className="block font-bold text-[#101E36] text-sm leading-snug group-hover:text-[#C94308] transition-colors duration-300">
+                                  {item.t}
+                                </span>
+
+                                <span className="block text-[13px] font-medium text-slate-600 mt-2 leading-relaxed">
+                                  {item.d}
+                                </span>
+
+                                <span className="inline-flex items-center gap-1 mt-3 text-xs font-bold text-[#C94308] group-hover:gap-2 transition-all duration-300">
+                                  View Details
+                                  <ArrowRight size={13} />
+                                </span>
+                              </div>
                             </div>
-
-                            <div className="min-w-0">
-                              <span className="block font-bold text-[#101E36] text-sm leading-snug group-hover:text-[#C94308] transition-colors duration-300">
-                                {item.t}
-                              </span>
-
-                              <span className="block text-[13px] font-medium text-slate-600 mt-2 leading-relaxed">
-                                {item.d}
-                              </span>
-
-                              <span className="inline-flex items-center gap-1 mt-3 text-xs font-bold text-[#C94308] group-hover:gap-2 transition-all duration-300">
-                                View Details
-                                <ArrowRight size={13} />
-                              </span>
-                            </div>
-                          </div>
-                        </button>
-                      ))}
+                          </>
+                        );
+                        return route ? (
+                          <Link to={route} key={item.t} className={cardClass}>
+                            {content}
+                          </Link>
+                        ) : (
+                          <button type="button" key={item.t} className={cardClass} onClick={() => openItemDetail(b, item)}>
+                            {content}
+                          </button>
+                        );
+                      })}
                     </div>
+
+                    {b.items.length > 2 && (
+                      <button
+                        type="button"
+                        onClick={() => setExpanded((p) => ({ ...p, [b.id]: !p[b.id] }))}
+                        className="sm:hidden mt-3 w-full py-3 rounded-xl border border-slate-200 text-sm font-bold text-[#142D4E] bg-white cursor-pointer"
+                      >
+                        {expanded[b.id] ? "Show less" : `Show all ${b.items.length} services`}
+                      </button>
+                    )}
 
                   </div>
                 </div>
@@ -722,7 +875,7 @@ export default function Services() {
             ].map((j) => (
               <div
                 key={j.t}
-                className={`group relative bg-white p-6 rounded-2xl border border-slate-200 ${j.border} shadow-[0_4px_18px_rgba(15,23,42,0.04)] hover:shadow-[0_14px_30px_rgba(15,23,42,0.09)] hover:-translate-y-2 transition-all duration-300 ease-out`}
+                className={`group relative bg-white p-6 rounded-2xl border border-slate-200 ${j.border} shadow-[0_4px_18px_rgba(15,23,42,0.04)] hover:shadow-[0_14px_30px_rgba(15,23,42,0.09)] md:hover:-translate-y-2 transition-all duration-300 ease-out`}
               >
                 <div className="flex items-center justify-between mb-6">
                   <div className={`w-12 h-12 rounded-xl ${j.iconBg} ${j.color} flex items-center justify-center border border-current/10 group-hover:scale-110 transition-transform duration-300`}>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import indiaMap from "../../assets/india.svg?raw";
 import "./map.css";
 import { STATE_CONTENT, STATE_IMPACT } from "./mapData";
@@ -23,33 +23,35 @@ function getStateFromTarget(target) {
     return { id, ...state };
 }
 
+function prepareMapSvg() {
+    const parser = new DOMParser();
+    const svgDocument = parser.parseFromString(indiaMap, "image/svg+xml");
+    const svg = svgDocument.querySelector("svg");
+    if (!svg) return "";
+
+    svg.removeAttribute("width");
+    svg.removeAttribute("height");
+    svg.setAttribute("viewBox", "0 0 611.86 695.70");
+    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "Interactive map of India");
+    return svg.outerHTML;
+}
+
+const MAP_SVG = prepareMapSvg();
+
 function Map() {
-    const [mapSvg, setMapSvg] = useState("");
     const [hoveredState, setHoveredState] = useState(null);
     const mapRef = useRef(null);
 
-    useEffect(() => {
-        const parser = new DOMParser();
-        const svgDocument = parser.parseFromString(indiaMap, "image/svg+xml");
-        const svg = svgDocument.querySelector("svg");
-
-        if (svg) {
-            svg.removeAttribute("width");
-            svg.removeAttribute("height");
-            svg.setAttribute("viewBox", "0 0 611.86 695.70");
-            svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
-            svg.setAttribute("role", "img");
-            svg.setAttribute("aria-label", "Interactive map of India");
-
-            setMapSvg(svg.outerHTML);
-        }
-    }, []);
+    // Only update when the state actually changes (mouse move fires constantly)
+    const showState = (state) =>
+        setHoveredState((prev) => (prev?.id === state?.id ? prev : state));
 
     const handleMapMove = (event) => {
         if (!event.target.closest?.(".india-map-svg")) return;
 
-        const state = getStateFromTarget(event.target);
-        setHoveredState(state);
+        showState(getStateFromTarget(event.target));
     };
 
     const handleMapLeave = () => {
@@ -57,8 +59,9 @@ function Map() {
     };
 
     const handleTouch = (event) => {
+        if (event.target.closest?.(".state-hover-card")) return;
         const state = getStateFromTarget(event.target);
-        if (state) setHoveredState(state);
+        showState(state);
     };
 
     const impact = getCompanyImpact(hoveredState?.id);
@@ -73,7 +76,7 @@ function Map() {
             >
                 <div
                     className="india-map-svg"
-                    dangerouslySetInnerHTML={{ __html: mapSvg }}
+                    dangerouslySetInnerHTML={{ __html: MAP_SVG }}
                 />
 
                 {hoveredState && (

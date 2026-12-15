@@ -274,7 +274,7 @@ export default function Home() {
           className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
         />
         {/* Soft translucent overlay for legibility on smaller screens */}
-        <div className="absolute inset-0 bg-[#F5F3EB]/60 lg:bg-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-[#F5F3EB]/60 pointer-events-none" />
         <div className="absolute top-20 left-[-100px] w-64 h-64 rounded-full border border-[#142D4E]/[0.06] pointer-events-none" />
         {/* Smooth bottom fade into white Stats section */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 sm:h-28 bg-gradient-to-t from-white via-white/85 to-transparent z-10" />
