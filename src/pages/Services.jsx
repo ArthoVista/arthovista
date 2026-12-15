@@ -255,8 +255,8 @@ const blockImages = {
 // Hero background carousel
 // Use ~1600px wide .webp files for best speed.
 const heroImages = [
-  "/startup.png", // slide 1 link
-  "", // slide 2 link
+  "/startup.webp", // slide 1 link
+  "/msme.webp", // slide 2 link
   "", // slide 3 link
 ];
 
@@ -305,8 +305,8 @@ function HeroCarousel() {
           />
         ) : null
       )}
-      {/*  soft beige overlay*/}
-      <div className="absolute inset-0 bg-black/20" />
+      {/*  darkened overlay for text contrast */}
+      <div className="absolute inset-0 bg-black/55" />
     </div>
   );
 }
@@ -507,23 +507,23 @@ export default function Services() {
 
       {/*  HERO  */}
       <section
-        className="relative py-6 lg:py-11 px-4 sm:px-6 border-b border-slate-200 overflow-hidden"
+        className="relative py-4 lg:py-7 px-4 sm:px-6 border-b border-slate-200 overflow-hidden"
       >
         <HeroCarousel />
         <div className="relative z-10 max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center">
             {/* LEFT: Hero Content */}
             <div className="min-w-0 text-center lg:text-left">
-              <div className="eyebrow">Our Expertise</div>
+              <div className="eyebrow" style={{ color: '#86efac', WebkitTextFillColor: '#86efac' }}>Our Expertise</div>
 
               <h1
-                className="font-display font-black text-slate-900 mt-2"
+                className="font-black text-white mt-2"
                 style={{ fontSize: "clamp(30px, 5vw, 56px)" }}
               >
-                Our <span className="highlight">Services</span>
+                Our <span style={{ color: '#FF914D', WebkitTextFillColor: '#FF914D', background: 'none', backgroundClip: 'unset' }}>Services</span>
               </h1>
 
-              <p className="text-slate-600 mt-3 max-w-xl mx-auto lg:mx-0 text-base font-normal leading-relaxed">
+              <p className="text-slate-200 mt-3 max-w-xl mx-auto lg:mx-0 text-base font-normal leading-relaxed">
                 Comprehensive end-to-end business support for every stage of your
                 entrepreneurial journey with ArthoVista.
               </p>
@@ -538,7 +538,7 @@ export default function Services() {
                   Book a Consultation <ArrowRight size={15} />
                 </button>
 
-                <a href="tel:+919319013789" className="btn-outline-3d justify-center">
+                <a href="tel:+919319013789" className="btn-outline-3d justify-center" style={{ color: '#ffffff', borderColor: 'rgba(255,255,255,0.55)' }}>
                   <PhoneCall size={15} /> +91 93190 13789
                 </a>
               </div>
