@@ -65,7 +65,7 @@ const segments = [
   {
     id: "startups",
     icon: Rocket,
-    image: "/startup-card.jpg",
+    image: "/startup.webp",
     title: "For Startups & MSMEs",
     subtitle: "Ideation to Growth Stage",
     color: "from-orange-500 to-orange-700",
