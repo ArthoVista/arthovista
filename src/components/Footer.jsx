@@ -59,7 +59,7 @@ export default function Footer() {
   return (
     <footer className="footer-dark border-0">
       {/* ====== PRE-FOOTER CTA ====== */}
-      <section className="relative py-20 px-6 overflow-hidden bg-[#F5F3EB] border-0">
+      <section className="relative py-10 sm:py-20 px-4 sm:px-6 overflow-hidden bg-[#F5F3EB] border-0">
         {/* Subtle background accents */}
         <div className="absolute top-0 left-1/4 w-72 h-72 rounded-full bg-emerald-100/40 blur-[100px] pointer-events-none" />
         <div className="absolute bottom-0 right-1/4 w-72 h-72 rounded-full bg-orange-100/40 blur-[100px] pointer-events-none" />
@@ -77,13 +77,13 @@ export default function Footer() {
             </span>
           </h2>
 
-          <p className="text-slate-600 font-medium text-base sm:text-lg mt-5 max-w-xl mx-auto leading-relaxed">
+          <p className="text-slate-600 font-medium text-sm sm:text-lg mt-3 sm:mt-5 max-w-xl mx-auto leading-relaxed">
             Join 500+ businesses that chose ArthoVista as their trusted growth partner.
           </p>
 
-          <div className="flex flex-wrap gap-4 justify-center mt-9">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-3 sm:gap-4 justify-center mt-6 sm:mt-9">
 
-            <Link to="/check-eligibility" className="inline-flex items-center justify-center gap-2.5 rounded-xl px-7 py-3.5
+            <Link to="/check-eligibility" className="col-span-2 inline-flex items-center justify-center gap-2.5 rounded-xl px-7 py-3 sm:py-3.5
         bg-gradient-to-r from-[#EA580C] to-[#F97316]
         text-white font-bold text-sm sm:text-base
         shadow-[0_7px_20px_rgba(234,88,12,0.25)]
@@ -96,7 +96,7 @@ export default function Footer() {
 
             <button
               onClick={() => openConsultationModal("General Business Consultation")}
-              className="inline-flex items-center justify-center gap-2.5 rounded-xl px-7 py-3.5
+              className="inline-flex items-center justify-center gap-2.5 rounded-xl px-3 sm:px-7 py-3 sm:py-3.5
         bg-gradient-to-r from-[#159B68] to-[#087A52] text-white font-bold text-sm sm:text-base
         border border-emerald-700/20
         shadow-[0_7px_20px_rgba(16,145,98,0.20)]
@@ -105,25 +105,25 @@ export default function Footer() {
         hover:-translate-y-0.5
         transition-all duration-300 cursor-pointer"
             >
-              <Phone size={16} />
-              Book a Consultation
-              <ArrowRight size={16} />
+              <Phone size={16} className="hidden sm:block" />
+              <span><span className="sm:hidden">Book Consultation</span><span className="hidden sm:inline">Book a Consultation</span></span>
+              <ArrowRight size={16} className="hidden sm:block" />
             </button>
 
             <a href="tel:+919319013789"
-              className="inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5
+              className="inline-flex items-center justify-center gap-2 rounded-xl px-3 sm:px-7 py-3 sm:py-3.5 whitespace-nowrap
         bg-white text-[#142D4E] font-bold text-sm sm:text-base border border-slate-300
         shadow-[0_4px_14px_rgba(20,45,78,0.07)] hover:border-[#142D4E]/40 hover:bg-slate-50
         hover:shadow-[0_7px_18px_rgba(20,45,78,0.12)] hover:-translate-y-0.5
         transition-all duration-300"
             >
-              <Phone size={15} />
+              <Phone size={15} className="hidden min-[400px]:block" />
               +91 93190 13789
             </a>
 
           </div>
 
-          <p className="text-slate-600 font-medium text-xs sm:text-sm mt-7">
+          <p className="text-slate-600 font-medium text-xs sm:text-sm mt-4 sm:mt-7">
             <span className="text-amber-500 tracking-wider">★★★★★</span>
             <span className="mx-2">·</span>
             Rated 5.0
@@ -137,16 +137,16 @@ export default function Footer() {
       </section>
 
       {/* ====== MAIN FOOTER GRID ====== */}
-      <div className=" text-slate-200 max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-14 grid sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+      <div className=" text-slate-200 max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-14 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-7 sm:gap-8 lg:gap-10">
         {/* Brand */}
-        <div>
-          <div className="mb-4">
+        <div className="col-span-2 sm:col-span-1">
+          <div className="mb-3 sm:mb-4">
             <Logo variant="dark" size="lg" />
           </div>
-          <p className="text-sm text-slate-300 leading-relaxed mb-5">
+          <p className="text-sm text-slate-300 leading-relaxed mb-4 sm:mb-5">
             India's trusted MSME & startup support platform. End-to-end business support from registration and certifications to government funding and digital growth.
           </p>
-          <div className="flex gap-3 mb-5">
+          <div className="flex gap-3 mb-4 sm:mb-5">
             {[
               { path: FB_PATH, label: "ArthoVista on Facebook" },
               { path: TW_PATH, label: "ArthoVista on X" },
@@ -171,15 +171,15 @@ export default function Footer() {
 
         {/* Navigation */}
         <div>
-          <h3 className="font-semibold text-orange-400 text-xs uppercase tracking-widest mb-5">Quick Links</h3>
-          <ul className="space-y-3">
+          <h3 className="font-semibold text-orange-400 text-xs uppercase tracking-widest mb-3 sm:mb-5">Quick Links</h3>
+          <ul className="space-y-2 sm:space-y-3">
             {navigation.map((n) => (
               <li key={n.to}>
                 <Link
                   to={n.to}
-                  className="text-slate-300 hover:text-orange-400 text-sm transition-colors flex items-center gap-2 group"
+                  className="text-slate-300 hover:text-orange-400 text-[13px] sm:text-sm transition-colors flex items-center gap-2 group"
                 >
-                  <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <ArrowRight size={12} className="hidden sm:block opacity-0 group-hover:opacity-100 transition-opacity" />
                   {n.label}
                 </Link>
               </li>
@@ -189,15 +189,15 @@ export default function Footer() {
 
         {/* Services */}
         <div>
-          <h3 className="font-semibold text-orange-400 text-xs uppercase tracking-widest mb-5">Our Services</h3>
-          <ul className="space-y-3">
+          <h3 className="font-semibold text-orange-400 text-xs uppercase tracking-widest mb-3 sm:mb-5">Our Services</h3>
+          <ul className="space-y-2 sm:space-y-3">
             {services.map((s) => (
               <li key={s.to}>
                 <Link
                   to={s.to}
-                  className="text-slate-300 hover:text-orange-400 text-sm transition-colors flex items-center gap-2 group"
+                  className="text-slate-300 hover:text-orange-400 text-[13px] sm:text-sm transition-colors flex items-center gap-2 group"
                 >
-                  <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <ArrowRight size={12} className="hidden sm:block opacity-0 group-hover:opacity-100 transition-opacity" />
                   {s.label}
                 </Link>
               </li>
@@ -206,9 +206,9 @@ export default function Footer() {
         </div>
 
         {/* Contact */}
-        <div>
-          <h3 className="font-semibold text-orange-400 text-xs uppercase tracking-widest mb-5">Contact Us</h3>
-          <ul className="space-y-4 text-sm text-slate-300">
+        <div className="col-span-2 sm:col-span-1">
+          <h3 className="font-semibold text-orange-400 text-xs uppercase tracking-widest mb-3 sm:mb-5">Contact Us</h3>
+          <ul className="space-y-2.5 sm:space-y-4 text-[13px] sm:text-sm text-slate-300">
             <li className="flex gap-3">
               <MapPin size={16} className="shrink-0 mt-0.5 text-orange-500" />
               <span>Logix Cyber Park, Sector 62, Noida, Uttar Pradesh - 201309</span>
@@ -231,7 +231,7 @@ export default function Footer() {
             </li>
           </ul>
           <a href="https://wa.me/919319013789" target="_blank" rel="noreferrer"
-            className="mt-5 inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500 hover:text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-all">
+            className="mt-4 sm:mt-5 w-full sm:w-auto justify-center inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500 hover:text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-all">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
               <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.16 1.6 5.97L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44ZM12.07 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 1 1 8.38 4.63Zm5.42-7.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.5 1.7.64.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" />
             </svg> Chat on WhatsApp
@@ -240,11 +240,11 @@ export default function Footer() {
       </div>
 
       {/*  GOVERNMENT SCHEME LINKS  */}
-      <div className="border-t border-blue-900/40 max-w-6xl mx-auto px-6 py-5">
+      <div className="border-t border-blue-900/40 max-w-6xl mx-auto px-4 sm:px-6 py-5">
         <p className="font-semibold text-orange-400 text-xs uppercase tracking-widest mb-3">
           Government Funding Schemes
         </p>
-        <div className="flex flex-wrap gap-x-5 gap-y-2">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-x-4 sm:gap-x-5 gap-y-2">
           {schemes.map((item) => (
             <Link
               key={item.to}
@@ -258,19 +258,14 @@ export default function Footer() {
       </div>
 
       {/*  DISCLAIMER  */}
-      <div className="border-t border-blue-900/40 max-w-6xl mx-auto px-6 py-6">
-        <div className="grid md:grid-cols-2 gap-4 text-xs text-slate-400 leading-relaxed">
-          <p>
-            <span className="font-semibold text-slate-300">DISCLAIMER:</span> ArthoVista is a consulting firm providing advisory and execution support services. We do not guarantee loan or scheme approval outcomes.
-          </p>
-          <p>
-            <span className="font-semibold text-slate-300">PAYMENT NOTE:</span> All payments must be made exclusively to the official ArthoVista bank accounts. We do not accept payments to personal accounts.
-          </p>
-        </div>
+      <div className="border-t border-blue-900/40 max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6">
+        <p className="text-xs text-slate-400 leading-relaxed">
+          <span className="font-semibold text-slate-300">DISCLAIMER:</span> ArthoVista is a consulting firm providing advisory and execution support services. We do not guarantee loan or scheme approval outcomes.
+        </p>
       </div>
 
       {/*  BOTTOM BAR  */}
-      <div className="border-t border-blue-900/40 py-5 px-6 text-center text-xs text-slate-400">
+      <div className="border-t border-blue-900/40 pt-4 pb-24 sm:py-5 px-4 sm:px-6 text-center text-xs text-slate-400">
         © {CURRENT_YEAR} ArthoVista. All rights reserved. &nbsp;·&nbsp;
         <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
         &nbsp;·&nbsp;

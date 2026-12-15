@@ -1,6 +1,7 @@
 import { useState } from "react";
 import {
-  Clock, ArrowRight, CheckCircle, PhoneCall, ChevronDown
+  Clock, ArrowRight, CheckCircle, PhoneCall, ChevronDown,
+  Landmark, BadgeIndianRupee, Percent, Users
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
@@ -68,10 +69,10 @@ const schemeFaqs = [
 ];
 
 const stats = [
-  { value: "MSME", label: "Business advisory" },
-  { value: "Scheme", label: "Funding guidance" },
-  { value: "Loan", label: "Enquiry assistance" },
-  { value: "Startup", label: "Business support" },
+  { value: "11+", label: "Active Govt. Schemes", icon: Landmark, tone: "text-emerald-700 bg-emerald-50 border-emerald-100" },
+  { value: "₹10 Cr", label: "Max Collateral-Free Loan", icon: BadgeIndianRupee, tone: "text-blue-700 bg-blue-50 border-blue-100" },
+  { value: "35%", label: "Max Capital Subsidy", icon: Percent, tone: "text-orange-700 bg-orange-50 border-orange-100" },
+  { value: "500+", label: "Businesses Assisted", icon: Users, tone: "text-violet-700 bg-violet-50 border-violet-100" },
 ];
 
 const allSchemes = [
@@ -474,15 +475,27 @@ export default function GovernmentSchemes() {
       </script>
 
       {/*  HERO  */}
-      <section className="relative py-16 px-6 border-b border-slate-200 bg-[#F5F3EB]">
-        <div className="relative z-10 max-w-6xl mx-auto text-center">
-          <div className="eyebrow">Government Initiatives</div>
+      <section className="relative py-16 px-6 border-b border-slate-200 overflow-hidden">
+        {/* Background image */}
+        <img
+          src="/govtScheme-herobg.webp"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+          loading="eager"
+          fetchPriority="high"
+        />
+        {/* Dark overlay for text contrast */}
+        <div className="absolute inset-0 bg-[#0d1a2e]/70" />
 
-          <h1 className="font-display font-black text-[#142D4E] mt-2 text-[clamp(30px,5vw,54px)] leading-tight">
-            Government <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E96A24] via-[#F28B35] to-[#C94C16]">Schemes</span>
+        <div className="relative z-10 py-28 px-6 max-w-6xl mx-auto text-center">
+          <div className="eyebrow" style={{ color: "#86efac", WebkitTextFillColor: "#86efac" }}>Government Initiatives</div>
+
+          <h1 className="font-display font-black text-white mt-2 text-[clamp(30px,5vw,54px)] leading-tight">
+            Government <span style={{ color: "#FF914D", WebkitTextFillColor: "#FF914D" }}>Schemes</span>
           </h1>
 
-          <p className="text-slate-600 mt-4 max-w-2xl mx-auto font-normal leading-relaxed">
+          <p className="text-slate-200 mt-4 max-w-2xl mx-auto font-normal leading-relaxed">
             Unlock financial assistance, subsidies, and credit guarantee schemes designed to empower MSMEs and innovative startups across India.
           </p>
 
@@ -494,7 +507,7 @@ export default function GovernmentSchemes() {
               Check Scheme Eligibility <ArrowRight size={15} />
             </button>
 
-            <a href="tel:+919319013789" className="btn-outline-3d">
+            <a href="tel:+919319013789" className="btn-outline-3d" style={{ color: "#ffffff", borderColor: "rgba(255,255,255,0.5)" }}>
               <PhoneCall size={15} /> +91 93190 13789
             </a>
           </div>
@@ -503,11 +516,19 @@ export default function GovernmentSchemes() {
 
       {/* ====== STATS BAR ====== */}
       <section className="stats-section">
-        <div className="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 divide-x divide-slate-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {stats.map((s) => (
-            <div key={s.label} className="stat-card">
-              <div className="stat-value">{s.value}</div>
-              <div className="stat-label">{s.label}</div>
+            <div
+              key={s.label}
+              className="flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-left gap-2 sm:gap-4 bg-white border border-slate-200 rounded-2xl px-3 py-4 sm:px-5 sm:py-5 shadow-[0_4px_18px_rgba(15,23,42,0.05)] md:hover:-translate-y-1 md:hover:shadow-[0_12px_28px_rgba(15,23,42,0.10)] transition-all duration-300"
+            >
+              <div className={`w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl border flex items-center justify-center ${s.tone}`}>
+                <s.icon size={22} />
+              </div>
+              <div className="min-w-0">
+                <div className="font-display font-black text-[#142D4E] text-2xl sm:text-3xl leading-none">{s.value}</div>
+                <div className="text-slate-600 text-xs sm:text-sm font-semibold mt-1">{s.label}</div>
+              </div>
             </div>
           ))}
         </div>
