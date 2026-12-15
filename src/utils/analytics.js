@@ -24,6 +24,34 @@ export function pushDataLayer(payload) {
   window.dataLayer.push(payload);
 }
 
+// Google Ads conversion label for a successfully saved CGTMSE landing page enquiry.
+export const CGTMSE_CONVERSION_SEND_TO = "AW-18626862539/sxk9COXTlswdEMu7_bFF";
+
+/**
+ * Fires a Google Ads conversion exactly like the gtag_report_conversion
+ * snippet supplied by Google Ads. Prefers window.gtag (real gtag.js or the
+ * index.html shim) and falls back to a plain dataLayer push so GTM listeners
+ * still receive a `conversion` event. No navigation callback is used because
+ * the caller keeps the user on the page after a successful submission.
+ */
+export function trackGoogleAdsConversion({ sendTo, value = 1.0, currency = "INR" } = {}) {
+  if (typeof window === "undefined" || !sendTo) return;
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "conversion", {
+      send_to: sendTo,
+      value,
+      currency,
+    });
+    return;
+  }
+  pushDataLayer({
+    event: "conversion",
+    send_to: sendTo,
+    value,
+    currency,
+  });
+}
+
 export function trackPageView({ path, title, location } = {}) {
   if (typeof window === "undefined") return;
   const pagePath = path || `${window.location.pathname}${window.location.search}`;

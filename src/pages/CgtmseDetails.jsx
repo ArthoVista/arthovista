@@ -16,6 +16,7 @@ import {
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import { setEnquirySuccessParam, clearEnquirySuccessParam } from "../utils/enquirySuccessUrl";
+import { trackGoogleAdsConversion, CGTMSE_CONVERSION_SEND_TO } from "../utils/analytics";
 import useFormTracking from "../hooks/useFormTracking";
 import {
   createPageStructuredData,
@@ -411,6 +412,8 @@ export default function CgtmseDetails() {
       setFeedback(data.message || "Your enquiry was received.");
       trackFormSubmit();
       resetFormTracking();
+      // Google Ads conversion: enquiry confirmed saved by /api/contact.
+      trackGoogleAdsConversion({ sendTo: CGTMSE_CONVERSION_SEND_TO });
       setFormData({
         phone: "",
         name: "",
