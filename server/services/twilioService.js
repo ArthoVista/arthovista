@@ -96,8 +96,10 @@ async function verifyMobileReachability(rawMobile) {
       lineStatus = await fetchLineStatusViaRest(normalized, sid, authToken);
     }
 
-    const isReachable = lineStatus === 'reachable';
-    if (!isReachable) {
+    // Only reject when Twilio explicitly confirms the number is unreachable.
+    // 'unknown' and null mean Twilio has no carrier data — treat as accepted.
+    const isExplicitlyUnreachable = lineStatus === 'unreachable';
+    if (isExplicitlyUnreachable) {
       return {
         ok: false,
         validFormat: true,
@@ -105,16 +107,19 @@ async function verifyMobileReachability(rawMobile) {
         lineStatus,
         statusCode: 400,
         mobileNumber: normalized,
-        message: `This number is not currently reachable (status: ${lineStatus || 'unknown'}). Please use an active Indian mobile number.`,
+        message: 'This number appears to be unreachable. Please use an active Indian mobile number.',
       };
     }
 
     return {
       ok: true,
       validFormat: true,
-      reachable: true,
+      reachable: lineStatus === 'reachable' ? true : null,
       lineStatus,
       mobileNumber: normalized,
+      message: lineStatus === 'reachable'
+        ? undefined
+        : 'Number format verified. Reachability status unavailable.',
     };
   } catch (err) {
     console.error('Twilio Lookup error:', err.message);

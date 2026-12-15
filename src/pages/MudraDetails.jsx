@@ -718,13 +718,12 @@ export default function MudraDetails() {
                         placeholder="+91 98765 43210"
                         aria-invalid={Boolean(errors.phone)}
                         aria-describedby="mudra-phone-help mudra-phone-error"
-                        className={`${inputClassName} pr-10 ${
-                          verifyStatus === "verified"
+                        className={`${inputClassName} pr-10 ${verifyStatus === "verified"
                             ? "!border-emerald-400 bg-emerald-50/30"
                             : verifyStatus === "failed"
-                            ? "!border-red-400 bg-red-50/30"
-                            : ""
-                        }`}
+                              ? "!border-red-400 bg-red-50/30"
+                              : ""
+                          }`}
                       />
                       <MobileVerifyIcon status={verifyStatus} />
                     </div>

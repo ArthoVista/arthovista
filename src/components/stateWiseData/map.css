@@ -3,14 +3,14 @@
     width: 100%;
     max-width: 1250px;
     margin: 0 auto;
-    padding: 20px 0;
+    padding: 12px 0;
 }
 
 /* LARGE INDIA MAP */
 .india-map-container {
     position: relative;
     width: 100%;
-    min-height: 650px;
+    min-height: 0;
     margin: 0 auto;
     display: flex;
     align-items: center;
@@ -29,7 +29,7 @@
     width: 100%;
     max-width: 850px;
     height: auto;
-    max-height: 850px;
+    max-height: 540px;
     overflow: visible;
 }
 
@@ -60,7 +60,7 @@
     max-height: none;
     overflow: visible;
 
-    padding: 23px;
+    padding: 18px;
     border-radius: 18px;
     border: 1px solid rgba(0, 97, 210, 0.12);
 
@@ -91,7 +91,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 15px;
-    padding-bottom: 17px;
+    padding-bottom: 12px;
     border-bottom: 1px solid #edf0f4;
 }
 
@@ -104,9 +104,9 @@
 
 .hover-card-header h3 {
     color: #17243a;
-    font-size: 27px;
+    font-size: 24px;
     font-weight: 850;
-    margin: 5px 0 0;
+    margin: 4px 0 0;
 }
 
 .hover-card-code {
@@ -128,7 +128,7 @@
     font-size: 10px;
     font-weight: 850;
     letter-spacing: 0.8px;
-    margin: 18px 0 12px;
+    margin: 14px 0 6px;
 }
 
 .title-dot {
@@ -163,7 +163,7 @@
     display: flex;
     align-items: flex-start;
     gap: 13px;
-    padding: 13px 0;
+    padding: 10px 0;
     border-bottom: 1px solid #edf0f4;
 }
 
@@ -237,8 +237,8 @@
 
 /* ARTHOVISTA CONTRIBUTION */
 .hover-impact {
-    margin-top: 15px;
-    padding: 14px 15px;
+    margin-top: 10px;
+    padding: 12px 14px;
     border-radius: 12px;
     background: #f0f8ee;
     border: 1px solid #dcefd7;
@@ -269,73 +269,128 @@
 
 .hover-impact-item strong {
     color: #24851e;
-    font-size: 23px;
+    font-size: 20px;
     font-weight: 850;
 }
 
-/* TABLET */
-@media (max-width: 900px) {
-    .india-map-container {
-        min-height: 570px;
+/* TABLET + PHONE: small card floating over the map, opens on tap/hover like desktop */
+@keyframes stateCardEnterSmall {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
     }
 
-    .state-hover-card {
-        width: 46%;
-        right: 1%;
-        padding: 17px;
-    }
-
-    .hover-card-header h3 {
-        font-size: 22px;
-    }
-
-    .scheme-name-row {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 5px;
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
-/* MOBILE */
-@media (max-width: 600px) {
-    .india-map-container {
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 15px;
-    }
-
+@media (max-width: 900px) {
     .india-map-svg svg {
         max-height: none;
     }
 
     .state-hover-card {
-        position: relative;
         top: auto;
-        right: auto;
+        bottom: 0;
+        right: 0;
         transform: none;
-        width: 100%;
-        padding: 18px;
+        width: 58%;
+        max-width: 250px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        animation: stateCardEnterSmall 180ms ease-out;
     }
 
-    @keyframes stateCardEnter {
-        from {
-            opacity: 0;
-            transform: translateY(8px);
-        }
-
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    .hover-card-header {
+        padding-bottom: 8px;
+        gap: 8px;
     }
 
-    .scheme-name-row {
-        flex-direction: row;
-        align-items: center;
+    .hover-card-eyebrow {
+        font-size: 8px;
+        letter-spacing: 1px;
     }
 
     .hover-card-header h3 {
-        font-size: 23px;
+        font-size: 16px;
+        margin-top: 2px;
+    }
+
+    .hover-card-code {
+        padding: 4px 7px;
+        font-size: 9px;
+    }
+
+    .hover-section-title {
+        font-size: 8px;
+        margin: 8px 0 4px;
+        gap: 6px;
+    }
+
+    /* phones and tablets show only the first scheme */
+    .hover-scheme:nth-child(n + 2),
+    .scheme-count,
+    .scheme-status {
+        display: none;
+    }
+
+    .hover-scheme {
+        padding: 6px 0;
+        gap: 8px;
+    }
+
+    .scheme-index {
+        width: 20px;
+        height: 20px;
+        font-size: 8px;
+        border-radius: 5px;
+    }
+
+    .scheme-name-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+    }
+
+    .scheme-name-row strong {
+        font-size: 11px;
+    }
+
+    .scheme-type {
+        padding: 3px 6px;
+        font-size: 8px;
+    }
+
+    .scheme-content p {
+        font-size: 10px;
+        margin-top: 3px;
+    }
+
+    .hover-impact {
+        margin-top: 6px;
+        padding: 8px 10px;
+        border-radius: 10px;
+    }
+
+    .hover-impact .hover-section-title {
+        margin: 0 0 6px;
+    }
+
+    .hover-impact-grid {
+        gap: 8px;
+    }
+
+    .hover-impact-item {
+        gap: 2px;
+    }
+
+    .hover-impact-item span {
+        font-size: 8px;
+    }
+
+    .hover-impact-item strong {
+        font-size: 14px;
     }
 }
