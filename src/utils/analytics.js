@@ -27,6 +27,10 @@ export function pushDataLayer(payload) {
 // Google Ads conversion label for a successfully saved CGTMSE landing page enquiry.
 export const CGTMSE_CONVERSION_SEND_TO = "AW-18626862539/sxk9COXTlswdEMu7_bFF";
 
+// Same Ads conversion label, used for a lead successfully raised through the
+// eligibility checker's lead-submit step (unlock & download flow).
+export const ELIGIBILITY_LEAD_CONVERSION_SEND_TO = CGTMSE_CONVERSION_SEND_TO;
+
 /**
  * Fires a Google Ads conversion exactly like the gtag_report_conversion
  * snippet supplied by Google Ads. Prefers window.gtag (real gtag.js or the
