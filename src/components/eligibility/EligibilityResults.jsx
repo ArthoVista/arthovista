@@ -1,6 +1,7 @@
 import { useState, useMemo, useRef } from "react";
 import { Link } from "react-router-dom";
 import { setEnquirySuccessParam } from "../../utils/enquirySuccessUrl";
+import { trackGoogleAdsConversion, ELIGIBILITY_LEAD_CONVERSION_SEND_TO } from "../../utils/analytics";
 import {
   CheckCircle2, AlertTriangle, XCircle, HelpCircle, ExternalLink,
   FileText, Download, PhoneCall, Loader2, RotateCcw, Sparkles, ChevronDown,
@@ -222,6 +223,8 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
       setUnlockedReport(data);
       setPhase("unlocked");
       setEnquirySuccessParam();
+      // Google Ads conversion: eligibility-checker lead confirmed saved.
+      trackGoogleAdsConversion({ sendTo: ELIGIBILITY_LEAD_CONVERSION_SEND_TO });
     } catch (err) {
       setGateError(err.message || "Unable to submit details. Please try again.");
     } finally {
