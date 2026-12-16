@@ -628,36 +628,6 @@ export default function GovernmentSchemes() {
                       ))}
                     </ul>
 
-                    {EXPANDABLE_SCHEMES.has(s.code) && (
-                      <button
-                        type="button"
-                        aria-expanded={expandedSchemes.includes(s.code)}
-                        onClick={() =>
-                          setExpandedSchemes((prev) =>
-                            prev.includes(s.code)
-                              ? prev.filter((code) => code !== s.code)
-                              : [...prev, s.code]
-                          )
-                        }
-                        className="mb-4 w-full rounded-lg border border-slate-200 bg-slate-50 py-2 text-xs font-bold text-slate-700 transition-all hover:border-slate-300 hover:bg-slate-100"
-                      >
-                        View Full Details
-                      </button>
-                    )}
-
-                    {expandedSchemes.includes(s.code) && s.subsidyDetails && (
-                      <ul className="mb-4 space-y-1.5 rounded-lg border border-slate-200 bg-slate-50 p-3">
-                        {s.subsidyDetails.map((detail) => (
-                          <li
-                            key={detail}
-                            className="text-[12px] leading-snug font-medium text-slate-600"
-                          >
-                            {detail}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-
                     <div className="mt-auto flex gap-2">
                       <button
                         type="button"
