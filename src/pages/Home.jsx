@@ -273,7 +273,7 @@ export default function Home() {
           fetchPriority="high"
           className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
         />
-        {/* Soft translucent overlay for legibility on smaller screens */}
+        {/* Soft translucent overlay*/}
         <div className="absolute inset-0 bg-[#F5F3EB]/60 pointer-events-none" />
         <div className="absolute top-20 left-[-100px] w-64 h-64 rounded-full border border-[#142D4E]/[0.06] pointer-events-none" />
         {/* Smooth bottom fade into white Stats section */}

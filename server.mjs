@@ -54,7 +54,7 @@ const MIME_TYPES = {
 const distPath = resolve(__dirname, "dist");
 const knownAppRoutes = [
   /^\/$/,
-  /^\/(?:services|scheme|check-eligibility|loans|blogs|newsletter|resources|about|careers|contact|privacy-policy|terms-of-service|login|forgot-password|verify-otp|reset-password|admin)\/?$/,
+  /^\/(?:services|scheme|check-eligibility|loans|blogs|newsletter|resources|about|community|careers|contact|privacy-policy|terms-of-service|login|forgot-password|verify-otp|reset-password|admin)\/?$/,
   /^\/scheme\/(?:cgtmse|pmegp|mudra|stand-up|startup-india|pm-fme|ahidf|birac|rkvy-raftaar|naiff|cgss)\/?$/,
   /^\/resources\/(?:blogs|newsletter)\/?$/,
   /^\/blog\/[^/]+\/?$/,

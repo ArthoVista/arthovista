@@ -49,8 +49,41 @@ export default function About() {
   );
   return (
     <div>
-      {/* ====== HERO ====== */}
-      <section className="relative py-16 px-6 overflow-hidden border-b border-slate-200">
+      {/*  HERO  */}
+      <section className="relative py-16 md:py-20 px-6 overflow-hidden bg-[#F5F3EB] border-b border-[#E6E0D0]">
+        {/* Soft beige layered backdrop with centered ArthoVista emblem */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none select-none overflow-hidden"
+          style={{
+            background:
+              "radial-gradient(circle at 50% 48%, rgba(255, 253, 250, 0.92) 0%, rgba(245, 243, 235, 0.96) 58%, rgba(235, 229, 212, 0.9) 100%)",
+          }}
+        >
+          <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-[#E8DFC8]/45 blur-3xl" />
+          <div className="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-[#DCE9DF]/40 blur-3xl" />
+
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="relative flex items-center justify-center w-[280px] h-[280px] sm:w-[380px] sm:h-[380px] md:w-[440px] md:h-[440px] rounded-full bg-[#FAF8F2]/80 border border-[#E5DEC9]/80 shadow-[0_0_60px_rgba(217,198,155,0.22)]">
+              <div className="absolute inset-4 rounded-full border border-[#D9CBB0]/45" />
+              <img
+                src="/logo-emblem.png"
+                srcSet="/logo-emblem-sm.png 192w, /logo-emblem.png 524w"
+                sizes="(max-width: 640px) 192px, 340px"
+                alt=""
+                width="524"
+                height="457"
+                loading="eager"
+                decoding="async"
+                className="w-[210px] sm:w-[290px] md:w-[340px] h-auto object-contain opacity-[0.16] saturate-[0.9]"
+              />
+            </div>
+          </div>
+
+          <div className="absolute inset-0 bg-[#F5F3EB]/25" />
+          <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-white/50 to-transparent" />
+        </div>
+
         <div className="relative z-10 max-w-6xl mx-auto text-center">
           <p className="text-teal-700 font-semibold text-xs tracking-widest uppercase mb-4">
             PMT 2024 · Noida · KVIC Empanelled · 360 Get Field · Pan India · MSME Working
