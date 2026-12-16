@@ -25,6 +25,7 @@ const navigation = [
   { to: "/blogs", label: "Blogs" },
   { to: "/newsletter", label: "Newsletter" },
   { to: "/about", label: "About Us" },
+  { to: "/community", label: "Artha Elite" },
   { to: "/careers", label: "Careers" },
   { to: "/contact", label: "Contact" },
 ];

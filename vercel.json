@@ -114,6 +114,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/community",
+      "destination": "/index.html"
+    },
+    {
       "source": "/check-eligibility",
       "destination": "/index.html"
     },
