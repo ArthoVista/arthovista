@@ -264,8 +264,7 @@ export default function Home() {
 
                 <a
                   href="#achievements"
-                  className="group hidden sm:inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/95 hover:bg-white text-[#142D4E] hover:text-[#E96A32] font-semibold text-sm border border-[#142D4E]/20 hover:border-[#E96A32] shadow-sm transition-all duration-300"
-                >
+                  className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 py-3 sm:py-3.5 rounded-full bg-white/95 hover:bg-white text-[#142D4E] hover:text-[#E96A32] font-semibold text-sm border border-[#142D4E]/20 hover:border-[#E96A32] shadow-sm transition-all duration-300">
                   <span>View Our Achievements</span>
                   <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
@@ -299,7 +298,7 @@ export default function Home() {
             </div>
 
             {/* RIGHT CONSULTANT COMPOSITION */}
-            <div className="relative z-10 w-full max-w-[540px] lg:max-w-none mx-auto">
+            <div className="relative z-10 w-full max-w-[540px] lg:max-w-none mx-auto max-[479px]:-mt-24">
               <MarketingConversation />
             </div>
           </div>

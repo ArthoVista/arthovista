@@ -19,7 +19,7 @@ const YT_PATH = "M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.2 5 12 5 12 5s-4.2 0
 const navigation = [
   { to: "/", label: "Home" },
   { to: "/services", label: "Services" },
-  { to: "/scheme", label: "Government Schemes" },
+  { to: "/scheme", label: "Schemes" },
   { to: "/check-eligibility", label: "Check Eligibility" },
   { to: "/loans", label: "Loans" },
   { to: "/blogs", label: "Blogs" },
@@ -243,7 +243,7 @@ export default function Footer() {
       {/*  GOVERNMENT SCHEME LINKS  */}
       <div className="border-t border-blue-900/40 max-w-6xl mx-auto px-4 sm:px-6 py-5">
         <p className="font-semibold text-orange-400 text-xs uppercase tracking-widest mb-3">
-          Government Funding Schemes
+          Funding Schemes
         </p>
         <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-x-4 sm:gap-x-5 gap-y-2">
           {schemes.map((item) => (

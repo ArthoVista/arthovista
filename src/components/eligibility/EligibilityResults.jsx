@@ -427,10 +427,10 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
                       placeholder="98XXXXXXXX"
                       maxLength={13}
                       className={`w-full pl-11 pr-10 py-3 rounded-xl border text-base sm:text-sm text-[#101E36] outline-none transition-all ${mobileVerifyStatus === "verified"
-                          ? "border-emerald-500 focus:border-emerald-600 bg-emerald-50/40 focus:ring-4 focus:ring-emerald-500/10"
-                          : mobileVerifyStatus === "failed"
-                            ? "border-red-400 focus:border-red-500 bg-red-50/30 focus:ring-4 focus:ring-red-500/10"
-                            : "border-[#D8E0EB] bg-[#FAFBFD] focus:bg-white focus:border-[#087F32] focus:ring-4 focus:ring-[#087F32]/10"
+                        ? "border-emerald-500 focus:border-emerald-600 bg-emerald-50/40 focus:ring-4 focus:ring-emerald-500/10"
+                        : mobileVerifyStatus === "failed"
+                          ? "border-red-400 focus:border-red-500 bg-red-50/30 focus:ring-4 focus:ring-red-500/10"
+                          : "border-[#D8E0EB] bg-[#FAFBFD] focus:bg-white focus:border-[#087F32] focus:ring-4 focus:ring-[#087F32]/10"
                         }`}
                     />
                     <div className="absolute right-3.5 top-1/2 -translate-y-1/2">
@@ -569,8 +569,8 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
               type="button"
               onClick={() => { setActiveTab(tab.id); setVisibleCount(PAGE_SIZE); }}
               className={`shrink-0 active:scale-95 touch-manipulation px-4 py-2.5 rounded-full sm:rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border ${activeTab === tab.id
-                  ? "bg-[#101E36] text-white border-[#101E36] shadow-xs"
-                  : "bg-white text-[#52647A] border-[#E2DCCB] hover:border-[#101E36]/40 hover:text-[#101E36]"
+                ? "bg-[#101E36] text-white border-[#101E36] shadow-xs"
+                : "bg-white text-[#52647A] border-[#E2DCCB] hover:border-[#101E36]/40 hover:text-[#101E36]"
                 }`}
             >
               {tab.label} ({count})
