@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { setEnquirySuccessParam } from "../../utils/enquirySuccessUrl";
 import { trackGoogleAdsConversion, ELIGIBILITY_LEAD_CONVERSION_SEND_TO } from "../../utils/analytics";
@@ -7,6 +7,7 @@ import {
   FileText, Download, PhoneCall, Loader2, RotateCcw, Sparkles, ChevronDown,
   CheckCheck, ShieldAlert, Eye, Lock,
 } from "lucide-react";
+import "./eligibility.css";
 
 const PAGE_SIZE = 4;
 
@@ -50,6 +51,37 @@ const STATUS_META = {
   },
 };
 
+const STATUS_ACCENT = {
+  LIKELY_ELIGIBLE: "bg-emerald-500",
+  POTENTIALLY_ELIGIBLE: "bg-amber-500",
+  NOT_CURRENTLY_ELIGIBLE: "bg-red-500",
+  VERIFICATION_REQUIRED: "bg-slate-400",
+};
+
+const CONFETTI_COLORS = ["#087F32", "#64B021", "#FFA126", "#EA580C", "#083F9B"];
+
+// Counts up from 0 to the value once it appears.
+function CountUp({ value }) {
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      setShown(value);
+      return undefined;
+    }
+    let frame;
+    let start;
+    const step = (time) => {
+      start ??= time;
+      const progress = Math.min((time - start) / 900, 1);
+      setShown(Math.round(value * (1 - (1 - progress) ** 3)));
+      if (progress < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [value]);
+  return shown;
+}
+
 function isValidIndianMobile(raw) {
   const digits = String(raw || "").replace(/\D/g, "");
   if (digits.length === 10) return /^[6-9]\d{9}$/.test(digits);
@@ -65,26 +97,26 @@ function PlaceholderCard({ index }) {
     <div className="bg-white rounded-2xl border border-[#E8EDF4] p-6 sm:p-7 select-none">
       <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#F1F5F9]">
         <div className="space-y-2">
-          <div className="h-3 w-28 rounded-full bg-slate-200 animate-pulse" />
-          <div className="h-5 w-64 rounded-full bg-slate-200 animate-pulse" />
+          <div className="h-3 w-28 rounded-full bg-slate-200" />
+          <div className="h-5 w-64 rounded-full bg-slate-200" />
         </div>
-        <div className="h-7 w-32 rounded-full bg-slate-200 animate-pulse" />
+        <div className="h-7 w-32 rounded-full bg-slate-200" />
       </div>
       <div className="mt-4 space-y-2">
         {[0, 1, 2].map((i) => (
-          <div key={i} className={`h-3 ${widths[(index + i) % widths.length]} rounded-full bg-slate-100 animate-pulse`} />
+          <div key={i} className={`h-3 ${widths[(index + i) % widths.length]} rounded-full bg-slate-100`} />
         ))}
       </div>
       <div className="grid md:grid-cols-2 gap-4 mt-5">
         <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-2">
-          <div className="h-3 w-24 rounded-full bg-slate-200 animate-pulse" />
-          <div className="h-4 w-32 rounded-full bg-slate-200 animate-pulse" />
-          <div className="h-3 w-full rounded-full bg-slate-100 animate-pulse" />
+          <div className="h-3 w-24 rounded-full bg-slate-200" />
+          <div className="h-4 w-32 rounded-full bg-slate-200" />
+          <div className="h-3 w-full rounded-full bg-slate-100" />
         </div>
         <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-2">
-          <div className="h-3 w-28 rounded-full bg-slate-200 animate-pulse" />
+          <div className="h-3 w-28 rounded-full bg-slate-200" />
           {[0, 1].map((i) => (
-            <div key={i} className="h-3 w-full rounded-full bg-slate-100 animate-pulse" />
+            <div key={i} className="h-3 w-full rounded-full bg-slate-100" />
           ))}
         </div>
       </div>
@@ -115,6 +147,7 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
   const [unlockedReport, setUnlockedReport] = useState(null);
   const [consultationMsg, setConsultationMsg] = useState("");
   const [requestingConsult, setRequestingConsult] = useState(false);
+  const [consultFailed, setConsultFailed] = useState(false);
 
   // Results display
   const [activeTab, setActiveTab] = useState("all");
@@ -216,7 +249,7 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
 
       if (!res.ok || !data?.success) {
         if (res.status >= 502 && res.status <= 504) {
-          throw new Error("API server is not reachable. Please ensure the backend is running.");
+          throw new Error("Our service is temporarily unavailable. Please try again in a few minutes.");
         }
         throw new Error(data?.message || `Submission failed (HTTP ${res.status}).`);
       }
@@ -234,6 +267,7 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
 
   const handleConsultationRequest = async () => {
     setRequestingConsult(true);
+    setConsultationMsg("");
     try {
       const res = await fetch("/api/eligibility/consultation-request", {
         method: "POST",
@@ -241,30 +275,33 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
         body: JSON.stringify({ assessmentId }),
       });
       const data = await res.json();
-      if (data.success) {
+      const ok = res.ok && Boolean(data?.success);
+      if (ok) {
         setEnquirySuccessParam();
       }
-      setConsultationMsg(data.success ? data.message : "Consultation request noted. You can also call +91 93190 13789.");
+      setConsultFailed(!ok);
+      setConsultationMsg(ok ? data.message || "Request received. Our team will contact you." : "We couldn't send your request. Please try again or call +91 93190 13789.");
     } catch {
-      setConsultationMsg("Consultation request noted. You can also call +91 93190 13789.");
+      setConsultFailed(true);
+      setConsultationMsg("We couldn't send your request. Please try again or call +91 93190 13789.");
     } finally {
       setRequestingConsult(false);
     }
   };
 
   // ── Summary strip (always visible) ──
-  const SummaryStrip = () => (
-    <div className="bg-white rounded-3xl border border-[#E8EDF4] shadow-card-3d p-6 sm:p-8">
+  const renderSummaryStrip = () => (
+    <div className="bg-white rounded-3xl border border-[#E2DCCB] shadow-[0_18px_40px_rgba(16,30,54,0.08)] p-4 sm:p-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-[#0F766E] text-xs font-bold uppercase tracking-wider mb-3">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E5F5E5] border border-[#C3E5C3] text-[#087F32] text-xs font-bold uppercase tracking-wider mb-3">
             <Sparkles size={13} />
             Assessment Complete · {assessmentId}
           </span>
-          <h2 className="font-display text-2xl sm:text-3xl font-black text-[#091E42]">
+          <h2 className="font-display text-2xl sm:text-3xl font-black text-[#101E36] tracking-tight">
             Your Funding Eligibility Results Are Ready
           </h2>
-          <p className="text-sm text-[#52647A] mt-2 max-w-2xl">
+          <p className="text-sm text-[#52647A] mt-2 max-w-2xl leading-relaxed">
             {phase === "locked"
               ? "Enter your name and mobile number below to view your personalized scheme matches."
               : "These are your preliminary scheme matches based on the business information you provided."}
@@ -273,30 +310,37 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
         <button
           type="button"
           onClick={onStartOver}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#E2E8F0] text-[#52647A] hover:text-[#091E42] text-xs font-bold transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#D8E0EB] bg-[#FAFBFD] hover:bg-white hover:border-[#101E36]/35 text-[#334155] hover:text-[#101E36] text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101E36] cursor-pointer"
         >
           <RotateCcw size={14} />
           New Assessment
         </button>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-7">
-        <div className="p-4 rounded-2xl bg-[#F5F3EB] border border-[#E2E8F0]">
-          <div className="text-2xl font-display font-black text-[#091E42]">{summaryCounts.totalEvaluated || 0}</div>
-          <div className="text-xs font-semibold text-[#52647A] mt-0.5">Schemes Evaluated</div>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mt-5 sm:mt-7">
+        <div style={{ animationDelay: "0ms" }} className="el-rise p-3 sm:p-4 rounded-2xl bg-[#F5F3EB] border border-[#E2DCCB]">
+          <div className="text-2xl sm:text-3xl font-display font-black text-[#101E36] tabular-nums"><CountUp value={summaryCounts.totalEvaluated || 0} /></div>
+          <div className="text-xs font-semibold text-[#52647A] mt-1">Schemes Evaluated</div>
         </div>
-        <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
-          <div className="text-2xl font-display font-black text-emerald-700">{summaryCounts.likelyEligible || 0}</div>
-          <div className="text-xs font-semibold text-emerald-800 mt-0.5">Likely Eligible</div>
+        <div style={{ animationDelay: "90ms" }} className="el-rise p-3 sm:p-4 rounded-2xl bg-[#E5F5E5]/70 border border-[#C3E5C3]">
+          <div className="text-2xl sm:text-3xl font-display font-black text-[#087F32] tabular-nums"><CountUp value={summaryCounts.likelyEligible || 0} /></div>
+          <div className="text-xs font-semibold text-[#087F32] mt-1">Likely Eligible</div>
         </div>
-        <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
-          <div className="text-2xl font-display font-black text-amber-700">{summaryCounts.potentiallyEligible || 0}</div>
-          <div className="text-xs font-semibold text-amber-800 mt-0.5">Potentially Eligible</div>
+        <div style={{ animationDelay: "180ms" }} className="el-rise p-3 sm:p-4 rounded-2xl bg-[#FFF0DC]/80 border border-[#F5CBA0]">
+          <div className="text-2xl sm:text-3xl font-display font-black text-[#C94B13] tabular-nums"><CountUp value={summaryCounts.potentiallyEligible || 0} /></div>
+          <div className="text-xs font-semibold text-[#C94B13] mt-1">Potentially Eligible</div>
         </div>
-        <div className="p-4 rounded-2xl bg-slate-100 border border-slate-300">
-          <div className="text-2xl font-display font-black text-slate-700">{summaryCounts.verificationRequired || 0}</div>
-          <div className="text-xs font-semibold text-slate-700 mt-0.5">Needs Verification</div>
+        <div style={{ animationDelay: "270ms" }} className="el-rise p-3 sm:p-4 rounded-2xl bg-slate-100 border border-slate-200">
+          <div className="text-2xl sm:text-3xl font-display font-black text-slate-700 tabular-nums"><CountUp value={summaryCounts.verificationRequired || 0} /></div>
+          <div className="text-xs font-semibold text-slate-700 mt-1">Needs Verification</div>
         </div>
+      </div>
+
+      {/* Match mix: share of each status at a glance */}
+      <div className="el-grow flex h-2.5 mt-4 rounded-full overflow-hidden bg-slate-100" aria-hidden="true">
+        <span className="bg-[#087F32]" style={{ flexGrow: summaryCounts.likelyEligible || 0 }} />
+        <span className="bg-[#FFA126]" style={{ flexGrow: summaryCounts.potentiallyEligible || 0 }} />
+        <span className="bg-slate-400" style={{ flexGrow: summaryCounts.verificationRequired || 0 }} />
       </div>
     </div>
   );
@@ -305,12 +349,12 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
   if (phase === "locked") {
     return (
       <div className="space-y-6">
-        <SummaryStrip />
+        {renderSummaryStrip()}
 
         {/* Blurred preview + overlay gate */}
-        <div className="relative">
+        <div key="gate" className="relative min-h-[540px] sm:min-h-[520px] rounded-3xl overflow-hidden border border-[#E2DCCB] bg-[#F5F3EB]">
           {/* Blurred placeholder cards */}
-          <div className="space-y-5 pointer-events-none select-none" aria-hidden="true">
+          <div className="absolute inset-0 space-y-5 pointer-events-none select-none p-3 sm:p-5 overflow-hidden" aria-hidden="true">
             {Array.from({ length: Math.min(eligibleResults.length || 3, 3) }).map((_, i) => (
               <PlaceholderCard key={i} index={i} />
             ))}
@@ -318,24 +362,24 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
 
           {/* Blur overlay */}
           <div
-            className="absolute inset-0 rounded-2xl"
-            style={{ backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)", background: "rgba(245,243,235,0.55)" }}
+            className="absolute inset-0"
+            style={{ backdropFilter: "blur(7px)", WebkitBackdropFilter: "blur(7px)", background: "rgba(245,243,235,0.62)" }}
           />
 
-          {/* Gate card — centred over blur */}
-          <div className="absolute inset-0 flex items-center justify-center p-4">
-            <div className="bg-white rounded-3xl shadow-2xl border border-[#E8EDF4] w-full max-w-md p-6 sm:p-8">
+          {/* Gate card — centred over blur without clipping on short result lists */}
+          <div className="relative z-10 flex items-center justify-center min-h-[540px] sm:min-h-[520px] p-3 sm:p-8">
+            <div className="el-rise bg-white rounded-3xl shadow-[0_24px_54px_rgba(16,30,54,0.16)] border border-[#E2DCCB] w-full max-w-md p-5 sm:p-8">
               {/* Header */}
               <div className="text-center mb-6">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#091E42] to-[#0E2D63] flex items-center justify-center mx-auto mb-3">
-                  <Lock size={22} className="text-teal-300" />
+                <div className="w-12 h-12 rounded-2xl bg-[#101E36] flex items-center justify-center mx-auto mb-3.5 shadow-sm el-wiggle">
+                  <Lock size={21} className="text-[#FFA126]" />
                 </div>
-                <h3 className="font-display text-xl font-black text-[#091E42]">
+                <h3 className="font-display text-xl font-black text-[#101E36] tracking-tight">
                   View Your Results
                 </h3>
-                <p className="text-xs text-[#52647A] mt-1.5">
+                <p className="text-xs sm:text-sm text-[#52647A] mt-1.5 leading-relaxed">
                   Enter your details to unlock{" "}
-                  <strong className="text-[#091E42]">{eligibleResults.length} scheme matches</strong>{" "}
+                  <strong className="text-[#101E36]">{eligibleResults.length} scheme matches</strong>{" "}
                   and download your free PDF report.
                 </p>
               </div>
@@ -343,22 +387,23 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
               <form onSubmit={handleLeadSubmit} className="space-y-4">
                 {/* Full Name */}
                 <div>
-                  <label className="block text-xs font-bold text-[#101E36] uppercase tracking-wider mb-1.5">
+                  <label htmlFor="elig-gate-name" className="block text-xs font-bold text-[#101E36] uppercase tracking-wider mb-1.5">
                     Full Name <span className="text-red-500">*</span>
                   </label>
                   <input
+                    id="elig-gate-name"
                     type="text"
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g. Ravi Kumar"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-sm focus:border-[#0D9488] focus:ring-2 focus:ring-teal-500/20 outline-none"
+                    className="w-full px-3.5 py-3 rounded-xl border border-[#D8E0EB] bg-[#FAFBFD] focus:bg-white text-base sm:text-sm text-[#101E36] focus:border-[#087F32] focus:ring-4 focus:ring-[#087F32]/10 outline-none transition-all"
                   />
                 </div>
 
                 {/* Mobile Number */}
                 <div>
-                  <label className="block text-xs font-bold text-[#101E36] uppercase tracking-wider mb-1.5">
+                  <label htmlFor="elig-gate-mobile" className="block text-xs font-bold text-[#101E36] uppercase tracking-wider mb-1.5">
                     Mobile Number <span className="text-red-500">*</span>
                   </label>
                   <div className="relative">
@@ -366,6 +411,7 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
                       +91
                     </span>
                     <input
+                      id="elig-gate-mobile"
                       type="tel"
                       required
                       value={mobileNumber}
@@ -380,31 +426,33 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
                       onBlur={handleMobileBlur}
                       placeholder="98XXXXXXXX"
                       maxLength={13}
-                      className={`w-full pl-10 pr-10 py-2.5 rounded-xl border text-sm outline-none transition-colors ${
-                        mobileVerifyStatus === "verified"
-                          ? "border-emerald-400 focus:border-emerald-500 bg-emerald-50/40"
+                      className={`w-full pl-11 pr-10 py-3 rounded-xl border text-base sm:text-sm text-[#101E36] outline-none transition-all ${mobileVerifyStatus === "verified"
+                          ? "border-emerald-500 focus:border-emerald-600 bg-emerald-50/40 focus:ring-4 focus:ring-emerald-500/10"
                           : mobileVerifyStatus === "failed"
-                          ? "border-red-400 focus:border-red-500 bg-red-50/30"
-                          : "border-[#CBD5E1] focus:border-[#0D9488] focus:ring-2 focus:ring-teal-500/20"
-                      }`}
+                            ? "border-red-400 focus:border-red-500 bg-red-50/30 focus:ring-4 focus:ring-red-500/10"
+                            : "border-[#D8E0EB] bg-[#FAFBFD] focus:bg-white focus:border-[#087F32] focus:ring-4 focus:ring-[#087F32]/10"
+                        }`}
                     />
                     <div className="absolute right-3.5 top-1/2 -translate-y-1/2">
                       {mobileVerifyStatus === "checking" && (
                         <Loader2 size={15} className="animate-spin text-slate-400" />
                       )}
                       {mobileVerifyStatus === "verified" && (
-                        <CheckCheck size={16} className="text-emerald-600" />
+                        <CheckCheck size={16} className="el-pop text-[#087F32]" />
                       )}
                       {mobileVerifyStatus === "failed" && (
                         <ShieldAlert size={16} className="text-red-600" />
                       )}
                     </div>
                   </div>
-                  {mobileVerifyMsg && (
-                    <p className={`text-xs font-medium mt-1 ${mobileVerifyStatus === "verified" ? "text-emerald-700" : "text-red-600"}`}>
-                      {mobileVerifyMsg}
-                    </p>
-                  )}
+                  {/* Reserved line, so the consent box does not jump when the message appears */}
+                  <div className="min-h-[22px]">
+                    {mobileVerifyMsg && (
+                      <p className={`text-xs font-medium mt-1.5 ${mobileVerifyStatus === "verified" ? "text-[#087F32]" : "text-red-600"}`}>
+                        {mobileVerifyMsg}
+                      </p>
+                    )}
+                  </div>
                 </div>
 
                 {/* Consent */}
@@ -413,16 +461,16 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
                     type="checkbox"
                     checked={consentGiven}
                     onChange={(e) => setConsentGiven(e.target.checked)}
-                    className="mt-0.5 w-4 h-4 accent-[#0D9488] shrink-0"
+                    className="mt-0.5 w-4 h-4 accent-[#087F32] shrink-0"
                   />
                   <span className="text-[11px] text-[#52647A] leading-relaxed">
                     I agree to be contacted by Artho Vista regarding my eligibility and consultancy services. I have read the{" "}
-                    <Link to="/privacy-policy" className="text-[#0D9488] font-bold underline">Privacy Policy</Link>.
+                    <Link to="/privacy-policy" className="text-[#083F9B] font-bold underline">Privacy Policy</Link>.
                   </span>
                 </label>
 
                 {gateError && (
-                  <p className="text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2">
+                  <p role="alert" className="el-shake text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2">
                     {gateError}
                   </p>
                 )}
@@ -431,7 +479,7 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
                 <button
                   type="submit"
                   disabled={submittingLead || mobileVerifyStatus === "checking"}
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#091E42] to-[#0E2D63] text-white font-bold text-sm shadow-sm hover:opacity-95 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                  className="el-shine w-full py-3.5 active:scale-[0.98] touch-manipulation rounded-xl bg-[#087F32] hover:bg-[#066929] text-white font-display font-bold text-sm shadow-[0_8px_20px_rgba(8,127,50,0.22)] transition-all flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087F32] cursor-pointer disabled:opacity-60"
                 >
                   {submittingLead ? (
                     <>
@@ -455,21 +503,33 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
 
   // ── UNLOCKED phase: full results ──
   return (
-    <div className="space-y-8">
-      <SummaryStrip />
+    <div className="space-y-5 sm:space-y-8">
+      {renderSummaryStrip()}
 
       {/* Success banner */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 rounded-2xl bg-emerald-50 border border-emerald-200">
-        <div className="flex items-center gap-2.5 text-sm font-semibold text-emerald-800">
-          <CheckCircle2 size={18} className="text-emerald-600 shrink-0" />
+      <div key="banner" className="el-rise relative overflow-hidden flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-4 rounded-2xl bg-[#E5F5E5] border border-[#C3E5C3]">
+        {Array.from({ length: 24 }, (_, i) => (
+          <span
+            key={i}
+            aria-hidden="true"
+            className="el-confetti"
+            style={{
+              "--x": `${Math.cos((i / 24) * 2 * Math.PI) * (90 + (i % 3) * 45)}px`,
+              "--y": `${Math.sin((i / 24) * 2 * Math.PI) * (45 + (i % 4) * 14)}px`,
+              background: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+            }}
+          />
+        ))}
+        <div className="flex items-center gap-2.5 text-sm font-semibold text-[#087F32]">
+          <CheckCircle2 size={18} className="el-pop text-[#087F32] shrink-0" />
           Results unlocked for <strong>{fullName}</strong>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="grid w-full sm:w-auto sm:flex gap-2">
           {unlockedReport?.downloadUrl && (
             <a
               href={unlockedReport.downloadUrl}
               download={unlockedReport.filename}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-bold transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-3 sm:py-2 rounded-xl bg-[#087F32] hover:bg-[#066929] text-white text-xs font-bold transition-colors"
             >
               <Download size={14} />
               Download PDF Report
@@ -479,7 +539,7 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
             type="button"
             onClick={handleConsultationRequest}
             disabled={requestingConsult}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#091E42] text-[#091E42] hover:bg-[#F8FAFC] text-xs font-bold transition-colors cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-3 sm:py-2 rounded-xl bg-white border border-[#101E36]/25 text-[#101E36] hover:border-[#101E36] text-xs font-bold transition-colors cursor-pointer disabled:opacity-60"
           >
             <PhoneCall size={14} />
             Request Expert Consultation
@@ -488,13 +548,17 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
       </div>
 
       {consultationMsg && (
-        <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800">
+        <div
+          role={consultFailed ? "alert" : "status"}
+          className={`el-rise p-3.5 rounded-xl border text-xs font-semibold ${consultFailed ? "bg-red-50 border-red-200 text-red-700" : "bg-[#E5F5E5] border-[#C3E5C3] text-[#087F32]"
+            }`}
+        >
           {consultationMsg}
         </div>
       )}
 
       {/* Category tabs */}
-      <div className="flex flex-wrap gap-2">
+      <div className="el-scroll flex overflow-x-auto -mx-3 px-3 py-1 sm:mx-0 sm:px-0 sm:flex-wrap gap-2">
         {TABS.map((tab) => {
           const count = tab.id === "all"
             ? eligibleResults.length
@@ -504,11 +568,10 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
               key={tab.id}
               type="button"
               onClick={() => { setActiveTab(tab.id); setVisibleCount(PAGE_SIZE); }}
-              className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border ${
-                activeTab === tab.id
-                  ? "bg-[#091E42] text-white border-[#091E42] shadow-sm"
-                  : "bg-white text-[#52647A] border-[#E2E8F0] hover:border-[#091E42]/40"
-              }`}
+              className={`shrink-0 active:scale-95 touch-manipulation px-4 py-2.5 rounded-full sm:rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border ${activeTab === tab.id
+                  ? "bg-[#101E36] text-white border-[#101E36] shadow-xs"
+                  : "bg-white text-[#52647A] border-[#E2DCCB] hover:border-[#101E36]/40 hover:text-[#101E36]"
+                }`}
             >
               {tab.label} ({count})
             </button>
@@ -519,28 +582,30 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
       {/* Scheme result cards */}
       <div className="space-y-5">
         {filteredResults.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-[#E8EDF4] p-8 text-center text-sm text-[#52647A]">
+          <div className="bg-white rounded-2xl border border-[#E2DCCB] p-8 text-center text-sm text-[#52647A]">
             No matching schemes in this category. Try &quot;All Results&quot; or start a new assessment.
           </div>
         ) : (
-          visibleResults.map((item) => {
+          visibleResults.map((item, index) => {
             const meta = STATUS_META[item.status] || STATUS_META.VERIFICATION_REQUIRED;
             const StatusIcon = meta.icon;
             return (
               <article
                 key={item.schemeCode}
-                className="bg-white rounded-2xl border border-[#E8EDF4] shadow-xs hover:shadow-md transition-shadow p-6 sm:p-7"
+                style={{ animationDelay: `${(index % PAGE_SIZE) * 80}ms` }}
+                className="el-rise relative overflow-hidden bg-white rounded-2xl border border-[#E2DCCB] shadow-[0_6px_22px_rgba(16,30,54,0.04)] hover:shadow-[0_14px_30px_rgba(16,30,54,0.08)] transition-shadow duration-200 p-4 pl-5 sm:p-7"
               >
-                <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#F1F5F9]">
+                <span aria-hidden="true" className={`absolute inset-y-0 left-0 w-1.5 ${STATUS_ACCENT[item.status] || STATUS_ACCENT.VERIFICATION_REQUIRED}`} />
+                <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#EFECE1]">
                   <div>
                     <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#0D9488]">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#083F9B]">
                         {CATEGORY_NAMES[item.category] || item.category}
                       </span>
                       <span className="text-slate-300">•</span>
                       <span className="text-xs font-medium text-[#64748B]">{item.department}</span>
                     </div>
-                    <h3 className="font-display text-lg sm:text-xl font-bold text-[#091E42]">
+                    <h3 className="font-display text-lg sm:text-xl font-bold text-[#101E36] tracking-tight">
                       {item.schemeName}
                     </h3>
                   </div>
@@ -553,18 +618,18 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
                 <p className="text-sm text-[#475569] mt-4 leading-relaxed">{item.shortDescription}</p>
 
                 {item.isIndirectFundOfFunds && item.fundOfFundsNote && (
-                  <div className="mt-3 p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 font-medium">
+                  <div className="mt-3 p-3.5 rounded-xl bg-[#DCEBFA]/70 border border-[#B9D6F2] text-xs text-[#083F9B] font-medium">
                     {item.fundOfFundsNote}
                   </div>
                 )}
 
                 <div className="grid md:grid-cols-2 gap-4 mt-5">
-                  <div className="p-4 rounded-xl bg-[#F5F3EB] border border-[#E2E8F0]">
+                  <div className="p-4 rounded-xl bg-[#F5F3EB] border border-[#E2DCCB]">
                     <div className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] mb-1">Published Benefit (Indicative)</div>
-                    <div className="text-sm font-bold text-[#091E42]">{item.maxBenefitDisplay}</div>
+                    <div className="text-sm font-bold text-[#101E36]">{item.maxBenefitDisplay}</div>
                     <p className="text-xs text-[#475569] mt-1 leading-relaxed">{item.benefitDescription}</p>
                   </div>
-                  <div className="p-4 rounded-xl bg-[#F5F3EB] border border-[#E2E8F0]">
+                  <div className="p-4 rounded-xl bg-[#F5F3EB] border border-[#E2DCCB]">
                     <div className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] mb-1">Why It Matches Your Profile</div>
                     <ul className="space-y-1 text-xs text-[#334155]">
                       {(item.reasonsForMatching || []).map((r, idx) => <li key={idx}>• {r}</li>)}
@@ -572,38 +637,44 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
                   </div>
                 </div>
 
-                <div className="grid md:grid-cols-3 gap-4 mt-4 text-xs">
-                  {item.criteriaSatisfied?.length > 0 && (
-                    <div>
-                      <div className="font-bold text-emerald-700 mb-1.5">Criteria Satisfied</div>
-                      <ul className="space-y-1 text-[#475569]">
-                        {item.criteriaSatisfied.map((c, i) => <li key={i}>✓ {c}</li>)}
-                      </ul>
-                    </div>
-                  )}
-                  {(item.failureReasons?.length > 0 || item.missingRequirements?.length > 0 || item.criteriaNeedingVerification?.length > 0) && (
-                    <div>
-                      <div className="font-bold text-amber-700 mb-1.5">
-                        {item.failureReasons?.length > 0 ? "Unmet Requirements" : "Verification Needed"}
+                <details className="group mt-4 rounded-xl border border-[#E2DCCB]">
+                  <summary className="flex items-center justify-between gap-3 min-h-12 px-4 py-2.5 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-xs font-bold text-[#101E36] rounded-xl focus-visible:outline-2 focus-visible:outline-[#087F32]">
+                    Eligibility criteria and documents
+                    <ChevronDown size={16} className="shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                  </summary>
+                  <div className="grid md:grid-cols-3 gap-4 px-4 pb-4 pt-1 text-xs">
+                    {item.criteriaSatisfied?.length > 0 && (
+                      <div>
+                        <div className="font-bold text-[#087F32] mb-1.5">Criteria Satisfied</div>
+                        <ul className="space-y-1 text-[#475569]">
+                          {item.criteriaSatisfied.map((c, i) => <li key={i}>✓ {c}</li>)}
+                        </ul>
                       </div>
-                      <ul className="space-y-1 text-[#475569]">
-                        {(item.failureReasons || []).map((f, i) => <li key={`f-${i}`} className="text-red-700">✕ {f}</li>)}
-                        {(item.missingRequirements || []).map((m, i) => <li key={`m-${i}`}>• Missing: {m}</li>)}
-                        {(item.criteriaNeedingVerification || []).map((v, i) => <li key={`v-${i}`}>• {v}</li>)}
-                      </ul>
-                    </div>
-                  )}
-                  {item.requiredDocuments?.length > 0 && (
-                    <div>
-                      <div className="font-bold text-[#091E42] mb-1.5">Required Documents</div>
-                      <ul className="space-y-1 text-[#475569]">
-                        {item.requiredDocuments.map((d, i) => <li key={i}>• {d}</li>)}
-                      </ul>
-                    </div>
-                  )}
-                </div>
+                    )}
+                    {(item.failureReasons?.length > 0 || item.missingRequirements?.length > 0 || item.criteriaNeedingVerification?.length > 0) && (
+                      <div>
+                        <div className="font-bold text-amber-700 mb-1.5">
+                          {item.failureReasons?.length > 0 ? "Unmet Requirements" : "Verification Needed"}
+                        </div>
+                        <ul className="space-y-1 text-[#475569]">
+                          {(item.failureReasons || []).map((f, i) => <li key={`f-${i}`} className="text-red-700">✕ {f}</li>)}
+                          {(item.missingRequirements || []).map((m, i) => <li key={`m-${i}`}>• Missing: {m}</li>)}
+                          {(item.criteriaNeedingVerification || []).map((v, i) => <li key={`v-${i}`}>• {v}</li>)}
+                        </ul>
+                      </div>
+                    )}
+                    {item.requiredDocuments?.length > 0 && (
+                      <div>
+                        <div className="font-bold text-[#101E36] mb-1.5">Required Documents</div>
+                        <ul className="space-y-1 text-[#475569]">
+                          {item.requiredDocuments.map((d, i) => <li key={i}>• {d}</li>)}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                </details>
 
-                <div className="mt-5 pt-4 border-t border-[#F1F5F9] flex flex-wrap items-center justify-between gap-3 text-xs text-[#64748B]">
+                <div className="mt-5 pt-4 border-t border-[#EFECE1] flex flex-wrap items-center justify-between gap-3 text-xs text-[#64748B]">
                   <div>
                     Last verified:{" "}
                     <strong className="text-[#334155]">
@@ -617,7 +688,7 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
                       href={item.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-bold text-[#0D9488] hover:underline"
+                      className="inline-flex items-center gap-1 font-bold text-[#083F9B] hover:underline"
                     >
                       Official Scheme Portal <ExternalLink size={12} />
                     </a>
@@ -633,7 +704,7 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
             <button
               type="button"
               onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl border border-[#CBD5E1] bg-white hover:border-[#091E42] text-[#091E42] font-bold text-sm shadow-xs transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl border border-[#D8E0EB] bg-white hover:border-[#101E36] text-[#101E36] font-bold text-sm shadow-xs transition-all cursor-pointer"
             >
               Show More Schemes ({filteredResults.length - visibleCount} remaining)
               <ChevronDown size={16} />
@@ -644,23 +715,28 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
 
       {/* Bottom PDF CTA */}
       {unlockedReport?.downloadUrl && (
-        <div className="rounded-3xl bg-gradient-to-br from-[#091E42] via-[#0E2D63] to-[#071733] text-white p-7 sm:p-10">
+        <div
+          className="rounded-3xl text-white p-5 sm:p-10"
+          style={{
+            background: "radial-gradient(120% 90% at 100% 0%, #083F9B 0%, #101E36 65%)",
+          }}
+        >
           <div className="max-w-2xl mx-auto text-center">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-teal-300 text-xs font-bold uppercase tracking-wider mb-3">
-              <FileText size={13} />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#E5F5E5] text-xs font-bold uppercase tracking-wider mb-3">
+              <FileText size={13} className="text-[#FFA126]" />
               Personalized A4 PDF Report
             </span>
-            <h3 className="font-display text-2xl sm:text-3xl font-black text-white">
+            <h3 className="font-display text-2xl sm:text-3xl font-black text-white tracking-tight">
               Download Your Full Eligibility Report
             </h3>
             <p className="text-slate-200 text-sm mt-2 leading-relaxed">
               Scheme-by-scheme breakdown, document checklist, and next-step roadmap — all in one PDF.
             </p>
-            <div className="flex flex-wrap justify-center gap-4 mt-6">
+            <div className="grid sm:flex sm:flex-wrap justify-center gap-3 sm:gap-4 mt-6">
               <a
                 href={unlockedReport.downloadUrl}
                 download={unlockedReport.filename}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white font-bold text-sm shadow-sm transition-all"
+                className="el-shine inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#087F32] hover:bg-[#066929] text-white font-bold text-sm shadow-sm transition-all"
               >
                 <Download size={17} />
                 Download PDF Report
@@ -669,12 +745,17 @@ export default function EligibilityResults({ assessmentData, onStartOver }) {
                 type="button"
                 onClick={handleConsultationRequest}
                 disabled={requestingConsult}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-white text-[#091E42] hover:bg-slate-100 font-bold text-sm transition-all cursor-pointer disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white text-[#101E36] hover:bg-slate-100 font-bold text-sm transition-all cursor-pointer disabled:opacity-60"
               >
                 <PhoneCall size={17} />
                 Request Expert Consultation
               </button>
             </div>
+            {consultationMsg && (
+              <p className={`el-rise mt-4 text-xs font-semibold ${consultFailed ? "text-[#FFA126]" : "text-[#E5F5E5]"}`}>
+                {consultationMsg}
+              </p>
+            )}
           </div>
         </div>
       )}
