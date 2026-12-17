@@ -220,8 +220,8 @@ export default function EligibilityQuestionnaire({
               aria-invalid={Boolean(errors.businessName)}
               placeholder="e.g., Apex Agro Foods or Rajesh Sharma"
               className={`w-full px-4 py-3 rounded-xl border text-base sm:text-sm text-[#101E36] placeholder:text-slate-400 bg-[#F4F6FA] hover:border-[#94A3B8] focus:bg-white focus:outline-none focus:ring-4 transition-all duration-200 ${errors.businessName
-                  ? "border-red-400 focus:border-red-500 focus:ring-red-500/15"
-                  : "border-transparent focus:border-[#087F32] focus:ring-[#087F32]/10"
+                ? "border-red-400 focus:border-red-500 focus:ring-red-500/15"
+                : "border-transparent focus:border-[#087F32] focus:ring-[#087F32]/10"
                 }`}
             />
             {errors.businessName && <p role="alert" className="el-shake text-xs text-red-600 mt-1.5 font-medium">{errors.businessName}</p>}
@@ -255,8 +255,8 @@ export default function EligibilityQuestionnaire({
               onChange={(e) => updateField("sector", e.target.value)}
               aria-invalid={Boolean(errors.sector)}
               className={`w-full px-4 py-3 rounded-xl border text-base sm:text-sm text-[#101E36] bg-[#F4F6FA] hover:border-[#94A3B8] focus:bg-white focus:outline-none focus:ring-4 transition-all duration-200 ${errors.sector
-                  ? "border-red-400 focus:border-red-500 focus:ring-red-500/15"
-                  : "border-transparent focus:border-[#087F32] focus:ring-[#087F32]/10"
+                ? "border-red-400 focus:border-red-500 focus:ring-red-500/15"
+                : "border-transparent focus:border-[#087F32] focus:ring-[#087F32]/10"
                 }`}
             >
               <option value="">Select Sector</option>
@@ -278,8 +278,8 @@ export default function EligibilityQuestionnaire({
               onChange={(e) => updateField("state", e.target.value)}
               aria-invalid={Boolean(errors.state)}
               className={`w-full px-4 py-3 rounded-xl border text-base sm:text-sm text-[#101E36] bg-[#F4F6FA] hover:border-[#94A3B8] focus:bg-white focus:outline-none focus:ring-4 transition-all duration-200 ${errors.state
-                  ? "border-red-400 focus:border-red-500 focus:ring-red-500/15"
-                  : "border-transparent focus:border-[#087F32] focus:ring-[#087F32]/10"
+                ? "border-red-400 focus:border-red-500 focus:ring-red-500/15"
+                : "border-transparent focus:border-[#087F32] focus:ring-[#087F32]/10"
                 }`}
             >
               <option value="">Select State</option>
@@ -357,8 +357,8 @@ export default function EligibilityQuestionnaire({
                   aria-pressed={selected}
                   onClick={() => toggleSupportType(opt.value)}
                   className={`inline-flex items-center justify-center sm:justify-start gap-1.5 min-h-12 sm:min-h-0 px-3 sm:px-3.5 py-2 rounded-xl text-xs leading-tight font-bold border transition-all duration-150 active:scale-95 touch-manipulation ${opt.value === "not_sure" ? "col-span-2" : ""} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087F32] cursor-pointer ${selected
-                      ? "bg-[#101E36] border-[#101E36] text-white shadow-[0_8px_18px_rgba(16,30,54,0.22)]"
-                      : "bg-[#F4F6FA] border-[#E2E8F0] text-[#475569] hover:border-[#087F32]/45 hover:bg-white hover:text-[#101E36]"
+                    ? "bg-[#101E36] border-[#101E36] text-white shadow-[0_8px_18px_rgba(16,30,54,0.22)]"
+                    : "bg-[#F4F6FA] border-[#E2E8F0] text-[#475569] hover:border-[#087F32]/45 hover:bg-white hover:text-[#101E36]"
                     }`}
                 >
                   {selected && <CheckCircle2 size={14} className="el-pop shrink-0" />}

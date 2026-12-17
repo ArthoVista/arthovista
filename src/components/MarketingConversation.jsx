@@ -3,9 +3,9 @@ import { ArrowRight } from "lucide-react";
 
 const conversations = [
   {
-    question: "Which government schemes can support my business?",
+    question: "Which schemes can support my business?",
     answer: "We'll help you explore relevant schemes, eligibility criteria and funding opportunities.",
-    topic: "Government Schemes",
+    topic: "Schemes",
   },
   {
     question: "Can I get funding without heavy collateral?",
@@ -64,9 +64,9 @@ export default function MarketingConversation({ className = "" }) {
       }}
     >
       {/* CONVERSATION SPEECH BUBBLES (dedicated flow row so bubbles never overlap faces) */}
-      <div className="relative z-30 grid grid-cols-2 gap-2.5 sm:gap-4 items-end
+      <div className="relative z-30 grid grid-cols-2 gap-2.5 sm:gap-4 items-stretch lg:items-end
        min-h-[95px] sm:min-h-[106px] mb-1 sm:mb-2
-       translate-y-15 sm:translate-y-20 lg:translate-y-20">
+       translate-y-28 min-[480px]:translate-y-2 lg:translate-y-20">
         {/* AMAN QUESTION BUBBLE */}
         <div
           className={`transition-all duration-500 ${stage === "question"
@@ -74,7 +74,7 @@ export default function MarketingConversation({ className = "" }) {
             : "opacity-65 translate-y-0.5 scale-[0.98]"
             }`}
         >
-          <div className="relative bg-white/95 backdrop-blur-sm border border-[#DCE6DC]
+          <div className="relative h-full lg:h-auto bg-white/95 backdrop-blur-sm border border-[#DCE6DC]
            rounded-2xl rounded-bl-sm px-3 py-2.5 sm:px-4 sm:py-3.5 
            shadow-[0_10px_25px_rgba(23,61,50,0.12)]">
             <p className="text-[9px] sm:text-[10px] uppercase tracking-wider font-bold text-[#E96A32] mb-1">
@@ -95,7 +95,7 @@ export default function MarketingConversation({ className = "" }) {
             : "opacity-0 translate-y-2 scale-95 pointer-events-none"
             }`}
         >
-          <div className="relative bg-[#173D32]/95 backdrop-blur-sm rounded-2xl rounded-br-sm px-3 py-2.5 sm:px-4 sm:py-3.5 shadow-[0_12px_30px_rgba(23,61,50,0.2)]">
+          <div className="relative h-full lg:h-auto bg-[#173D32]/95 backdrop-blur-sm rounded-2xl rounded-br-sm px-3 py-2.5 sm:px-4 sm:py-3.5 shadow-[0_12px_30px_rgba(23,61,50,0.2)]">
             <p className="text-[9px] sm:text-[10px] uppercase tracking-wider font-bold text-[#F2A477] mb-1">
               Priya · Business Advisor
             </p>
