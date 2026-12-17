@@ -1,17 +1,18 @@
 import {
   MapPin, Eye, Target, Award, Lightbulb, ShieldCheck,
   User, BarChart3, FileText, Phone,
-  TrendingUp, Heart, HandCoins, Star, Building2
+  TrendingUp, Heart, HandCoins, Star, Building2, Users
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import { useConsultation } from "../context/ConsultationContext";
+import StatCard from "../components/StatCard";
 
 const stats = [
-  { value: "500+", label: "MSMEs Served" },
-  { value: "₹50Cr+", label: "Funding Facilitated" },
-  { value: "10+", label: "Years of Expertise" },
-  { value: "28+", label: "States Covered" },
+  { value: "500+", label: "MSMEs Served", icon: Users },
+  { value: "₹50Cr+", label: "Funding Facilitated", icon: TrendingUp },
+  { value: "10+", label: "Years of Expertise", icon: Award },
+  { value: "28+", label: "States Covered", icon: MapPin },
 ];
 
 const highlights = [
@@ -111,14 +112,13 @@ export default function About() {
       </section>
 
       {/* ====== STATS BAR ====== */}
-      <section className="stats-section">
-        <div className="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 divide-x divide-slate-200">
-          {stats.map((s) => (
-            <div key={s.label} className="stat-card">
-              <div className="stat-value">{s.value}</div>
-              <div className="stat-label">{s.label}</div>
-            </div>
-          ))}
+      <section className="bg-white py-10 sm:py-12 border-b border-slate-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 rounded-2xl overflow-hidden bg-white border-t border-l border-[#142D4E]/10 shadow-[0_8px_24px_rgba(20,45,78,0.05)]">
+            {stats.map((s) => (
+              <StatCard key={s.label} {...s} />
+            ))}
+          </div>
         </div>
       </section>
 
