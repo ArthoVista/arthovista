@@ -173,7 +173,7 @@ export default function Footer() {
         {/* Navigation */}
         <div>
           <h3 className="font-semibold text-orange-400 text-xs uppercase tracking-widest mb-3 sm:mb-5">Quick Links</h3>
-          <ul className="space-y-2 sm:space-y-3">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-x-4 gap-y-2 sm:gap-y-3">
             {navigation.map((n) => (
               <li key={n.to}>
                 <Link
@@ -194,9 +194,7 @@ export default function Footer() {
           <ul className="space-y-2 sm:space-y-3">
             {services.map((s) => (
               <li key={s.to}>
-                <Link
-                  to={s.to}
-                  className="text-slate-300 hover:text-orange-400 text-[13px] sm:text-sm transition-colors flex items-center gap-2 group"
+                <Link to={s.to} className="text-slate-300 hover:text-orange-400 text-[13px] sm:text-sm transition-colors flex items-center gap-2 group"
                 >
                   <ArrowRight size={12} className="hidden sm:block opacity-0 group-hover:opacity-100 transition-opacity" />
                   {s.label}
