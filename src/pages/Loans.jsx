@@ -10,6 +10,13 @@ import { useConsultation } from "../context/ConsultationContext";
 import useFormTracking from "../hooks/useFormTracking";
 import { useMobileVerification, isValidIndianMobile } from "../hooks/useMobileVerification";
 import { MobileVerifyIcon, MobileVerifyMessage } from "../components/MobileVerifyStatus";
+import {
+  createPageStructuredData,
+  createSimpleWebPageSchema,
+  publicSeoPages,
+} from "../data/publicSeoPages";
+
+const LOANS_SEO = publicSeoPages.loans;
 import axisLogo from "../assets/banks/Axis.png";
 import iciciLogo from "../assets/banks/ICICI.png";
 import hdfcLogo from "../assets/banks/HDFC.png";
@@ -204,10 +211,11 @@ const faqs = [
 ];
 
 export default function Loans() {
-  useDocumentMetadata(
-    "Business Loans & MSME Funding | ArthoVista",
-    "Explore business loans and MSME funding assistance from ArthoVista for startups, entrepreneurs and growing businesses."
-  );
+  useDocumentMetadata(LOANS_SEO.title, LOANS_SEO.description, {
+    canonical: LOANS_SEO.canonical,
+    image: LOANS_SEO.image,
+    imageAlt: LOANS_SEO.imageAlt,
+  });
   const [openFaq, setOpenFaq] = useState(0);
   const [selectedLoan, setSelectedLoan] = useState(null);
   const [formData, setFormData] = useState({
@@ -340,6 +348,11 @@ export default function Loans() {
 
   return (
     <div>
+      <script type="application/ld+json">
+        {JSON.stringify(
+          createPageStructuredData(createSimpleWebPageSchema(LOANS_SEO), faqs)
+        )}
+      </script>
 
       {/* ====== HERO ====== */}
       <section className="relative py-16 px-6 border-b border-slate-200">

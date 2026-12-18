@@ -3,17 +3,31 @@ import { Link } from "react-router-dom";
 import { ShieldAlert, FileCheck, ArrowLeft, Mail, Phone, MapPin } from "lucide-react";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import { legalData } from "../data/legalData";
+import {
+  createPageStructuredData,
+  createSimpleWebPageSchema,
+  publicSeoPages,
+} from "../data/publicSeoPages";
+
+const TERMS_SEO = publicSeoPages.termsOfService;
+const termsStructuredData = createPageStructuredData(
+  createSimpleWebPageSchema(TERMS_SEO)
+);
 
 export default function TermsOfService() {
-  useDocumentMetadata(
-    "Terms of Service | ArthoVista Legal",
-    "ArthoVista Terms of Service governing platform usage, advisory scope, fee structures, cancellation/refund policies, and legal jurisdiction."
-  );
+  useDocumentMetadata(TERMS_SEO.title, TERMS_SEO.description, {
+    canonical: TERMS_SEO.canonical,
+    image: TERMS_SEO.image,
+    imageAlt: TERMS_SEO.imageAlt,
+  });
 
   const { termsOfService, company } = legalData;
 
   return (
     <div className="relative pt-8 pb-24 overflow-hidden">
+      <script type="application/ld+json">
+        {JSON.stringify(termsStructuredData)}
+      </script>
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Navigation back */}
         <div className="mb-6">
@@ -78,10 +92,10 @@ export default function TermsOfService() {
 
         {/* Legal Contact Card */}
         <div className="mt-12 p-8 rounded-3xl bg-white border border-amber-200 shadow-md">
-          <h3 className="font-display font-bold text-xl text-slate-900 mb-4 flex items-center gap-2 border-b border-slate-100 pb-3">
+          <h2 className="font-display font-bold text-xl text-slate-900 mb-4 flex items-center gap-2 border-b border-slate-100 pb-3">
             <FileCheck size={20} className="text-amber-700" />
             Contact for Legal Questions
-          </h3>
+          </h2>
 
           <div className="grid sm:grid-cols-2 gap-6 text-xs sm:text-sm text-slate-700 mt-4 font-medium">
             <div>

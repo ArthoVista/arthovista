@@ -5,11 +5,12 @@ import {
   Clock, Calendar, ArrowLeft, ArrowRight, Share2,
   CheckCircle2, AlertTriangle, Info, FileText,
   ChevronDown, ChevronUp, Sparkles, MessageCircle,
-  Copy, Check, ShieldCheck, Tag, Landmark
+  Copy, Check, ShieldCheck, Tag, Landmark, UserCheck
 } from "lucide-react";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import { blogPosts } from "../data/blogData";
 import { useConsultation } from "../context/ConsultationContext";
+import { createBlogSeoPage, createBlogStructuredData } from "../data/publicSeoPages";
 
 export default function BlogPost() {
   const { slug } = useParams();
@@ -40,10 +41,24 @@ export default function BlogPost() {
 
   const post = staticPost || dynamicPost;
 
+  const blogSeo = useMemo(() => (post ? createBlogSeoPage(post) : null), [post]);
+  const blogStructuredData = useMemo(
+    () => (post && blogSeo ? createBlogStructuredData(post, blogSeo) : null),
+    [post, blogSeo]
+  );
+
   // Dynamic SEO Metadata
   useDocumentMetadata(
-    post ? `${post.title} | ArthoVista Guide` : "Article Not Found | ArthoVista",
-    post?.metaDescription || post?.excerpt
+    blogSeo ? blogSeo.title : "Article Not Found | ArthoVista",
+    blogSeo ? blogSeo.description : "The requested guide could not be found on ArthoVista.",
+    blogSeo
+      ? {
+          canonical: blogSeo.canonical,
+          image: blogSeo.image,
+          imageAlt: blogSeo.imageAlt,
+          type: "article",
+        }
+      : { canonical: false, robots: "noindex, nofollow" }
   );
 
   // Related posts (from same category or next posts)
@@ -92,12 +107,16 @@ export default function BlogPost() {
   }
 
   const handleCopyLink = () => {
-    navigator.clipboard.writeText(window.location.href);
+    if (typeof window !== "undefined" && navigator?.clipboard) {
+      navigator.clipboard.writeText(blogSeo?.canonical || window.location.href);
+    }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const shareUrl = encodeURIComponent(window.location.href);
+  const shareUrl = encodeURIComponent(
+    blogSeo?.canonical || `https://www.arthovista.com/blog/${post.slug}`
+  );
   const shareTitle = encodeURIComponent(post.title);
 
   const formatMarkdown = (text) => {
@@ -137,6 +156,11 @@ export default function BlogPost() {
 
   return (
     <div className="relative pt-6 pb-24 overflow-hidden">
+      {blogStructuredData && (
+        <script type="application/ld+json">
+          {JSON.stringify(blogStructuredData)}
+        </script>
+      )}
       {/* ====== BREADCRUMBS & HEADER ====== */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Breadcrumb navigation */}
@@ -159,6 +183,10 @@ export default function BlogPost() {
             </span>
             <span className="text-xs text-slate-500 flex items-center gap-1.5 font-medium">
               <Calendar size={13} /> Updated {post.date}
+            </span>
+            <span className="text-xs text-slate-600 flex items-center gap-1.5 font-semibold">
+              <UserCheck size={13} className="text-teal-700" />
+              By {post.author || "ArthoVista Advisory Team"}
             </span>
           </div>
 
@@ -225,7 +253,7 @@ export default function BlogPost() {
         <div className="grid md:grid-cols-12 gap-8 lg:gap-10">
 
           {/* Article Main Content (8 cols) */}
-          <main className="md:col-span-7 lg:col-span-8 space-y-12">
+          <article className="md:col-span-7 lg:col-span-8 space-y-12">
             {post.sections.map((section) => {
               switch (section.type) {
                 case "lead":
@@ -306,9 +334,9 @@ export default function BlogPost() {
                               {s.step}
                             </div>
                             <div>
-                              <h4 className="font-display font-bold text-slate-900 text-base">
+                              <h3 className="font-display font-bold text-slate-900 text-base">
                                 {s.title}
-                              </h4>
+                              </h3>
                               <p className="text-slate-600 text-xs sm:text-sm mt-1 leading-relaxed">
                                 {s.desc}
                               </p>
@@ -331,9 +359,9 @@ export default function BlogPost() {
                       <div className="grid sm:grid-cols-2 gap-6">
                         {section.businessDocs && (
                           <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
-                            <h4 className="font-display font-bold text-teal-700 text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <h3 className="font-display font-bold text-teal-700 text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
                               <FileText size={16} /> Business & KYC Records
-                            </h4>
+                            </h3>
                             <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700 font-medium">
                               {section.businessDocs.map((doc, dIdx) => (
                                 <li key={dIdx} className="flex items-start gap-2">
@@ -346,9 +374,9 @@ export default function BlogPost() {
                         )}
                         {section.systemDocs && (
                           <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
-                            <h4 className="font-display font-bold text-amber-700 text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <h3 className="font-display font-bold text-amber-700 text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
                               <Landmark size={16} /> Technical / Project Records
-                            </h4>
+                            </h3>
                             <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700 font-medium">
                               {section.systemDocs.map((doc, dIdx) => (
                                 <li key={dIdx} className="flex items-start gap-2">
@@ -378,9 +406,9 @@ export default function BlogPost() {
                             key={cIdx}
                             className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-teal-500 transition-all"
                           >
-                            <h4 className="font-display font-bold text-slate-900 text-base">
+                            <h3 className="font-display font-bold text-slate-900 text-base">
                               {c.title}
-                            </h4>
+                            </h3>
                             <p className="text-slate-600 text-xs sm:text-sm mt-1.5 leading-relaxed">
                               {c.desc}
                             </p>
@@ -500,9 +528,9 @@ export default function BlogPost() {
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wider mb-3 shadow-xs">
                 <Sparkles size={14} className="text-amber-300" /> Professional Execution Support
               </div>
-              <h3 className="font-display font-bold text-2xl text-white">
+              <h2 className="font-display font-bold text-2xl text-white">
                 Need Help Navigating {post.title.split(":")[0]}?
-              </h3>
+              </h2>
               <p className="text-white/90 text-sm mt-2.5 max-w-lg mx-auto font-medium">
                 Speak directly with our empanelled advisors for eligibility assessment, DPR structuring, and end-to-end statutory execution.
               </p>
@@ -515,11 +543,33 @@ export default function BlogPost() {
               </button>
             </div>
 
+            {/* Author & Editorial Review Box (E-E-A-T) */}
+            <div className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-teal-700">
+                  Editorial Review &amp; Author Attribution
+                </p>
+                <p className="font-display font-bold text-slate-900 text-base mt-1">
+                  {post.author || "ArthoVista Advisory Team"}
+                </p>
+                <p className="text-xs text-slate-600 mt-1 leading-relaxed max-w-2xl">
+                  Prepared and reviewed by ArthoVista&apos;s MSME &amp; regulatory compliance specialists in Noida (KVIC-empanelled consultancy). Updated {post.date}.
+                </p>
+              </div>
+              <Link
+                to="/about"
+                className="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 hover:text-orange-600 underline underline-offset-4"
+              >
+                <span>About Our Advisory Team</span>
+                <ArrowRight size={13} />
+              </Link>
+            </div>
+
             {/* Legal Disclaimer Badge */}
             <div className="p-4 rounded-xl bg-white border border-slate-200 text-xs text-slate-500 leading-relaxed shadow-2xs">
               <span className="font-bold text-slate-700">DISCLAIMER:</span> This article is intended for general informational purposes and reflects regulatory/scheme guidelines current as of August 2026. Official scheme guidelines, statutory fees, and lending policies are subject to updates by government authorities and financial institutions.
             </div>
-          </main>
+          </article>
 
           {/* Sidebar / Sticky Table of Contents (4 cols) */}
           <aside className="md:col-span-5 lg:col-span-4 space-y-8">
@@ -527,9 +577,9 @@ export default function BlogPost() {
 
               {/* Table of Contents */}
               <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-md">
-                <h4 className="font-display font-bold text-slate-900 text-sm uppercase tracking-wider mb-4 flex items-center gap-2">
+                <h2 className="font-display font-bold text-slate-900 text-sm uppercase tracking-wider mb-4 flex items-center gap-2">
                   <Tag size={16} className="text-teal-600" /> Table of Contents
-                </h4>
+                </h2>
                 <nav className="space-y-1.5 text-xs font-medium">
                   {post.tableOfContents.map((toc) => {
                     const isActive = activeToc === toc.id;
@@ -552,9 +602,9 @@ export default function BlogPost() {
               {/* Consultation Card */}
               <div className="p-6 rounded-2xl bg-white border border-teal-200 text-center shadow-md">
                 <ShieldCheck size={32} className="mx-auto text-teal-600 mb-3" />
-                <h4 className="font-display font-bold text-slate-900 text-base">
+                <h2 className="font-display font-bold text-slate-900 text-base">
                   Expert Advisory
-                </h4>
+                </h2>
                 <p className="text-slate-600 text-xs mt-1.5 leading-relaxed font-medium">
                   Have questions about this scheme or compliance process? Talk to our advisory team today.
                 </p>
@@ -596,9 +646,9 @@ export default function BlogPost() {
       {relatedPosts.length > 0 && (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-20 pt-12 border-t border-slate-200 relative z-10">
           <div className="flex items-center justify-between mb-8">
-            <h3 className="font-display font-bold text-slate-900 text-2xl">
+            <h2 className="font-display font-bold text-slate-900 text-2xl">
               Related Guides & Insights
-            </h3>
+            </h2>
             <Link
               to="/blogs"
               className="text-xs font-bold text-teal-600 hover:text-teal-700 flex items-center gap-1"
@@ -621,9 +671,9 @@ export default function BlogPost() {
                     </span>
                     <span>{rel.readTime}</span>
                   </div>
-                  <h4 className="font-display font-bold text-slate-900 text-sm group-hover:text-teal-600 transition-colors line-clamp-2">
+                  <h3 className="font-display font-bold text-slate-900 text-sm group-hover:text-teal-600 transition-colors line-clamp-2">
                     {rel.title}
-                  </h4>
+                  </h3>
                   <p className="text-slate-600 text-xs mt-2 line-clamp-2 font-normal">
                     {rel.excerpt}
                   </p>

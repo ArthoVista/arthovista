@@ -5,6 +5,19 @@ import useFormTracking from "../hooks/useFormTracking";
 import { useMobileVerification } from "../hooks/useMobileVerification";
 import { MobileVerifyIcon, MobileVerifyMessage } from "../components/MobileVerifyStatus";
 import { Phone, Mail, MapPin, Send, Clock, PhoneCall, CheckCircle, ArrowRight, Star } from "lucide-react";
+import {
+  createLocalBusinessSchema,
+  createPageStructuredData,
+  createSimpleWebPageSchema,
+  publicSeoPages,
+} from "../data/publicSeoPages";
+
+const CONTACT_SEO = publicSeoPages.contact;
+const contactStructuredData = createPageStructuredData(
+  createSimpleWebPageSchema(CONTACT_SEO, { pageType: "ContactPage" }),
+  [],
+  [createLocalBusinessSchema()]
+);
 
 const stats = [
   { value: "120+", label: "Businesses Helped" },
@@ -50,10 +63,11 @@ const channels = [
 ];
 
 export default function Contact() {
-  useDocumentMetadata(
-    "Contact ArthoVista | MSME & Business Consultants",
-    "Contact ArthoVista for MSME consulting, government schemes, business loans, funding assistance and business support."
-  );
+  useDocumentMetadata(CONTACT_SEO.title, CONTACT_SEO.description, {
+    canonical: CONTACT_SEO.canonical,
+    image: CONTACT_SEO.image,
+    imageAlt: CONTACT_SEO.imageAlt,
+  });
 
   const [formData, setFormData] = useState({
     name: "",
@@ -125,6 +139,9 @@ export default function Contact() {
 
   return (
     <div className="bg-[#F5F3EB]">
+      <script type="application/ld+json">
+        {JSON.stringify(contactStructuredData)}
+      </script>
 
       {/* HERO — Google Map as background */}
       <section className="relative overflow-hidden border-b border-slate-200" style={{ minHeight: "340px" }}>

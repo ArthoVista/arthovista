@@ -7,6 +7,16 @@ import { setEnquirySuccessParam, clearEnquirySuccessParam } from "../utils/enqui
 import { careerJobs, experienceLevels } from "../utils/careerJobs";
 import { useMobileVerification, isValidIndianMobile } from "../hooks/useMobileVerification";
 import { MobileVerifyIcon, MobileVerifyMessage } from "../components/MobileVerifyStatus";
+import {
+  createPageStructuredData,
+  createSimpleWebPageSchema,
+  publicSeoPages,
+} from "../data/publicSeoPages";
+
+const CAREERS_SEO = publicSeoPages.careers;
+const careersStructuredData = createPageStructuredData(
+  createSimpleWebPageSchema(CAREERS_SEO)
+);
 
 const whyJoinPillars = [
   {
@@ -37,10 +47,11 @@ const initialFormState = {
 };
 
 export default function Careers() {
-  useDocumentMetadata(
-    "Careers | Build Your Career With Artho Vista",
-    "Explore career opportunities at Artho Vista. View current openings across MSME consulting, finance, client success, and digital growth, and submit your application."
-  );
+  useDocumentMetadata(CAREERS_SEO.title, CAREERS_SEO.description, {
+    canonical: CAREERS_SEO.canonical,
+    image: CAREERS_SEO.image,
+    imageAlt: CAREERS_SEO.imageAlt,
+  });
 
   const [form, setForm] = useState(initialFormState);
   const [resumeFile, setResumeFile] = useState(null);
@@ -177,6 +188,9 @@ export default function Careers() {
 
   return (
     <div className="bg-[#F5F3EB] text-[#52647A]">
+      <script type="application/ld+json">
+        {JSON.stringify(careersStructuredData)}
+      </script>
       {/*  HERO SECTION  */}
       <section className="bg-[#F5F3EB] border-b border-[#E8EDF4]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-14 md:pt-8 md:pb-20">

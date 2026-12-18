@@ -21,6 +21,13 @@ import {
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import { setEnquirySuccessParam, clearEnquirySuccessParam } from "../utils/enquirySuccessUrl";
 import { useConsultation } from "../context/ConsultationContext";
+import {
+  createPageStructuredData,
+  createSimpleWebPageSchema,
+  publicSeoPages,
+} from "../data/publicSeoPages";
+
+const NEWSLETTER_SEO = publicSeoPages.newsletter;
 
 // Initial Newsletter Gazette Editions Archive fallback
 const newsletterEditions = [
@@ -102,10 +109,11 @@ const faqs = [
 ];
 
 export default function Newsletter() {
-  useDocumentMetadata(
-    "Subscribe to MSME Weekly Gazette Newsletter | ArthoVista",
-    "Subscribe to ArthoVista's weekly newsletter for verified government subsidy notifications, PMEGP/CGTMSE alerts, bank loan rate cuts, and regulatory updates."
-  );
+  useDocumentMetadata(NEWSLETTER_SEO.title, NEWSLETTER_SEO.description, {
+    canonical: NEWSLETTER_SEO.canonical,
+    image: NEWSLETTER_SEO.image,
+    imageAlt: NEWSLETTER_SEO.imageAlt,
+  });
 
   const { openConsultationModal } = useConsultation();
 
@@ -175,6 +183,14 @@ export default function Newsletter() {
 
   return (
     <div className="relative overflow-hidden pt-6 pb-20 bg-[#F5F3EB]">
+      <script type="application/ld+json">
+        {JSON.stringify(
+          createPageStructuredData(
+            createSimpleWebPageSchema(NEWSLETTER_SEO),
+            faqs
+          )
+        )}
+      </script>
       {/* ================= HERO HEADER ================= */}
       <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EAF4EF] border border-[#16835D]/20 text-[#16835D] text-xs font-bold uppercase tracking-wider mb-5">

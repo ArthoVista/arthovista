@@ -10,6 +10,13 @@ import {
 } from "lucide-react";
 // Loaded on demand so the heavy map code does not block the first paint of the page
 const Map = lazy(() => import("../components/stateWiseData/map"));
+import {
+  createPageStructuredData,
+  createSimpleWebPageSchema,
+  publicSeoPages,
+} from "../data/publicSeoPages";
+
+const SERVICES_SEO = publicSeoPages.services;
 
 const serviceFaqs = [
   {
@@ -366,10 +373,11 @@ function SlideCard({ id, children }) {
 }
 
 export default function Services() {
-  useDocumentMetadata(
-    "Business Consulting Services | ArthoVista",
-    "Explore ArthoVista's MSME consulting, DPR preparation, funding assistance, government scheme and business support services."
-  );
+  useDocumentMetadata(SERVICES_SEO.title, SERVICES_SEO.description, {
+    canonical: SERVICES_SEO.canonical,
+    image: SERVICES_SEO.image,
+    imageAlt: SERVICES_SEO.imageAlt,
+  });
   const [active, setActive] = useState("registration");
   const [selectedDetail, setSelectedDetail] = useState(null);
   const [expanded, setExpanded] = useState({});
@@ -504,6 +512,14 @@ export default function Services() {
 
   return (
     <div>
+      <script type="application/ld+json">
+        {JSON.stringify(
+          createPageStructuredData(
+            createSimpleWebPageSchema(SERVICES_SEO),
+            serviceFaqs
+          )
+        )}
+      </script>
 
       {/*  HERO  */}
       <section

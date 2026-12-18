@@ -7,6 +7,19 @@ import { Link } from "react-router-dom";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import { useConsultation } from "../context/ConsultationContext";
 import StatCard from "../components/StatCard";
+import {
+  createLocalBusinessSchema,
+  createPageStructuredData,
+  createSimpleWebPageSchema,
+  publicSeoPages,
+} from "../data/publicSeoPages";
+
+const ABOUT_SEO = publicSeoPages.about;
+const aboutStructuredData = createPageStructuredData(
+  createSimpleWebPageSchema(ABOUT_SEO, { pageType: "AboutPage" }),
+  [],
+  [createLocalBusinessSchema()]
+);
 
 const stats = [
   { value: "500+", label: "MSMEs Served", icon: Users },
@@ -44,12 +57,16 @@ const team = [
 
 export default function About() {
   const { openConsultationModal } = useConsultation();
-  useDocumentMetadata(
-    "About ArthoVista | MSME & Government Scheme Consultants",
-    "Learn about ArthoVista, a KVIC empanelled MSME consulting and government scheme facilitation specialist helping businesses access funding and government support."
-  );
+  useDocumentMetadata(ABOUT_SEO.title, ABOUT_SEO.description, {
+    canonical: ABOUT_SEO.canonical,
+    image: ABOUT_SEO.image,
+    imageAlt: ABOUT_SEO.imageAlt,
+  });
   return (
     <div>
+      <script type="application/ld+json">
+        {JSON.stringify(aboutStructuredData)}
+      </script>
       {/*  HERO  */}
       <section className="relative py-16 md:py-20 px-6 overflow-hidden bg-[#F5F3EB] border-b border-[#E6E0D0]">
         {/* Soft beige layered backdrop with centered ArthoVista emblem */}

@@ -180,9 +180,9 @@ export default function EligibilityQuestionnaire({
             Reset
           </button>
         </div>
-        <h3 className="font-display text-xl sm:text-2xl font-black text-[#101E36] mt-3 leading-snug tracking-tight">
+        <h2 className="font-display text-xl sm:text-2xl font-black text-[#101E36] mt-3 leading-snug tracking-tight">
           Answer a few basic details to see matching schemes
-        </h3>
+        </h2>
         <div className="grid grid-cols-3 gap-1.5 mt-4" aria-hidden="true">
           {[0, 1, 2].map((i) => (
             <span key={i} className="h-1.5 overflow-hidden rounded-full bg-[#EFECE1]">
@@ -200,12 +200,12 @@ export default function EligibilityQuestionnaire({
 
       {/* Main Simple Form */}
       <div className="p-4 sm:p-8 space-y-6">
-        <h4 className="flex items-center gap-2.5 font-display text-base font-bold text-[#101E36]">
+        <h3 className="flex items-center gap-2.5 font-display text-base font-bold text-[#101E36]">
           <span className="flex w-9 h-9 items-center justify-center rounded-xl bg-[#101E36] text-[#FFA126]">
             <Building2 size={17} />
           </span>
           About your business
-        </h4>
+        </h3>
         <div className="grid sm:grid-cols-2 gap-4 sm:gap-5">
           {/* Business / Applicant Name */}
           <div>

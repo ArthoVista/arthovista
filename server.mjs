@@ -54,7 +54,7 @@ const MIME_TYPES = {
 const distPath = resolve(__dirname, "dist");
 const knownAppRoutes = [
   /^\/$/,
-  /^\/(?:services|scheme|check-eligibility|loans|blogs|newsletter|resources|about|community|careers|contact|privacy-policy|terms-of-service|login|forgot-password|verify-otp|reset-password|admin)\/?$/,
+  /^\/(?:services|scheme|check-eligibility|loans|blogs|newsletter|resources|about|careers|contact|community|privacy-policy|terms-of-service|login|forgot-password|verify-otp|reset-password|admin)\/?$/,
   /^\/scheme\/(?:cgtmse|pmegp|mudra|stand-up|startup-india|pm-fme|ahidf|birac|rkvy-raftaar|naiff|cgss)\/?$/,
   /^\/resources\/(?:blogs|newsletter)\/?$/,
   /^\/blog\/[^/]+\/?$/,
@@ -121,6 +121,10 @@ function sendFile(req, res, filePath, fileStat, statusCode = 200) {
   const headers = {
     "Content-Type": contentType,
     "Cache-Control": cacheControlFor(filePath, contentType),
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
   };
 
   if (isCompressible) headers.Vary = "Accept-Encoding";
@@ -239,10 +243,41 @@ const server = http.createServer(async (req, res) => {
   }
 
   // 3. Static assets and client-side application routes
-  const pathname = new URL(req.url, "http://localhost").pathname;
+  const reqUrl = new URL(req.url, "http://localhost");
+  const pathname = reqUrl.pathname;
   if (req.method !== "GET" && req.method !== "HEAD") {
     res.writeHead(405, { Allow: "GET, HEAD", "Content-Type": "text/plain; charset=utf-8" });
     res.end("Method Not Allowed");
+    return;
+  }
+
+  // Canonical trailing-slash normalization and legacy 301 redirects
+  if (pathname !== "/" && pathname.endsWith("/")) {
+    const cleanPath = pathname.replace(/\/+$/, "") || "/";
+    res.writeHead(301, { Location: `${cleanPath}${reqUrl.search}` });
+    res.end();
+    return;
+  }
+
+  if (pathname === "/government-schemes") {
+    res.writeHead(301, { Location: `/scheme${reqUrl.search}` });
+    res.end();
+    return;
+  }
+  const legacySchemeMatch = pathname.match(/^\/government-schemes\/([^/]+)$/);
+  if (legacySchemeMatch) {
+    res.writeHead(301, { Location: `/scheme/${legacySchemeMatch[1]}${reqUrl.search}` });
+    res.end();
+    return;
+  }
+  if (pathname === "/resources" || pathname === "/resources/blogs") {
+    res.writeHead(301, { Location: `/blogs${reqUrl.search}` });
+    res.end();
+    return;
+  }
+  if (pathname === "/resources/newsletter") {
+    res.writeHead(301, { Location: `/newsletter${reqUrl.search}` });
+    res.end();
     return;
   }
 
