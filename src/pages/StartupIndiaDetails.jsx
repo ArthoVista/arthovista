@@ -388,25 +388,31 @@ export default function StartupIndiaDetails() {
       </script>
 
       <section className="relative isolate overflow-hidden border-b border-white/10 bg-[#0d172e] px-6 pt-6 pb-12 text-white sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20">
-        <img
-          src="/startup_bg.webp"
-          srcSet="/startup_bg-sm.webp 768w, /startup_bg.webp 1440w"
-          sizes="100vw"
-          alt={SEO_PAGE.imageAlt}
-          width={1440}
-          height={959}
-          fetchPriority="high"
-          decoding="async"
-          className="absolute inset-0 -z-20 h-full w-full object-cover"
-        />
-        <div
-          className="absolute inset-0 -z-10"
-          style={{
-            background:
-              "linear-gradient(120deg, rgba(10, 10, 10, 0.72), rgba(35, 35, 38, 0.55), rgba(55, 55, 58, 0.35))",
-          }}
-          aria-hidden="true"
-        />
+        <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[430px] sm:h-[500px] lg:inset-0 lg:h-full">
+          <img
+            src="/startup_bg.webp"
+            srcSet="/startup_bg-sm.webp 900w, /startup_bg.webp 1440w"
+            sizes="100vw"
+            alt={SEO_PAGE.imageAlt}
+            width={1440}
+            height={959}
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover object-[56%_45%] lg:object-center"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(120deg, rgba(10, 10, 10, 0.64), rgba(28, 28, 32, 0.48), rgba(45, 45, 50, 0.25))",
+            }}
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0d172e] via-[#0d172e]/75 to-transparent lg:hidden"
+            aria-hidden="true"
+          />
+        </div>
 
         <div className="relative mx-auto max-w-6xl">
           <Link

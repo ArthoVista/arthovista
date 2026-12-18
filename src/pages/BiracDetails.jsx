@@ -428,25 +428,31 @@ export default function BiracDetails() {
       </script>
 
       <section className="relative isolate overflow-hidden bg-[#071b2d] px-6 py-10 text-white sm:py-16 lg:py-20">
-        <img
-          src="/birac_bg.webp"
-          srcSet="/birac_bg-sm.webp 768w, /birac_bg.webp 1440w"
-          sizes="100vw"
-          alt={SEO_PAGE.imageAlt}
-          width={1440}
-          height={960}
-          fetchPriority="high"
-          decoding="async"
-          className="absolute inset-0 -z-20 h-full w-full object-cover"
-        />
-        <div
-          className="absolute inset-0 -z-10"
-          style={{
-            background:
-              "linear-gradient(110deg, rgba(25, 25, 25, 0.94), rgba(25, 27, 28, 0.82), rgba(8, 15, 21, 0.66))",
-          }}
-          aria-hidden="true"
-        />
+        <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[430px] sm:h-[500px] lg:inset-0 lg:h-full">
+          <img
+            src="/birac_bg.webp"
+            srcSet="/birac_bg-sm.webp 900w, /birac_bg.webp 1440w"
+            sizes="100vw"
+            alt={SEO_PAGE.imageAlt}
+            width={1440}
+            height={960}
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover object-[50%_40%] lg:object-center"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(110deg, rgba(12, 18, 28, 0.76), rgba(16, 24, 34, 0.62), rgba(8, 15, 21, 0.42))",
+            }}
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#071b2d] via-[#071b2d]/75 to-transparent lg:hidden"
+            aria-hidden="true"
+          />
+        </div>
         <div
           className="pointer-events-none absolute -right-32 -top-40 h-[34rem] w-[34rem] rounded-full border border-emerald-300/10"
           aria-hidden="true"
@@ -904,10 +910,10 @@ export default function BiracDetails() {
                           errors.phone ? "birac-phone-error" : undefined
                         }
                         className={`${inputClassName} pr-10 ${verifyStatus === "verified"
-                            ? "!border-emerald-400 bg-emerald-50/30"
-                            : verifyStatus === "failed"
-                              ? "!border-red-400 bg-red-50/30"
-                              : ""
+                          ? "!border-emerald-400 bg-emerald-50/30"
+                          : verifyStatus === "failed"
+                            ? "!border-red-400 bg-red-50/30"
+                            : ""
                           }`}
                       />
                       <MobileVerifyIcon status={verifyStatus} />

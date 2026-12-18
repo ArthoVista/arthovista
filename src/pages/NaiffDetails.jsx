@@ -377,25 +377,31 @@ export default function NaiffDetails() {
       </script>
 
       <section className="relative isolate overflow-hidden border-b border-navy/20 bg-navy px-6 pb-14 pt-6 text-white sm:pb-16 sm:pt-8 lg:pb-20 lg:pt-10">
-        <img
-          src="/naiff_bg.webp"
-          srcSet="/naiff_bg-sm.webp 768w, /naiff_bg.webp 1440w"
-          sizes="100vw"
-          alt={SEO_PAGE.imageAlt}
-          width={1440}
-          height={960}
-          fetchPriority="high"
-          decoding="async"
-          className="absolute inset-0 -z-20 h-full w-full object-cover"
-        />
-        <div
-          className="absolute inset-0 -z-10"
-          style={{
-            background:
-              "linear-gradient(120deg, rgba(10, 10, 10, 0.72), rgba(35, 35, 38, 0.55), rgba(55, 55, 58, 0.35))",
-          }}
-          aria-hidden="true"
-        />
+        <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[430px] sm:h-[500px] lg:inset-0 lg:h-full">
+          <img
+            src="/naiff_bg.webp"
+            srcSet="/naiff_bg-sm.webp 900w, /naiff_bg.webp 1440w"
+            sizes="100vw"
+            alt={SEO_PAGE.imageAlt}
+            width={1440}
+            height={960}
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover object-[42%_55%] lg:object-center"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(120deg, rgba(10, 10, 10, 0.62), rgba(28, 28, 32, 0.45), rgba(45, 45, 50, 0.25))",
+            }}
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-navy via-navy/75 to-transparent lg:hidden"
+            aria-hidden="true"
+          />
+        </div>
         <div
           className="pointer-events-none absolute -right-36 -top-40 h-[30rem] w-[30rem] rounded-full border border-[#ea580c]/20"
           aria-hidden="true"
