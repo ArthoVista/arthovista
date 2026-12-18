@@ -69,7 +69,7 @@ const schemeFaqs = [
 ];
 
 const stats = [
-  { value: "11+", label: "Active Govt. Schemes", icon: Landmark, tone: "text-emerald-700 bg-emerald-50 border-emerald-100" },
+  { value: "11+", label: "Active Schemes", icon: Landmark, tone: "text-emerald-700 bg-emerald-50 border-emerald-100" },
   { value: "₹10 Cr", label: "Max Collateral-Free Loan", icon: BadgeIndianRupee, tone: "text-blue-700 bg-blue-50 border-blue-100" },
   { value: "35%", label: "Max Capital Subsidy", icon: Percent, tone: "text-orange-700 bg-orange-50 border-orange-100" },
   { value: "500+", label: "Businesses Assisted", icon: Users, tone: "text-violet-700 bg-violet-50 border-violet-100" },
@@ -492,7 +492,7 @@ export default function GovernmentSchemes() {
           <div className="eyebrow" style={{ color: "#86efac", WebkitTextFillColor: "#86efac" }}>Government Initiatives</div>
 
           <h1 className="font-display font-black text-white mt-2 text-[clamp(30px,5vw,54px)] leading-tight">
-            Government <span style={{ color: "#FF914D", WebkitTextFillColor: "#FF914D" }}>Schemes</span>
+            <span style={{ color: "#FF914D", WebkitTextFillColor: "#FF914D" }}>  GRANTS</span> & <span style={{ color: "#FF914D", WebkitTextFillColor: "#FF914D" }}>Schemes</span>
           </h1>
 
           <p className="text-slate-200 mt-4 max-w-2xl mx-auto font-normal leading-relaxed">
@@ -514,7 +514,7 @@ export default function GovernmentSchemes() {
         </div>
       </section>
 
-      {/* ====== STATS BAR ====== */}
+      {/*  STATS BAR  */}
       <section className="stats-section">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {stats.map((s) => (
@@ -540,7 +540,7 @@ export default function GovernmentSchemes() {
           <div className="text-center mb-14">
             <div className="eyebrow">Key Programmes</div>
             <h2 className="section-title">
-              Featured <span className="highlight">Government Schemes</span>
+              Featured <span className="highlight"> Schemes</span>
             </h2>
             <p className="text-slate-600 mt-3 font-medium text-base max-w-xl mx-auto">
               Our team assists with documentation, DPR preparation, application filing, and end-to-end follow-up with nodal agencies.
