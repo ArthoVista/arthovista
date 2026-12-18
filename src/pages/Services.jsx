@@ -104,8 +104,8 @@ const blocks = [
   {
     num: "03", id: "grants", icon: HandCoins,
     title: "Grants & Funding",
-    desc: "Access government grants, seed funding, and schemes like PMEGP, CGTMSE, Mudra, Stand-Up India.",
-    longDesc: "Dedicated facilitation for government-backed subsidy schemes. We handle project concept formulation, bankable DPR preparation, portal filing, state-level task force presentation, and bank sanction coordination.",
+    desc: "Access beneficial grants, seed funding, and schemes like PMEGP, CGTMSE, Mudra, Stand-Up India.",
+    longDesc: "Dedicated facilitation for multiple subsidy schemes. We handle project concept formulation, bankable DPR preparation, portal filing, state-level task force presentation, and bank sanction coordination.",
     color: "from-emerald-600 to-teal-800",
     timeline: "30–60 Days (Scheme & Bank Appraisal dependent)",
     documents: [

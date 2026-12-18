@@ -109,11 +109,11 @@ export default function CheckEligibility() {
       {/* SECTION A: COMPACT HERO + IMMEDIATE ELIGIBILITY CHECKER */}
       <section className="relative overflow-hidden bg-[#101E36] pt-9 sm:pt-16 pb-20 sm:pb-28 px-4 sm:px-6 text-white">
         {/* Soft drifting light in the brand blue, green and orange */}
-        <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
+        {/* <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
           <div className="av-drift absolute -top-32 -right-28 w-[26rem] h-[26rem]" style={{ background: "radial-gradient(closest-side, rgba(8,63,155,0.95), transparent)" }} />
           <div className="av-drift absolute top-1/3 -left-40 w-[24rem] h-[24rem] [animation-delay:-4s]" style={{ background: "radial-gradient(closest-side, rgba(8,127,50,0.38), transparent)" }} />
           <div className="av-drift absolute -bottom-32 right-0 w-[22rem] h-[22rem] [animation-delay:-7s]" style={{ background: "radial-gradient(closest-side, rgba(246,84,8,0.26), transparent)" }} />
-        </div>
+        </div> */}
 
         <div className="relative z-10 max-w-5xl mx-auto text-center">
           <p className="av-rise inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.07] border border-white/15 text-[11px] sm:text-xs font-semibold tracking-wide text-slate-100 mb-5">
@@ -122,7 +122,7 @@ export default function CheckEligibility() {
           </p>
 
           <h1 className="av-rise [animation-delay:80ms] font-display font-black text-[1.9rem] sm:text-5xl leading-[1.15] tracking-[-0.03em] text-white max-w-4xl mx-auto text-balance">
-            Discover <span className="av-sheen">Government Funding</span> Opportunities Your Business May Qualify For
+            Discover <span className="av-sheen">MSME Funding</span> Opportunities Your Business May Qualify For
           </h1>
 
           <p className="av-rise [animation-delay:160ms] text-slate-300 text-sm sm:text-base mt-4 leading-[1.65] max-w-[54ch] mx-auto">
