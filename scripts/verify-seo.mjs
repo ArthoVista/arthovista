@@ -22,6 +22,7 @@ const targetSchemes = [
 const validRoutes = new Set([
   "/",
   "/about",
+  "/community",
   "/services",
   "/scheme",
   "/check-eligibility",

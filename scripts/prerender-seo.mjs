@@ -115,15 +115,25 @@ function updateHead(template, page, { notFound = false } = {}) {
   }
   html = setCanonical(html, canonical);
 
-  html = html.replace(
-    /<link\b(?=[^>]*\brel\s*=\s*["']preload["'])(?=[^>]*\bas\s*=\s*["']image["'])[^>]*>/gi,
-    ""
-  );
-  if (!notFound && page.heroImage) {
-    html = html.replace(
-      "</head>",
-      `  <link rel="preload" as="image" href="${escapeHtml(page.heroImage)}" fetchpriority="high">\n</head>`
-    );
+  const preloadAttrs = [
+    'rel="preload"',
+    'as="image"',
+    `href="${escapeHtml(page.heroImage || "")}"`,
+    ...(page.heroImageSrcSet
+      ? [
+          `imagesrcset="${escapeHtml(page.heroImageSrcSet)}"`,
+          `imagesizes="${escapeHtml(page.heroImageSizes || "100vw")}"`,
+        ]
+      : []),
+    'fetchpriority="high"',
+  ].join(" ");
+  const preloadTag = !notFound && page.heroImage ? `<link ${preloadAttrs}>` : "";
+
+  const preloadMatcher = /<link\b(?=[^>]*\brel\s*=\s*["']preload["'])(?=[^>]*\bas\s*=\s*["']image["'])[^>]*>/i;
+  if (preloadMatcher.test(html)) {
+    html = html.replace(preloadMatcher, preloadTag);
+  } else if (preloadTag) {
+    html = html.replace("</head>", `  ${preloadTag}\n</head>`);
   }
 
   return html;

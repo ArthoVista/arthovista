@@ -497,11 +497,13 @@ export default function PmegpDetails() {
       <section className="relative isolate overflow-hidden border-b border-slate-200 bg-slate-900 px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20">
         <img
           src="/pmegp_bg.webp"
+          srcSet="/pmegp_bg-sm.webp 768w, /pmegp_bg.webp 1440w"
+          sizes="100vw"
           alt={SEO_PAGE.imageAlt}
-          width={1600}
-          height={900}
+          width={1440}
+          height={960}
           fetchPriority="high"
-          decoding="sync"
+          decoding="async"
           className="absolute inset-0 -z-20 h-full w-full object-cover"
         />
         <div
@@ -513,8 +515,8 @@ export default function PmegpDetails() {
           aria-hidden="true"
         />
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="absolute -right-28 -top-28 h-96 w-96 rounded-full bg-green-200/20 blur-3xl" />
-          <div className="absolute -bottom-40 left-1/4 h-80 w-80 rounded-full bg-green-100/20 blur-3xl" />
+          <div className="absolute -right-28 -top-28 h-96 w-96 rounded-full bg-[radial-gradient(closest-side,rgba(187,247,208,0.2),transparent)]" />
+          <div className="absolute -bottom-40 left-1/4 h-80 w-80 rounded-full bg-[radial-gradient(closest-side,rgba(220,252,231,0.2),transparent)]" />
         </div>
         <div className="relative mx-auto max-w-6xl">
           <Link
@@ -575,7 +577,7 @@ export default function PmegpDetails() {
                     "rotateX(var(--card-rotate-x, 0deg)) rotateY(var(--card-rotate-y, 0deg)) translateZ(var(--card-elevation, 0px))",
                   transformStyle: "preserve-3d",
                 }}
-                className="relative isolate overflow-hidden rounded-3xl border border-navy/10 bg-[linear-gradient(135deg,_rgb(9,_30,_66)_0%,_rgb(14,_45,_99)_45%,_rgb(7,_23,_51)_100%)] p-6 text-white shadow-[0_24px_50px_-16px_rgba(2,6,23,0.6),0_10px_24px_-12px_rgba(34,197,94,0.4)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:border-green-100/40 group-hover:shadow-[0_42px_85px_-18px_rgba(2,6,23,0.78),0_22px_45px_-16px_rgba(34,197,94,0.58)] motion-reduce:transition-none sm:p-8"
+                className="relative isolate overflow-hidden rounded-3xl border border-navy/10 bg-[linear-gradient(135deg,_rgb(9,_30,_66)_0%,_rgb(14,_45,_99)_45%,_rgb(7,_23,_51)_100%)] p-6 text-white shadow-[0_24px_50px_-16px_rgba(2,6,23,0.6),0_10px_24px_-12px_rgba(34,197,94,0.4)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-green-100/40 group-hover:shadow-[0_42px_85px_-18px_rgba(2,6,23,0.78),0_22px_45px_-16px_rgba(34,197,94,0.58)] motion-reduce:transition-none sm:p-8"
               >
                 <div
                   className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full border border-white/10"
@@ -740,10 +742,10 @@ export default function PmegpDetails() {
                         aria-invalid={Boolean(errors.phone)}
                         aria-describedby="pmegp-phone-help pmegp-phone-error"
                         className={`${inputClassName} pr-10 ${verifyStatus === "verified"
-                            ? "!border-emerald-400 bg-emerald-50/30"
-                            : verifyStatus === "failed"
-                              ? "!border-red-400 bg-red-50/30"
-                              : ""
+                          ? "!border-emerald-400 bg-emerald-50/30"
+                          : verifyStatus === "failed"
+                            ? "!border-red-400 bg-red-50/30"
+                            : ""
                           }`}
                       />
                       <MobileVerifyIcon status={verifyStatus} />

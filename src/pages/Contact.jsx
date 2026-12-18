@@ -398,13 +398,12 @@ export default function Contact() {
                               placeholder="93190 13789"
                               required
                               value={formData.phone}
-                              className={`w-full px-4 pr-10 py-3 rounded-xl bg-white text-slate-900 placeholder-slate-400 border text-sm font-medium focus:outline-none focus:ring-2 transition-all shadow-2xs ${
-                                verifyStatus === "verified"
+                              className={`w-full px-4 pr-10 py-3 rounded-xl bg-white text-slate-900 placeholder-slate-400 border text-sm font-medium focus:outline-none focus:ring-2 transition-all shadow-2xs ${verifyStatus === "verified"
                                   ? "border-emerald-400 focus:border-emerald-500 focus:ring-emerald-500/15 bg-emerald-50/30"
                                   : verifyStatus === "failed"
-                                  ? "border-red-400 focus:border-red-500 focus:ring-red-500/15 bg-red-50/30"
-                                  : "border-slate-300 focus:border-[#16835D] focus:ring-[#16835D]/10"
-                              }`}
+                                    ? "border-red-400 focus:border-red-500 focus:ring-red-500/15 bg-red-50/30"
+                                    : "border-slate-300 focus:border-[#16835D] focus:ring-[#16835D]/10"
+                                }`}
                               onChange={(e) => {
                                 setFormData({ ...formData, phone: e.target.value });
                                 if (verifyStatus !== "idle") resetVerification();
