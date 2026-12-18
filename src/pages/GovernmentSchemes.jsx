@@ -489,7 +489,7 @@ export default function GovernmentSchemes() {
         <div className="absolute inset-0 bg-[#0d1a2e]/70" />
 
         <div className="relative z-10 py-28 px-6 max-w-6xl mx-auto text-center">
-          <div className="eyebrow" style={{ color: "#86efac", WebkitTextFillColor: "#86efac" }}>Government Initiatives</div>
+          {/* <div className="eyebrow" style={{ color: "#86efac", WebkitTextFillColor: "#86efac" }}>Government Initiatives</div> */}
 
           <h1 className="font-display font-black text-white mt-2 text-[clamp(30px,5vw,54px)] leading-tight">
             <span style={{ color: "#FF914D", WebkitTextFillColor: "#FF914D" }}>  GRANTS</span> & <span style={{ color: "#FF914D", WebkitTextFillColor: "#FF914D" }}>Schemes</span>
