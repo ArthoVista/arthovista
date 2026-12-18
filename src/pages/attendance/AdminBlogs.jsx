@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
+import { api } from '../../context/AuthContext';
 import {
   BookOpen, Plus, Search, Edit3, Trash2,
   Sparkles, CheckCircle2, AlertCircle,
@@ -150,7 +150,7 @@ export default function AdminBlogs() {
   const fetchBlogs = async () => {
     try {
       setLoading(true);
-      const res = await axios.get('/api/blogs?status=All');
+      const res = await api.get('/blogs?status=All');
       if (res.data.success) {
         setBlogs(res.data.data);
       }
@@ -423,10 +423,10 @@ Bullets:
       };
 
       if (editingBlog) {
-        await axios.put(`/api/blogs/${editingBlog._id}`, payload);
+        await api.put(`/blogs/${editingBlog._id}`, payload);
         setMessage({ type: 'success', text: 'Blog article updated successfully!' });
       } else {
-        await axios.post('/api/blogs', payload);
+        await api.post('/blogs', payload);
         setMessage({ type: 'success', text: 'New blog article published live on website!' });
       }
 
@@ -448,7 +448,7 @@ Bullets:
     if (!window.confirm(`Are you sure you want to delete "${title}"?`)) return;
 
     try {
-      await axios.delete(`/api/blogs/${id}`);
+      await api.delete(`/blogs/${id}`);
       fetchBlogs();
     } catch (err) {
       alert(err.response?.data?.message || 'Failed to delete blog.');
