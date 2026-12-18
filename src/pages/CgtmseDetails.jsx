@@ -440,26 +440,34 @@ export default function CgtmseDetails() {
         {JSON.stringify(createPageStructuredData(pageSchema, faqs))}
       </script>
       <section className="relative isolate overflow-hidden border-b border-slate-200 bg-slate-900 px-6 pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20">
-        <img
-          src="/cgtmse_bg.webp"
-          alt={SEO_PAGE.imageAlt}
-          width={1600}
-          height={900}
-          fetchPriority="high"
-          decoding="sync"
-          className="absolute inset-0 -z-20 h-full w-full object-cover"
-        />
-        <div
-          className="absolute inset-0 -z-10"
-          style={{
-            background:
-              "linear-gradient(120deg, rgba(10, 10, 10, 0.72), rgba(35, 35, 38, 0.55), rgba(55, 55, 58, 0.3))",
-          }}
-          aria-hidden="true"
-        />
+        <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[430px] sm:h-[500px] lg:inset-0 lg:h-full">
+          <img
+            src="/cgtmse_bg.webp"
+            srcSet="/cgtmse_bg-sm.webp 900w, /cgtmse_bg.webp 1440w"
+            sizes="100vw"
+            alt={SEO_PAGE.imageAlt}
+            width={1440}
+            height={961}
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover object-[50%_35%] lg:object-center"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(120deg, rgba(10, 10, 10, 0.64), rgba(28, 28, 32, 0.48), rgba(45, 45, 50, 0.25))",
+            }}
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-900 via-slate-900/75 to-transparent lg:hidden"
+            aria-hidden="true"
+          />
+        </div>
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="absolute -right-28 -top-28 h-96 w-96 rounded-full bg-green-200/25 blur-3xl" />
-          <div className="absolute -bottom-40 left-1/4 h-80 w-80 rounded-full bg-green-100/30 blur-3xl" />
+          <div className="absolute -right-28 -top-28 h-96 w-96 rounded-full bg-[radial-gradient(closest-side,rgba(187,247,208,0.22),transparent)]" />
+          <div className="absolute -bottom-40 left-1/4 h-80 w-80 rounded-full bg-[radial-gradient(closest-side,rgba(220,252,231,0.25),transparent)]" />
           <div className="absolute right-[38%] top-1/2 hidden h-64 w-64 -translate-y-1/2 rounded-full border border-navy/5 lg:block" />
         </div>
         <div className="relative mx-auto max-w-6xl">
@@ -512,9 +520,9 @@ export default function CgtmseDetails() {
               onPointerLeave={handleFundingCardPointerLeave}
               className="group relative mx-auto w-full max-w-xl [perspective:1200px] lg:ml-auto"
             >
-              <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-green-400/20 via-green-300/10 to-amber-300/20 blur-xl" aria-hidden="true" />
+              <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-green-400/15 via-green-300/5 to-amber-300/15" aria-hidden="true" />
               <div
-                className="relative isolate overflow-hidden rounded-[1.75rem] border border-white/15 bg-[linear-gradient(135deg,_rgb(9,_30,_66)_0%,_rgb(14,_45,_99)_45%,_rgb(7,_23,_51)_100%)] p-6 text-white shadow-[0_24px_50px_-16px_rgba(2,6,23,0.6),0_10px_24px_-12px_rgba(34,197,94,0.4)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:border-green-100/40 group-hover:shadow-[0_42px_85px_-18px_rgba(2,6,23,0.78),0_22px_45px_-16px_rgba(34,197,94,0.58)] motion-reduce:transition-none sm:p-9"
+                className="relative isolate overflow-hidden rounded-[1.75rem] border border-white/15 bg-[linear-gradient(135deg,_rgb(9,_30,_66)_0%,_rgb(14,_45,_99)_45%,_rgb(7,_23,_51)_100%)] p-6 text-white shadow-[0_24px_50px_-16px_rgba(2,6,23,0.6),0_10px_24px_-12px_rgba(34,197,94,0.4)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-green-100/40 group-hover:shadow-[0_42px_85px_-18px_rgba(2,6,23,0.78),0_22px_45px_-16px_rgba(34,197,94,0.58)] motion-reduce:transition-none sm:p-9"
                 style={{
                   transform:
                     "rotateX(var(--card-rotate-x, 0deg)) rotateY(var(--card-rotate-y, 0deg)) translateZ(var(--card-elevation, 0px))",
@@ -523,7 +531,7 @@ export default function CgtmseDetails() {
               >
                 <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border border-white/10" aria-hidden="true" />
                 <div className="pointer-events-none absolute -right-2 -top-10 h-48 w-48 rounded-full border border-white/10" aria-hidden="true" />
-                <div className="pointer-events-none absolute -bottom-24 -left-20 h-56 w-56 rounded-full bg-green-200/10 blur-2xl" aria-hidden="true" />
+                <div className="pointer-events-none absolute -bottom-24 -left-20 h-56 w-56 rounded-full bg-[radial-gradient(closest-side,rgba(187,247,208,0.14),transparent)]" aria-hidden="true" />
                 <div
                   className="pointer-events-none absolute inset-0 z-[2] rounded-[inherit] border border-white/0 transition-colors duration-300 group-hover:border-green-100/35 motion-reduce:transition-none"
                   aria-hidden="true"
@@ -718,10 +726,10 @@ export default function CgtmseDetails() {
                         placeholder="+91 98765 43210"
                         aria-describedby="cgtmse-phone-help"
                         className={`${inputClassName} pr-10 ${verifyStatus === "verified"
-                            ? "!border-emerald-400 bg-emerald-50/30"
-                            : verifyStatus === "failed"
-                              ? "!border-red-400 bg-red-50/30"
-                              : ""
+                          ? "!border-emerald-400 bg-emerald-50/30"
+                          : verifyStatus === "failed"
+                            ? "!border-red-400 bg-red-50/30"
+                            : ""
                           }`}
                       />
                       <MobileVerifyIcon status={verifyStatus} />

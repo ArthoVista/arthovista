@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import { api } from '../../context/AuthContext';
 import {
   Plus, Search, Edit3, Trash2, Send,
   CheckCircle2, AlertCircle, Sparkles,
@@ -75,8 +75,8 @@ export default function AdminNewsletters() {
     try {
       setLoading(true);
       const [resNewsletters, resSubscribers] = await Promise.all([
-        axios.get('/api/newsletters?status=All'),
-        axios.get('/api/newsletters/subscribers').catch(() => ({ data: { data: [] } }))
+        api.get('/newsletters?status=All'),
+        api.get('/newsletters/subscribers').catch(() => ({ data: { data: [] } }))
       ]);
 
       if (resNewsletters.data.success) {
@@ -243,10 +243,10 @@ FULL_BODY_DISPATCH:
       };
 
       if (editingNewsletter) {
-        await axios.put(`/api/newsletters/${editingNewsletter._id}`, payload);
+        await api.put(`/newsletters/${editingNewsletter._id}`, payload);
         setMessage({ type: 'success', text: 'Gazette edition updated successfully!' });
       } else {
-        await axios.post('/api/newsletters', payload);
+        await api.post('/newsletters', payload);
         setMessage({ type: 'success', text: 'Gazette edition published live to the archive!' });
       }
 
@@ -268,7 +268,7 @@ FULL_BODY_DISPATCH:
     if (!window.confirm(`Delete Gazette edition "${title}"?`)) return;
 
     try {
-      await axios.delete(`/api/newsletters/${id}`);
+      await api.delete(`/newsletters/${id}`);
       fetchData();
     } catch (err) {
       alert(err.response?.data?.message || 'Failed to delete edition.');

@@ -14,7 +14,12 @@ router.get('/', async (req, res, next) => {
     // Filter by status: only authenticated Admins/Managers can query non-published newsletters
     const canViewNonPublished = await isOptionalAdminOrManager(req);
 
-    const query = canViewNonPublished && status ? { status } : { status: 'Published' };
+    const query =
+      canViewNonPublished && status
+        ? status === 'All'
+          ? {}
+          : { status }
+        : { status: 'Published' };
 
     const newsletters = await Newsletter.find(query)
       .sort({ createdAt: -1 })

@@ -16,7 +16,9 @@ router.get('/', async (req, res, next) => {
     const canViewNonPublished = await isOptionalAdminOrManager(req);
 
     if (canViewNonPublished && status) {
-      query.status = status;
+      if (status !== 'All') {
+        query.status = status;
+      }
     } else {
       query.status = 'Published';
     }
@@ -185,7 +187,15 @@ router.put('/:id', protect, authorize('Admin', 'Manager'), async (req, res, next
       }
     }
 
-    blog = await Blog.findByIdAndUpdate(req.params.id, req.body, {
+    const updateData = { ...req.body };
+    if (typeof updateData.keywords === 'string') {
+      updateData.keywords = updateData.keywords
+        .split(',')
+        .map((k) => k.trim())
+        .filter(Boolean);
+    }
+
+    blog = await Blog.findByIdAndUpdate(req.params.id, updateData, {
       new: true,
       runValidators: true
     });

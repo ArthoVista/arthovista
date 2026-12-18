@@ -428,29 +428,37 @@ export default function BiracDetails() {
       </script>
 
       <section className="relative isolate overflow-hidden bg-[#071b2d] px-6 py-10 text-white sm:py-16 lg:py-20">
-        <img
-          src="/birac_bg.webp"
-          alt={SEO_PAGE.imageAlt}
-          width={1600}
-          height={900}
-          fetchPriority="high"
-          decoding="sync"
-          className="absolute inset-0 -z-20 h-full w-full object-cover"
-        />
-        <div
-          className="absolute inset-0 -z-10"
-          style={{
-            background:
-              "linear-gradient(110deg, rgba(25, 25, 25, 0.94), rgba(25, 27, 28, 0.82), rgba(8, 15, 21, 0.66))",
-          }}
-          aria-hidden="true"
-        />
+        <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[430px] sm:h-[500px] lg:inset-0 lg:h-full">
+          <img
+            src="/birac_bg.webp"
+            srcSet="/birac_bg-sm.webp 900w, /birac_bg.webp 1440w"
+            sizes="100vw"
+            alt={SEO_PAGE.imageAlt}
+            width={1440}
+            height={960}
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover object-[50%_40%] lg:object-center"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(110deg, rgba(12, 18, 28, 0.76), rgba(16, 24, 34, 0.62), rgba(8, 15, 21, 0.42))",
+            }}
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#071b2d] via-[#071b2d]/75 to-transparent lg:hidden"
+            aria-hidden="true"
+          />
+        </div>
         <div
           className="pointer-events-none absolute -right-32 -top-40 h-[34rem] w-[34rem] rounded-full border border-emerald-300/10"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -right-4 top-16 h-72 w-72 rounded-full bg-emerald-400/10 blur-3xl"
+          className="pointer-events-none absolute -right-4 top-16 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgba(52,211,153,0.14),transparent)]"
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-6xl">
@@ -511,7 +519,7 @@ export default function BiracDetails() {
                     "rotateX(var(--hero-tilt-x, 0deg)) rotateY(var(--hero-tilt-y, 0deg)) translateZ(var(--hero-lift, 0px))",
                   transformStyle: "preserve-3d",
                 }}
-                className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(135deg,_rgb(9,_30,_66)_0%,_rgb(14,_45,_99)_45%,_rgb(7,_23,_51)_100%)] p-7 shadow-2xl shadow-black/20 backdrop-blur-sm transition-transform duration-200 ease-out motion-reduce:transition-none sm:p-9"
+                className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(135deg,_rgb(9,_30,_66)_0%,_rgb(14,_45,_99)_45%,_rgb(7,_23,_51)_100%)] p-7 shadow-2xl shadow-black/20 transition-transform duration-200 ease-out motion-reduce:transition-none sm:p-9"
               >
                 <div
                   className="pointer-events-none absolute -right-14 -top-14 h-48 w-48 rounded-full border border-emerald-200/10"
@@ -902,10 +910,10 @@ export default function BiracDetails() {
                           errors.phone ? "birac-phone-error" : undefined
                         }
                         className={`${inputClassName} pr-10 ${verifyStatus === "verified"
-                            ? "!border-emerald-400 bg-emerald-50/30"
-                            : verifyStatus === "failed"
-                              ? "!border-red-400 bg-red-50/30"
-                              : ""
+                          ? "!border-emerald-400 bg-emerald-50/30"
+                          : verifyStatus === "failed"
+                            ? "!border-red-400 bg-red-50/30"
+                            : ""
                           }`}
                       />
                       <MobileVerifyIcon status={verifyStatus} />

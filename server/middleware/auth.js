@@ -75,11 +75,16 @@ const authorize = (...roles) => {
 };
 
 async function isOptionalAdminOrManager(req) {
-  if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer')) {
+  let token;
+  if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
+    token = req.headers.authorization.split(' ')[1];
+  } else if (req.cookies && req.cookies.token) {
+    token = req.cookies.token;
+  }
+  if (!token) {
     return false;
   }
   try {
-    const token = req.headers.authorization.split(' ')[1];
     const decoded = jwt.verify(token, getJwtSecret());
     const user = await User.findById(decoded.id).select('role status').lean();
     return Boolean(user && user.status === 'Active' && ['Admin', 'Manager'].includes(user.role));

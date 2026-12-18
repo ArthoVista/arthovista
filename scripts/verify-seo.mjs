@@ -23,6 +23,7 @@ const targetSchemes = [
 const corePublicRoutes = [
   "/",
   "/about",
+  "/community",
   "/services",
   "/loans",
   "/check-eligibility",

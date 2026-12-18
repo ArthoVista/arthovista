@@ -388,23 +388,31 @@ export default function StartupIndiaDetails() {
       </script>
 
       <section className="relative isolate overflow-hidden border-b border-white/10 bg-[#0d172e] px-6 pt-6 pb-12 text-white sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20">
-        <img
-          src="/startup_bg.webp"
-          alt={SEO_PAGE.imageAlt}
-          width={1600}
-          height={900}
-          fetchPriority="high"
-          decoding="sync"
-          className="absolute inset-0 -z-20 h-full w-full object-cover"
-        />
-        <div
-          className="absolute inset-0 -z-10"
-          style={{
-            background:
-              "linear-gradient(120deg, rgba(10, 10, 10, 0.72), rgba(35, 35, 38, 0.55), rgba(55, 55, 58, 0.35))",
-          }}
-          aria-hidden="true"
-        />
+        <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[430px] sm:h-[500px] lg:inset-0 lg:h-full">
+          <img
+            src="/startup_bg.webp"
+            srcSet="/startup_bg-sm.webp 900w, /startup_bg.webp 1440w"
+            sizes="100vw"
+            alt={SEO_PAGE.imageAlt}
+            width={1440}
+            height={959}
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover object-[56%_45%] lg:object-center"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(120deg, rgba(10, 10, 10, 0.64), rgba(28, 28, 32, 0.48), rgba(45, 45, 50, 0.25))",
+            }}
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0d172e] via-[#0d172e]/75 to-transparent lg:hidden"
+            aria-hidden="true"
+          />
+        </div>
 
         <div className="relative mx-auto max-w-6xl">
           <Link
@@ -417,7 +425,7 @@ export default function StartupIndiaDetails() {
 
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-white shadow-sm backdrop-blur-md sm:text-xs">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0d172e]/75 px-4 py-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-white shadow-sm sm:text-xs">
                 <BadgeCheck size={15} aria-hidden="true" />
                 Startup India <span className="text-[#bbf7d0]">|</span> DPIIT recognised
               </span>
@@ -486,7 +494,7 @@ export default function StartupIndiaDetails() {
                   aria-hidden="true"
                 />
                 <div
-                  className="pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full bg-[#22c55e]/20 blur-3xl"
+                  className="pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full bg-[radial-gradient(closest-side,rgba(34,197,94,0.22),transparent)]"
                   aria-hidden="true"
                 />
                 <div
@@ -502,7 +510,7 @@ export default function StartupIndiaDetails() {
                   </h2>
 
                   <div className="mt-4 grid gap-3 sm:grid-cols-[1.05fr_0.95fr]">
-                    <div className="rounded-2xl border border-white/15 bg-white/[0.08] p-3 shadow-lg shadow-black/10 backdrop-blur-md sm:p-4">
+                    <div className="rounded-2xl border border-white/15 bg-white/[0.08] p-3 shadow-lg shadow-black/10 sm:p-4">
                       <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#060b18]/15 text-[#bbf7d0] shadow-lg shadow-[#060b18]/35">
                         <CircleDollarSign size={18} aria-hidden="true" />
                       </span>
@@ -524,7 +532,7 @@ export default function StartupIndiaDetails() {
                       </p>
                     </div>
 
-                    <div className="rounded-2xl border border-white/20 bg-white/[0.13] p-3 shadow-lg shadow-black/10 backdrop-blur-xl sm:p-4">
+                    <div className="rounded-2xl border border-white/20 bg-white/[0.13] p-3 shadow-lg shadow-black/10 sm:p-4">
                       <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#060b18]/15 text-[#bbf7d0]">
                         <ReceiptText size={18} aria-hidden="true" />
                       </span>

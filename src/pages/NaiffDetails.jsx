@@ -377,23 +377,31 @@ export default function NaiffDetails() {
       </script>
 
       <section className="relative isolate overflow-hidden border-b border-navy/20 bg-navy px-6 pb-14 pt-6 text-white sm:pb-16 sm:pt-8 lg:pb-20 lg:pt-10">
-        <img
-          src="/naiff_bg.webp"
-          alt={SEO_PAGE.imageAlt}
-          width={1600}
-          height={900}
-          fetchPriority="high"
-          decoding="sync"
-          className="absolute inset-0 -z-20 h-full w-full object-cover"
-        />
-        <div
-          className="absolute inset-0 -z-10"
-          style={{
-            background:
-              "linear-gradient(120deg, rgba(10, 10, 10, 0.72), rgba(35, 35, 38, 0.55), rgba(55, 55, 58, 0.35))",
-          }}
-          aria-hidden="true"
-        />
+        <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[430px] sm:h-[500px] lg:inset-0 lg:h-full">
+          <img
+            src="/naiff_bg.webp"
+            srcSet="/naiff_bg-sm.webp 900w, /naiff_bg.webp 1440w"
+            sizes="100vw"
+            alt={SEO_PAGE.imageAlt}
+            width={1440}
+            height={960}
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover object-[42%_55%] lg:object-center"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(120deg, rgba(10, 10, 10, 0.62), rgba(28, 28, 32, 0.45), rgba(45, 45, 50, 0.25))",
+            }}
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-navy via-navy/75 to-transparent lg:hidden"
+            aria-hidden="true"
+          />
+        </div>
         <div
           className="pointer-events-none absolute -right-36 -top-40 h-[30rem] w-[30rem] rounded-full border border-[#ea580c]/20"
           aria-hidden="true"
@@ -410,7 +418,7 @@ export default function NaiffDetails() {
 
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-green-200/30 bg-white/10 px-4 py-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-green-100 shadow-sm backdrop-blur-md sm:text-xs">
+              <span className="inline-flex items-center gap-2 rounded-full border border-green-200/30 bg-[#0d172e]/75 px-4 py-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-green-100 shadow-sm sm:text-xs">
                 <BadgeCheck size={15} aria-hidden="true" />
                 Agriculture Infrastructure Financing Facility
               </span>
@@ -461,7 +469,7 @@ export default function NaiffDetails() {
                 className="relative isolate overflow-hidden rounded-3xl border border-white/15 bg-[linear-gradient(135deg,_rgb(9,_30,_66)_0%,_rgb(14,_45,_99)_45%,_rgb(7,_23,_51)_100%)] p-6 text-white shadow-[0_30px_70px_-24px_rgba(6,11,24,0.85),0_12px_30px_-16px_rgba(34,197,94,0.35)] transition-transform duration-200 ease-out motion-reduce:transition-none sm:p-8"
               >
                 <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full border border-white/10" aria-hidden="true" />
-                <div className="pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full bg-orange-500/15 blur-3xl" aria-hidden="true" />
+                <div className="pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full bg-[radial-gradient(closest-side,rgba(249,115,22,0.18),transparent)]" aria-hidden="true" />
                 <div
                   className="relative z-10"
                   style={{ transform: "translateZ(24px)", transformStyle: "preserve-3d" }}
@@ -753,10 +761,10 @@ export default function NaiffDetails() {
                         aria-invalid={Boolean(errors.phone)}
                         aria-describedby="naiff-phone-help naiff-phone-error"
                         className={`${inputClassName} pr-10 ${verifyStatus === "verified"
-                            ? "!border-emerald-400 bg-emerald-50/30"
-                            : verifyStatus === "failed"
-                              ? "!border-red-400 bg-red-50/30"
-                              : ""
+                          ? "!border-emerald-400 bg-emerald-50/30"
+                          : verifyStatus === "failed"
+                            ? "!border-red-400 bg-red-50/30"
+                            : ""
                           }`}
                       />
                       <MobileVerifyIcon status={verifyStatus} />

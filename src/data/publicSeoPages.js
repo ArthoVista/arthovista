@@ -146,6 +146,9 @@ export const publicSeoPages = {
     image: `${siteUrl}/cgtmse_bg.webp`,
     imageAlt: "CGTMSE collateral-free MSME credit guarantee scheme overview",
     heroImage: "/cgtmse_bg.webp",
+    heroImageSrcSet: "/cgtmse_bg-sm.webp 768w, /cgtmse_bg.webp 1440w",
+    heroImageSrcSet: "/cgtmse_bg-sm.webp 900w, /cgtmse_bg.webp 1440w",
+    heroImageSizes: "100vw",
   },
   pmegp: {
     path: "/scheme/pmegp",
@@ -157,6 +160,9 @@ export const publicSeoPages = {
     image: `${siteUrl}/pmegp_bg.webp`,
     imageAlt: "PMEGP scheme loan and margin money subsidy for new micro-enterprises",
     heroImage: "/pmegp_bg.webp",
+    heroImageSrcSet: "/pmegp_bg-sm.webp 768w, /pmegp_bg.webp 1440w",
+    heroImageSrcSet: "/pmegp_bg-sm.webp 900w, /pmegp_bg.webp 1440w",
+    heroImageSizes: "100vw",
   },
   mudra: {
     path: "/scheme/mudra",
@@ -168,6 +174,9 @@ export const publicSeoPages = {
     image: `${siteUrl}/mudra_bg.webp`,
     imageAlt: "Pradhan Mantri Mudra Yojana PMMY business loan categories",
     heroImage: "/mudra_bg.webp",
+    heroImageSrcSet: "/mudra_bg-sm.webp 768w, /mudra_bg.webp 1440w",
+    heroImageSrcSet: "/mudra_bg-sm.webp 900w, /mudra_bg.webp 1440w",
+    heroImageSizes: "100vw",
   },
   standUp: {
     path: "/scheme/stand-up",
@@ -179,6 +188,9 @@ export const publicSeoPages = {
     image: `${siteUrl}/standup_bg.webp`,
     imageAlt: "Stand-Up India scheme bank loans for SC/ST and women entrepreneurs",
     heroImage: "/standup_bg.webp",
+    heroImageSrcSet: "/standup_bg-sm.webp 768w, /standup_bg.webp 1440w",
+    heroImageSrcSet: "/standup_bg-sm.webp 900w, /standup_bg.webp 1440w",
+    heroImageSizes: "100vw",
   },
   startupIndia: {
     path: "/scheme/startup-india",
@@ -190,6 +202,9 @@ export const publicSeoPages = {
     image: `${siteUrl}/startup_bg.webp`,
     imageAlt: "Startup India Seed Fund Scheme SISFS grants and early-stage funding",
     heroImage: "/startup_bg.webp",
+    heroImageSrcSet: "/startup_bg-sm.webp 768w, /startup_bg.webp 1440w",
+    heroImageSrcSet: "/startup_bg-sm.webp 900w, /startup_bg.webp 1440w",
+    heroImageSizes: "100vw",
   },
   pmFme: {
     path: "/scheme/pm-fme",
@@ -223,6 +238,9 @@ export const publicSeoPages = {
     image: `${siteUrl}/birac_bg.webp`,
     imageAlt: "BIRAC Biotechnology Ignition Grant BIG proof-of-concept funding",
     heroImage: "/birac_bg.webp",
+    heroImageSrcSet: "/birac_bg-sm.webp 768w, /birac_bg.webp 1440w",
+    heroImageSrcSet: "/birac_bg-sm.webp 900w, /birac_bg.webp 1440w",
+    heroImageSizes: "100vw",
   },
   rkvyRaftaar: {
     path: "/scheme/rkvy-raftaar",
@@ -246,6 +264,9 @@ export const publicSeoPages = {
     imageAlt:
       "NAIFF Scheme and Agriculture Infrastructure Fund financing support",
     heroImage: "/naiff_bg.webp",
+    heroImageSrcSet: "/naiff_bg-sm.webp 768w, /naiff_bg.webp 1440w",
+    heroImageSrcSet: "/naiff_bg-sm.webp 900w, /naiff_bg.webp 1440w",
+    heroImageSizes: "100vw",
   },
   cgss: {
     path: "/scheme/cgss",
