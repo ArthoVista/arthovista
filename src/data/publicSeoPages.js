@@ -25,6 +25,7 @@ export const publicSeoPages = {
     imageAlt: "CGTMSE collateral-free MSME credit guarantee scheme overview",
     heroImage: "/cgtmse_bg.webp",
     heroImageSrcSet: "/cgtmse_bg-sm.webp 768w, /cgtmse_bg.webp 1440w",
+    heroImageSrcSet: "/cgtmse_bg-sm.webp 900w, /cgtmse_bg.webp 1440w",
     heroImageSizes: "100vw",
   },
   pmegp: {
@@ -38,6 +39,7 @@ export const publicSeoPages = {
     imageAlt: "PMEGP scheme loan and margin money subsidy for new micro-enterprises",
     heroImage: "/pmegp_bg.webp",
     heroImageSrcSet: "/pmegp_bg-sm.webp 768w, /pmegp_bg.webp 1440w",
+    heroImageSrcSet: "/pmegp_bg-sm.webp 900w, /pmegp_bg.webp 1440w",
     heroImageSizes: "100vw",
   },
   mudra: {
@@ -51,6 +53,7 @@ export const publicSeoPages = {
     imageAlt: "Pradhan Mantri Mudra Yojana PMMY business loan categories",
     heroImage: "/mudra_bg.webp",
     heroImageSrcSet: "/mudra_bg-sm.webp 768w, /mudra_bg.webp 1440w",
+    heroImageSrcSet: "/mudra_bg-sm.webp 900w, /mudra_bg.webp 1440w",
     heroImageSizes: "100vw",
   },
   standUp: {
@@ -64,6 +67,7 @@ export const publicSeoPages = {
     imageAlt: "Stand-Up India scheme bank loans for SC/ST and women entrepreneurs",
     heroImage: "/standup_bg.webp",
     heroImageSrcSet: "/standup_bg-sm.webp 768w, /standup_bg.webp 1440w",
+    heroImageSrcSet: "/standup_bg-sm.webp 900w, /standup_bg.webp 1440w",
     heroImageSizes: "100vw",
   },
   startupIndia: {
@@ -77,6 +81,7 @@ export const publicSeoPages = {
     imageAlt: "Startup India Seed Fund Scheme SISFS grants and early-stage funding",
     heroImage: "/startup_bg.webp",
     heroImageSrcSet: "/startup_bg-sm.webp 768w, /startup_bg.webp 1440w",
+    heroImageSrcSet: "/startup_bg-sm.webp 900w, /startup_bg.webp 1440w",
     heroImageSizes: "100vw",
   },
   pmFme: {
@@ -112,6 +117,7 @@ export const publicSeoPages = {
     imageAlt: "BIRAC Biotechnology Ignition Grant BIG proof-of-concept funding",
     heroImage: "/birac_bg.webp",
     heroImageSrcSet: "/birac_bg-sm.webp 768w, /birac_bg.webp 1440w",
+    heroImageSrcSet: "/birac_bg-sm.webp 900w, /birac_bg.webp 1440w",
     heroImageSizes: "100vw",
   },
   rkvyRaftaar: {
@@ -136,6 +142,7 @@ export const publicSeoPages = {
     imageAlt: "NAIFF National Agriculture Infrastructure Financing Facility overview",
     heroImage: "/naiff_bg.webp",
     heroImageSrcSet: "/naiff_bg-sm.webp 768w, /naiff_bg.webp 1440w",
+    heroImageSrcSet: "/naiff_bg-sm.webp 900w, /naiff_bg.webp 1440w",
     heroImageSizes: "100vw",
   },
   cgss: {
