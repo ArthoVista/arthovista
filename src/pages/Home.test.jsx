@@ -29,14 +29,9 @@ describe('Homepage Integration Tests', () => {
     expect(screen.getByText(/for your next/i)).toBeDefined();
     expect(screen.getByText(/business move/i)).toBeDefined();
 
-<<<<<<< HEAD
-    // Verify Consultation Buttons
     const consultationButtons = screen.getAllByRole('button', { name: /Book a Consultation/i });
     expect(consultationButtons.length).toBeGreaterThanOrEqual(1);
-=======
-    expect(screen.getByRole('button', { name: /Book a Consultation/i })).toBeDefined();
     expect(screen.getByRole('link', { name: /View Our Achievements/i })).toBeDefined();
->>>>>>> testing
 
     expect(screen.getByAltText('Aman, business consultant')).toBeDefined();
     expect(screen.getByAltText('Priya, business advisor')).toBeDefined();
@@ -45,17 +40,11 @@ describe('Homepage Integration Tests', () => {
   it('opens consultation modal when clicking Book a Consultation', () => {
     renderHome();
 
-    const consultBtn = screen.getByRole('button', { name: /Book a Consultation/i });
-    fireEvent.click(consultBtn);
-
-<<<<<<< HEAD
-    // Verify CTA button triggers
     const consultBtn = screen.getAllByRole('button', { name: /Book a Consultation/i })[0];
     expect(consultBtn).toBeDefined();
     fireEvent.click(consultBtn);
-=======
+
     expect(screen.getByRole('dialog')).toBeDefined();
     expect(screen.getByText(/Let's Discuss Your/i)).toBeDefined();
->>>>>>> testing
   });
 });

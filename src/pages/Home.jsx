@@ -6,12 +6,18 @@ import { useConsultation } from "../context/ConsultationContext";
 import {
   Building2, Rocket, HeartHandshake, FileCheck2, Landmark,
   Percent, ArrowRight, Phone, Star, CheckCircle, TrendingUp,
-  Shield, Award, Users, BookOpen, Clock, X, Sparkles, CheckCircle2, FileText, Layers,
+  Shield, Award, Users, BookOpen, Clock, X, CheckCircle2, FileText, Layers,
   Mail, Send, Check, Wallet, ShieldCheck
 } from "lucide-react";
 import { homeBlogSummaries } from "../data/homeBlogSummaries";
 import MarketingConversation from "../components/MarketingConversation";
 import ScrollReveal from "../components/ScrollReveal";
+import {
+  createLocalBusinessSchema,
+  createPageStructuredData,
+  createSimpleWebPageSchema,
+  publicSeoPages,
+} from "../data/publicSeoPages";
 import StatCard from "../components/StatCard";
 
 const Testimonials = lazy(() => import("../components/Testimonial-home"));
@@ -181,12 +187,21 @@ const quickLinks = [
 const sectionHeading = "font-display text-3xl sm:text-4xl lg:text-[45px] font-black leading-tight tracking-tight";
 const eyebrow = "inline-flex items-center gap-2 text-[#C65A2E] text-xs sm:text-sm font-bold tracking-[0.18em] uppercase mb-3 sm:mb-4";
 
+const HOME_SEO = publicSeoPages.home;
+const homeStructuredData = createPageStructuredData(
+  createSimpleWebPageSchema(HOME_SEO),
+  [],
+  [createLocalBusinessSchema()]
+);
+
 /*  MAIN HOME  */
 export default function Home() {
-  useDocumentMetadata(
-    "ArthoVista | MSME, Loans & Government Scheme Consultants",
-    "ArthoVista helps MSMEs and startups with business consulting, loans, government schemes, funding and financial support across India."
-  );
+  useDocumentMetadata(HOME_SEO.title, HOME_SEO.description, {
+    canonical: HOME_SEO.canonical,
+    image: HOME_SEO.image,
+    imageAlt: HOME_SEO.imageAlt,
+    heroImage: HOME_SEO.heroImage,
+  });
   const { openConsultationModal } = useConsultation();
   const [selectedSegment, setSelectedSegment] = useState(null);
   const [homeNewsletterEmail, setHomeNewsletterEmail] = useState("");
@@ -194,6 +209,9 @@ export default function Home() {
 
   return (
     <div className="w-full bg-[#F5F3EB]">
+      <script type="application/ld+json">
+        {JSON.stringify(homeStructuredData)}
+      </script>
       {/*  HERO SECTION  */}
       <section className="relative overflow-hidden">
 
@@ -494,9 +512,9 @@ export default function Home() {
                   </div>
 
                   <div className="min-w-0">
-                    <h4 className="font-display font-bold text-[#142D4E] text-base sm:text-lg mb-1 sm:mb-2">
+                    <h3 className="font-display font-bold text-[#142D4E] text-base sm:text-lg mb-1 sm:mb-2">
                       {q.title}
-                    </h4>
+                    </h3>
                     <p className="text-[#64748B] text-xs sm:text-sm font-medium leading-relaxed">
                       {q.desc}
                     </p>

@@ -6,6 +6,13 @@ import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import { FUNDING_CATEGORIES } from "../data/eligibilityOptions";
 import EligibilityQuestionnaire from "../components/eligibility/EligibilityQuestionnaire";
 import EligibilityResults from "../components/eligibility/EligibilityResults";
+import {
+  createPageStructuredData,
+  createSimpleWebPageSchema,
+  publicSeoPages,
+} from "../data/publicSeoPages";
+
+const CHECK_ELIGIBILITY_SEO = publicSeoPages.checkEligibility;
 
 const TRUST_INDICATORS = [
   "Personalized Scheme Matching",
@@ -75,9 +82,13 @@ const PAGE_STYLES = `
 
 export default function CheckEligibility() {
   useDocumentMetadata(
-    "Check Your Eligibility | Multi-Scheme Government Funding Checker | Artho Vista",
-    "Discover government loans, grants, equity funding, subsidies and MSME incentives your business may qualify for. Complete a quick assessment and download your personalized eligibility report.",
-    { canonical: "https://www.arthovista.com/check-eligibility" }
+    CHECK_ELIGIBILITY_SEO.title,
+    CHECK_ELIGIBILITY_SEO.description,
+    {
+      canonical: CHECK_ELIGIBILITY_SEO.canonical,
+      image: CHECK_ELIGIBILITY_SEO.image,
+      imageAlt: CHECK_ELIGIBILITY_SEO.imageAlt,
+    }
   );
 
   const [preselectedCategory, setPreselectedCategory] = useState("");
@@ -104,6 +115,14 @@ export default function CheckEligibility() {
 
   return (
     <div className="bg-[#F5F3EB] text-[#334155]">
+      <script type="application/ld+json">
+        {JSON.stringify(
+          createPageStructuredData(
+            createSimpleWebPageSchema(CHECK_ELIGIBILITY_SEO),
+            FAQS
+          )
+        )}
+      </script>
       <style>{PAGE_STYLES}</style>
 
       {/* SECTION A: COMPACT HERO + IMMEDIATE ELIGIBILITY CHECKER */}

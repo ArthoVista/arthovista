@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/government-schemes",
@@ -9,6 +10,21 @@
     {
       "source": "/government-schemes/:slug",
       "destination": "/scheme/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/resources",
+      "destination": "/blogs",
+      "permanent": true
+    },
+    {
+      "source": "/resources/blogs",
+      "destination": "/blogs",
+      "permanent": true
+    },
+    {
+      "source": "/resources/newsletter",
+      "destination": "/newsletter",
       "permanent": true
     }
   ],
@@ -71,15 +87,135 @@
     },
     {
       "source": "/services",
-      "destination": "/index.html"
+      "destination": "/services/index.html"
     },
     {
       "source": "/loans",
-      "destination": "/index.html"
+      "destination": "/loans/index.html"
     },
     {
       "source": "/blogs",
-      "destination": "/index.html"
+      "destination": "/blogs/index.html"
+    },
+    {
+      "source": "/blog/iso-certification-india",
+      "destination": "/blog/iso-certification-india/index.html"
+    },
+    {
+      "source": "/blog/pmfme-scheme-2026",
+      "destination": "/blog/pmfme-scheme-2026/index.html"
+    },
+    {
+      "source": "/blog/pmegp-loan-scheme",
+      "destination": "/blog/pmegp-loan-scheme/index.html"
+    },
+    {
+      "source": "/blog/machinery-loan-india",
+      "destination": "/blog/machinery-loan-india/index.html"
+    },
+    {
+      "source": "/blog/fssai-license-india",
+      "destination": "/blog/fssai-license-india/index.html"
+    },
+    {
+      "source": "/blog/business-loan-india",
+      "destination": "/blog/business-loan-india/index.html"
+    },
+    {
+      "source": "/blog/private-limited-company-registration",
+      "destination": "/blog/private-limited-company-registration/index.html"
+    },
+    {
+      "source": "/blog/stand-up-india-scheme-2026",
+      "destination": "/blog/stand-up-india-scheme-2026/index.html"
+    },
+    {
+      "source": "/blog/venture-capital-fund-india",
+      "destination": "/blog/venture-capital-fund-india/index.html"
+    },
+    {
+      "source": "/blog/trademark-registration-india",
+      "destination": "/blog/trademark-registration-india/index.html"
+    },
+    {
+      "source": "/blog/opc-registration-india",
+      "destination": "/blog/opc-registration-india/index.html"
+    },
+    {
+      "source": "/blog/llp-registration-india",
+      "destination": "/blog/llp-registration-india/index.html"
+    },
+    {
+      "source": "/blog/section-8-company-registration",
+      "destination": "/blog/section-8-company-registration/index.html"
+    },
+    {
+      "source": "/blog/gem-and-import-export-registration",
+      "destination": "/blog/gem-and-import-export-registration/index.html"
+    },
+    {
+      "source": "/blog/udyam-registration-guide",
+      "destination": "/blog/udyam-registration-guide/index.html"
+    },
+    {
+      "source": "/blog/startup-india-registration-benefits",
+      "destination": "/blog/startup-india-registration-benefits/index.html"
+    },
+    {
+      "source": "/blog/cgtmse-loan-scheme",
+      "destination": "/blog/cgtmse-loan-scheme/index.html"
+    },
+    {
+      "source": "/blog/loan-against-property-india",
+      "destination": "/blog/loan-against-property-india/index.html"
+    },
+    {
+      "source": "/blog/digital-services-for-msme-growth",
+      "destination": "/blog/digital-services-for-msme-growth/index.html"
+    },
+    {
+      "source": "/blog/website-development-guide-business",
+      "destination": "/blog/website-development-guide-business/index.html"
+    },
+    {
+      "source": "/blog/seo-and-digital-marketing-guide",
+      "destination": "/blog/seo-and-digital-marketing-guide/index.html"
+    },
+    {
+      "source": "/blog/crm-solutions-for-growing-business",
+      "destination": "/blog/crm-solutions-for-growing-business/index.html"
+    },
+    {
+      "source": "/blog/social-media-management-strategy",
+      "destination": "/blog/social-media-management-strategy/index.html"
+    },
+    {
+      "source": "/blog/roc-compliance-annual-filing-guide",
+      "destination": "/blog/roc-compliance-annual-filing-guide/index.html"
+    },
+    {
+      "source": "/blog/gst-registration-and-filing-guide",
+      "destination": "/blog/gst-registration-and-filing-guide/index.html"
+    },
+    {
+      "source": "/blog/income-tax-returns-filing-guide",
+      "destination": "/blog/income-tax-returns-filing-guide/index.html"
+    },
+    {
+      "source": "/blog/audit-support-and-compliance-guide",
+      "destination": "/blog/audit-support-and-compliance-guide/index.html"
+    },
+    {
+      "source": "/blog/copyright-protection-india",
+      "destination": "/blog/copyright-protection-india/index.html"
+    },
+    {
+      "source": "/blog/patent-filing-process-india",
+      "destination": "/blog/patent-filing-process-india/index.html"
+    },
+    {
+      "source": "/blog/legal-compliance-checklist-businesses",
+      "destination": "/blog/legal-compliance-checklist-businesses/index.html"
     },
     {
       "source": "/blog/:slug",
@@ -87,31 +223,19 @@
     },
     {
       "source": "/newsletter",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/resources",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/resources/blogs",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/resources/newsletter",
-      "destination": "/index.html"
+      "destination": "/newsletter/index.html"
     },
     {
       "source": "/about",
-      "destination": "/index.html"
+      "destination": "/about/index.html"
     },
     {
       "source": "/careers",
-      "destination": "/index.html"
+      "destination": "/careers/index.html"
     },
     {
       "source": "/contact",
-      "destination": "/index.html"
+      "destination": "/contact/index.html"
     },
     {
       "source": "/community",
@@ -119,18 +243,18 @@
     },
     {
       "source": "/check-eligibility",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/admin/eligibility",
-      "destination": "/index.html"
+      "destination": "/check-eligibility/index.html"
     },
     {
       "source": "/privacy-policy",
-      "destination": "/index.html"
+      "destination": "/privacy-policy/index.html"
     },
     {
       "source": "/terms-of-service",
+      "destination": "/terms-of-service/index.html"
+    },
+    {
+      "source": "/admin/eligibility",
       "destination": "/index.html"
     },
     {
@@ -167,6 +291,31 @@
     }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        }
+      ]
+    },
     {
       "source": "/assets/(.*)",
       "headers": [

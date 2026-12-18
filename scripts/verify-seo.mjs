@@ -1,6 +1,7 @@
 import { readFile, access } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { blogSummaries } from "../src/data/blogSummaries.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = resolve(root, "dist");
@@ -19,21 +20,36 @@ const targetSchemes = [
   { slug: "rkvy-raftaar", h1Token: "RKVY-RAFTAAR" },
 ];
 
-const validRoutes = new Set([
+const corePublicRoutes = [
   "/",
   "/about",
   "/services",
-  "/scheme",
-  "/check-eligibility",
   "/loans",
+  "/check-eligibility",
   "/blogs",
   "/newsletter",
   "/careers",
   "/contact",
   "/privacy-policy",
   "/terms-of-service",
-  "/employee",
+];
+
+const blogRoutes = blogSummaries.map((b) => `/blog/${b.slug}`);
+
+const allPrerenderedRoutes = [
+  ...corePublicRoutes,
+  "/scheme",
   ...targetSchemes.map((s) => `/scheme/${s.slug}`),
+  ...blogRoutes,
+];
+
+const validRoutes = new Set([
+  ...allPrerenderedRoutes,
+  "/community",
+  "/employee",
+  "/resources",
+  "/resources/blogs",
+  "/resources/newsletter",
 ]);
 
 function extractSingle(html, regex) {
@@ -44,10 +60,10 @@ function extractSingle(html, regex) {
 function extractAllMeta(html, attr, key) {
   const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const re = new RegExp(
-    `<meta\\b(?=[^>]*\\b${attr}\\s*=\\s*["']${escaped}["'])[^>]*\\bcontent\\s*=\\s*["']([^"']*)["'][^>]*>`,
+    `<meta\\b(?=[^>]*\\b${attr}\\s*=\\s*(?:"${escaped}"|'${escaped}'))[^>]*\\bcontent\\s*=\\s*(?:"([^"]*)"|'([^']*)')[^>]*>`,
     "gi"
   );
-  return [...html.matchAll(re)].map((m) => m[1]);
+  return [...html.matchAll(re)].map((m) => m[1] ?? m[2] ?? "");
 }
 
 function stripTags(s) {
@@ -70,9 +86,12 @@ const seenDescriptions = new Map();
 const seenCanonicals = new Map();
 const summary = [];
 
-// 1. Validate all 11 target scheme pages + listing page
-for (const route of ["/scheme", ...targetSchemes.map((s) => `/scheme/${s.slug}`)]) {
-  const htmlPath = resolve(dist, `.${route}`, "index.html");
+// 1. Validate all prerendered public routes (core, scheme hub + 11 schemes, and 30 blog posts)
+for (const route of allPrerenderedRoutes) {
+  const htmlPath =
+    route === "/"
+      ? resolve(dist, "index.html")
+      : resolve(dist, `.${route}`, "index.html");
   if (!(await fileExists(htmlPath))) {
     errors.push(`Missing prerendered file: ${htmlPath}`);
     continue;
@@ -81,37 +100,73 @@ for (const route of ["/scheme", ...targetSchemes.map((s) => `/scheme/${s.slug}`)
   const title = extractSingle(html, /<title\b[^>]*>([\s\S]*?)<\/title>/i);
   const descriptions = extractAllMeta(html, "name", "description");
   const robots = extractAllMeta(html, "name", "robots");
-  const canonicals = [...html.matchAll(/<link\b(?=[^>]*\brel\s*=\s*["']canonical["'])[^>]*\bhref\s*=\s*["']([^"']*)["'][^>]*>/gi)].map((m) => m[1]);
+  const canonicals = [
+    ...html.matchAll(
+      /<link\b(?=[^>]*\brel\s*=\s*["']canonical["'])[^>]*\bhref\s*=\s*["']([^"']*)["'][^>]*>/gi
+    ),
+  ].map((m) => m[1]);
 
   if (!title) errors.push(`${route}: Missing <title>`);
-  if (descriptions.length !== 1) errors.push(`${route}: Expected 1 meta description, got ${descriptions.length}`);
-  if (canonicals.length !== 1) errors.push(`${route}: Expected 1 canonical link, got ${canonicals.length}`);
-  if (robots.length !== 1 || !robots[0].includes("index, follow")) errors.push(`${route}: Invalid robots meta: ${robots}`);
+  if (descriptions.length !== 1) {
+    errors.push(`${route}: Expected 1 meta description, got ${descriptions.length}`);
+  }
+  if (canonicals.length !== 1) {
+    errors.push(`${route}: Expected 1 canonical link, got ${canonicals.length}`);
+  }
+  if (robots.length !== 1 || !robots[0].includes("index, follow")) {
+    errors.push(`${route}: Invalid robots meta: ${robots}`);
+  }
 
   const description = descriptions[0] || "";
   const canonical = canonicals[0] || "";
-  const expectedCanonical = `https://www.arthovista.com${route}`;
+  const expectedCanonical =
+    route === "/" ? "https://www.arthovista.com/" : `https://www.arthovista.com${route}`;
   if (canonical !== expectedCanonical) {
     errors.push(`${route}: Canonical mismatch: got "${canonical}", expected "${expectedCanonical}"`);
   }
 
-  if (seenTitles.has(title)) errors.push(`${route}: Duplicate title with ${seenTitles.get(title)}: "${title}"`);
+  if (description.length > 165) {
+    warnings.push(`${route}: Meta description length is ${description.length} chars (>165)`);
+  }
+
+  if (seenTitles.has(title)) {
+    errors.push(`${route}: Duplicate title with ${seenTitles.get(title)}: "${title}"`);
+  }
   seenTitles.set(title, route);
 
-  if (seenDescriptions.has(description)) errors.push(`${route}: Duplicate description with ${seenDescriptions.get(description)}`);
+  if (seenDescriptions.has(description)) {
+    errors.push(`${route}: Duplicate description with ${seenDescriptions.get(description)}`);
+  }
   seenDescriptions.set(description, route);
 
-  if (seenCanonicals.has(canonical)) errors.push(`${route}: Duplicate canonical with ${seenCanonicals.get(canonical)}`);
+  if (seenCanonicals.has(canonical)) {
+    errors.push(`${route}: Duplicate canonical with ${seenCanonicals.get(canonical)}`);
+  }
   seenCanonicals.set(canonical, route);
 
   // OG & Twitter checks
-  for (const prop of ["og:title", "og:description", "og:url", "og:type", "og:locale", "og:site_name", "og:image", "og:image:alt"]) {
+  for (const prop of [
+    "og:title",
+    "og:description",
+    "og:url",
+    "og:type",
+    "og:locale",
+    "og:site_name",
+    "og:image",
+    "og:image:alt",
+  ]) {
     const vals = extractAllMeta(html, "property", prop);
     if (vals.length !== 1 || !vals[0]) {
       errors.push(`${route}: Missing or duplicate ${prop}`);
     }
   }
-  for (const name of ["twitter:card", "twitter:title", "twitter:description", "twitter:image", "twitter:image:alt"]) {
+  for (const name of [
+    "twitter:card",
+    "twitter:title",
+    "twitter:description",
+    "twitter:image",
+    "twitter:image:alt",
+  ]) {
     const vals = extractAllMeta(html, "name", name);
     if (vals.length !== 1 || !vals[0]) {
       errors.push(`${route}: Missing or duplicate ${name}`);
@@ -126,10 +181,13 @@ for (const route of ["/scheme", ...targetSchemes.map((s) => `/scheme/${s.slug}`)
     }
   }
 
-  // Check preload image on scheme detail pages
+  // Check preload image on scheme detail pages and home
   const schemeMeta = targetSchemes.find((s) => `/scheme/${s.slug}` === route);
-  if (schemeMeta) {
-    const preloadHref = extractSingle(html, /<link\b(?=[^>]*\brel\s*=\s*["']preload["'])(?=[^>]*\bas\s*=\s*["']image["'])[^>]*\bhref\s*=\s*["']([^"']*)["'][^>]*>/i);
+  if (schemeMeta || route === "/") {
+    const preloadHref = extractSingle(
+      html,
+      /<link\b(?=[^>]*\brel\s*=\s*["']preload["'])(?=[^>]*\bas\s*=\s*["']image["'])[^>]*\bhref\s*=\s*["']([^"']*)["'][^>]*>/i
+    );
     if (!preloadHref) {
       errors.push(`${route}: Missing hero image preload link`);
     } else if (!(await fileExists(resolve(dist, preloadHref.replace(/^\//, ""))))) {
@@ -138,7 +196,9 @@ for (const route of ["/scheme", ...targetSchemes.map((s) => `/scheme/${s.slug}`)
   }
 
   // JSON-LD validation
-  const ldMatches = [...html.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
+  const ldMatches = [
+    ...html.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi),
+  ];
   if (ldMatches.length < 2) {
     errors.push(`${route}: Expected base + page JSON-LD scripts, found ${ldMatches.length}`);
   }
@@ -157,14 +217,17 @@ for (const route of ["/scheme", ...targetSchemes.map((s) => `/scheme/${s.slug}`)
       if (Array.isArray(parsed["@graph"]) && item["@context"]) {
         errors.push(`${route}: Redundant @context inside @graph item (${item["@type"]})`);
       }
-      schemaTypes.push(item["@type"]);
-      if (item["@type"] === "FAQPage") {
+      const types = Array.isArray(item["@type"]) ? item["@type"] : [item["@type"]];
+      schemaTypes.push(...types);
+      if (types.includes("FAQPage")) {
         faqCount = Array.isArray(item.mainEntity) ? item.mainEntity.length : 0;
       }
-      if (item["@type"] === "WebPage" && schemeMeta) {
+      if (types.includes("WebPage") && schemeMeta) {
         const bc = item.breadcrumb?.itemListElement || [];
         if (bc.length !== 3) {
-          errors.push(`${route}: BreadcrumbList should have 3 levels (Home -> Government Schemes -> Scheme), got ${bc.length}`);
+          errors.push(
+            `${route}: BreadcrumbList should have 3 levels (Home -> Government Schemes -> Scheme), got ${bc.length}`
+          );
         }
       }
     }
@@ -172,6 +235,15 @@ for (const route of ["/scheme", ...targetSchemes.map((s) => `/scheme/${s.slug}`)
 
   if (schemeMeta && (faqCount < 5 || faqCount > 8)) {
     errors.push(`${route}: Expected 5-8 FAQs in FAQPage schema, got ${faqCount}`);
+  }
+  if (route.startsWith("/blog/") && !schemaTypes.includes("BlogPosting")) {
+    errors.push(`${route}: Missing BlogPosting JSON-LD schema`);
+  }
+
+  // Ensure SSR body rendered inside #root
+  const mainMatches = [...html.matchAll(/<main\b[^>]*>/gi)];
+  if (mainMatches.length !== 1) {
+    errors.push(`${route}: Expected exactly 1 <main>, found ${mainMatches.length}`);
   }
 
   // Headings audit inside <main>
@@ -185,12 +257,14 @@ for (const route of ["/scheme", ...targetSchemes.map((s) => `/scheme/${s.slug}`)
     errors.push(`${route}: H1 "${h1Text}" does not contain scheme name token "${schemeMeta.h1Token}"`);
   }
 
-  const headingMatches = [...mainHtml.matchAll(/<(h[1-6])\b[^>]*>/gi)].map((m) => m[1].toLowerCase());
+  const headingMatches = [...mainHtml.matchAll(/<(h[1-6])\b[^>]*>/gi)].map((m) =>
+    m[1].toLowerCase()
+  );
   const firstH2Idx = headingMatches.indexOf("h2");
   const firstH3Idx = headingMatches.indexOf("h3");
-  if (firstH2Idx === -1) {
+  if (firstH2Idx === -1 && route !== "/privacy-policy" && route !== "/terms-of-service") {
     errors.push(`${route}: No <h2> headings found`);
-  } else if (firstH3Idx !== -1 && firstH3Idx < firstH2Idx) {
+  } else if (firstH2Idx !== -1 && firstH3Idx !== -1 && firstH3Idx < firstH2Idx) {
     errors.push(`${route}: <h3> appears before first <h2>`);
   }
 
@@ -200,22 +274,35 @@ for (const route of ["/scheme", ...targetSchemes.map((s) => `/scheme/${s.slug}`)
     if (!heroImg) {
       errors.push(`${route}: Missing above-the-fold hero <img> with fetchpriority="high"`);
     } else {
-      if (!/\balt=["'][^"']+["']/i.test(heroImg)) errors.push(`${route}: Hero <img> missing descriptive alt`);
-      if (!/\bwidth=/i.test(heroImg) || !/\bheight=/i.test(heroImg)) errors.push(`${route}: Hero <img> missing width/height`);
-      if (/\bloading=["']lazy["']/i.test(heroImg)) errors.push(`${route}: Hero <img> should NOT use loading="lazy"`);
+      if (!/\balt=["'][^"']+["']/i.test(heroImg)) {
+        errors.push(`${route}: Hero <img> missing descriptive alt`);
+      }
+      if (!/\bwidth=/i.test(heroImg) || !/\bheight=/i.test(heroImg)) {
+        errors.push(`${route}: Hero <img> missing width/height`);
+      }
+      if (/\bloading=["']lazy["']/i.test(heroImg)) {
+        errors.push(`${route}: Hero <img> should NOT use loading="lazy"`);
+      }
     }
   }
 
-  // Internal link audit inside <main> and <footer>
-  const hrefs = [...html.matchAll(/<a\b[^>]*\bhref\s*=\s*["'](\/[^"'#?]*)(?:[#?][^"']*)?["'][^>]*>/gi)].map((m) => m[1]);
+  // Internal link audit
+  const hrefs = [
+    ...html.matchAll(/<a\b[^>]*\bhref\s*=\s*["'](\/[^"'#?]*)(?:[#?][^"']*)?["'][^>]*>/gi),
+  ].map((m) => m[1]);
   for (const href of hrefs) {
-    const isRoute = validRoutes.has(href) || href.startsWith("/blog/");
+    const isRoute = validRoutes.has(href);
     if (!isRoute && !href.startsWith("/assets/")) {
       const publicCandidate = resolve(dist, href.replace(/^\//, ""));
       if (!(await fileExists(publicCandidate))) {
         errors.push(`${route}: Broken internal link "${href}"`);
       }
     }
+  }
+
+  const hashOnlyLinks = [...html.matchAll(/<a\b[^>]*\bhref\s*=\s*["']#["'][^>]*>/gi)];
+  if (hashOnlyLinks.length > 0) {
+    errors.push(`${route}: Found ${hashOnlyLinks.length} empty href="#" anchor link(s)`);
   }
 
   const schemeLinksCount = new Set(hrefs.filter((h) => h.startsWith("/scheme/") && h !== route)).size;
@@ -225,10 +312,8 @@ for (const route of ["/scheme", ...targetSchemes.map((s) => `/scheme/${s.slug}`)
 
   summary.push({
     route,
-    title,
-    descriptionLength: description.length,
-    canonical,
-    h1Text,
+    titleLen: title ? title.length : 0,
+    descLen: description.length,
     faqCount,
     schemaTypes: [...new Set(schemaTypes)].join(", "),
   });
@@ -241,7 +326,9 @@ if (!(await fileExists(notFoundPath))) {
 } else {
   const notFoundHtml = await readFile(notFoundPath, "utf8");
   const robots = extractAllMeta(notFoundHtml, "name", "robots");
-  const canonicals = [...notFoundHtml.matchAll(/<link\b(?=[^>]*\brel\s*=\s*["']canonical["'])[^>]*>/gi)];
+  const canonicals = [
+    ...notFoundHtml.matchAll(/<link\b(?=[^>]*\brel\s*=\s*["']canonical["'])[^>]*>/gi),
+  ];
   if (!robots.some((r) => r.includes("noindex") && r.includes("nofollow"))) {
     errors.push(`404.html: Expected noindex, nofollow robots tag, got ${robots}`);
   }
@@ -257,8 +344,9 @@ if (!(await fileExists(sitemapPath))) {
 } else {
   const sitemapXml = await readFile(sitemapPath, "utf8");
   const locs = [...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-  for (const s of targetSchemes) {
-    const expected = `https://www.arthovista.com/scheme/${s.slug}`;
+  for (const route of allPrerenderedRoutes) {
+    const expected =
+      route === "/" ? "https://www.arthovista.com/" : `https://www.arthovista.com${route}`;
     if (!locs.includes(expected)) {
       errors.push(`sitemap.xml: Missing target URL ${expected}`);
     }
@@ -294,6 +382,23 @@ if (!(await fileExists(robotsPath))) {
   }
 }
 
+// 5. Validate vercel.json security headers & trailingSlash
+const vercelConfig = JSON.parse(await readFile(resolve(root, "vercel.json"), "utf8"));
+if (vercelConfig.trailingSlash !== false) {
+  errors.push("vercel.json: trailingSlash should be false");
+}
+const globalHeaders = vercelConfig.headers?.find((h) => h.source === "/(.*)")?.headers || [];
+for (const key of [
+  "X-Content-Type-Options",
+  "X-Frame-Options",
+  "Referrer-Policy",
+  "Strict-Transport-Security",
+]) {
+  if (!globalHeaders.some((h) => h.key === key)) {
+    errors.push(`vercel.json: Missing security header ${key}`);
+  }
+}
+
 console.log("=== SEO VERIFICATION SUMMARY ===");
 console.table(summary);
 
@@ -308,4 +413,6 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`\nALL SEO CHECKS PASSED (${summary.length} prerendered routes + 404.html + sitemap.xml + robots.txt).`);
+console.log(
+  `\nALL SEO CHECKS PASSED (${summary.length} prerendered routes + 404.html + sitemap.xml + robots.txt + vercel.json).`
+);

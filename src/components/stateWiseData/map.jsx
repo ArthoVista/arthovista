@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import indiaMap from "../../assets/india.svg?raw";
 import "./map.css";
 import { STATE_CONTENT, STATE_IMPACT } from "./mapData";
@@ -23,7 +23,11 @@ function getStateFromTarget(target) {
     return { id, ...state };
 }
 
+let cachedMapSvg = "";
+
 function prepareMapSvg() {
+    if (cachedMapSvg) return cachedMapSvg;
+    if (typeof DOMParser === "undefined") return "";
     const parser = new DOMParser();
     const svgDocument = parser.parseFromString(indiaMap, "image/svg+xml");
     const svg = svgDocument.querySelector("svg");
@@ -35,14 +39,18 @@ function prepareMapSvg() {
     svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
     svg.setAttribute("role", "img");
     svg.setAttribute("aria-label", "Interactive map of India");
-    return svg.outerHTML;
+    cachedMapSvg = svg.outerHTML;
+    return cachedMapSvg;
 }
-
-const MAP_SVG = prepareMapSvg();
 
 function Map() {
     const [hoveredState, setHoveredState] = useState(null);
+    const [mapSvg, setMapSvg] = useState("");
     const mapRef = useRef(null);
+
+    useEffect(() => {
+        setMapSvg(prepareMapSvg());
+    }, []);
 
     // Only update when the state actually changes (mouse move fires constantly)
     const showState = (state) =>
@@ -76,7 +84,7 @@ function Map() {
             >
                 <div
                     className="india-map-svg"
-                    dangerouslySetInnerHTML={{ __html: MAP_SVG }}
+                    dangerouslySetInnerHTML={{ __html: mapSvg }}
                 />
 
                 {hoveredState && (

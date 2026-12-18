@@ -5,17 +5,6 @@ import Logo from "./Logo";
 
 const CURRENT_YEAR = new Date().getFullYear();
 
-const SocialIcon = ({ path }) => (
-  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-    <path d={path} />
-  </svg>
-);
-
-const FB_PATH = "M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12";
-const TW_PATH = "M22 5.9c-.7.3-1.5.6-2.3.7.8-.5 1.5-1.3 1.8-2.3-.8.5-1.7.8-2.6 1a4.1 4.1 0 0 0-7 3.7A11.6 11.6 0 0 1 3.4 4.6a4.1 4.1 0 0 0 1.3 5.5c-.7 0-1.3-.2-1.9-.5v.1c0 2 1.4 3.6 3.3 4a4.1 4.1 0 0 1-1.9.1 4.1 4.1 0 0 0 3.8 2.8A8.2 8.2 0 0 1 2 18.4a11.6 11.6 0 0 0 6.3 1.8c7.5 0 11.7-6.3 11.7-11.7v-.5c.8-.6 1.5-1.3 2-2.1";
-const LI_PATH = "M20.4 20.4h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.5-2.1 2.9v5.7H9.2V9h3.4v1.6h.05c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.4 2.5 4.4 5.6v6.1zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.4H3.6V9h3.5v11.4z";
-const YT_PATH = "M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.2 5 12 5 12 5s-4.2 0-7 .1c-.4.1-1.2.1-2 .9C2.4 6.6 2.2 8 2.2 8S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.3.8 1.6.2 6.7.2 6.7.2s4.2 0 7-.1c-.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.5V9l5.4 2.8-5.4 2.7z";
-
 const navigation = [
   { to: "/", label: "Home" },
   { to: "/services", label: "Services" },
@@ -147,23 +136,6 @@ export default function Footer() {
           <p className="text-sm text-slate-300 leading-relaxed mb-4 sm:mb-5">
             India's trusted MSME & startup support platform. End-to-end business support from registration and certifications to government funding and digital growth.
           </p>
-          <div className="flex gap-3 mb-4 sm:mb-5">
-            {[
-              { path: FB_PATH, label: "ArthoVista on Facebook" },
-              { path: TW_PATH, label: "ArthoVista on X" },
-              { path: LI_PATH, label: "ArthoVista on LinkedIn" },
-              { path: YT_PATH, label: "ArthoVista on YouTube" },
-            ].map((item) => (
-              <a
-                key={item.label}
-                href="#"
-                aria-label={item.label}
-                className="w-9 h-9 rounded-lg bg-blue-950/60 border border-blue-800/40 flex items-center justify-center text-slate-300 hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-all"
-              >
-                <SocialIcon path={item.path} />
-              </a>
-            ))}
-          </div>
           <div className="flex items-center gap-2 text-xs text-slate-300">
             <Shield size={12} className="text-emerald-400" />
             KVIC Empanelled · MSME Certified

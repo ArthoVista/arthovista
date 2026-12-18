@@ -1,6 +1,6 @@
 import { createElement, StrictMode } from "react";
 import { renderToString } from "react-dom/server";
-import { StaticRouter } from "react-router-dom";
+import { Route, Routes, StaticRouter } from "react-router-dom";
 import { createServer } from "vite";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
@@ -76,7 +76,8 @@ function updateHead(template, page, { notFound = false } = {}) {
     : page.description;
   const canonical = notFound ? "" : page.canonical;
   const image = notFound ? "" : page.image;
-  const imageAlt = notFound ? "" : (page.imageAlt || title);
+  const imageAlt = notFound ? "" : page.imageAlt || title;
+  const ogType = notFound ? "website" : page.type || "website";
   let html = template.replace(
     /<title\b[^>]*>[\s\S]*?<\/title>/i,
     `<title>${escapeHtml(title)}</title>`
@@ -93,7 +94,7 @@ function updateHead(template, page, { notFound = false } = {}) {
   );
   html = setMeta(html, "property", "og:title", title);
   html = setMeta(html, "property", "og:description", description);
-  html = setMeta(html, "property", "og:type", "website");
+  html = setMeta(html, "property", "og:type", ogType);
   html = setMeta(html, "property", "og:locale", "en_IN");
   html = setMeta(html, "property", "og:site_name", "ArthoVista");
   html = setMeta(html, "name", "twitter:card", "summary_large_image");
@@ -129,8 +130,19 @@ function updateHead(template, page, { notFound = false } = {}) {
   return html;
 }
 
-async function renderRoute(AppContent, Page, path) {
-  for (let attempt = 0; attempt < 12; attempt += 1) {
+async function renderRoute(AppContent, Page, path, routePattern = null) {
+  const pageElement = routePattern
+    ? createElement(
+        Routes,
+        null,
+        createElement(Route, {
+          path: routePattern,
+          element: createElement(Page),
+        })
+      )
+    : createElement(Page);
+
+  for (let attempt = 0; attempt < 25; attempt += 1) {
     const markup = renderToString(
       createElement(
         StrictMode,
@@ -139,26 +151,40 @@ async function renderRoute(AppContent, Page, path) {
           StaticRouter,
           { location: path },
           createElement(AppContent, {
-            prerenderPage: createElement(Page),
+            prerenderPage: pageElement,
           })
         )
       )
     );
 
     if (!markup.includes("<!--$!-->")) return markup;
-    await new Promise((resolvePromise) => setTimeout(resolvePromise, 0));
+    await new Promise((resolvePromise) => setTimeout(resolvePromise, 15));
   }
 
   throw new Error(`React route did not finish loading for ${path}.`);
 }
 
 try {
-  const [{ AppContent }, { publicSeoPages }] = await Promise.all([
-    vite.ssrLoadModule("/src/App.jsx"),
-    vite.ssrLoadModule("/src/data/publicSeoPages.js"),
-  ]);
+  const [{ AppContent }, { publicSeoPages, createBlogSeoPage }, { blogPosts }] =
+    await Promise.all([
+      vite.ssrLoadModule("/src/App.jsx"),
+      vite.ssrLoadModule("/src/data/publicSeoPages.js"),
+      vite.ssrLoadModule("/src/data/blogData.js"),
+    ]);
   const template = await readFile(resolve(dist, "index.html"), "utf8");
+
   const routePages = [
+    ["home", "/src/pages/Home.jsx"],
+    ["about", "/src/pages/About.jsx"],
+    ["services", "/src/pages/Services.jsx"],
+    ["loans", "/src/pages/Loans.jsx"],
+    ["checkEligibility", "/src/pages/CheckEligibility.jsx"],
+    ["blogs", "/src/pages/Blogs.jsx"],
+    ["newsletter", "/src/pages/Newsletter.jsx"],
+    ["careers", "/src/pages/Careers.jsx"],
+    ["contact", "/src/pages/Contact.jsx"],
+    ["privacyPolicy", "/src/pages/PrivacyPolicy.jsx"],
+    ["termsOfService", "/src/pages/TermsOfService.jsx"],
     ["schemes", "/src/pages/GovernmentSchemes.jsx"],
     ["cgtmse", "/src/pages/CgtmseDetails.jsx"],
     ["pmegp", "/src/pages/PmegpDetails.jsx"],
@@ -177,6 +203,29 @@ try {
     const page = publicSeoPages[pageKey];
     const { default: Page } = await vite.ssrLoadModule(modulePath);
     const markup = await renderRoute(AppContent, Page, page.path);
+    const html = updateHead(template, page).replace(
+      '<div id="root"></div>',
+      `<div id="root">${markup}</div>`
+    );
+    const outputPath =
+      page.path === "/"
+        ? resolve(dist, "index.html")
+        : resolve(dist, `.${page.path}`, "index.html");
+    await mkdir(dirname(outputPath), { recursive: true });
+    await writeFile(outputPath, html);
+    console.log(`Prerendered ${page.path}`);
+  }
+
+  // Prerender all 30 static blog posts
+  const { default: BlogPostPage } = await vite.ssrLoadModule("/src/pages/BlogPost.jsx");
+  for (const post of blogPosts) {
+    const page = createBlogSeoPage(post);
+    const markup = await renderRoute(
+      AppContent,
+      BlogPostPage,
+      page.path,
+      "/blog/:slug"
+    );
     const html = updateHead(template, page).replace(
       '<div id="root"></div>',
       `<div id="root">${markup}</div>`

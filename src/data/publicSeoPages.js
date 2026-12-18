@@ -1,8 +1,130 @@
 const siteUrl = "https://www.arthovista.com";
 const canonicalOrganizationId = "https://www.arthovista.com/#organization";
 const canonicalWebsiteId = "https://www.arthovista.com/#website";
+const canonicalLocalBusinessId = "https://www.arthovista.com/#localbusiness";
 
 export const publicSeoPages = {
+  home: {
+    path: "/",
+    breadcrumbName: "Home",
+    title: "ArthoVista | MSME, Loans & Government Scheme Consultants",
+    description:
+      "ArthoVista helps Indian MSMEs and startups with company registration, collateral-free loans, government schemes, and compliance support. Book a consultation.",
+    canonical: `${siteUrl}/`,
+    image: `${siteUrl}/Artho-Hero-Buildings.webp`,
+    imageAlt: "ArthoVista MSME, Startup Loans and Government Scheme Advisory",
+    heroImage: "/Artho-Hero-Buildings.webp",
+  },
+  about: {
+    path: "/about",
+    breadcrumbName: "About Us",
+    title: "About ArthoVista | KVIC Empanelled MSME Consultants India",
+    description:
+      "Learn about ArthoVista, a KVIC-empanelled MSME consultancy in Noida helping Indian startups and businesses access funding and scheme support. Talk to our team.",
+    canonical: `${siteUrl}/about`,
+    image: `${siteUrl}/logo.png`,
+    imageAlt: "About ArthoVista KVIC-empanelled MSME consultancy",
+    heroImage: null,
+  },
+  services: {
+    path: "/services",
+    breadcrumbName: "Services",
+    title: "Business Consulting & MSME Services in India | ArthoVista",
+    description:
+      "Explore ArthoVista's MSME services: company registration, ISO and FSSAI certifications, DPR preparation, GST compliance, and funding support. Apply today.",
+    canonical: `${siteUrl}/services`,
+    image: `${siteUrl}/logo.png`,
+    imageAlt: "ArthoVista Business Registration, Compliance and MSME Consulting Services",
+    heroImage: null,
+  },
+  loans: {
+    path: "/loans",
+    breadcrumbName: "Business Loans",
+    title: "MSME Business Loans & Funding Advisory India | ArthoVista",
+    description:
+      "Compare business loans, machinery finance, LAP, and collateral-free MSME funding via 25+ partner banks and NBFCs with ArthoVista. Check your loan options today.",
+    canonical: `${siteUrl}/loans`,
+    image: `${siteUrl}/logo.png`,
+    imageAlt: "ArthoVista Business Loans and MSME Funding Advisory",
+    heroImage: null,
+  },
+  checkEligibility: {
+    path: "/check-eligibility",
+    breadcrumbName: "Check Eligibility",
+    title: "MSME Scheme & Loan Eligibility Checker India | ArthoVista",
+    description:
+      "Check eligibility for Indian government schemes, grants, subsidies, and collateral-free MSME loans in minutes. Complete the assessment and get your report.",
+    canonical: `${siteUrl}/check-eligibility`,
+    image: `${siteUrl}/logo.png`,
+    imageAlt: "ArthoVista Multi-Scheme Government Funding Eligibility Checker",
+    heroImage: null,
+  },
+  blogs: {
+    path: "/blogs",
+    breadcrumbName: "Knowledge Hub",
+    title: "MSME Knowledge Hub: Schemes, Loans & Guides | ArthoVista",
+    description:
+      "Read verified guides on PMEGP, CGTMSE, PM-FME, company registration, ISO certification, GST compliance, and MSME loans across India. Explore our articles today.",
+    canonical: `${siteUrl}/blogs`,
+    image: `${siteUrl}/logo.png`,
+    imageAlt: "ArthoVista Knowledge Hub for MSMEs and Startups",
+    heroImage: null,
+  },
+  newsletter: {
+    path: "/newsletter",
+    breadcrumbName: "Newsletter",
+    title: "MSME Weekly Gazette: Subsidy & Scheme Alerts | ArthoVista",
+    description:
+      "Subscribe to ArthoVista's free weekly MSME Gazette for government subsidy alerts, PMEGP and CGTMSE updates, loan insights, and compliance deadlines. Join now.",
+    canonical: `${siteUrl}/newsletter`,
+    image: `${siteUrl}/logo.png`,
+    imageAlt: "ArthoVista Weekly MSME Gazette Newsletter",
+    heroImage: null,
+  },
+  careers: {
+    path: "/careers",
+    breadcrumbName: "Careers",
+    title: "Careers at ArthoVista | MSME Consulting Jobs in Noida",
+    description:
+      "Explore careers at ArthoVista in Noida across MSME consulting, DPR finance, compliance, and digital growth. View open roles and submit your application today.",
+    canonical: `${siteUrl}/careers`,
+    image: `${siteUrl}/logo.png`,
+    imageAlt: "Careers at ArthoVista Noida",
+    heroImage: null,
+  },
+  contact: {
+    path: "/contact",
+    breadcrumbName: "Contact Us",
+    title: "Contact ArthoVista | MSME & Scheme Consultants in Noida",
+    description:
+      "Contact ArthoVista in Noida for MSME consulting, PMEGP and CGTMSE scheme guidance, business loans, and DPR support. Call, WhatsApp, or book a consultation now.",
+    canonical: `${siteUrl}/contact`,
+    image: `${siteUrl}/logo.png`,
+    imageAlt: "Contact ArthoVista MSME Consultants in Sector 62 Noida",
+    heroImage: null,
+  },
+  privacyPolicy: {
+    path: "/privacy-policy",
+    breadcrumbName: "Privacy Policy",
+    title: "Privacy Policy & DPDP Data Protection | ArthoVista Legal",
+    description:
+      "Read ArthoVista's Privacy Policy covering data collection, DPDP Act 2023 compliance, cookies, security safeguards, and grievance redressal. Review our policies.",
+    canonical: `${siteUrl}/privacy-policy`,
+    image: `${siteUrl}/logo.png`,
+    imageAlt: "ArthoVista Privacy Policy",
+    heroImage: null,
+  },
+  termsOfService: {
+    path: "/terms-of-service",
+    breadcrumbName: "Terms of Service",
+    title: "Terms of Service & Advisory Scope | ArthoVista Legal",
+    description:
+      "Review ArthoVista's Terms of Service covering platform usage, independent advisory scope, fee policies, confidentiality, and legal jurisdiction in India.",
+    canonical: `${siteUrl}/terms-of-service`,
+    image: `${siteUrl}/logo.png`,
+    imageAlt: "ArthoVista Terms of Service",
+    heroImage: null,
+  },
   schemes: {
     path: "/scheme",
     breadcrumbName: "Government Schemes",
@@ -115,13 +237,14 @@ export const publicSeoPages = {
   },
   naiff: {
     path: "/scheme/naiff",
-    breadcrumbName: "NAIFF / Agri Infra Fund",
-    title: "NAIFF (Agri Infra Fund): 3% Interest Subvention | ArthoVista",
+    breadcrumbName: "NAIFF Scheme",
+    title: "NAIFF Scheme: Eligibility, Benefits & Funding | ArthoVista",
     description:
-      "Explore NAIFF (Agriculture Infrastructure Fund) for warehouses, cold chains and FPO projects with 3% interest subvention up to ₹2 crore.",
+      "Explore NAIFF Scheme details, eligibility criteria, Agriculture Infrastructure Fund benefits, 3% interest subvention, required documents and process.",
     canonical: `${siteUrl}/scheme/naiff`,
     image: `${siteUrl}/naiff_bg.webp`,
-    imageAlt: "NAIFF National Agriculture Infrastructure Financing Facility overview",
+    imageAlt:
+      "NAIFF Scheme and Agriculture Infrastructure Fund financing support",
     heroImage: "/naiff_bg.webp",
   },
   cgss: {
@@ -182,11 +305,262 @@ export function createSchemeWebPageSchema(seoPage) {
   };
 }
 
-export function createPageStructuredData(pageSchema, faqs = []) {
+export function createLocalBusinessSchema() {
+  return {
+    "@type": ["LocalBusiness", "ProfessionalService"],
+    "@id": canonicalLocalBusinessId,
+    name: "ArthoVista",
+    url: `${siteUrl}/`,
+    image: `${siteUrl}/logo.png`,
+    logo: `${siteUrl}/logo.png`,
+    telephone: "+91 93190 13789",
+    email: "support@arthovista.com",
+    priceRange: "$$",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Logix Cyber Park, Sector 62",
+      addressLocality: "Noida",
+      addressRegion: "Uttar Pradesh",
+      postalCode: "201309",
+      addressCountry: "IN",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 28.6129,
+      longitude: 77.3679,
+    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        opens: "09:30",
+        closes: "18:00",
+      },
+    ],
+    areaServed: {
+      "@type": "Country",
+      name: "India",
+    },
+    parentOrganization: {
+      "@id": canonicalOrganizationId,
+    },
+  };
+}
+
+export function createSimpleWebPageSchema(
+  seoPage,
+  { pageType = "WebPage", includeBreadcrumb = true, extraNodes = [] } = {}
+) {
+  const breadcrumbItems =
+    seoPage.path === "/"
+      ? [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: `${siteUrl}/`,
+          },
+        ]
+      : [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: `${siteUrl}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: seoPage.breadcrumbName || seoPage.title,
+            item: seoPage.canonical,
+          },
+        ];
+
+  return {
+    "@type": pageType,
+    "@id": `${seoPage.canonical}#webpage`,
+    name: seoPage.title,
+    description: seoPage.description,
+    url: seoPage.canonical,
+    inLanguage: "en-IN",
+    isPartOf: {
+      "@id": canonicalWebsiteId,
+    },
+    about: {
+      "@id": canonicalOrganizationId,
+    },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: seoPage.image,
+    },
+    ...(includeBreadcrumb
+      ? {
+          breadcrumb: {
+            "@type": "BreadcrumbList",
+            "@id": `${seoPage.canonical}#breadcrumb`,
+            itemListElement: breadcrumbItems,
+          },
+        }
+      : {}),
+    ...(extraNodes.length > 0 ? { mainEntity: extraNodes } : {}),
+  };
+}
+
+function trimAtWordBoundary(text, maxLength) {
+  const normalized = String(text || "").replace(/\s+/g, " ").trim();
+  if (normalized.length <= maxLength) return normalized;
+  const sliced = normalized.slice(0, maxLength - 1);
+  const lastSpace = sliced.lastIndexOf(" ");
+  const base = lastSpace > Math.floor(maxLength * 0.55) ? sliced.slice(0, lastSpace) : sliced;
+  return `${base.replace(/[,:;.\-–—]+$/, "").trim()}.`;
+}
+
+export function formatBlogSeoTitle(rawTitle) {
+  const clean = String(rawTitle || "").replace(/\s+/g, " ").trim();
+  if (!clean) return "MSME Business Guide | ArthoVista";
+  const withBrand = `${clean} | ArthoVista`;
+  if (withBrand.length <= 60) return withBrand;
+
+  const shortHead = clean.split(":")[0].trim();
+  const shortWithBrand = `${shortHead} | ArthoVista`;
+  if (shortWithBrand.length >= 42 && shortWithBrand.length <= 60) {
+    return shortWithBrand;
+  }
+
+  const maxTopicLen = 60 - " | ArthoVista".length;
+  const source = shortWithBrand.length < 42 ? clean : shortHead;
+  const truncated = source.slice(0, maxTopicLen);
+  const lastSpace = truncated.lastIndexOf(" ");
+  const topic = lastSpace > 18 ? truncated.slice(0, lastSpace) : truncated;
+  return `${topic.replace(/[,:;.\-–—]+$/, "").trim()} | ArthoVista`;
+}
+
+export function formatBlogSeoDescription(metaDescription, excerpt) {
+  return trimAtWordBoundary(metaDescription || excerpt || "", 160);
+}
+
+const MONTH_MAP = {
+  jan: "01",
+  feb: "02",
+  mar: "03",
+  apr: "04",
+  may: "05",
+  jun: "06",
+  jul: "07",
+  aug: "08",
+  sep: "09",
+  oct: "10",
+  nov: "11",
+  dec: "12",
+};
+
+export function toIsoDate(dateStr, fallback = "2026-08-21") {
+  if (!dateStr) return fallback;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr;
+  const match = String(dateStr).match(/^([A-Za-z]{3,9})\s+(\d{1,2}),\s*(\d{4})$/);
+  if (!match) return fallback;
+  const month = MONTH_MAP[match[1].slice(0, 3).toLowerCase()];
+  if (!month) return fallback;
+  const day = match[2].padStart(2, "0");
+  return `${match[3]}-${month}-${day}`;
+}
+
+export function createBlogSeoPage(post) {
+  const path = `/blog/${post.slug}`;
+  const canonical = `${siteUrl}${path}`;
+  return {
+    path,
+    breadcrumbName: post.title,
+    title: formatBlogSeoTitle(post.title),
+    description: formatBlogSeoDescription(post.metaDescription, post.excerpt),
+    canonical,
+    image: `${siteUrl}/logo.png`,
+    imageAlt: post.title,
+    heroImage: null,
+    type: "article",
+  };
+}
+
+export function createBlogStructuredData(post, seoPage) {
+  const isoDate = toIsoDate(post.date);
+  const pageSchema = {
+    "@type": "WebPage",
+    "@id": `${seoPage.canonical}#webpage`,
+    name: seoPage.title,
+    description: seoPage.description,
+    url: seoPage.canonical,
+    inLanguage: "en-IN",
+    isPartOf: { "@id": canonicalWebsiteId },
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      "@id": `${seoPage.canonical}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
+        { "@type": "ListItem", position: 2, name: "Knowledge Hub", item: `${siteUrl}/blogs` },
+        { "@type": "ListItem", position: 3, name: post.title, item: seoPage.canonical },
+      ],
+    },
+  };
+
+  const articleSchema = {
+    "@type": "BlogPosting",
+    "@id": `${seoPage.canonical}#article`,
+    mainEntityOfPage: { "@id": `${seoPage.canonical}#webpage` },
+    headline: post.title,
+    description: seoPage.description,
+    datePublished: isoDate,
+    dateModified: isoDate,
+    inLanguage: "en-IN",
+    articleSection: post.category,
+    keywords: Array.isArray(post.keywords) ? post.keywords.join(", ") : undefined,
+    image: {
+      "@type": "ImageObject",
+      url: seoPage.image,
+    },
+    author: {
+      "@type": "Organization",
+      name: post.author || "ArthoVista Advisory Team",
+      url: `${siteUrl}/about`,
+    },
+    publisher: {
+      "@id": canonicalOrganizationId,
+    },
+  };
+
+  const graph = [pageSchema, articleSchema];
+  if (Array.isArray(post.faqs) && post.faqs.length > 0) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${seoPage.canonical}#faq`,
+      mainEntity: post.faqs.map(({ q, a, question, answer }) => ({
+        "@type": "Question",
+        name: question || q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: answer || a,
+        },
+      })),
+    });
+  }
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": graph,
+  };
+}
+
+export function createPageStructuredData(pageSchema, faqs = [], extraNodes = []) {
   const cleanPageSchema = { ...pageSchema };
   delete cleanPageSchema["@context"];
 
-  const graph = [cleanPageSchema];
+  const graph = [cleanPageSchema, ...extraNodes];
 
   if (faqs.length > 0) {
     graph.push({

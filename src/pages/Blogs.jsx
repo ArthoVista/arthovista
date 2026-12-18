@@ -8,12 +8,23 @@ import {
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import { blogSummaries as blogPosts, categories } from "../data/blogSummaries";
 import { useConsultation } from "../context/ConsultationContext";
+import {
+  createPageStructuredData,
+  createSimpleWebPageSchema,
+  publicSeoPages,
+} from "../data/publicSeoPages";
+
+const BLOGS_SEO = publicSeoPages.blogs;
+const blogsStructuredData = createPageStructuredData(
+  createSimpleWebPageSchema(BLOGS_SEO, { pageType: "CollectionPage" })
+);
 
 export default function Blogs() {
-  useDocumentMetadata(
-    "Knowledge Hub & MSME Insights | ArthoVista",
-    "Explore in-depth business guides, MSME scheme breakdowns (PMEGP, PMFME, CGTMSE), company registration steps, ISO certifications, loans, and SEO strategies for Indian enterprises."
-  );
+  useDocumentMetadata(BLOGS_SEO.title, BLOGS_SEO.description, {
+    canonical: BLOGS_SEO.canonical,
+    image: BLOGS_SEO.image,
+    imageAlt: BLOGS_SEO.imageAlt,
+  });
 
   const { openConsultationModal } = useConsultation();
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -60,6 +71,9 @@ export default function Blogs() {
 
   return (
     <div className="relative overflow-hidden bg-[#F5F3EB] pt-6 pb-20">
+      <script type="application/ld+json">
+        {JSON.stringify(blogsStructuredData)}
+      </script>
 
       {/* HERO SECTION */}
       <section className="relative bg-[#F5F3EB] border-b border-slate-200">

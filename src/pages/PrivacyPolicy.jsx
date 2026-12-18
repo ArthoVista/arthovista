@@ -3,17 +3,31 @@ import { Link } from "react-router-dom";
 import { Shield, Lock, Mail, Phone, MapPin, ArrowLeft } from "lucide-react";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import { legalData } from "../data/legalData";
+import {
+  createPageStructuredData,
+  createSimpleWebPageSchema,
+  publicSeoPages,
+} from "../data/publicSeoPages";
+
+const PRIVACY_SEO = publicSeoPages.privacyPolicy;
+const privacyStructuredData = createPageStructuredData(
+  createSimpleWebPageSchema(PRIVACY_SEO)
+);
 
 export default function PrivacyPolicy() {
-  useDocumentMetadata(
-    "Privacy Policy | ArthoVista Legal",
-    "ArthoVista Privacy Policy detailing our data collection, processing, DPDP Act 2023 compliance, cookies, retention, security safeguards, and grievance redressal mechanisms."
-  );
+  useDocumentMetadata(PRIVACY_SEO.title, PRIVACY_SEO.description, {
+    canonical: PRIVACY_SEO.canonical,
+    image: PRIVACY_SEO.image,
+    imageAlt: PRIVACY_SEO.imageAlt,
+  });
 
   const { privacyPolicy, company } = legalData;
 
   return (
     <div className="relative pt-8 pb-24 overflow-hidden">
+      <script type="application/ld+json">
+        {JSON.stringify(privacyStructuredData)}
+      </script>
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Navigation back */}
         <div className="mb-6">
@@ -78,10 +92,10 @@ export default function PrivacyPolicy() {
 
         {/* Legal Contact Card */}
         <div className="mt-12 p-8 rounded-3xl bg-white border border-teal-200 shadow-md">
-          <h3 className="font-display font-bold text-xl text-slate-900 mb-4 flex items-center gap-2 border-b border-slate-100 pb-3">
+          <h2 className="font-display font-bold text-xl text-slate-900 mb-4 flex items-center gap-2 border-b border-slate-100 pb-3">
             <Shield size={20} className="text-teal-700" />
             Contact Us & Privacy Grievance Officer
-          </h3>
+          </h2>
 
           <div className="grid sm:grid-cols-2 gap-6 text-xs sm:text-sm text-slate-700 mt-4 font-medium">
             <div>
