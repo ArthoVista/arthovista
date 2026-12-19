@@ -119,3 +119,27 @@ export function trackClick({
     ...(schemeName ? { scheme_name: schemeName } : {}),
   });
 }
+
+/**
+ * Tracks non-PII EMI Calculator & scheme funnel events through the existing dataLayer.
+ * Never pass name, phone, email, or business name into metadata.
+ */
+export function trackEmiEvent(eventName, metadata = {}) {
+  if (typeof window === "undefined" || !eventName) return;
+  const ALLOWED = new Set([
+    "emi_calculated",
+    "scheme_recommended",
+    "scheme_clicked",
+    "check_eligibility_clicked",
+    "emi_enquiry_started",
+    "phone_lookup_checked",
+    "emi_lead_submitted",
+  ]);
+  if (!ALLOWED.has(eventName)) return;
+
+  pushDataLayer({
+    event: eventName,
+    page_path: window.location.pathname,
+    ...metadata,
+  });
+}

@@ -15,6 +15,7 @@ import AnalyticsTracker from "./components/AnalyticsTracker";
 // Main Site Pages (Home eager-loaded to eliminate landing-route Suspense CLS & LCP waterfall)
 import Home from "./pages/Home";
 const CheckEligibility = lazy(() => import("./pages/CheckEligibility"));
+const EmiCalculator = lazy(() => import("./pages/EmiCalculator"));
 const Services = lazy(() => import("./pages/Services"));
 const GovernmentSchemes = lazy(() => import("./pages/GovernmentSchemes"));
 const CgtmseDetails = lazy(() => import("./pages/CgtmseDetails"));
@@ -96,6 +97,7 @@ function MainLayoutWrapper({ prerenderPage = null }) {
             {prerenderPage || <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/check-eligibility" element={<CheckEligibility />} />
+              <Route path="/emi-calculator" element={<EmiCalculator />} />
               <Route path="/services" element={<Services />} />
               <Route path="/scheme" element={<GovernmentSchemes />} />
               <Route path="/scheme/cgtmse" element={<CgtmseDetails />} />

@@ -60,12 +60,16 @@ async function fetchLineStatusViaRest(normalizedMobile, sid, authToken) {
  * Degrades gracefully when Twilio credentials are absent or Lookup errors transiently.
  */
 async function verifyMobileReachability(rawMobile) {
+  const checkedAt = new Date().toISOString();
   const normalized = normalizeIndianMobile(rawMobile);
   if (!normalized) {
     return {
       ok: false,
       validFormat: false,
       reachable: false,
+      lookupStatus: 'invalid_format',
+      lineStatus: null,
+      checkedAt,
       statusCode: 400,
       message: 'Invalid mobile number format. Please enter a valid 10-digit Indian mobile number.',
     };
@@ -80,6 +84,9 @@ async function verifyMobileReachability(rawMobile) {
       validFormat: true,
       verified: true,
       reachable: true,
+      lookupStatus: 'unavailable',
+      lineStatus: null,
+      checkedAt,
       mobileNumber: normalized,
       message: 'Mobile verification is currently unavailable. Number accepted.',
     };
@@ -104,7 +111,9 @@ async function verifyMobileReachability(rawMobile) {
         ok: false,
         validFormat: true,
         reachable: false,
+        lookupStatus: 'unreachable',
         lineStatus,
+        checkedAt,
         statusCode: 400,
         mobileNumber: normalized,
         message: 'This number appears to be unreachable. Please use an active Indian mobile number.',
@@ -115,7 +124,9 @@ async function verifyMobileReachability(rawMobile) {
       ok: true,
       validFormat: true,
       reachable: lineStatus === 'reachable' ? true : null,
+      lookupStatus: lineStatus === 'reachable' ? 'valid_reachable' : 'valid_unconfirmed',
       lineStatus,
+      checkedAt,
       mobileNumber: normalized,
       message: lineStatus === 'reachable'
         ? undefined
@@ -127,6 +138,9 @@ async function verifyMobileReachability(rawMobile) {
       ok: true,
       validFormat: true,
       reachable: null,
+      lookupStatus: 'unavailable',
+      lineStatus: null,
+      checkedAt,
       mobileNumber: normalized,
       message: 'Verification service temporarily unavailable. Number accepted.',
     };
