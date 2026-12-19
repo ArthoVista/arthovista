@@ -11,7 +11,7 @@ export const publicSeoPages = {
     description:
       "ArthoVista helps Indian MSMEs and startups with company registration, collateral-free loans, government schemes, and compliance support. Book a consultation.",
     canonical: `${siteUrl}/`,
-    image: `${siteUrl}/Artho-Hero-Buildings.webp`,
+    image: `${siteUrl}/logo.png`,
     imageAlt: "ArthoVista MSME, Startup Loans and Government Scheme Advisory",
     heroImage: "/Artho-Hero-Buildings.webp",
   },
