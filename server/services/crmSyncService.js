@@ -124,8 +124,123 @@ function syncEligibilityLeadToCrm(params) {
   });
 }
 
+function getEmiCrmWebhookConfig() {
+  const explicitUrl = (process.env.CRM_EMI_WEBHOOK_URL || '').trim();
+  const baseWebhookUrl = (process.env.CRM_WEBHOOK_URL || '').trim();
+  const url =
+    explicitUrl ||
+    (baseWebhookUrl ? baseWebhookUrl.replace(/\/website-eligibility\/?$/i, '/emi-calculator') : '');
+  const secret = (process.env.CRM_EMI_WEBHOOK_SECRET || process.env.CRM_WEBHOOK_SECRET || '').trim();
+  const organizationId = (process.env.CRM_ORGANIZATION_ID || '').trim();
+  return { url, secret, organizationId };
+}
+
+function buildEmiWebhookPayload(data) {
+  const submittedAt = data.submittedAt || new Date().toISOString();
+  return {
+    eventId: data.eventId,
+    externalLeadId: data.externalLeadId,
+    name: data.fullName,
+    phone: data.mobileNumber,
+    email: data.email || '',
+    businessName: data.businessName || '',
+    company: data.businessName || '',
+    location: data.location || '',
+    consent: Boolean(data.consent),
+    preferredScheme: data.preferredScheme || '',
+    requestedLoanAmount: Number(data.requestedLoanAmount),
+    interestRate: Number(data.interestRate),
+    loanTenure: Number(data.loanTenure),
+    tenureUnit: data.tenureUnit || 'years',
+    monthlyEmi: Number(data.monthlyEmi),
+    totalInterestPayable: Number(data.totalInterestPayable),
+    totalRepaymentAmount: Number(data.totalRepaymentAmount),
+    businessCategory: data.businessCategory || '',
+    businessStage: data.businessStage || '',
+    applicantCategory: data.applicantCategory || '',
+    recommendedSchemes: Array.isArray(data.recommendedSchemes) ? data.recommendedSchemes : [],
+    // Twilio Lookup v2 validation metadata (not OTP / identity verification)
+    phoneValidationStatus: data.phoneValidationStatus || 'unavailable',
+    phoneLineStatus: data.phoneLineStatus || null,
+    phoneLineType: data.phoneLineType || null,
+    phoneLookupAt: data.phoneLookupAt || null,
+    submittedAt,
+  };
+}
+
+/**
+ * Strict, retry-safe push for EMI Calculator leads.
+ * Throws or returns ok: false unless CRM explicitly confirms database persistence.
+ */
+async function pushEmiLeadToCrm(data, { timeoutMs = 8000 } = {}) {
+  const { url, secret, organizationId } = getEmiCrmWebhookConfig();
+  if (!url) {
+    return {
+      ok: false,
+      persisted: false,
+      statusCode: 503,
+      retryable: true,
+      error: 'CRM_EMI_WEBHOOK_URL or CRM_WEBHOOK_URL is not configured.',
+    };
+  }
+
+  const payload = buildEmiWebhookPayload(data);
+  const headers = { 'Content-Type': 'application/json' };
+  if (secret) headers['x-webhook-secret'] = secret;
+  if (organizationId) headers['x-organization-id'] = organizationId;
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+    const bodyText = await response.text();
+    let parsed = null;
+    try {
+      parsed = bodyText ? JSON.parse(bodyText) : null;
+    } catch {
+      parsed = { raw: bodyText };
+    }
+
+    if (!response.ok || !parsed?.success || parsed?.persisted === false) {
+      return {
+        ok: false,
+        persisted: false,
+        statusCode: response.status >= 500 ? 502 : response.status || 502,
+        retryable: response.status >= 500 || response.status === 429,
+        error: parsed?.message || `CRM webhook returned HTTP ${response.status}`,
+      };
+    }
+
+    return {
+      ok: true,
+      persisted: true,
+      status: response.status,
+      data: parsed,
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      persisted: false,
+      statusCode: 503,
+      retryable: true,
+      error: err.name === 'AbortError' ? 'CRM request timed out.' : err.message,
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 module.exports = {
   buildEligibilityWebhookPayload,
   pushEligibilityLeadToCrm,
   syncEligibilityLeadToCrm,
+  getEmiCrmWebhookConfig,
+  buildEmiWebhookPayload,
+  pushEmiLeadToCrm,
 };

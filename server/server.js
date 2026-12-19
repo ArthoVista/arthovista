@@ -208,6 +208,7 @@ app.use('/api/newsletters', require('./routes/newsletters'));
 app.use('/api/careers', require('./routes/careers'));
 app.use('/api/eligibility', require('./routes/eligibility'));
 app.use('/api/admin/eligibility', require('./routes/adminEligibility'));
+app.use('/api/emi-calculator', require('./routes/emiCalculator'));
 
 // Base Route
 app.get('/', (req, res) => {
