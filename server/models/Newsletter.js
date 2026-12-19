@@ -1,9 +1,14 @@
 const mongoose = require('mongoose');
 
 const NewsletterSchema = new mongoose.Schema({
+  kind: {
+    type: String,
+    enum: ['gazette', 'campaign'],
+    default: 'gazette'
+  },
   edition: {
     type: String,
-    required: [true, 'Edition number is required (e.g. Issue #53)'],
+    default: 'Campaign',
     trim: true
   },
   title: {
@@ -11,13 +16,22 @@ const NewsletterSchema = new mongoose.Schema({
     required: [true, 'Title is required'],
     trim: true
   },
+  subject: {
+    type: String,
+    default: '',
+    trim: true
+  },
+  html: {
+    type: String,
+    default: ''
+  },
   date: {
     type: String,
     default: () => new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
   },
   desc: {
     type: String,
-    required: [true, 'Description / Summary is required'],
+    default: '',
     trim: true
   },
   highlights: [{
@@ -52,6 +66,27 @@ const NewsletterSchema = new mongoose.Schema({
   sentToCount: {
     type: Number,
     default: 0
+  },
+  campaignStatus: {
+    type: String,
+    enum: ['draft', 'sending', 'sent', 'failed'],
+    default: 'draft'
+  },
+  resendBroadcastId: {
+    type: String,
+    default: null
+  },
+  sentAt: {
+    type: Date,
+    default: null
+  },
+  sentError: {
+    type: String,
+    default: ''
+  },
+  sendIdempotencyKey: {
+    type: String,
+    default: null
   },
   createdBy: {
     type: mongoose.Schema.Types.ObjectId,

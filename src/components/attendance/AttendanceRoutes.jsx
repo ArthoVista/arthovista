@@ -10,6 +10,7 @@ const VerifyOtp = lazy(() => import("../../pages/attendance/VerifyOtp"));
 const ResetPassword = lazy(() => import("../../pages/attendance/ResetPassword"));
 const AdminBlogs = lazy(() => import("../../pages/attendance/AdminBlogs"));
 const AdminNewsletters = lazy(() => import("../../pages/attendance/AdminNewsletters"));
+const AdminNewsletter = lazy(() => import("../../pages/attendance/AdminNewsletter"));
 const AdminEligibility = lazy(() => import("../../pages/attendance/AdminEligibility"));
 const Profile = lazy(() => import("../../pages/attendance/Profile"));
 
@@ -47,6 +48,7 @@ export default function AttendanceRoutes() {
             <Route path="/admin" element={<Navigate to="/admin/blogs" replace />} />
             <Route path="/admin/blogs" element={<AdminBlogs />} />
             <Route path="/admin/newsletters" element={<AdminNewsletters />} />
+            <Route path="/admin/newsletter" element={<AdminNewsletter />} />
             <Route path="/admin/eligibility" element={<AdminEligibility />} />
             <Route path="/admin/profile" element={<Profile />} />
           </Route>

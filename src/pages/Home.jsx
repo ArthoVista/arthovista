@@ -189,8 +189,11 @@ export default function Home() {
   );
   const { openConsultationModal } = useConsultation();
   const [selectedSegment, setSelectedSegment] = useState(null);
+  const [homeNewsletterName, setHomeNewsletterName] = useState("");
   const [homeNewsletterEmail, setHomeNewsletterEmail] = useState("");
   const [homeNewsletterStatus, setHomeNewsletterStatus] = useState("idle");
+  const [homeNewsletterError, setHomeNewsletterError] = useState("");
+  const [homeNewsletterSuccessMsg, setHomeNewsletterSuccessMsg] = useState("");
 
   return (
     <div className="w-full bg-[#F5F3EB]">
@@ -445,6 +448,12 @@ export default function Home() {
                       <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1.5" />
                     </button>
                   </div>
+
+                  {homeNewsletterStatus === "error" && (
+                    <p role="alert" className="text-xs font-semibold text-red-200 bg-red-950/50 border border-red-400/40 rounded-lg px-3 py-2">
+                      {homeNewsletterError || "Could not subscribe. Please try again."}
+                    </p>
+                  )}
 
                   {/* Bottom accent */}
                   <div className="absolute bottom-0 left-0 w-full h-[3px] bg-gradient-to-r from-[#E96A32] to-[#1D4774] scale-x-0 origin-left transition-transform duration-500 group-hover:scale-x-100" />
@@ -789,13 +798,14 @@ export default function Home() {
                   <div className="w-12 h-12 rounded-full bg-[#E96A32] text-white flex items-center justify-center mx-auto shadow-lg">
                     <Check size={22} />
                   </div>
-                  <h4 className="font-bold text-white text-lg">Subscription Confirmed!</h4>
+                  <h4 className="font-bold text-white text-lg">Check Your Inbox!</h4>
                   <p className="text-sm text-slate-200 leading-relaxed">
-                    Welcome aboard! Check your inbox for the latest edition and your MSME Subsidy Kit.
+                    {homeNewsletterSuccessMsg || "We sent a confirmation link to your email. Please click it to complete your subscription."}
                   </p>
                   <button
                     onClick={() => {
                       setHomeNewsletterStatus("idle");
+                      setHomeNewsletterSuccessMsg("");
                       clearEnquirySuccessParam();
                     }}
                     className="text-xs font-bold text-[#FFB36B] hover:text-white hover:underline pt-2 cursor-pointer transition-colors"
@@ -805,15 +815,39 @@ export default function Home() {
                 </div>
               ) : (
                 <form
-                  onSubmit={(e) => {
+                  onSubmit={async (e) => {
                     e.preventDefault();
-                    if (!homeNewsletterEmail) return;
+                    const name = homeNewsletterName.trim();
+                    const email = homeNewsletterEmail.trim();
+                    if (!name) {
+                      setHomeNewsletterStatus("error");
+                      setHomeNewsletterError("Please enter your name.");
+                      return;
+                    }
+                    if (!email) return;
                     setHomeNewsletterStatus("submitting");
-                    setTimeout(() => {
+                    setHomeNewsletterError("");
+                    try {
+                      const res = await fetch("/api/newsletter/subscribe", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ name, email }),
+                      });
+                      const data = await res.json().catch(() => ({}));
+                      if (!res.ok || !data?.ok) {
+                        setHomeNewsletterStatus("error");
+                        setHomeNewsletterError(data?.error || "Could not subscribe. Please try again.");
+                        return;
+                      }
+                      setHomeNewsletterSuccessMsg(data?.message || "");
                       setHomeNewsletterStatus("success");
                       setEnquirySuccessParam();
+                      setHomeNewsletterName("");
                       setHomeNewsletterEmail("");
-                    }, 800);
+                    } catch {
+                      setHomeNewsletterStatus("error");
+                      setHomeNewsletterError("Network error. Please try again.");
+                    }
                   }}
                   className="space-y-4"
                 >
@@ -822,17 +856,39 @@ export default function Home() {
                       Get the Gazette in Your Inbox
                     </label>
                     <p className="text-xs text-slate-300">
-                      Enter your email to receive our weekly business updates.
+                      Enter your name and email to receive our weekly business updates.
                     </p>
                   </div>
 
                   <div className="flex flex-col gap-3">
                     <input
+                      type="text"
+                      required
+                      value={homeNewsletterName}
+                      onChange={(e) => {
+                        setHomeNewsletterName(e.target.value);
+                        if (homeNewsletterStatus === "error") {
+                          setHomeNewsletterStatus("idle");
+                          setHomeNewsletterError("");
+                        }
+                      }}
+                      placeholder="Your full name"
+                      aria-label="Your full name"
+                      className="w-full px-4 py-3.5 bg-white text-slate-900 border border-white/30 rounded-xl text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E96A32] focus:border-transparent font-medium transition-all"
+                    />
+                    <input
                       type="email"
                       required
                       value={homeNewsletterEmail}
-                      onChange={(e) => setHomeNewsletterEmail(e.target.value)}
+                      onChange={(e) => {
+                        setHomeNewsletterEmail(e.target.value);
+                        if (homeNewsletterStatus === "error") {
+                          setHomeNewsletterStatus("idle");
+                          setHomeNewsletterError("");
+                        }
+                      }}
                       placeholder="founder@company.com"
+                      aria-label="Email address"
                       className="w-full px-4 py-3.5 bg-white text-slate-900 border border-white/30 rounded-xl text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E96A32] focus:border-transparent font-medium transition-all"
                     />
 
@@ -848,6 +904,12 @@ export default function Home() {
                       {homeNewsletterStatus !== "submitting" && <ArrowRight size={15} />}
                     </button>
                   </div>
+
+                  {homeNewsletterStatus === "error" && (
+                    <p role="alert" className="text-xs font-semibold text-red-200 bg-red-950/50 border border-red-400/40 rounded-lg px-3 py-2">
+                      {homeNewsletterError || "Could not subscribe. Please try again."}
+                    </p>
+                  )}
 
                   <p className="text-[11px] text-slate-300 text-center font-normal">
                     Free weekly digest · 100% privacy · Unsubscribe anytime

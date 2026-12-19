@@ -13,6 +13,7 @@ import {
   User,
   BookOpen,
   Mail,
+  Send,
   CheckCircle2
 } from 'lucide-react';
 
@@ -43,6 +44,7 @@ const Layout = ({ children }) => {
   const navigation = (user?.role === 'Admin' || user?.role === 'Manager') ? [
     { name: 'Blog Studio', href: '/admin/blogs', icon: BookOpen },
     { name: 'Gazette Studio', href: '/admin/newsletters', icon: Mail },
+    { name: 'Newsletter', href: '/admin/newsletter', icon: Send },
     { name: 'Eligibility Checker', href: '/admin/eligibility', icon: CheckCircle2 },
     { name: 'My Profile', href: '/admin/profile', icon: User },
   ] : [];
