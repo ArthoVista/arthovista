@@ -184,7 +184,7 @@ const quickLinks = [
 ];
 
 /*  SHARED STYLES  */
-const sectionHeading = "font-display text-3xl sm:text-4xl lg:text-[45px] font-black leading-tight tracking-tight";
+const sectionHeading = "font-display text-3xl sm:text-4xl lg:text-[45px] font-black leading-[1.18] tracking-normal lg:tracking-[0.01em]";
 const eyebrow = "inline-flex items-center gap-2 text-[#C65A2E] text-xs sm:text-sm font-bold tracking-[0.18em] uppercase mb-3 sm:mb-4";
 
 const HOME_SEO = publicSeoPages.home;
@@ -338,7 +338,7 @@ export default function Home() {
               </span>
 
               <h2 className={`${sectionHeading} text-[#142D4E]`}>
-                Empowering Businesses{" "}
+                Empowering Businesses <br />
                 <span className="block highlight">Enabling Growth</span>
               </h2>
 

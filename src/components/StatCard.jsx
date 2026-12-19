@@ -56,7 +56,7 @@ export default function StatCard({ value, label, icon: Icon }) {
         <Icon size={20} strokeWidth={1.9} />
       </div>
 
-      <div className="font-display text-3xl sm:text-[34px] lg:text-[38px] font-black text-[#142D4E] tracking-tight tabular-nums leading-none">
+      <div className="font-display text-3xl sm:text-[34px] lg:text-[38px] font-black text-[#142D4E] tracking-normal tabular-nums leading-none">
         {count || value}
       </div>
       <div className="mt-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#475569]">
