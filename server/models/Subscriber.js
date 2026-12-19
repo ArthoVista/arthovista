@@ -20,12 +20,37 @@ const SubscriberSchema = new mongoose.Schema({
   },
   status: {
     type: String,
-    enum: ['Active', 'Unsubscribed'],
+    enum: ['Active', 'Unsubscribed', 'pending', 'confirmed', 'unsubscribed'],
     default: 'Active'
   },
   source: {
     type: String,
     default: 'Website Newsletter Page'
+  },
+  consentAt: {
+    type: Date,
+    default: null
+  },
+  confirmedAt: {
+    type: Date,
+    default: null
+  },
+  unsubscribedAt: {
+    type: Date,
+    default: null
+  },
+  confirmationTokenHash: {
+    type: String,
+    default: null,
+    index: true
+  },
+  confirmationTokenExpiresAt: {
+    type: Date,
+    default: null
+  },
+  resendContactId: {
+    type: String,
+    default: null
   }
 }, {
   timestamps: true
