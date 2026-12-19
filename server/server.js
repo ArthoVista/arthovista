@@ -14,6 +14,7 @@ const mongoose = require('mongoose');
 validateJwtConfig();
 
 const app = express();
+app.set('trust proxy', 1);
 
 async function seedAdmin() {
   try {
@@ -189,6 +190,10 @@ app.use(helmet());
 // CORS configuration (explicit allowlist; rejects unknown origins)
 app.use(cors(createCorsOptions()));
 
+// Resend newsletter webhook requires raw JSON body for Svix signature verification
+const newsletterRouter = require('./routes/newsletter');
+app.post('/api/newsletter/webhook', express.raw({ type: 'application/json' }), newsletterRouter.handleNewsletterWebhook);
+
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use(cookieParser());
@@ -205,6 +210,8 @@ app.use('/uploads', express.static(uploadsDir));
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/blogs', require('./routes/blogs'));
 app.use('/api/newsletters', require('./routes/newsletters'));
+app.use('/api/newsletter', newsletterRouter);
+app.use('/api/admin/newsletter', require('./routes/adminNewsletter'));
 app.use('/api/careers', require('./routes/careers'));
 app.use('/api/eligibility', require('./routes/eligibility'));
 app.use('/api/admin/eligibility', require('./routes/adminEligibility'));
