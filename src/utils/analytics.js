@@ -56,9 +56,55 @@ export function trackGoogleAdsConversion({ sendTo, value = 1.0, currency = "INR"
   });
 }
 
+const GA_MEASUREMENT_ID =
+  typeof import.meta !== "undefined" && import.meta.env
+    ? String(import.meta.env.VITE_GA_MEASUREMENT_ID || "").trim()
+    : "";
+
+let ga4Initialized = false;
+let lastTrackedPagePath = null;
+
+/**
+ * Optionally initializes direct GA4 gtag.js when VITE_GA_MEASUREMENT_ID is set.
+ * Safe no-op when unset so existing GTM (`GTM-TKCLTRNL`) & Google Ads conversions
+ * continue working untouched with zero duplicate page_view events.
+ */
+export function initGa4IfConfigured() {
+  if (typeof window === "undefined" || ga4Initialized) return false;
+  if (!GA_MEASUREMENT_ID || !/^G-[A-Z0-9]+$/i.test(GA_MEASUREMENT_ID)) return false;
+
+  ga4Initialized = true;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag =
+    window.gtag ||
+    function () {
+      window.dataLayer.push(arguments);
+    };
+
+  if (!document.querySelector(`script[src*="googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}"]`)) {
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`;
+    document.head.appendChild(s);
+  }
+
+  window.gtag("consent", "default", {
+    analytics_storage: "granted",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+  });
+  window.gtag("js", new Date());
+  window.gtag("config", GA_MEASUREMENT_ID, { send_page_view: false });
+  return true;
+}
+
 export function trackPageView({ path, title, location } = {}) {
   if (typeof window === "undefined") return;
   const pagePath = path || `${window.location.pathname}${window.location.search}`;
+  if (lastTrackedPagePath === pagePath) return;
+  lastTrackedPagePath = pagePath;
+
   const schemeName = getSchemeNameForPath(window.location.pathname);
 
   pushDataLayer({
@@ -68,6 +114,14 @@ export function trackPageView({ path, title, location } = {}) {
     page_title: title || document.title,
     ...(schemeName ? { scheme_name: schemeName } : {}),
   });
+
+  if (ga4Initialized && typeof window.gtag === "function") {
+    window.gtag("event", "page_view", {
+      page_path: pagePath,
+      page_location: location || window.location.href,
+      page_title: title || document.title,
+    });
+  }
 }
 
 export function trackScrollDepth(percentScrolled, pagePath) {

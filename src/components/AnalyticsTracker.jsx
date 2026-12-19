@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import {
+  initGa4IfConfigured,
   trackClick,
   trackPageView,
   trackScrollDepth,
@@ -13,6 +14,11 @@ export default function AnalyticsTracker() {
   const { pathname, search } = useLocation();
   const isInitialMountRef = useRef(true);
   const fullPath = `${pathname}${search}`;
+
+  // 0. Initialize optional direct GA4 gtag.js if VITE_GA_MEASUREMENT_ID is configured
+  useEffect(() => {
+    initGa4IfConfigured();
+  }, []);
 
   // 1. Track SPA page_view on route changes (after useDocumentMetadata updates title)
   useEffect(() => {
