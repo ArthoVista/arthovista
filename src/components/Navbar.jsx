@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import {
   Menu, X, ChevronDown, ChevronRight, Phone, Sparkles,
-  Briefcase, Landmark, PiggyBank, Info, BookOpen, CheckCircle2,
+  Briefcase, Landmark, PiggyBank, Info, BookOpen, CheckCircle2, Calculator,
 } from "lucide-react";
 
 import { useConsultation } from "../context/ConsultationContext";
@@ -50,6 +50,7 @@ const navLinks = [
   { to: "/about", label: "About Us", icon: Info },
   // { to: "/careers", label: "Careers", icon: Briefcase },
   { to: "/contact", label: "Contact", icon: Phone },
+  { to: "/emi-calculator", label: "EMI Calculator", icon: Calculator, isOutlineButton: true },
   { to: "/check-eligibility", label: "Check Eligibility", icon: CheckCircle2, isHighlight: true },
 ];
 
@@ -330,13 +331,19 @@ export default function Navbar() {
                   className={({ isActive }) =>
                     item.isHighlight
                       ? `ml-1.5 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[13px] font-bold whitespace-nowrap transition-all duration-200 bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white shadow-sm hover:opacity-95`
-                      : `px-3 py-2 rounded-lg text-[14px] font-semibold whitespace-nowrap transition-all duration-200 ${isActive
-                        ? "text-[#F65408]"
-                        : "text-[#52647A] hover:text-[#FF991C] hover:bg-[#F7F9FC]"
-                      }`
+                      : item.isOutlineButton
+                        ? `ml-1 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[13px] font-bold whitespace-nowrap transition-all duration-200 border ${isActive
+                          ? "bg-[#0961C8] text-white border-[#0961C8] shadow-sm"
+                          : "bg-[#F1F7FD] text-[#083F9B] border-[#DCEBFA] hover:bg-[#DCEBFA]"
+                        }`
+                        : `px-3 py-2 rounded-lg text-[14px] font-semibold whitespace-nowrap transition-all duration-200 ${isActive
+                          ? "text-[#F65408]"
+                          : "text-[#52647A] hover:text-[#FF991C] hover:bg-[#F7F9FC]"
+                        }`
                   }
                 >
                   {item.isHighlight && <CheckCircle2 size={14} />}
+                  {item.isOutlineButton && <Calculator size={14} />}
                   {item.label}
                 </NavLink>
               );
@@ -474,10 +481,15 @@ export default function Navbar() {
                 className={({ isActive }) =>
                   item.isHighlight
                     ? `flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-bold transition-all bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white shadow-sm`
-                    : `flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-semibold transition-all ${isActive
-                      ? "text-[#F65408]"
-                      : "text-[#52647A] hover:bg-[#F7F9FC]"
-                    }`
+                    : item.isOutlineButton
+                      ? `flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-bold transition-all border ${isActive
+                        ? "bg-[#0961C8] text-white border-[#0961C8] shadow-sm"
+                        : "bg-[#F1F7FD] text-[#083F9B] border-[#DCEBFA]"
+                      }`
+                      : `flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-semibold transition-all ${isActive
+                        ? "text-[#F65408]"
+                        : "text-[#52647A] hover:bg-[#F7F9FC]"
+                      }`
                 }
               >
                 <div className="flex items-center gap-3">
