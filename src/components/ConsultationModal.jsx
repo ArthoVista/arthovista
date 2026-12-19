@@ -28,6 +28,8 @@ export default function ConsultationModal() {
 
   const [status, setStatus] = useState("idle");
   const [errMsg, setErrMsg] = useState("");
+  const [subscribeNewsletter, setSubscribeNewsletter] = useState(false);
+  const [newsletterNote, setNewsletterNote] = useState("");
   const {
     verifyStatus,
     verifyMessage,
@@ -53,6 +55,8 @@ export default function ConsultationModal() {
 
       setStatus("idle");
       setErrMsg("");
+      setSubscribeNewsletter(false);
+      setNewsletterNote("");
       resetVerification();
       resetFormTracking();
       document.body.style.overflow = "hidden";
@@ -95,8 +99,14 @@ export default function ConsultationModal() {
       setErrMsg(verifyMessage || "Your mobile number could not be verified. Please use an active Indian number.");
       return;
     }
+    if (subscribeNewsletter && !form.email.trim()) {
+      setStatus("error");
+      setErrMsg("Please enter your email address to subscribe to the ArthoVista Gazette.");
+      return;
+    }
     setStatus("loading");
     setErrMsg("");
+    setNewsletterNote("");
 
     try {
       const res = await fetch("/api/contact", {
@@ -114,6 +124,34 @@ export default function ConsultationModal() {
       const data = await res.json();
 
       if (data.success) {
+        if (subscribeNewsletter && form.email.trim()) {
+          try {
+            const nlRes = await fetch("/api/newsletter/subscribe", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                name: form.name.trim(),
+                email: form.email.trim(),
+              }),
+            });
+            const nlData = await nlRes.json().catch(() => ({}));
+            if (nlRes.ok && nlData?.ok) {
+              setNewsletterNote(
+                nlData.alreadyConfirmed
+                  ? "You are already subscribed to the ArthoVista Gazette."
+                  : "We also sent a confirmation link to your email for the ArthoVista Gazette."
+              );
+            } else {
+              setNewsletterNote(
+                nlData?.error || "Note: We couldn't send the newsletter confirmation email right now."
+              );
+            }
+          } catch {
+            setNewsletterNote(
+              "Note: We couldn't send the newsletter confirmation email right now."
+            );
+          }
+        }
         setStatus("success");
         setEnquirySuccessParam();
         trackFormSubmit(form.service || presetService || "General Consultation");
@@ -144,7 +182,7 @@ export default function ConsultationModal() {
       role="dialog"
       aria-modal="true"
     >
-      <div className="relative w-full max-w-[510px] bg-white border border-[#EAE7DF] rounded-[24px] shadow-[0_25px_80px_rgba(0,0,0,0.18)] overflow-hidden text-[#26332B] animate-scale-in">
+      <div className="relative w-full max-w-[510px] max-h-[92vh] overflow-y-auto bg-white border border-[#EAE7DF] rounded-[24px] shadow-[0_25px_80px_rgba(0,0,0,0.18)] text-[#26332B] animate-scale-in">
 
         {/* Top accent */}
         <div className="h-[4px] bg-gradient-to-r from-[#E87532] via-[#E99A60] to-[#245B45]" />
@@ -195,6 +233,12 @@ export default function ConsultationModal() {
                 Your enquiry has been submitted successfully.
                 Our team will get in touch with you soon.
               </p>
+
+              {newsletterNote && (
+                <p className="text-xs font-medium text-[#245B45] bg-[#EAF3EC] border border-[#CFE4D5] rounded-xl px-4 py-2.5 mt-4 max-w-[360px] mx-auto">
+                  {newsletterNote}
+                </p>
+              )}
 
               <button
                 onClick={closeConsultationModal}
@@ -262,9 +306,12 @@ export default function ConsultationModal() {
                 </div>
 
                 <div>
-                  <label className={labelClass}>Email Address</label>
+                  <label className={labelClass}>
+                    Email Address {subscribeNewsletter && <span className="text-[#E87532]">*</span>}
+                  </label>
                   <input
                     type="email"
+                    required={subscribeNewsletter}
                     placeholder="Your email address"
                     value={form.email}
                     onChange={(e) =>
@@ -357,6 +404,18 @@ export default function ConsultationModal() {
                   </optgroup>
                 </select>
               </div>
+
+              <label className="flex items-start gap-3 p-3 rounded-xl bg-[#FAF9F6] border border-[#E8E5DE] cursor-pointer hover:border-[#E87532]/50 transition-colors">
+                <input
+                  type="checkbox"
+                  checked={subscribeNewsletter}
+                  onChange={(e) => setSubscribeNewsletter(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 rounded border-[#D5D2CA] text-[#E87532] focus:ring-[#E87532] cursor-pointer accent-[#E87532]"
+                />
+                <span className="text-xs text-[#39443B] leading-relaxed">
+                  Subscribe to the <strong className="font-semibold text-[#24372B]">ArthoVista Gazette</strong> for weekly MSME funding &amp; government scheme updates (confirmation link sent via email).
+                </span>
+              </label>
 
               {status === "error" && (
                 <p className="text-red-700 text-xs bg-red-50 border border-red-200 rounded-xl px-4 py-3">
