@@ -291,7 +291,7 @@ const allSchemes = [
   {
     code: "NAIFF",
     name: "National Agriculture Infrastructure Financing Facility",
-    amount: "₹1 Lakh Cr",
+    amount: "₹2Cr",
     tag: "Infrastructure Financing",
     timeline: "Lender-led",
     type: "Agriculture Infrastructure",
@@ -475,41 +475,137 @@ export default function GovernmentSchemes() {
       </script>
 
       {/*  HERO  */}
-      <section className="relative py-16 px-6 border-b border-slate-200 overflow-hidden">
+      <section className="relative py-12 sm:py-16 lg:py-20 px-4 sm:px-6 border-b border-slate-200 overflow-hidden bg-[#0d1a2e]">
         {/* Background image */}
         <img
           src="/govtScheme-herobg.webp"
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-35"
           loading="eager"
           fetchPriority="high"
         />
-        {/* Dark overlay for text contrast */}
-        <div className="absolute inset-0 bg-[#0d1a2e]/70" />
+        {/* Dark gradient overlay for crisp text contrast */}
+        <div className="absolute inset-0 bg-[#101E36]/10" />
 
-        <div className="relative z-10 py-28 px-6 max-w-6xl mx-auto text-center">
-          {/* <div className="eyebrow" style={{ color: "#86efac", WebkitTextFillColor: "#86efac" }}>Government Initiatives</div> */}
+        <div className="relative z-10 max-w-6xl mx-auto grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left Hero Content */}
+          <div className="lg:col-span-7 text-center lg:text-left">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-bold uppercase tracking-wider text-[#FF914D] mb-4">
+              <Landmark size={14} />
+              <span>Schemes &amp; MSME Funding</span>
+            </div>
 
-          <h1 className="font-display font-black text-white mt-2 text-[clamp(30px,5vw,54px)] leading-tight">
-            <span style={{ color: "#FF914D", WebkitTextFillColor: "#FF914D" }}>  GRANTS</span> & <span style={{ color: "#FF914D", WebkitTextFillColor: "#FF914D" }}>Schemes</span>
-          </h1>
+            <h1 className="font-display font-black text-white text-[clamp(30px,4.5vw,52px)] leading-[1.12]">
 
-          <p className="text-slate-200 mt-4 max-w-2xl mx-auto font-normal leading-relaxed">
-            Unlock financial assistance, subsidies, and credit guarantee schemes designed to empower MSMEs and innovative startups across India.
-          </p>
+              <span style={{ color: "#FF914D", WebkitTextFillColor: "#FF914D" }}>
+                Grants &amp; Subsidy
+              </span>{" "}
+              Schemes
+            </h1>
 
-          <div className="flex flex-wrap gap-3 justify-center mt-8">
-            <button
-              onClick={() => openConsultationModal("Government Schemes & Subsidies Leads")}
-              className="btn-3d inline-flex items-center gap-2 bg-gradient-to-r from-[#087A52] via-[#159B68] to-[#087A52] hover:from-[#066644] hover:via-[#0D875A] hover:to-[#066644] text-white font-bold text-sm px-6 py-3 rounded-xl cursor-pointer shadow-lg shadow-emerald-900/15 transition-all duration-300 hover:-translate-y-0.5"
-            >
-              Check Scheme Eligibility <ArrowRight size={15} />
-            </button>
+            <p className="text-slate-200 mt-4 max-w-2xl mx-auto lg:mx-0 text-sm sm:text-base font-normal leading-relaxed">
+              Unlock collateral-free credit guarantees, 15%–35% capital subsidies, and seed funding grants designed to empower Indian MSMEs, manufacturers, agri-ventures, and startups.
+            </p>
 
-            <a href="tel:+919319013789" className="btn-outline-3d" style={{ color: "#ffffff", borderColor: "rgba(255,255,255,0.5)" }}>
-              <PhoneCall size={15} /> +91 93190 13789
-            </a>
+            {/* Quick Scheme Links */}
+            <div className="flex flex-wrap justify-center lg:justify-start gap-2 mt-5">
+              {[
+                { label: "CGTMSE", to: "/scheme/cgtmse" },
+                { label: "PMEGP", to: "/scheme/pmegp" },
+                { label: "MUDRA", to: "/scheme/mudra" },
+                { label: "Startup India", to: "/scheme/startup-india" },
+                { label: "PM-FME", to: "/scheme/pm-fme" },
+                { label: "Stand-Up India", to: "/scheme/stand-up" },
+              ].map((pill) => (
+                <Link
+                  key={pill.to}
+                  to={pill.to}
+                  className="px-3 py-1.5 rounded-full bg-white/10 hover:bg-[#FF914D] text-white text-xs font-semibold border border-white/15 transition-colors"
+                >
+                  {pill.label}
+                </Link>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap gap-3 justify-center lg:justify-start mt-7">
+              <button
+                onClick={() => openConsultationModal("Government Schemes & Subsidies Leads")}
+                className="inline-flex items-center gap-2 bg-gradient-to-r from-green-600 to-green-500 hover:from-green-500 hover:to-green-600 text-white font-bold text-sm px-6 py-3.5 rounded-xl cursor-pointer shadow-lg shadow-emerald-950/30 transition-all"
+              >
+                Check Scheme Eligibility <ArrowRight size={15} />
+              </button>
+
+              <a
+                href="#scheme-grid"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm transition-all"
+              >
+                Browse All 11 Schemes
+              </a>
+            </div>
+          </div>
+
+          {/* Right Hero Snapshot Card */}
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl bg-white/[0.09] backdrop-blur-md border border-white/20 p-5 sm:p-6 shadow-2xl space-y-4 text-left">
+              <div className="flex items-center justify-between border-b border-white/15 pb-3">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#FF914D]">
+                  Scheme Highlights
+                </span>
+                <span className="text-[11px] font-semibold text-emerald-300 bg-emerald-500/20 border border-emerald-400/30 px-2.5 py-0.5 rounded-full">
+                  Updated 2026
+                </span>
+              </div>
+
+              <div className="space-y-3">
+                <div className="flex items-start gap-3">
+                  {/* <div className="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 flex items-center justify-center shrink-0">
+                    <BadgeIndianRupee size={18} />
+                  </div> */}
+                  <div>
+                    {/* <div className="text-sm font-bold text-white">Up to ₹10 Crore Collateral-Free</div>
+                    <p className="text-xs text-slate-300 mt-0.5">Credit guarantee support for MSEs under CGTMSE.</p> */}
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-orange-500/20 border border-orange-400/30 text-orange-300 flex items-center justify-center shrink-0">
+                    <Percent size={18} />
+                  </div>
+                  <div>
+                    <div className="text-sm font-bold text-white">15% – 35% Capital Subsidy</div>
+                    <p className="text-xs text-slate-300 mt-0.5">Margin money assistance via PMEGP &amp; PM-FME.</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-blue-500/20 border border-blue-400/30 text-blue-300 flex items-center justify-center shrink-0">
+                    <CheckCircle size={18} />
+                  </div>
+                  <div>
+                    <div className="text-sm font-bold text-white">Turnkey DPR &amp; Portal Filing</div>
+                    <p className="text-xs text-slate-300 mt-0.5">Bankable project reports and end-to-end agency follow-up.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2">
+                <Link
+                  to="/check-eligibility"
+                  className="text-xs font-bold text-[#FF914D] hover:text-white inline-flex items-center gap-1 transition-colors"
+                >
+                  <span>60-Sec Eligibility Tool</span>
+                  <ArrowRight size={13} />
+                </Link>
+                <a
+                  href="tel:+919319013789"
+                  className="text-xs font-semibold text-white/90 hover:text-white inline-flex items-center gap-1.5"
+                >
+                  <PhoneCall size={13} className="text-[#FF914D]" />
+                  <span>+91 93190 13789</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
