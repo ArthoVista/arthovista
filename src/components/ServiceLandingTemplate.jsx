@@ -77,7 +77,7 @@ export default function ServiceLandingTemplate({ serviceKey }) {
       setStatus("error");
       setErrMsg(
         verifyMessage ||
-          "Your mobile number could not be verified. Please use an active Indian number."
+        "Your mobile number could not be verified. Please use an active Indian number."
       );
       return;
     }
@@ -129,7 +129,7 @@ export default function ServiceLandingTemplate({ serviceKey }) {
           fetchPriority="high"
           className="absolute inset-0 w-full h-full object-cover object-center opacity-25 pointer-events-none"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0A1426]/95 via-[#101E36]/90 to-[#083F9B]/80 pointer-events-none" />
+        <div className="absolute inset-0 bg-[#101E36]/10" />
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
           <Link
@@ -262,13 +262,12 @@ export default function ServiceLandingTemplate({ serviceKey }) {
                         }}
                         onBlur={() => verifyMobile(form.phone)}
                         placeholder="+91 98765 43210"
-                        className={`w-full px-3.5 py-2.5 pr-10 rounded-xl bg-[#F7F9FC] border text-sm focus:outline-none focus:ring-2 focus:ring-[#0961C8] ${
-                          verifyStatus === "verified"
+                        className={`w-full px-3.5 py-2.5 pr-10 rounded-xl bg-[#F7F9FC] border text-sm focus:outline-none focus:ring-2 focus:ring-[#0961C8] ${verifyStatus === "verified"
                             ? "border-emerald-400 bg-emerald-50/40"
                             : verifyStatus === "failed"
                               ? "border-red-400 bg-red-50/30"
                               : "border-[#E8EDF4]"
-                        }`}
+                          }`}
                       />
                       <MobileVerifyIcon status={verifyStatus} />
                     </div>
@@ -501,9 +500,8 @@ export default function ServiceLandingTemplate({ serviceKey }) {
                     <span>{faq.q}</span>
                     <ChevronDown
                       size={18}
-                      className={`shrink-0 text-[#52647A] transition-transform ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
+                      className={`shrink-0 text-[#52647A] transition-transform ${isOpen ? "rotate-180" : ""
+                        }`}
                     />
                   </button>
                   {isOpen && (
