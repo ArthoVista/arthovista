@@ -5,7 +5,7 @@ import { useConsultation } from "../context/ConsultationContext";
 import {
   Building2, ShieldCheck, HandCoins, Banknote, Laptop2,
   ClipboardCheck, Scale, ArrowRight, PhoneCall, CheckCircle,
-  X, Sparkles, Clock, FileText, BookOpen, Layers, CheckCircle2, ChevronDown, MapPin, TrendingUp, Landmark,
+  ChevronDown, MapPin, TrendingUp, Landmark,
   Users, BadgeCheck, Timer, Award
 } from "lucide-react";
 // Loaded on demand so the heavy map code does not block the first paint of the page
@@ -334,8 +334,17 @@ const schemeRoutes = {
   "Stand-Up India": "/scheme/stand-up",
   "Startup India": "/scheme/startup-india",
 };
-const itemRoute = (item) => schemeRoutes[item.t];
-const blockRoute = (block) => (block.id === "grants" ? "/scheme" : null);
+const serviceRoutes = {
+  registration: "/services/business-registration",
+  certifications: "/services/certifications",
+  grants: "/scheme",
+  finance: "/services/business-finance",
+  digital: "/services/digital-services",
+  compliance: "/services/compliance",
+  legal: "/services/legal-protection",
+};
+const itemRoute = (block, item) => schemeRoutes[item.t] || serviceRoutes[block.id];
+const blockRoute = (block) => serviceRoutes[block.id];
 
 // Slides its content in from whichever side of the screen it is entering
 function SlideCard({ id, children }) {
@@ -379,7 +388,6 @@ export default function Services() {
     imageAlt: SERVICES_SEO.imageAlt,
   });
   const [active, setActive] = useState("registration");
-  const [selectedDetail, setSelectedDetail] = useState(null);
   const [expanded, setExpanded] = useState({});
   const [openFaq, setOpenFaq] = useState(0);
   const { openConsultationModal } = useConsultation();
@@ -409,13 +417,6 @@ export default function Services() {
     document.head.appendChild(link);
     return () => link.remove();
   }, []);
-
-  // Guide data is only needed by the popup, so it is fetched when the first popup opens
-  const [blogPosts, setBlogPosts] = useState([]);
-  useEffect(() => {
-    if (!selectedDetail || blogPosts.length) return;
-    import("../data/blogSummaries").then((m) => setBlogPosts(m.blogSummaries));
-  }, [selectedDetail, blogPosts.length]);
 
   // Parallax (desktop only, and only for panels that are on screen)
   useEffect(() => {
@@ -462,35 +463,8 @@ export default function Services() {
     };
   }, []);
 
-  // Close the popup with Escape and stop the page scrolling behind it
-  useEffect(() => {
-    if (!selectedDetail) return;
-    const onKey = (e) => e.key === "Escape" && setSelectedDetail(null);
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = previous;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [selectedDetail]);
-
   const openModal = (service) => {
     openConsultationModal(service);
-  };
-
-  const openBlockDetail = (block) => {
-    setSelectedDetail(block);
-  };
-
-  const openItemDetail = (block, item) => {
-    setSelectedDetail({
-      ...block,
-      activeItem: item,
-      title: `${block.title} — ${item.t}`,
-      longDesc: `${item.d} As part of our ${block.title} practice, ArthoVista provides end-to-end documentation, regulatory portal filing, and government liaison.`,
-      guideSlug: item.guideSlug || block.guideSlug
-    });
   };
 
   const handleCategoryClick = (id) => {
@@ -505,10 +479,6 @@ export default function Services() {
       });
     }
   };
-
-  const matchedGuide = selectedDetail?.guideSlug
-    ? blogPosts.find(p => p.slug === selectedDetail.guideSlug)
-    : null;
 
   return (
     <div>
@@ -684,21 +654,12 @@ export default function Services() {
                     </div>
 
                     <div className="relative z-10 flex flex-wrap gap-2 mt-8">
-                      {blockRoute(b) ? (
-                        <Link
-                          to={blockRoute(b)}
-                          className="bg-white text-[#101E36] text-xs font-bold px-4 py-3 sm:py-2.5 rounded-lg hover:bg-orange-50 transition-colors duration-300 cursor-pointer shadow-md"
-                        >
-                          Full Details
-                        </Link>
-                      ) : (
-                        <button
-                          onClick={() => openBlockDetail(b)}
-                          className="bg-white text-[#101E36] text-xs font-bold px-4 py-3 sm:py-2.5 rounded-lg hover:bg-orange-50 transition-colors duration-300 cursor-pointer shadow-md"
-                        >
-                          Full Details
-                        </button>
-                      )}
+                      <Link
+                        to={blockRoute(b)}
+                        className="bg-white text-[#101E36] text-xs font-bold px-4 py-3 sm:py-2.5 rounded-lg hover:bg-orange-50 transition-colors duration-300 cursor-pointer shadow-md"
+                      >
+                        Full Details
+                      </Link>
 
                       <button onClick={() => openModal(`${b.title} Leads`)}
                         className="bg-[#F65408] text-white text-xs font-bold px-4 py-3 sm:py-2.5 rounded-lg hover:bg-[#C94308] transition-colors duration-300 cursor-pointer shadow-md"
@@ -727,10 +688,10 @@ export default function Services() {
 
                     <div className="grid sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-3">
                       {b.items.map((item, i) => {
-                        const route = itemRoute(item);
+                        const route = itemRoute(b, item);
                         const cardClass = `${i >= 2 && !expanded[b.id] ? "hidden sm:block" : "block"} w-full text-left border border-slate-200 bg-slate-50/70 rounded-xl p-4 hover:border-[#F65408]/50 hover:bg-white hover:shadow-[0_8px_22px_rgba(15,23,42,0.08)] transition-[background-color,border-color,box-shadow] duration-300 ease-out group cursor-pointer`;
-                        const content = (
-                          <>
+                        return (
+                          <Link to={route} key={item.t} className={cardClass}>
                             <div className="flex items-start gap-3">
                               <div className="w-7 h-7 shrink-0 rounded-lg bg-[#075B29]/10 flex items-center justify-center group-hover:bg-[#F65408]/10 transition-colors duration-300">
                                 <CheckCircle
@@ -754,16 +715,7 @@ export default function Services() {
                                 </span>
                               </div>
                             </div>
-                          </>
-                        );
-                        return route ? (
-                          <Link to={route} key={item.t} className={cardClass}>
-                            {content}
                           </Link>
-                        ) : (
-                          <button type="button" key={item.t} className={cardClass} onClick={() => openItemDetail(b, item)}>
-                            {content}
-                          </button>
                         );
                       })}
                     </div>
@@ -963,198 +915,6 @@ export default function Services() {
 
         </div>
       </section>
-
-      {/* ====== SERVICE DETAIL MODAL ====== */}
-      {selectedDetail && (
-        <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-slate-950/70 backdrop-blur-md animate-fade-in"
-          onClick={() => setSelectedDetail(null)}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="service-detail-title"
-            className="relative flex flex-col w-full max-w-4xl max-h-[92dvh] overflow-hidden bg-white border border-slate-200 rounded-t-3xl sm:rounded-3xl shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Close button stays visible while the content scrolls */}
-            <button
-              type="button"
-              onClick={() => setSelectedDetail(null)}
-              className="absolute top-3 right-3 sm:top-5 sm:right-5 z-10 p-2 rounded-full bg-black/30 hover:bg-black/50 text-white transition cursor-pointer"
-              aria-label="Close"
-            >
-              <X size={18} />
-            </button>
-
-            <div className="min-h-0 overflow-y-auto overscroll-contain custom-scrollbar">
-              {/* Header */}
-              <div className={`bg-gradient-to-r ${selectedDetail.color} p-5 pr-14 sm:p-8 sm:pr-16 relative`}>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wider mb-3">
-                  <Sparkles size={12} /> Official Service Practice
-                </div>
-
-                <div className="flex items-start sm:items-center gap-3 sm:gap-4">
-                  <div className="hidden sm:flex w-14 h-14 rounded-2xl bg-white/20 items-center justify-center text-white shrink-0 shadow-xs">
-                    <selectedDetail.icon size={28} />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 id="service-detail-title" className="font-display font-black text-xl sm:text-3xl text-white">
-                      {selectedDetail.title}
-                    </h3>
-                    <p className="text-white font-semibold text-xs sm:text-sm mt-1">
-                      {selectedDetail.desc}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Content Body */}
-              <div className="p-4 sm:p-8 space-y-6 bg-white">
-                {/* Domain Overview */}
-                <div>
-                  <h4 className="text-xs font-bold uppercase text-teal-700 tracking-wider mb-2 flex items-center gap-1.5">
-                    <Layers size={14} /> Scope & Advisory Overview
-                  </h4>
-                  <p className="text-slate-700 text-sm sm:text-base leading-relaxed bg-[#F5F3EB] p-4 rounded-xl border border-slate-200 font-normal">
-                    {selectedDetail.longDesc || selectedDetail.desc}
-                  </p>
-                </div>
-
-                {/* Sub-Services List */}
-                {selectedDetail.items && (
-                  <div>
-                    <h4 className="text-xs font-bold uppercase text-teal-700 tracking-wider mb-3 flex items-center gap-1.5">
-                      <CheckCircle2 size={14} /> Included Sub-Services & Coverage
-                    </h4>
-                    <div className="grid sm:grid-cols-2 gap-3">
-                      {selectedDetail.items.map((it) => (
-                        <div
-                          key={it.t}
-                          className={`p-3.5 rounded-xl border transition-all ${selectedDetail.activeItem?.t === it.t
-                            ? "bg-teal-50 border-teal-500 ring-1 ring-teal-500"
-                            : "bg-[#F5F3EB] border-slate-200"
-                            }`}
-                        >
-                          <p className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                            <CheckCircle size={14} className="text-teal-600 shrink-0" />
-                            <span>{it.t}</span>
-                          </p>
-                          <p className="text-xs text-slate-600 mt-1.5 ml-5 leading-relaxed font-normal">
-                            {it.d}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Deliverables & Documents */}
-                <div className="grid sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
-                  {selectedDetail.deliverables && (
-                    <div className="p-4 rounded-xl bg-[#F5F3EB] border border-slate-200">
-                      <p className="text-xs font-bold uppercase text-amber-700 tracking-wider mb-2 flex items-center gap-1.5">
-                        <FileText size={13} /> Official Deliverables
-                      </p>
-                      <ul className="space-y-1.5">
-                        {selectedDetail.deliverables.map((del) => (
-                          <li key={del} className="text-xs text-slate-700 flex items-start gap-1.5 font-medium">
-                            <span className="w-1.5 h-1.5 rounded-full bg-teal-600 mt-1.5 shrink-0" />
-                            <span>{del}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {selectedDetail.documents && (
-                    <div className="p-4 rounded-xl bg-[#F5F3EB] border border-slate-200">
-                      <p className="text-xs font-bold uppercase text-amber-700 tracking-wider mb-2 flex items-center gap-1.5">
-                        <Clock size={13} /> Documents & Turnaround
-                      </p>
-                      <p className="text-xs font-bold text-teal-700 mb-2">
-                        Timeline: {selectedDetail.timeline || "3–7 Business Days"}
-                      </p>
-                      <ul className="space-y-1.5">
-                        {selectedDetail.documents.map((doc) => (
-                          <li key={doc} className="text-xs text-slate-700 flex items-start gap-1.5 font-medium">
-                            <span className="w-1.5 h-1.5 rounded-full bg-amber-600 mt-1.5 shrink-0" />
-                            <span>{doc}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </div>
-
-                {/* IN-DEPTH DISTRIBUTED KNOWLEDGE GUIDE (From Knowledge Hub) */}
-                {matchedGuide && (
-                  <div className="pt-4 border-t border-slate-200">
-                    <div className="p-5 rounded-2xl bg-[#F5F3EB] border border-slate-200 space-y-4">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
-                          <BookOpen size={16} className="text-teal-700" />
-                          <h4 className="text-sm font-bold text-slate-900">
-                            In-Depth Regulatory Handbook & Statutory Guidelines
-                          </h4>
-                        </div>
-                        <span className="text-xs font-bold whitespace-nowrap text-teal-700 bg-teal-100/60 px-2.5 py-1 rounded-full border border-teal-200">
-                          {matchedGuide.readTime}
-                        </span>
-                      </div>
-
-                      <p className="text-xs text-slate-600 leading-relaxed font-normal">
-                        {matchedGuide.excerpt}
-                      </p>
-
-                      {matchedGuide.tableOfContents && (
-                        <div>
-                          <p className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                            Key Coverage Topics:
-                          </p>
-                          <div className="flex flex-wrap gap-1.5">
-                            {matchedGuide.tableOfContents.slice(0, 6).map((toc) => (
-                              <span key={toc.id} className="text-[11px] px-2.5 py-1 rounded-lg bg-white text-slate-700 border border-slate-200 font-medium">
-                                {toc.label}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-            </div>
-
-            {/* Footer Actions */}
-            <div className="shrink-0 p-3 sm:p-6 bg-[#F5F3EB] border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <p className="hidden sm:block text-xs text-slate-600 text-left font-medium">
-                Speak directly with an ArthoVista advisor for <span className="text-slate-900 font-bold">{selectedDetail.title}</span>.
-              </p>
-              <div className="flex gap-2 w-full sm:w-auto">
-                <button
-                  onClick={() => setSelectedDetail(null)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:text-slate-900 hover:bg-slate-100 text-xs font-bold transition cursor-pointer flex-1 sm:flex-none shadow-2xs"
-                >
-                  Close
-                </button>
-                <button
-                  onClick={() => {
-                    const title = selectedDetail.title.includes("Leads") ? selectedDetail.title : `${selectedDetail.title} Leads`;
-                    setSelectedDetail(null);
-                    openConsultationModal(title);
-                  }}
-                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#159B68] to-[#087A52] hover:opacity-95 whitespace-nowrap text-white text-xs font-bold shadow-md transition cursor-pointer flex items-center justify-center gap-1.5 flex-1 sm:flex-none"
-                >
-                  <span>Book a Consultation</span> <ArrowRight size={14} />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
