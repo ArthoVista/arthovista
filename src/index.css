@@ -76,7 +76,7 @@ textarea {
   color: #ffffff;
 }
 
-/* ===================== CURSOR ===================== */
+/*  CURSOR  */
 a,
 button,
 select,
@@ -590,6 +590,52 @@ input[type="button"],
     opacity: 1;
     transform: none;
     animation: none;
+    transition: none;
+  }
+}
+
+/* ===================== GLOBAL BUTTON SWEEP TRANSITION ===================== */
+/* Matches the Navbar Check Eligibility & EMI Calculator left-to-right sweep without altering existing styles */
+:where(button:not(.absolute):not(.fixed):not([aria-expanded]):not([data-no-sweep]),
+  a[class*="rounded-xl"][class*="bg-"],
+  a[class*="rounded-full"][class*="bg-"],
+  a[class*="rounded-lg"][class*="bg-"]) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 500ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:where(button:not(.absolute):not(.fixed):not([aria-expanded]):not([data-no-sweep]),
+  a[class*="rounded-xl"][class*="bg-"],
+  a[class*="rounded-full"][class*="bg-"],
+  a[class*="rounded-lg"][class*="bg-"])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(15, 23, 42, 0.16) 0%, rgba(15, 23, 42, 0.08) 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+:where(button:not(.absolute):not(.fixed):not([aria-expanded]):not([data-no-sweep]):not(:disabled):hover,
+  a[class*="rounded-xl"][class*="bg-"]:hover,
+  a[class*="rounded-full"][class*="bg-"]:hover,
+  a[class*="rounded-lg"][class*="bg-"]:hover)::before {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  :where(button:not(.absolute):not(.fixed):not([aria-expanded]):not([data-no-sweep]),
+    a[class*="rounded-xl"][class*="bg-"],
+    a[class*="rounded-full"][class*="bg-"],
+    a[class*="rounded-lg"][class*="bg-"])::before {
     transition: none;
   }
 }

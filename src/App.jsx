@@ -17,6 +17,12 @@ import Home from "./pages/Home";
 const CheckEligibility = lazy(() => import("./pages/CheckEligibility"));
 const EmiCalculator = lazy(() => import("./pages/EmiCalculator"));
 const Services = lazy(() => import("./pages/Services"));
+const BusinessRegistrationLanding = lazy(() => import("./pages/services/BusinessRegistrationLanding"));
+const CertificationsLanding = lazy(() => import("./pages/services/CertificationsLanding"));
+const BusinessFinanceLanding = lazy(() => import("./pages/services/BusinessFinanceLanding"));
+const DigitalServicesLanding = lazy(() => import("./pages/services/DigitalServicesLanding"));
+const ComplianceLanding = lazy(() => import("./pages/services/ComplianceLanding"));
+const LegalProtectionLanding = lazy(() => import("./pages/services/LegalProtectionLanding"));
 const GovernmentSchemes = lazy(() => import("./pages/GovernmentSchemes"));
 const CgtmseDetails = lazy(() => import("./pages/CgtmseDetails"));
 const PmegpDetails = lazy(() => import("./pages/PmegpDetails"));
@@ -99,6 +105,12 @@ function MainLayoutWrapper({ prerenderPage = null }) {
               <Route path="/check-eligibility" element={<CheckEligibility />} />
               <Route path="/emi-calculator" element={<EmiCalculator />} />
               <Route path="/services" element={<Services />} />
+              <Route path="/services/business-registration" element={<BusinessRegistrationLanding />} />
+              <Route path="/services/certifications" element={<CertificationsLanding />} />
+              <Route path="/services/business-finance" element={<BusinessFinanceLanding />} />
+              <Route path="/services/digital-services" element={<DigitalServicesLanding />} />
+              <Route path="/services/compliance" element={<ComplianceLanding />} />
+              <Route path="/services/legal-protection" element={<LegalProtectionLanding />} />
               <Route path="/scheme" element={<GovernmentSchemes />} />
               <Route path="/scheme/cgtmse" element={<CgtmseDetails />} />
               <Route path="/scheme/pmegp" element={<PmegpDetails />} />
