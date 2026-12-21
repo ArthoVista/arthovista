@@ -155,7 +155,7 @@ export default function Navbar() {
     >
       <div className="w-full mx-auto">
 
-        {/* ── DESKTOP NAVBAR ── */}
+        {/*  DESKTOP NAVBAR  */}
         <div className="hidden lg:grid grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)]">
 
           {/* Logo — spans both rows */}
@@ -187,14 +187,14 @@ export default function Navbar() {
                 <Phone size={13} />+91 93190 13789
               </a>
               <span className="h-4 w-px bg-white/30" />
-              <button
+              {/* <button
                 type="button"
                 onClick={() => handleConsultation("Navbar Consultation")}
                 className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-[#083F9B] shadow-sm transition-all duration-200 hover:bg-[#F1F7FD] hover:shadow-md cursor-pointer"
               >
                 <Sparkles size={13} className="text-[#F65408]" />
                 Book a Consultation
-              </button>
+              </button> */}
             </div>
           </div>
 
@@ -330,11 +330,9 @@ export default function Navbar() {
                   end={item.to === "/"}
                   className={({ isActive }) =>
                     item.isHighlight
-                      ? `ml-1.5 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[13px] font-bold whitespace-nowrap transition-all duration-200 bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white shadow-sm hover:opacity-95`
+                      ? `ml-1.5 relative isolate overflow-hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[13px] font-bold whitespace-nowrap text-white border border-[#EA580C] bg-gradient-to-r from-[#EA580C] to-[#F97316] shadow-sm transition-colors duration-500 before:content-[''] before:absolute before:inset-0 before:z-0 before:scale-x-0 before:origin-left before:bg-gradient-to-r before:from-[#C94308] before:to-[#9F3106] before:transition-transform before:duration-500 before:ease-in-out hover:before:scale-x-100`
                       : item.isOutlineButton
-                        ? `ml-1 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[13px] font-bold whitespace-nowrap transition-all duration-200 border ${isActive
-                          ? "bg-[#0961C8] text-white border-[#0961C8] shadow-sm"
-                          : "bg-[#F1F7FD] text-[#083F9B] border-[#DCEBFA] hover:bg-[#DCEBFA]"
+                        ? `ml-1 relative isolate overflow-hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[13px] font-bold whitespace-nowrap border border-[#DCEBFA] bg-[#F1F7FD] text-[#083F9B] transition-colors duration-500 before:content-[''] before:absolute before:inset-0 before:z-0 before:scale-x-0 before:origin-left before:bg-gradient-to-r before:from-[#083F9B] before:to-[#071D42] before:transition-transform before:duration-500 before:ease-in-out hover:before:scale-x-100 hover:text-white hover:border-[#083F9B] ${isActive ? "bg-[#0961C8] text-white border-[#0961C8]" : ""
                         }`
                         : `px-3 py-2 rounded-lg text-[14px] font-semibold whitespace-nowrap transition-all duration-200 ${isActive
                           ? "text-[#F65408]"
@@ -342,9 +340,11 @@ export default function Navbar() {
                         }`
                   }
                 >
-                  {item.isHighlight && <CheckCircle2 size={14} />}
-                  {item.isOutlineButton && <Calculator size={14} />}
-                  {item.label}
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    {item.isHighlight && <CheckCircle2 size={14} />}
+                    {item.isOutlineButton && <Calculator size={14} />}
+                    {item.label}
+                  </span>
                 </NavLink>
               );
             })}

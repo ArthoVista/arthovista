@@ -330,16 +330,16 @@ export default function Home() {
       <section className="relative overflow-hidden bg-white py-12 sm:py-16 lg:py-20">
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
           <ScrollReveal>
-            <div className="text-center max-w-3xl mx-auto mb-8 lg:mb-12">
+            <div className="text-center max-w-3xl mx-auto mb-8 lg:mb-9">
               <span className={eyebrow}>
                 <span className="w-7 h-[2px] bg-[#E96A32]" />
                 Our Impact
                 <span className="w-7 h-[2px] bg-[#E96A32]" />
               </span>
 
-              <h2 className={`${sectionHeading} text-[#142D4E]`}>
-                Empowering Businesses <br />
-                <span className="block highlight">Enabling Growth</span>
+              <h2 className={`${sectionHeading} text-[#142D4E] !leading-[1.25]`}>
+                Empowering Businesses
+                <span className="block highlight pb-2">Enabling Growth</span>
               </h2>
 
               <p className="hidden sm:block mt-4 text-base text-[#475569] leading-relaxed">
@@ -359,7 +359,7 @@ export default function Home() {
 
           <ScrollReveal>
             <p className="hidden sm:block text-center text-sm text-[#64748B] mt-6">
-              Supporting businesses at every stage of their growth journey.
+              Supporting businesses at every stage of their growth journey
             </p>
           </ScrollReveal>
         </div>
@@ -375,7 +375,7 @@ export default function Home() {
                 Who We Work With
                 <span className="w-7 h-[2px] bg-[#E96A32]" />
               </span>
-              <h2 className={`${sectionHeading} text-[#142D4E]`}>
+              <h2 className={`${sectionHeading} text-[#142D4E] !leading-[1.25]`}>
                 We Serve{" "}
                 <span className="highlight bg-gradient-to-r from-[#F65408] via-[#FF8A24] to-[#C94308] bg-clip-text text-transparent">
                   Every Business
@@ -383,7 +383,7 @@ export default function Home() {
               </h2>
               <p className="text-[#64748B] mt-4 max-w-xl mx-auto font-medium text-sm sm:text-base leading-relaxed">
                 Tailored consulting and scheme solutions for businesses
-                of all sizes, industries and stages of growth.
+                of all sizes, industries and stages of growth
               </p>
             </div>
           </ScrollReveal>
@@ -503,7 +503,7 @@ export default function Home() {
               </h2>
               <p className="text-blue-100/65 text-sm sm:text-base mt-4 max-w-xl mx-auto leading-relaxed">
                 Explore the essential services and expert support
-                your business needs to move forward.
+                your business needs to move forward
               </p>
             </div>
           </ScrollReveal>
@@ -574,7 +574,7 @@ export default function Home() {
         </div>
       </section >
 
-      {/* ====== WHY ARTHOVISTA SECTION ====== */}
+      {/*  WHY ARTHOVISTA SECTION  */}
       < section className="py-12 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto" >
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           <div className="text-center lg:text-left">
@@ -684,7 +684,7 @@ export default function Home() {
         </div>
       </section >
 
-      {/* ====== RESOURCES SECTION (BLOGS & NEWSLETTER) ====== */}
+      {/*  RESOURCES SECTION (BLOGS & NEWSLETTER)  */}
       < section
         id="resources"
         className="py-12 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto border-t border-slate-200"
@@ -696,7 +696,7 @@ export default function Home() {
               Resources <span className="highlight">Hub</span>
             </h2>
             <p className="text-slate-600 mt-3 font-medium text-sm sm:text-base max-w-2xl leading-relaxed">
-              Explore in-depth MSME blogs, regulatory guides, and subscribe to our weekly Gazette newsletter.
+              Explore in-depth MSME blogs, regulatory guides, and subscribe to our weekly Gazette newsletter
             </p>
           </div>
 
@@ -708,8 +708,7 @@ export default function Home() {
               <BookOpen size={15} className="text-[#E96A32]" />
               Blogs
             </Link>
-            <Link
-              to="/newsletter"
+            <Link to="/newsletter"
               className="inline-flex items-center gap-2 text-white bg-[#142D4E] hover:bg-[#1D4774] px-4 py-2.5 rounded-xl font-bold text-xs shadow-md hover:shadow-lg transition-all duration-300"
             >
               <Mail size={15} className="text-white" />
@@ -832,41 +831,40 @@ export default function Home() {
                   </button>
                 </div>
               ) : (
-                <form
-                  onSubmit={async (e) => {
-                    e.preventDefault();
-                    const name = homeNewsletterName.trim();
-                    const email = homeNewsletterEmail.trim();
-                    if (!name) {
+                <form onSubmit={async (e) => {
+                  e.preventDefault();
+                  const name = homeNewsletterName.trim();
+                  const email = homeNewsletterEmail.trim();
+                  if (!name) {
+                    setHomeNewsletterStatus("error");
+                    setHomeNewsletterError("Please enter your name.");
+                    return;
+                  }
+                  if (!email) return;
+                  setHomeNewsletterStatus("submitting");
+                  setHomeNewsletterError("");
+                  try {
+                    const res = await fetch("/api/newsletter/subscribe", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({ name, email }),
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok || !data?.ok) {
                       setHomeNewsletterStatus("error");
-                      setHomeNewsletterError("Please enter your name.");
+                      setHomeNewsletterError(data?.error || "Could not subscribe. Please try again.");
                       return;
                     }
-                    if (!email) return;
-                    setHomeNewsletterStatus("submitting");
-                    setHomeNewsletterError("");
-                    try {
-                      const res = await fetch("/api/newsletter/subscribe", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ name, email }),
-                      });
-                      const data = await res.json().catch(() => ({}));
-                      if (!res.ok || !data?.ok) {
-                        setHomeNewsletterStatus("error");
-                        setHomeNewsletterError(data?.error || "Could not subscribe. Please try again.");
-                        return;
-                      }
-                      setHomeNewsletterSuccessMsg(data?.message || "");
-                      setHomeNewsletterStatus("success");
-                      setEnquirySuccessParam();
-                      setHomeNewsletterName("");
-                      setHomeNewsletterEmail("");
-                    } catch {
-                      setHomeNewsletterStatus("error");
-                      setHomeNewsletterError("Network error. Please try again.");
-                    }
-                  }}
+                    setHomeNewsletterSuccessMsg(data?.message || "");
+                    setHomeNewsletterStatus("success");
+                    setEnquirySuccessParam();
+                    setHomeNewsletterName("");
+                    setHomeNewsletterEmail("");
+                  } catch {
+                    setHomeNewsletterStatus("error");
+                    setHomeNewsletterError("Network error. Please try again.");
+                  }
+                }}
                   className="space-y-4"
                 >
                   <div>
@@ -879,10 +877,7 @@ export default function Home() {
                   </div>
 
                   <div className="flex flex-col gap-3">
-                    <input
-                      type="text"
-                      required
-                      value={homeNewsletterName}
+                    <input type="text" required value={homeNewsletterName}
                       onChange={(e) => {
                         setHomeNewsletterName(e.target.value);
                         if (homeNewsletterStatus === "error") {
@@ -890,14 +885,10 @@ export default function Home() {
                           setHomeNewsletterError("");
                         }
                       }}
-                      placeholder="Your full name"
-                      aria-label="Your full name"
+                      placeholder="Your full name" aria-label="Your full name"
                       className="w-full px-4 py-3.5 bg-white text-slate-900 border border-white/30 rounded-xl text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E96A32] focus:border-transparent font-medium transition-all"
                     />
-                    <input
-                      type="email"
-                      required
-                      value={homeNewsletterEmail}
+                    <input type="email" required value={homeNewsletterEmail}
                       onChange={(e) => {
                         setHomeNewsletterEmail(e.target.value);
                         if (homeNewsletterStatus === "error") {
@@ -905,14 +896,11 @@ export default function Home() {
                           setHomeNewsletterError("");
                         }
                       }}
-                      placeholder="founder@company.com"
-                      aria-label="Email address"
+                      placeholder="founder@company.com" aria-label="Email address"
                       className="w-full px-4 py-3.5 bg-white text-slate-900 border border-white/30 rounded-xl text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E96A32] focus:border-transparent font-medium transition-all"
                     />
 
-                    <button
-                      type="submit"
-                      disabled={homeNewsletterStatus === "submitting"}
+                    <button type="submit" disabled={homeNewsletterStatus === "submitting"}
                       className="w-full px-5 py-3.5 rounded-xl bg-[#E96A32] hover:bg-[#D85B29] text-white font-bold text-sm shadow-lg transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                     >
                       <Send size={15} />
@@ -950,33 +938,24 @@ export default function Home() {
         <Achievements />
       </Suspense>
 
-      {/*  SEGMENT DETAIL MODAL  */}
-      {/*  SEGMENT DETAIL MODAL: phone = bottom sheet, tablet/desktop = centred ====== */}
+      {/*  SEGMENT DETAIL MODAL: phone = bottom sheet, tablet/desktop = centred  */}
       {
         selectedSegment && (
-          <div
-            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-6 bg-[#0B172B]/80 backdrop-blur-sm animate-fade-in"
+          <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-6 bg-[#0B172B]/80 backdrop-blur-sm animate-fade-in"
             onClick={() => setSelectedSegment(null)}
           >
-            <div
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="segment-title"
+            <div role="dialog" aria-modal="true" aria-labelledby="segment-title"
               className="relative flex flex-col w-full max-w-2xl lg:max-w-5xl max-h-[92dvh] sm:max-h-[88dvh] overflow-hidden bg-[#F5F3EB] rounded-t-3xl sm:rounded-3xl shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header (stays visible while scrolling) */}
-              <div
-                className="relative shrink-0 p-4 pr-14 sm:p-6 sm:pr-16"
+              <div className="relative shrink-0 p-4 pr-14 sm:p-6 sm:pr-16"
                 style={{ background: "linear-gradient(135deg, #101E36 0%, #142B4D 55%, #1D4774 100%)" }}
               >
-                <button
-                  type="button"
-                  onClick={() => setSelectedSegment(null)}
+                <button type="button" onClick={() => setSelectedSegment(null)}
                   className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition cursor-pointer"
                   aria-label="Close"
-                >
-                  <X size={18} />
+                ><X size={18} />
                 </button>
 
                 <div className="flex items-center gap-3 sm:gap-4">
@@ -1011,8 +990,7 @@ export default function Home() {
                     </h4>
                     <div className="grid sm:grid-cols-2 gap-2.5 sm:gap-3">
                       {selectedSegment.detailedServices.map((srv) => (
-                        <div
-                          key={srv.name}
+                        <div key={srv.name}
                           className="p-3.5 rounded-xl bg-white border border-slate-200 hover:border-[#E96A32]/40 transition-colors"
                         >
                           <p className="flex items-start gap-2 font-bold text-[#142D4E] text-sm leading-snug">
@@ -1082,22 +1060,17 @@ export default function Home() {
                   Need tailored consultation for <span className="text-[#142D4E] font-bold">{selectedSegment.title}</span>?
                 </p>
                 <div className="flex gap-2 w-full sm:w-auto shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedSegment(null)}
+                  <button type="button" onClick={() => setSelectedSegment(null)}
                     className="px-4 py-3 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-bold transition cursor-pointer"
                   >
                     Close
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const segTitle = `${selectedSegment.title} Leads`;
-                      setSelectedSegment(null);
-                      openConsultationModal(segTitle);
-                    }}
-                    className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#E96A32] hover:bg-[#D85B29] text-white text-xs font-bold shadow-md transition cursor-pointer"
-                  >
+                  <button type="button" onClick={() => {
+                    const segTitle = `${selectedSegment.title} Leads`;
+                    setSelectedSegment(null);
+                    openConsultationModal(segTitle);
+                  }}
+                    className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#E96A32] hover:bg-[#D85B29] text-white text-xs font-bold shadow-md transition cursor-pointer">
                     Book a Strategy Call <ArrowRight size={14} />
                   </button>
                 </div>
