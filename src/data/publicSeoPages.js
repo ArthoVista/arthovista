@@ -11,7 +11,7 @@ export const publicSeoPages = {
     description:
       "ArthoVista helps Indian MSMEs and startups with company registration, collateral-free loans, government schemes, and compliance support. Book a consultation.",
     canonical: `${siteUrl}/`,
-    image: `${siteUrl}/logo.png`,
+    image: `${siteUrl}/arthovista_ogimg.jpg`,
     imageAlt: "ArthoVista MSME, Startup Loans and Government Scheme Advisory",
     heroImage: "/Artho-Hero-Buildings.webp",
   },
@@ -382,27 +382,27 @@ export function createSimpleWebPageSchema(
   const breadcrumbItems =
     seoPage.path === "/"
       ? [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: `${siteUrl}/`,
-          },
-        ]
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: `${siteUrl}/`,
+        },
+      ]
       : [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: `${siteUrl}/`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: seoPage.breadcrumbName || seoPage.title,
-            item: seoPage.canonical,
-          },
-        ];
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: `${siteUrl}/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: seoPage.breadcrumbName || seoPage.title,
+          item: seoPage.canonical,
+        },
+      ];
 
   return {
     "@type": pageType,
@@ -423,12 +423,12 @@ export function createSimpleWebPageSchema(
     },
     ...(includeBreadcrumb
       ? {
-          breadcrumb: {
-            "@type": "BreadcrumbList",
-            "@id": `${seoPage.canonical}#breadcrumb`,
-            itemListElement: breadcrumbItems,
-          },
-        }
+        breadcrumb: {
+          "@type": "BreadcrumbList",
+          "@id": `${seoPage.canonical}#breadcrumb`,
+          itemListElement: breadcrumbItems,
+        },
+      }
       : {}),
     ...(extraNodes.length > 0 ? { mainEntity: extraNodes } : {}),
   };

@@ -15,7 +15,7 @@ export default function useDocumentMetadata(
           (currentPath === "/"
             ? `${siteUrl}/`
             : `${siteUrl}${currentPath.replace(/\/+$/, "")}`);
-    const image = options.image || `${siteUrl}/logo.png`;
+    const image = options.image || `${siteUrl}/arthovista_ogimg.jpg`;
     const imageAlt = options.imageAlt || title || "ArthoVista";
     const heroImage = options.heroImage;
     const robots =
