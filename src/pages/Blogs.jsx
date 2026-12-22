@@ -162,8 +162,8 @@ export default function Blogs() {
                   key={cat}
                   onClick={() => handleCategoryChange(cat)}
                   className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border ${isSelected
-                      ? "bg-[#F65408] text-white border-[#F65408] shadow-md"
-                      : "bg-white/10 text-white border-white/20 hover:bg-white/20"
+                    ? "bg-[#F65408] text-white border-[#F65408] shadow-md"
+                    : "bg-white/10 text-white border-white/20 hover:bg-white/20"
                     }`}
                 >
                   {cat}
@@ -297,7 +297,7 @@ export default function Blogs() {
                 return (
                   <article
                     key={post._id || post.slug || post.id}
-                    className="group relative rounded-2xl bg-white border border-[#E8EDF4] p-6 sm:p-7 flex flex-col justify-between text-center shadow-sm hover:shadow-xl hover:border-[#F65408]/40 transition-all duration-300"
+                    className="group relative rounded-2xl bg-white border border-[#E8EDF4] p-6 sm:p-7 flex flex-col justify-start text-center shadow-sm hover:shadow-xl hover:border-[#F65408]/40 transition-all duration-300"
                   >
                     <div>
                       {cardImg && (
