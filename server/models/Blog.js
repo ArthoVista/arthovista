@@ -5,7 +5,10 @@ const BlogSectionSchema = new mongoose.Schema({
   title: { type: String, required: true },
   content: { type: String, default: '' },
   bullets: [{ type: String }],
-  callout: { type: String, default: '' }
+  callout: { type: String, default: '' },
+  image: { type: String, default: '' },
+  imageFileId: { type: String, default: '' },
+  imageAlt: { type: String, default: '' }
 }, { _id: false });
 
 const TableOfContentSchema = new mongoose.Schema({
@@ -48,6 +51,10 @@ const BlogSchema = new mongoose.Schema({
     default: false
   },
   coverImage: {
+    type: String,
+    default: ''
+  },
+  coverImageFileId: {
     type: String,
     default: ''
   },
