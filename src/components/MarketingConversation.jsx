@@ -107,7 +107,7 @@ export default function MarketingConversation({ className = "" }) {
         </div>
       </div>
 
-      {/* MAIN CONSULTANT STAGE (taller framing + soft ground shadows + smooth bottom white/beige overlay) */}
+      {/* MAIN CONSULTANT STAGE*/}
       <div
         className="relative w-full h-[315px] sm:h-[306px] md:h-[340px] lg:h-[382px] xl:h-[416px] bg-transparent"
       >

@@ -334,7 +334,7 @@ export default function BlogPost() {
             {sections.map((section) => {
               const heading = section.title && <h2 className={h2Class}>{section.title}</h2>;
 
-              switch (section.type) {
+              switch (section.type || "content") {
                 case "lead":
                   return (
                     <p key={section.id} id={section.id} className={`${sectionClass} text-lg sm:text-[22px] leading-relaxed text-[#101E36]`}>
@@ -349,13 +349,25 @@ export default function BlogPost() {
                       {hasImage(section.image) && (
                         <img
                           src={section.image}
-                          alt={section.title || post.title}
+                          alt={section.imageAlt || section.title || post.title}
                           loading="lazy"
                           onError={() => markBroken(section.image)}
                           className="w-full max-h-96 object-cover rounded-xl mb-6"
                         />
                       )}
-                      <div className="space-y-3">{formatMarkdown(section.content)}</div>
+                      {section.content && (
+                        <div className="space-y-3">{formatMarkdown(section.content)}</div>
+                      )}
+                      {Array.isArray(section.bullets) && section.bullets.length > 0 && (
+                        <ul className="mt-4 space-y-2.5 text-[#3D4F66]">
+                          {section.bullets.map((bullet, bIdx) => (
+                            <li key={bIdx} className="flex items-start gap-2.5">
+                              <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-[#F65408] shrink-0" />
+                              <span>{bullet}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </section>
                   );
 
