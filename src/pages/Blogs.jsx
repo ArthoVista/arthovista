@@ -300,16 +300,59 @@ export default function Blogs() {
                     className="group relative rounded-2xl bg-white border border-[#E8EDF4] p-6 sm:p-7 flex flex-col justify-start text-center shadow-sm hover:shadow-xl hover:border-[#F65408]/40 transition-all duration-300"
                   >
                     <div>
-                      {cardImg && (
-                        <Link to={`/blog/${post.slug}`} className="block mb-4 overflow-hidden rounded-xl border border-[#E8EDF4]">
+
+                      <Link
+                        to={`/blog/${post.slug}`}
+                        className="block mb-4 overflow-hidden rounded-xl border border-[#E8EDF4]"
+                      >
+                        {cardImg ? (
                           <img
                             src={cardImg}
                             alt={post.coverImageAlt || post.title}
                             loading="lazy"
                             className="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300"
                           />
-                        </Link>
-                      )}
+                        ) : (
+                          <div className="relative h-44 w-full overflow-hidden bg-gradient-to-br from-[#091529] via-[#102C50] to-[#083F9B] flex items-center justify-center">
+
+                            {/* Decorative background elements */}
+                            <div className="absolute -top-16 -right-10 w-52 h-52 rounded-full border border-white/10" />
+                            <div className="absolute -top-8 -right-2 w-36 h-36 rounded-full border border-white/10" />
+                            <div className="absolute -bottom-20 -left-12 w-48 h-48 rounded-full bg-[#F65408]/10 blur-2xl" />
+
+                            {/* Subtle grid pattern */}
+                            <div
+                              className="absolute inset-0 opacity-[0.08]"
+                              style={{
+                                backgroundImage:
+                                  "radial-gradient(circle, white 1px, transparent 1px)",
+                                backgroundSize: "20px 20px",
+                              }}
+                            />
+
+                            {/* Content */}
+                            <div className="relative z-10 flex flex-col items-center justify-center gap-3 px-6 text-center">
+
+                              <div className="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-sm flex items-center justify-center shadow-lg">
+                                <BookOpen size={27} className="text-[#FF914D]" />
+                              </div>
+
+                              <div>
+                                <p className="text-[10px] uppercase tracking-[3px] font-bold text-white/60">
+                                  ARTHOVISTA KNOWLEDGE HUB
+                                </p>
+
+                                <p className="mt-2 text-sm font-bold text-white line-clamp-1">
+                                  {post.category}
+                                </p>
+                              </div>
+
+                              <div className="w-10 h-1 rounded-full bg-gradient-to-r from-[#F65408] to-[#FF914D]" />
+                            </div>
+                          </div>
+                        )}
+                      </Link>
+
                       {/* Category & Read Time */}
                       <div className="flex flex-wrap items-center justify-center gap-2.5 text-xs text-[#52647A] mb-4 font-medium">
                         <span className="px-3 py-1 rounded-full bg-[#DCEBFA]/70 text-[#083F9B] font-bold">
