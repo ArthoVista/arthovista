@@ -144,7 +144,7 @@ export default function Newsletter() {
           setEditions([...apiEditions, ...fallbackNonDup]);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
 
     return () => {
       isMounted = false;
@@ -191,7 +191,7 @@ export default function Newsletter() {
           )
         )}
       </script>
-      {/* ================= HERO HEADER ================= */}
+      {/*  HERO HEADER  */}
       <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EAF4EF] border border-[#16835D]/20 text-[#16835D] text-xs font-bold uppercase tracking-wider mb-5">
           <Mail size={14} />
@@ -244,7 +244,7 @@ export default function Newsletter() {
         </div>
       </section>
 
-      {/* ================= SUBSCRIPTION & ARCHIVE ================= */}
+      {/*  SUBSCRIPTION & ARCHIVE  */}
       <section className="pb-16 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-12 gap-7 lg:gap-8 items-start">
@@ -483,7 +483,7 @@ export default function Newsletter() {
               </div>
 
               {/* WhatsApp Alert Channel */}
-              <div className="p-5 rounded-2xl bg-[#101E36] border border-white/10 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              {/* <div className="p-5 rounded-2xl bg-[#101E36] border border-white/10 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <p className="text-xs font-bold text-white flex items-center gap-2">
                     <MessageSquare
@@ -506,14 +506,14 @@ export default function Newsletter() {
                 >
                   Join Channel
                 </a>
-              </div>
+              </div> */}
             </div>
 
           </div>
         </div>
       </section>
 
-      {/* ================= WHY CHOOSE ARTHOVISTA GAZETTE ================= */}
+      {/*  WHY CHOOSE ARTHOVISTA GAZETTE  */}
       <section className="py-16 sm:py-20 bg-[#101E36] relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -601,7 +601,7 @@ export default function Newsletter() {
         </div>
       </section>
 
-      {/* ================= FAQ SECTION ================= */}
+      {/*  FAQ SECTION  */}
       <section className="py-16 sm:py-20 relative z-10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -636,7 +636,7 @@ export default function Newsletter() {
         </div>
       </section>
 
-      {/* ================= BULLETIN DETAIL MODAL ================= */}
+      {/*  BULLETIN DETAIL MODAL  */}
       {selectedBulletin && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm"
@@ -707,7 +707,7 @@ export default function Newsletter() {
         </div>
       )}
 
-      {/* ================= BOTTOM CTA ================= */}
+      {/*  BOTTOM CTA  */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 relative z-10">
         <div className="rounded-3xl p-8 sm:p-10 text-center relative overflow-hidden bg-[#101E36] border border-[#263A55] shadow-xl">
 
