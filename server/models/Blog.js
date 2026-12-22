@@ -47,6 +47,14 @@ const BlogSchema = new mongoose.Schema({
     type: Boolean,
     default: false
   },
+  coverImage: {
+    type: String,
+    default: ''
+  },
+  coverImageAlt: {
+    type: String,
+    default: ''
+  },
   excerpt: {
     type: String,
     required: [true, 'Excerpt is required'],

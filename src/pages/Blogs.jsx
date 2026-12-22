@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import axios from "axios";
 import {
   Search, BookOpen, Clock, Calendar, ArrowRight,
-  Sparkles, Filter, ShieldCheck, Tag, CheckCircle2
+  Sparkles, Filter, ShieldCheck, Tag, CheckCircle2, ChevronDown
 } from "lucide-react";
 import useDocumentMetadata from "../hooks/useDocumentMetadata";
 import { blogSummaries as blogPosts, categories } from "../data/blogSummaries";
@@ -19,6 +19,9 @@ const blogsStructuredData = createPageStructuredData(
   createSimpleWebPageSchema(BLOGS_SEO, { pageType: "CollectionPage" })
 );
 
+const INITIAL_VISIBLE_BLOGS = 6;
+const LOAD_MORE_STEP = 6;
+
 export default function Blogs() {
   useDocumentMetadata(BLOGS_SEO.title, BLOGS_SEO.description, {
     canonical: BLOGS_SEO.canonical,
@@ -29,6 +32,7 @@ export default function Blogs() {
   const { openConsultationModal } = useConsultation();
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_BLOGS);
   const [allBlogs, setAllBlogs] = useState(blogPosts);
 
   useEffect(() => {
@@ -65,44 +69,59 @@ export default function Blogs() {
     });
   }, [allBlogs, selectedCategory, searchQuery]);
 
+  const visiblePosts = useMemo(
+    () => filteredPosts.slice(0, visibleCount),
+    [filteredPosts, visibleCount]
+  );
+
   const featuredPost = useMemo(() => {
     return allBlogs.find((p) => p.featured) || allBlogs[0];
   }, [allBlogs]);
 
+  const handleCategoryChange = (cat) => {
+    setSelectedCategory(cat);
+    setVisibleCount(INITIAL_VISIBLE_BLOGS);
+  };
+
+  const handleSearchChange = (value) => {
+    setSearchQuery(value);
+    setVisibleCount(INITIAL_VISIBLE_BLOGS);
+  };
+
   return (
-    <div className="relative overflow-hidden bg-[#F5F3EB] pt-6 pb-20">
+    <div className="relative overflow-hidden bg-[#F5F3EB] pb-20">
       <script type="application/ld+json">
         {JSON.stringify(blogsStructuredData)}
       </script>
 
       {/* HERO SECTION */}
-      <section className="relative bg-[#F5F3EB] border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-12 text-center relative z-10">
+      <section className="relative bg-gradient-to-br from-[#091529] via-[#101E36] to-[#083F9B]/90 text-white border-b border-[#E8EDF4]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-18 pb-14 text-center relative z-10">
 
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EAF4EF] border border-[#D5E9DD] text-[#16835D] text-xs font-bold uppercase tracking-wider mb-5">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-[#FF914D] text-xs font-bold uppercase tracking-wider mb-5">
             <BookOpen size={14} />
-            <span>Browse Blogs ({blogPosts.length}) & Guides</span>
+            <span>Knowledge Hub · {allBlogs.length} Guides</span>
           </div>
 
           <h1
-            className="font-display font-black text-[#101E36] tracking-tight leading-tight max-w-4xl mx-auto"
-            style={{ fontSize: "clamp(30px, 5vw, 56px)" }}
+            className="font-display font-black text-white leading-tight max-w-4xl mx-auto"
+            style={{ fontSize: "clamp(30px, 5vw, 54px)" }}
           >
             Authoritative Guides for{" "}
-            <span className="text-[#16835D]">MSMEs & Startups</span>
+            <span className="text-[#FF914D]">MSMEs &amp; Startups</span>
           </h1>
 
-          <p className="mt-5 text-slate-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-5 text-slate-200 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
             Comprehensive, verified guides covering government subsidies, loan
-            schemes, corporate registrations, IP protection, and high-impact
-            digital growth strategies.
+            schemes, corporate registrations, IP protection, and business
+            growth strategies.
           </p>
 
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-medium text-slate-600">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-medium text-slate-300">
             <span>Want weekly subsidy alerts directly in your inbox?</span>
             <Link
               to="/newsletter"
-              className="text-[#16835D] hover:text-[#116747] font-bold underline underline-offset-4 inline-flex items-center gap-1 transition-colors"
+              className="text-[#FF914D] hover:text-white font-bold underline underline-offset-4 inline-flex items-center gap-1 transition-colors"
             >
               <span>Subscribe to Newsletter</span>
               <ArrowRight size={13} />
@@ -119,14 +138,14 @@ export default function Blogs() {
               <input
                 type="text"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => handleSearchChange(e.target.value)}
                 placeholder="Search schemes, loans, registrations, FSSAI, ISO..."
-                className="w-full pl-12 pr-20 py-4 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#16835D]/15 focus:border-[#16835D] transition-all text-sm sm:text-base shadow-md"
+                className="w-full pl-12 pr-20 py-4 bg-white border border-white/20 rounded-xl text-[#101E36] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#F65408] transition-all text-sm sm:text-base shadow-xl"
               />
               {searchQuery && (
                 <button
-                  onClick={() => setSearchQuery("")}
-                  className="absolute right-4 text-xs font-bold text-slate-600 hover:text-[#16835D] bg-slate-100 hover:bg-[#EAF4EF] px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+                  onClick={() => handleSearchChange("")}
+                  className="absolute right-4 text-xs font-bold text-[#101E36] hover:text-[#F65408] bg-slate-100 hover:bg-[#FFF0DC] px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
                 >
                   Clear
                 </button>
@@ -135,16 +154,16 @@ export default function Blogs() {
           </div>
 
           {/* Category Filters */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2 max-w-5xl mx-auto">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-2 max-w-4xl mx-auto">
             {categories.map((cat) => {
               const isSelected = selectedCategory === cat;
               return (
                 <button
                   key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer border ${isSelected
-                      ? "bg-[#16835D] text-white border-[#16835D] shadow-md shadow-[#16835D]/15"
-                      : "bg-white text-slate-700 border-slate-200 hover:border-[#B9D9C8] hover:bg-[#F5F3EB] hover:text-[#16835D] shadow-sm"
+                  onClick={() => handleCategoryChange(cat)}
+                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border ${isSelected
+                      ? "bg-[#F65408] text-white border-[#F65408] shadow-md"
+                      : "bg-white/10 text-white border-white/20 hover:bg-white/20"
                     }`}
                 >
                   {cat}
@@ -157,214 +176,219 @@ export default function Blogs() {
 
       {/* FEATURED ARTICLE SPOTLIGHT */}
       {selectedCategory === "All" && !searchQuery && featuredPost && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 mb-14 relative z-10">
-          <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-white p-6 sm:p-9 shadow-lg shadow-slate-200/60">
-            <div className="grid md:grid-cols-12 gap-8 items-center">
+        <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 mb-14 relative z-10">
+          <div className="relative rounded-2xl overflow-hidden border border-[#E8EDF4] bg-white p-6 sm:p-10 shadow-lg text-center">
+            <div className="flex flex-wrap items-center justify-center gap-3 mb-5">
+              <span className="px-3.5 py-1.5 rounded-full bg-[#FFF0DC] border border-[#F65408]/25 text-[#F65408] text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5">
+                <Sparkles size={13} />
+                Featured Guide
+              </span>
 
-              <div className="md:col-span-7 lg:col-span-8">
-                <div className="flex flex-wrap items-center gap-3 mb-5">
-                  <span className="px-3 py-1.5 rounded-full bg-[#EAF4EF] border border-[#D5E9DD] text-[#16835D] text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
-                    <Sparkles size={13} />
-                    Featured Guide
-                  </span>
+              <span className="text-xs text-[#083F9B] bg-[#DCEBFA]/70 px-3 py-1 rounded-full inline-flex items-center gap-1 font-semibold">
+                <Tag size={12} />
+                {featuredPost.category}
+              </span>
 
-                  <span className="text-xs text-slate-500 flex items-center gap-1 font-semibold">
-                    <Tag size={13} className="text-[#C87932]" />
-                    {featuredPost.category}
-                  </span>
+              <span className="text-xs text-[#52647A] inline-flex items-center gap-1 font-semibold">
+                <Clock size={13} />
+                {featuredPost.readTime}
+              </span>
+            </div>
 
-                  <span className="text-xs text-slate-500 flex items-center gap-1 font-semibold">
-                    <Clock size={13} />
-                    {featuredPost.readTime}
-                  </span>
-                </div>
+            <h2 className="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-[#101E36] leading-tight max-w-3xl mx-auto">
+              <Link
+                to={`/blog/${featuredPost.slug}`}
+                className="hover:text-[#0961C8] transition-colors"
+              >
+                {featuredPost.title}
+              </Link>
+            </h2>
 
-                <h2 className="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-[#101E36] leading-tight">
-                  <Link
-                    to={`/blog/${featuredPost.slug}`}
-                    className="hover:text-[#16835D] transition-colors"
+            <p className="text-[#52647A] mt-4 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto line-clamp-3">
+              {featuredPost.excerpt}
+            </p>
+
+            {featuredPost.tableOfContents?.length > 0 && (
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-2 max-w-3xl mx-auto">
+                {featuredPost.tableOfContents.slice(0, 4).map((toc) => (
+                  <span
+                    key={toc.id}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#101E36] bg-[#F5F3EB] border border-[#E8EDF4] px-3 py-1.5 rounded-lg"
                   >
-                    {featuredPost.title}
-                  </Link>
-                </h2>
-
-                <p className="text-slate-600 mt-4 text-sm sm:text-base leading-relaxed line-clamp-3">
-                  {featuredPost.excerpt}
-                </p>
-
-                <div className="mt-7 flex flex-wrap items-center gap-3">
-                  <Link
-                    to={`/blog/${featuredPost.slug}`}
-                    className="btn-primary-3d inline-flex items-center gap-2"
-                  >
-                    <span>Read Full Guide</span>
-                    <ArrowRight size={16} />
-                  </Link>
-
-                  <button
-                    onClick={() => openConsultationModal(featuredPost.title)}
-                    className="inline-flex items-center gap-2 bg-white hover:bg-[#F5F3EB] text-[#101E36] font-bold px-5 py-3 rounded-xl border border-slate-200 hover:border-[#B9D9C8] text-sm transition-all shadow-sm cursor-pointer"
-                  >
-                    <ShieldCheck size={16} className="text-[#16835D]" />
-                    <span>Get Advisory Assistance</span>
-                  </button>
-                </div>
+                    <CheckCircle2 size={13} className="text-[#087F32] shrink-0" />
+                    <span>{toc.label}</span>
+                  </span>
+                ))}
               </div>
+            )}
 
-              <div className="md:col-span-5 lg:col-span-4 hidden md:flex flex-col justify-center bg-[#F5F3EB] p-6 rounded-xl border border-slate-200 shadow-inner">
-                <div className="text-xs font-bold text-[#16835D] uppercase tracking-wider mb-4">
-                  What's Inside This Guide
-                </div>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                to={`/blog/${featuredPost.slug}`}
+                className="inline-flex items-center gap-2 bg-gradient-to-r from-green-600 to-green-500 hover:from-green-500 hover:to-green-600 text-white font-bold px-6 py-3 rounded-xl text-sm shadow-md transition-all"
+              >
+                <span>Read Full Guide</span>
+                <ArrowRight size={16} />
+              </Link>
 
-                <ul className="space-y-3 text-xs text-slate-700 font-medium">
-                  {featuredPost.tableOfContents.slice(0, 5).map((toc) => (
-                    <li key={toc.id} className="flex items-start gap-2.5">
-                      <CheckCircle2
-                        size={14}
-                        className="text-[#16835D] shrink-0 mt-0.5"
-                      />
-                      <span>{toc.label}</span>
-                    </li>
-                  ))}
-
-                  {featuredPost.tableOfContents.length > 5 && (
-                    <li className="text-slate-500 italic pl-6">
-                      + {featuredPost.tableOfContents.length - 5} more sections & FAQs...
-                    </li>
-                  )}
-                </ul>
-              </div>
-
+              <button
+                onClick={() => openConsultationModal(featuredPost.title)}
+                className="inline-flex items-center gap-2 bg-[#F1F7FD] hover:bg-[#DCEBFA] text-[#083F9B] font-bold px-5 py-3 rounded-xl border border-[#DCEBFA] text-sm transition-all cursor-pointer"
+              >
+                <ShieldCheck size={16} className="text-[#0961C8]" />
+                <span>Get Advisory Assistance</span>
+              </button>
             </div>
           </div>
         </section>
       )}
 
-      {/* ARTICLE GRID */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-8 pb-4 border-b border-slate-200">
-          <div className="flex items-center gap-2">
-            <Filter size={18} className="text-[#16835D]" />
-            <h3 className="font-display font-bold text-[#101E36] text-lg sm:text-xl">
+      {/* ARTICLE GRID (3 COLUMNS ON DESKTOP x 2 ROWS INITIALLY, CENTERED) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 relative z-10">
+        <div className="text-center mb-10 pb-5 border-b border-[#E8EDF4]">
+          <div className="inline-flex items-center justify-center gap-2">
+            <Filter size={18} className="text-[#F65408]" />
+            <h3 className="font-display font-bold text-[#101E36] text-xl sm:text-2xl">
               {selectedCategory === "All"
                 ? "All Knowledge Base Articles"
                 : `${selectedCategory} Guides`}
             </h3>
-
-            <span className="ml-1 px-2.5 py-1 rounded-full bg-[#EAF4EF] text-xs font-bold text-[#16835D] border border-[#D5E9DD]">
+            <span className="ml-1 px-2.5 py-0.5 rounded-full bg-[#E5F5E5] text-xs font-bold text-[#087F32] border border-[#087F32]/20">
               {filteredPosts.length}
             </span>
           </div>
 
           {searchQuery && (
-            <p className="text-xs text-slate-500 font-medium">
-              Showing results for "
-              <span className="text-[#101E36] font-bold">{searchQuery}</span>"
+            <p className="text-xs text-[#52647A] font-medium mt-2">
+              Showing results for &ldquo;
+              <span className="text-[#101E36] font-bold">{searchQuery}</span>&rdquo;
             </p>
           )}
         </div>
 
         {filteredPosts.length === 0 ? (
-          <div className="text-center py-16 bg-white rounded-2xl border border-slate-200 p-8 shadow-md">
-            <BookOpen
-              size={46}
-              className="mx-auto text-slate-400 mb-4"
-            />
+          <div className="text-center py-16 bg-white rounded-2xl border border-[#E8EDF4] p-8 shadow-md">
+            <BookOpen size={46} className="mx-auto text-slate-400 mb-4" />
             <h4 className="font-display font-bold text-[#101E36] text-lg">
               No articles found
             </h4>
-            <p className="text-slate-600 text-sm mt-2 max-w-md mx-auto">
-              We couldn't find any guides matching "{searchQuery}". Try
-              searching for terms like "PMEGP", "ISO", "FSSAI", "OPC", or
-              "CGTMSE".
+            <p className="text-[#52647A] text-sm mt-2 max-w-md mx-auto">
+              We couldn&apos;t find any guides matching &ldquo;{searchQuery}&rdquo;. Try
+              searching for terms like &ldquo;PMEGP&rdquo;, &ldquo;ISO&rdquo;, &ldquo;FSSAI&rdquo;, &ldquo;OPC&rdquo;, or
+              &ldquo;CGTMSE&rdquo;.
             </p>
 
             <button
               onClick={() => {
                 setSearchQuery("");
                 setSelectedCategory("All");
+                setVisibleCount(INITIAL_VISIBLE_BLOGS);
               }}
-              className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#16835D] text-white text-xs font-bold hover:bg-[#116747] shadow-sm transition-all cursor-pointer"
+              className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-green-600 to-green-500 text-white text-xs font-bold shadow-sm transition-all cursor-pointer"
             >
               Reset Filters
             </button>
           </div>
         ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-            {filteredPosts.map((post) => (
-              <article
-                key={post._id || post.slug || post.id}
-                className="group relative rounded-2xl bg-white border border-slate-200 p-6 flex flex-col justify-between shadow-md shadow-slate-200/50 hover:shadow-xl hover:shadow-slate-300/50 hover:border-[#B9D9C8] transition-all duration-300"
-              >
-                <div>
-                  {/* Category & Read Time */}
-                  <div className="flex items-center justify-between gap-2 text-xs text-slate-500 mb-4 font-medium">
-                    <span className="px-2.5 py-1.5 rounded-lg bg-[#EAF4EF] text-[#16835D] border border-[#D5E9DD] font-bold">
-                      {post.category}
-                    </span>
-
-                    <span className="flex items-center gap-1 text-slate-500 shrink-0">
-                      <Clock size={12} />
-                      {post.readTime}
-                    </span>
-                  </div>
-
-                  {/* Title */}
-                  <h4 className="font-display font-bold text-lg sm:text-xl text-[#101E36] group-hover:text-[#16835D] transition-colors leading-snug line-clamp-2">
-                    <Link to={`/blog/${post.slug}`}>
-                      {post.title}
-                    </Link>
-                  </h4>
-
-                  {/* Excerpt */}
-                  <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
-                    {post.excerpt}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-1.5 text-[11px] text-slate-500 font-medium">
-                    <Calendar size={12} />
-                    <span>{post.date}</span>
-                  </div>
-
-                  <Link
-                    to={`/blog/${post.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#16835D] hover:text-[#116747] transition-colors"
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+              {visiblePosts.map((post) => {
+                const cardImg = post.coverImage || post.image;
+                return (
+                  <article
+                    key={post._id || post.slug || post.id}
+                    className="group relative rounded-2xl bg-white border border-[#E8EDF4] p-6 sm:p-7 flex flex-col justify-between text-center shadow-sm hover:shadow-xl hover:border-[#F65408]/40 transition-all duration-300"
                   >
-                    <span>Read Article</span>
-                    <ArrowRight
-                      size={14}
-                      className="group-hover:translate-x-1 transition-transform"
-                    />
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
+                    <div>
+                      {cardImg && (
+                        <Link to={`/blog/${post.slug}`} className="block mb-4 overflow-hidden rounded-xl border border-[#E8EDF4]">
+                          <img
+                            src={cardImg}
+                            alt={post.coverImageAlt || post.title}
+                            loading="lazy"
+                            className="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                        </Link>
+                      )}
+                      {/* Category & Read Time */}
+                      <div className="flex flex-wrap items-center justify-center gap-2.5 text-xs text-[#52647A] mb-4 font-medium">
+                        <span className="px-3 py-1 rounded-full bg-[#DCEBFA]/70 text-[#083F9B] font-bold">
+                          {post.category}
+                        </span>
+
+                        <span className="inline-flex items-center gap-1 text-[#52647A] shrink-0">
+                          <Clock size={12} />
+                          {post.readTime}
+                        </span>
+                      </div>
+
+                      {/* Title */}
+                      <h4 className="font-display font-bold text-lg sm:text-xl text-[#101E36] group-hover:text-[#0961C8] transition-colors leading-snug line-clamp-2">
+                        <Link to={`/blog/${post.slug}`}>
+                          {post.title}
+                        </Link>
+                      </h4>
+
+                      {/* Excerpt */}
+                      <p className="mt-3 text-xs sm:text-sm text-[#52647A] leading-relaxed line-clamp-3">
+                        {post.excerpt}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 pt-4 border-t border-[#E8EDF4] flex flex-col items-center gap-2.5">
+                      <div className="flex items-center gap-1.5 text-[11px] text-[#52647A] font-medium">
+                        <Calendar size={12} />
+                        <span>{post.date}</span>
+                      </div>
+
+                      <Link
+                        to={`/blog/${post.slug}`}
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F65408] hover:text-[#C94308] transition-colors"
+                      >
+                        <span>Read Article</span>
+                        <ArrowRight
+                          size={14}
+                          className="group-hover:translate-x-1 transition-transform"
+                        />
+                      </Link>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            {/* View More / Show Less */}
+            {filteredPosts.length > INITIAL_VISIBLE_BLOGS && (
+              <div className="mt-10 text-center">
+                {visibleCount < filteredPosts.length ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setVisibleCount((prev) =>
+                        Math.min(prev + LOAD_MORE_STEP, filteredPosts.length)
+                      )
+                    }
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-[#F1F7FD] text-[#083F9B] border border-[#DCEBFA] font-bold text-sm shadow-sm transition-all cursor-pointer"
+                  >
+                    <span>
+                      View More ({filteredPosts.length - visibleCount} remaining)
+                    </span>
+                    <ChevronDown size={16} />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount(INITIAL_VISIBLE_BLOGS)}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-[#F1F7FD] text-[#52647A] border border-[#E8EDF4] font-bold text-sm shadow-sm transition-all cursor-pointer"
+                  >
+                    <span>Show Less</span>
+                  </button>
+                )}
+              </div>
+            )}
+          </>
         )}
       </section>
-
-      {/* ====== BOTTOM CTA BANNER ====== */}
-      {/* <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-20 relative z-10">
-        <div className="rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden border border-white/20 bg-gradient-to-r from-green-500 via-blue-500 to-green-500 text-white shadow-xl">
-          <h3 className="font-display font-black text-2xl sm:text-3xl md:text-4xl text-white">
-            Need Personalized Assistance for Your Business?
-          </h3>
-          <p className="text-white/90 text-sm sm:text-base mt-3 max-w-xl mx-auto font-medium">
-            Our empanelled team of financial and legal advisors assists you from DPR structuring to bank sanctions and statutory licensing.
-          </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-4">
-            <button
-              onClick={() => openConsultationModal("Knowledge Hub Banner")}
-              className="btn-3d inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-slate-900 font-bold px-7 py-3.5 rounded-xl shadow-lg text-sm transition-all cursor-pointer"
-            >
-              <Sparkles size={16} className="text-amber-500" />
-              <span>Book a Consultation</span>
-            </button>
-          </div>
-        </div>
-      </div> */}
     </div>
   );
 }
