@@ -11,6 +11,7 @@ import CookieConsent from "./components/CookieConsent";
 import ConsultationModal from "./components/ConsultationModal";
 import StarfieldBackground from "./components/StarfieldBackground";
 import AnalyticsTracker from "./components/AnalyticsTracker";
+import BrandLoader from "./components/BrandLoader";
 
 // Main Site Pages (Home eager-loaded to eliminate landing-route Suspense CLS & LCP waterfall)
 import Home from "./pages/Home";
@@ -50,11 +51,7 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 // Lazy-loaded Attendance & Auth Portal (isolates AuthProvider, axios, Layout, face-api)
 const AttendanceRoutes = lazy(() => import("./components/attendance/AttendanceRoutes"));
 
-const PageLoader = () => (
-  <div className="flex flex-col items-center justify-center min-h-[100dvh] bg-transparent">
-    <div className="w-10 h-10 border-4 border-indigo-500/20 border-t-indigo-500 rounded-full animate-spin"></div>
-  </div>
-);
+const PageLoader = () => <BrandLoader minHeight="min-h-[100dvh]" />;
 
 function LegacySchemeRedirect() {
   const { slug } = useParams();
