@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, Outlet } from "react-router-dom";
 import { AuthProvider } from "../../context/AuthContext";
 import ProtectedRoute from "./ProtectedRoute";
 import Layout from "./Layout";
+import BrandLoader from "../BrandLoader";
 
 const Login = lazy(() => import("../../pages/attendance/Login"));
 const ForgotPassword = lazy(() => import("../../pages/attendance/ForgotPassword"));
@@ -14,11 +15,7 @@ const AdminNewsletter = lazy(() => import("../../pages/attendance/AdminNewslette
 const AdminEligibility = lazy(() => import("../../pages/attendance/AdminEligibility"));
 const Profile = lazy(() => import("../../pages/attendance/Profile"));
 
-const PortalLoader = () => (
-  <div className="flex flex-col items-center justify-center min-h-[50vh] bg-transparent">
-    <div className="w-10 h-10 border-4 border-indigo-500/20 border-t-indigo-500 rounded-full animate-spin"></div>
-  </div>
-);
+const PortalLoader = () => <BrandLoader minHeight="min-h-[50vh]" label="Loading Portal..." />;
 
 const AttendanceDashboardLayout = () => (
   <Layout>
