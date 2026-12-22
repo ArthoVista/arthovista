@@ -5,7 +5,7 @@ import {
   BookOpen, Plus, Search, Edit3, Trash2,
   Sparkles, CheckCircle2, AlertCircle,
   ExternalLink, RefreshCw, Send, Copy, Check,
-  Wand2, Zap
+  Wand2, Zap, Image as ImageIcon, Upload, X, Loader2
 } from 'lucide-react';
 
 // Pre-built trending daily blog templates for 1-click generation
@@ -118,6 +118,8 @@ export default function AdminBlogs() {
   const [editingBlog, setEditingBlog] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState(null);
+  const [uploadingFeatured, setUploadingFeatured] = useState(false);
+  const [uploadingSectionIdx, setUploadingSectionIdx] = useState(null);
 
   // AI Prompt Studio State
   const [aiAssistantOpen, setAiAssistantOpen] = useState(false);
@@ -133,6 +135,9 @@ export default function AdminBlogs() {
     readTime: '6 min read',
     author: 'ArthoVista Advisory Team',
     featured: false,
+    coverImage: '',
+    coverImageFileId: '',
+    coverImageAlt: '',
     excerpt: '',
     metaDescription: '',
     keywords: '',
@@ -190,6 +195,9 @@ export default function AdminBlogs() {
       readTime: '6 min read',
       author: 'ArthoVista Advisory Team',
       featured: false,
+      coverImage: '',
+      coverImageFileId: '',
+      coverImageAlt: '',
       excerpt: '',
       metaDescription: '',
       keywords: 'MSME scheme, govt subsidy, loan interest subvention',
@@ -215,6 +223,9 @@ export default function AdminBlogs() {
       readTime: blog.readTime || '5 min read',
       author: blog.author || 'ArthoVista Advisory Team',
       featured: Boolean(blog.featured),
+      coverImage: blog.coverImage || '',
+      coverImageFileId: blog.coverImageFileId || '',
+      coverImageAlt: blog.coverImageAlt || '',
       excerpt: blog.excerpt || '',
       metaDescription: blog.metaDescription || '',
       keywords: Array.isArray(blog.keywords) ? blog.keywords.join(', ') : (blog.keywords || ''),
@@ -288,6 +299,9 @@ Bullets:
       readTime: preset.readTime,
       author: 'ArthoVista Advisory Team',
       featured: false,
+      coverImage: '',
+      coverImageFileId: '',
+      coverImageAlt: '',
       excerpt: preset.excerpt,
       metaDescription: preset.metaDescription,
       keywords: preset.keywords,
@@ -399,6 +413,102 @@ Bullets:
   const handleBulletsChange = (index, text) => {
     const bullets = text.split('\n').filter(b => b.trim() !== '');
     handleSectionChange(index, 'bullets', bullets);
+  };
+
+  const uploadImageToImageKit = async (file) => {
+    if (!file) return null;
+    const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif'];
+    if (!allowed.includes(file.type)) {
+      throw new Error('Unsupported image format. Please use JPG, PNG, WebP, GIF, or AVIF.');
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      throw new Error('Image exceeds the 5 MB size limit.');
+    }
+    const fd = new FormData();
+    fd.append('image', file);
+    const res = await api.post('/blogs/upload-image', fd, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    });
+    if (!res.data?.success || !res.data?.data?.url) {
+      throw new Error(res.data?.message || 'Upload failed.');
+    }
+    return res.data.data;
+  };
+
+  const handleFeaturedImageUpload = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file || uploadingFeatured) return;
+    try {
+      setUploadingFeatured(true);
+      setMessage(null);
+      const uploaded = await uploadImageToImageKit(file);
+      setFormData((prev) => ({
+        ...prev,
+        coverImage: uploaded.url,
+        coverImageFileId: uploaded.fileId,
+        coverImageAlt: prev.coverImageAlt || prev.title || file.name,
+      }));
+      setMessage({ type: 'success', text: 'Featured image uploaded to ImageKit.' });
+    } catch (err) {
+      setMessage({
+        type: 'error',
+        text: err.response?.data?.message || err.message || 'Failed to upload featured image.',
+      });
+    } finally {
+      setUploadingFeatured(false);
+    }
+  };
+
+  const handleRemoveFeaturedImage = () => {
+    setFormData((prev) => ({
+      ...prev,
+      coverImage: '',
+      coverImageFileId: '',
+      coverImageAlt: '',
+    }));
+  };
+
+  const handleSectionImageUpload = async (index, e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file || uploadingSectionIdx !== null) return;
+    try {
+      setUploadingSectionIdx(index);
+      setMessage(null);
+      const uploaded = await uploadImageToImageKit(file);
+      setFormData((prev) => {
+        const updated = [...prev.sections];
+        updated[index] = {
+          ...updated[index],
+          image: uploaded.url,
+          imageFileId: uploaded.fileId,
+          imageAlt: updated[index].imageAlt || updated[index].title || file.name,
+        };
+        return { ...prev, sections: updated };
+      });
+      setMessage({ type: 'success', text: `Chapter ${index + 1} image uploaded to ImageKit.` });
+    } catch (err) {
+      setMessage({
+        type: 'error',
+        text: err.response?.data?.message || err.message || 'Failed to upload chapter image.',
+      });
+    } finally {
+      setUploadingSectionIdx(null);
+    }
+  };
+
+  const handleRemoveSectionImage = (index) => {
+    setFormData((prev) => {
+      const updated = [...prev.sections];
+      updated[index] = {
+        ...updated[index],
+        image: '',
+        imageFileId: '',
+        imageAlt: '',
+      };
+      return { ...prev, sections: updated };
+    });
   };
 
   const handleSubmit = async (e) => {
@@ -880,6 +990,70 @@ Bullets:
                 </div>
               </div>
 
+              {/* Featured Image Upload (ImageKit) */}
+              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                      Featured Cover Image (ImageKit)
+                    </label>
+                    <p className="text-[11px] text-slate-400">
+                      Optional · JPG, PNG, WebP, GIF, or AVIF (Max 5 MB)
+                    </p>
+                  </div>
+                  <label
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                      uploadingFeatured
+                        ? 'bg-slate-200 text-slate-500 border-slate-300 pointer-events-none'
+                        : 'bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-400 border-teal-200 dark:border-teal-800 hover:bg-teal-50'
+                    }`}
+                  >
+                    {uploadingFeatured ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
+                    <span>
+                      {uploadingFeatured
+                        ? 'Uploading...'
+                        : formData.coverImage
+                          ? 'Replace Image'
+                          : 'Upload Featured Image'}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+                      disabled={uploadingFeatured}
+                      onChange={handleFeaturedImageUpload}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+
+                {formData.coverImage && (
+                  <div className="space-y-2.5">
+                    <div className="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                      <img
+                        src={formData.coverImage}
+                        alt={formData.coverImageAlt || formData.title || 'Featured preview'}
+                        className="w-full h-44 object-cover"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleRemoveFeaturedImage}
+                        className="absolute top-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold shadow cursor-pointer"
+                      >
+                        <X size={12} />
+                        <span>Remove</span>
+                      </button>
+                    </div>
+                    <input
+                      type="text"
+                      value={formData.coverImageAlt}
+                      onChange={(e) => setFormData({ ...formData, coverImageAlt: e.target.value })}
+                      placeholder="Image alt text (for SEO & accessibility)"
+                      className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    />
+                  </div>
+                )}
+              </div>
+
               <div>
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
                   Article Excerpt / Summary *
@@ -970,6 +1144,69 @@ Bullets:
                         placeholder="Bullet 1&#10;Bullet 2&#10;Bullet 3"
                         className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-teal-500 font-mono"
                       />
+                    </div>
+
+                    {/* Inline Chapter Image Upload (ImageKit) */}
+                    <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 inline-flex items-center gap-1.5">
+                          <ImageIcon size={13} /> Inline Chapter Image (Optional)
+                        </span>
+                        <label
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${
+                            uploadingSectionIdx === idx
+                              ? 'bg-slate-200 text-slate-500 border-slate-300 pointer-events-none'
+                              : 'bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-400 border-teal-200 dark:border-teal-800 hover:bg-teal-50'
+                          }`}
+                        >
+                          {uploadingSectionIdx === idx ? (
+                            <Loader2 size={12} className="animate-spin" />
+                          ) : (
+                            <Upload size={12} />
+                          )}
+                          <span>
+                            {uploadingSectionIdx === idx
+                              ? 'Uploading...'
+                              : sec.image
+                                ? 'Replace Image'
+                                : 'Upload Image'}
+                          </span>
+                          <input
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+                            disabled={uploadingSectionIdx !== null}
+                            onChange={(e) => handleSectionImageUpload(idx, e)}
+                            className="hidden"
+                          />
+                        </label>
+                      </div>
+
+                      {sec.image && (
+                        <div className="space-y-2">
+                          <div className="relative rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                            <img
+                              src={sec.image}
+                              alt={sec.imageAlt || sec.title || `Chapter ${idx + 1} image`}
+                              className="w-full h-36 object-cover"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => handleRemoveSectionImage(idx)}
+                              className="absolute top-2 right-2 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold shadow cursor-pointer"
+                            >
+                              <X size={11} />
+                              <span>Remove</span>
+                            </button>
+                          </div>
+                          <input
+                            type="text"
+                            value={sec.imageAlt || ''}
+                            onChange={(e) => handleSectionChange(idx, 'imageAlt', e.target.value)}
+                            placeholder="Chapter image alt text"
+                            className="w-full px-3 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-teal-500"
+                          />
+                        </div>
+                      )}
                     </div>
                   </div>
                 ))}
